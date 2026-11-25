@@ -575,6 +575,20 @@ timings:
   generator-protection-radius: 1
   empty-room-seconds: 60
 
+island:
+  scan-radius: 40
+  max-blocks: 400000
+  margin: 2
+  above: 12
+  below: 6
+  start-depth: 8
+  heal-pool:
+    regen-seconds: 5
+    particles: 25
+    particle-every-seconds: 2
+    particle-height: 4.5
+    particle-range: 64
+
 countdown:
   titles:
     '30': "&a30 segundos"
@@ -1255,7 +1269,13 @@ messages:
   inventory-full: "&cSeu inventário está cheio."
   purchase-limit: "&cVocê atingiu o limite de compras deste item."
   hotbar-slot-full: "&cEste slot da hotbar já tem o máximo de entradas."
-  trap-triggered: "&c&lARMADILHA! &cUm inimigo ativou uma armadilha da sua ilha."
+  trap-blindness-alert: "&f&lARMADILHA » &cA sua Armadilha foi ativada!"
+  trap-blindness-title: "&c&lARMADILHA ATIVADA"
+  trap-blindness-subtitle: "&7A sua Armadilha foi ativada."
+  trap-blindness-victim: "&c&lÉ uma cilada..."
+  trap-fatigue-alert: "&f&lFADIGA » &cA sua Fadiga foi ativada!"
+  trap-fatigue-title: "&c&lFADIGA ATIVADA"
+  trap-fatigue-subtitle: "&7A sua Fadiga foi ativada."
   slingshot-label: "ESTILINGUE:"
   spider-label: "SPIDER:"
   rewind-label: "REBOBINAR:"

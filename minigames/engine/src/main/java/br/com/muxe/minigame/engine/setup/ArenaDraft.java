@@ -22,6 +22,7 @@ public final class ArenaDraft {
     private final List<TeamColor> teams = new ArrayList<>();
     private final Map<String, List<Point>> points = new LinkedHashMap<>();
     private final Map<String, Double> numbers = new LinkedHashMap<>();
+    private final Map<String, String> data = new LinkedHashMap<>();
 
     public ArenaDraft(String name, String mode, String displayName) {
         if (!isValidName(name)) {
@@ -37,6 +38,7 @@ public final class ArenaDraft {
         copy.restoreTeams(teams());
         allPoints().forEach(copy::restorePoints);
         allNumbers().forEach(copy::restoreNumber);
+        allData().forEach(copy::putData);
         return copy;
     }
 
@@ -52,6 +54,11 @@ public final class ArenaDraft {
         numbers.forEach((key, value) -> {
             if (!ofDroppedTeam(key, kept)) {
                 clone.restoreNumber(key, value);
+            }
+        });
+        data.forEach((key, value) -> {
+            if (!ofDroppedTeam(key, kept)) {
+                clone.putData(key, value);
             }
         });
         return clone;
@@ -109,6 +116,7 @@ public final class ArenaDraft {
         String suffix = "." + team.id();
         points.keySet().removeIf(key -> key.endsWith(suffix) || key.contains(suffix + "."));
         numbers.keySet().removeIf(key -> key.endsWith(suffix));
+        data.keySet().removeIf(key -> key.endsWith(suffix));
         return true;
     }
 
@@ -235,6 +243,22 @@ public final class ArenaDraft {
 
     public void restoreNumber(String key, double value) {
         numbers.put(key, value);
+    }
+
+    public Optional<String> data(String key) {
+        return Optional.ofNullable(data.get(key));
+    }
+
+    public Map<String, String> allData() {
+        return Collections.unmodifiableMap(data);
+    }
+
+    public void putData(String key, String value) {
+        data.put(Objects.requireNonNull(key, "key"), Objects.requireNonNull(value, "value"));
+    }
+
+    public void removeData(String key) {
+        data.remove(key);
     }
 
     private static boolean ofDroppedTeam(String key, List<TeamColor> kept) {

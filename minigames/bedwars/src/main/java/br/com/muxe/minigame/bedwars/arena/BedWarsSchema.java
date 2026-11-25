@@ -1,6 +1,7 @@
 package br.com.muxe.minigame.bedwars.arena;
 
 import br.com.muxe.minigame.api.arena.ArenaSchema;
+import br.com.muxe.minigame.bedwars.settings.IslandRules;
 import br.com.muxe.minigame.engine.mode.GameMode;
 import br.com.muxe.minigame.engine.setup.LinkedBlock;
 import br.com.muxe.minigame.engine.setup.SetupStep;
@@ -39,6 +40,10 @@ public final class BedWarsSchema {
     }
 
     public static ArenaSchema from(List<GameMode> modes, ConfigurationSection section) {
+        return from(modes, section, IslandRules.DEFAULTS);
+    }
+
+    public static ArenaSchema from(List<GameMode> modes, ConfigurationSection section, IslandRules rules) {
         Set<String> extraIslands = new HashSet<>();
         Set<String> islands = new HashSet<>();
         for (GameMode mode : modes) {
@@ -61,6 +66,7 @@ public final class BedWarsSchema {
             .stepsFor(extraIslands, EXTRA_SHOP, EXTRA_UPGRADES, EXTRA_IRON, EXTRA_GOLD)
             .linked(new LinkedBlock(BED, Set.of(BED_MATERIAL), BED_SEARCH_RADIUS))
             .fixedTeams(section)
+            .deriving(IslandDetection.deriver(rules))
             .build();
     }
 }

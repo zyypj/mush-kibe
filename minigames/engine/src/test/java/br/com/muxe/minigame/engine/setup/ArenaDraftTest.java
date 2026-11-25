@@ -85,6 +85,25 @@ class ArenaDraftTest {
     }
 
     @Test
+    void derivedDataOfATeamGoesAwayWithTheTeamAndIsKeptByCopies() {
+        ArenaDraft solo = ArenaDraft.create("solo_slip", "solo", schema);
+        TeamRule rule = schema.teams("solo");
+        solo.addTeam(TeamColor.AZUL, rule);
+        solo.addTeam(TeamColor.VERDE, rule);
+        solo.putData("island.azul", "a");
+        solo.putData("island.verde", "v");
+
+        ArenaDraft duel = solo.cloneAs("1v1_slip", "1v1", schema.teams("1v1"));
+        ArenaDraft copy = solo.copy();
+        solo.removeTeam(TeamColor.VERDE, rule);
+        copy.removeData("island.azul");
+
+        assertThat(duel.allData()).containsOnlyKeys("island.azul");
+        assertThat(solo.allData()).containsOnlyKeys("island.azul");
+        assertThat(copy.allData()).containsOnlyKeys("island.verde");
+    }
+
+    @Test
     void aSinglePointIsReplacedAndAListGrowsUntilItsMaximum() {
         ArenaDraft draft = ArenaDraft.create("1v1_slip", "1v1", schema);
 

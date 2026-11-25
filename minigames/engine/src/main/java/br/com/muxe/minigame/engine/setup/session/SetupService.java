@@ -291,6 +291,8 @@ public final class SetupService implements Listener {
         SetupSession session = found.get();
         ArenaDraft draft = session.draft();
         player.sendMessage(messages.get("setup-saving", "arena", draft.name()));
+        World world = session.world();
+        schema.derive(draft, (x, y, z) -> world.getBlockAt(x, y, z).getType() != Material.AIR);
         session.world().save();
         MapTemplate snapshot = session.map().snapshot();
         SetupChecklist checklist = SetupChecklist.of(schema, draft);

@@ -177,11 +177,14 @@ The upgrades NPC opens `Melhorias do Time` with the seven exported upgrades, pai
 | Reforço na Armadura I–IV | Protection on every armour piece. |
 | Sem tempo Irmão I–II | Permanent Haste. |
 | Forja I–IV | Island iron and gold 1.5×, 2×, an island emerald generator, then 3× and double emeralds. |
-| Regeneração na Ilha | Regeneration for the team within 17 blocks of its spawn. |
-| É uma Cilada! | The next enemy within 17 blocks of a team with a bed gets Blindness and Slowness for 8 s. Used once. |
-| Fadiga I–II | The next enemy gets Mining Fatigue for 7 or 10 s. Used once. |
+| Regeneração na Ilha | Always on: every second, team members on their island get Regeneration I for 5 s (no particles), and every 2 s 25 happy villager particles appear over random points of the island, seen by everyone. Both stop when the team is eliminated. |
+| É uma Cilada! | The next enemy who enters the island of a team with a bed gets Blindness and Slowness for 8 s, reads `&c&lÉ uma cilada...` and hears the enderman teleport. Used once. |
+| Fadiga I–II | The next enemy who enters the island of a team with a bed gets Mining Fatigue for 7 or 10 s, with no message. Used once. |
 
 The whole team sees `<player> adquiriu a melhoria <upgrade>.`
+
+- **The island:** the base of each team is its island as built in the map, not a circle. When staff run `/arena salvar`, the setup scans the ground under each spawn: every solid block connected to it (diagonals included), stopping at the void, at 40 blocks from the spawn (`island.scan-radius`) and halfway to any other spawn or diamond and emerald generator, so a bridge built into the map is split between the islands. The result is stored with the arena (`data.island.<team>`) and works for islands in any position and side. In the match the base is that ground plus 2 blocks around it (`island.margin`), from 6 blocks below its lowest block to 12 above its highest (`island.below`, `island.above`). An arena saved before this has no island: it uses a circle of `timings.island-radius` (17) around the spawn and logs a warning until it is saved again.
+- **A trap going off:** the owner team reads `&f&lARMADILHA » &cA sua Armadilha foi ativada!` (or `&f&lFADIGA » &cA sua Fadiga foi ativada!`), sees the title `&c&lARMADILHA ATIVADA` / `&7A sua Armadilha foi ativada.` (or `&c&lFADIGA ATIVADA` / `&7A sua Fadiga foi ativada.`) for 1 s (fade 0.5 s) and hears the enderman teleport (pitch 0.5). Traps only go off while the owner team has its bed, and never on a player protected by Leite Mágico.
 
 ### Bed destruction cosmetics
 
@@ -535,6 +538,8 @@ The Percevejo can be bought now: thrown, its snowball spawns a silverfish of the
 | `custom-room.knockback` | the knockback page texts | `title`, `entries.<key>.name` and `.description`, and `values."off"`, `low`, `normal`, `high` of the custom room knockback page. It replaces `custom-room.knockback-title`. Quote `"off"`: unquoted, YAML reads it as `false`. |
 | `messages.slingshot-label`, `messages.slingshot-item` | `ESTILINGUE:`, `Estilingue` | Slingshot action bar label and item name. |
 | `messages.spider-label`, `messages.rewind-label`, `messages.parachute-label` | `SPIDER:`, `REBOBINAR:`, `PARA-QUEDAS:` | Action bar labels of the Spider, Rebobinar and Para-quedas waits. |
+| `messages.trap-blindness-alert`, `trap-blindness-title`, `trap-blindness-subtitle`, `trap-blindness-victim` | `&f&lARMADILHA » &cA sua Armadilha foi ativada!`, `&c&lARMADILHA ATIVADA`, `&7A sua Armadilha foi ativada.`, `&c&lÉ uma cilada...` | É uma Cilada! going off: chat, title and subtitle of the owner team, and the chat of the enemy. |
+| `messages.trap-fatigue-alert`, `trap-fatigue-title`, `trap-fatigue-subtitle` | `&f&lFADIGA » &cA sua Fadiga foi ativada!`, `&c&lFADIGA ATIVADA`, `&7A sua Fadiga foi ativada.` | Fadiga going off: chat, title and subtitle of the owner team. |
 | `messages.parachute-on-ground` | `&cUse o para-quedas enquanto estiver caindo.` | Said when the Para-quedas is used on the ground. |
 | `messages.decimal-separator`, `tnt-timer.decimal-separator` | `,` | Decimal separator of the slingshot and TNT timers; English uses `.`. |
 | `upgrades.free`, `shop.permanent-suffix` | `&aGrátis`, ` (Permanente)` | Price label of free upgrades and the suffix of permanent shop items. |
@@ -547,7 +552,10 @@ The Percevejo can be bought now: thrown, its snowball spawns a silverfish of the
 | `lobby-group` | `bedwars-lobby` | Where players go when a match ends or they leave the waiting room, and the group that receives the room lists. |
 | `default-mode` | `solo` | The mode of the room a player joins on arrival. |
 | `knockback.default` | `bedwars` | [Knockback profile](../../development/core-api/README.md#knockback) of the matches: vertical 0.6, horizontal 0.75, boosts 0.1 and 0.5, vertical limit 0.4, frictions 2.0, attacker multiplier 0.6, simulated Y, sprint boost ignored, normal click limiter. |
-| `timings.*` | 5 s respawn, 180 s rejoin, 30 s restart, 3 s protection, island radius 17, protection radii 5/1/1, 60 s empty room | Match timings and protected areas; `empty-room-seconds` closes rooms left empty. |
+| `timings.*` | 5 s respawn, 180 s rejoin, 30 s restart, 3 s protection, island radius 17, protection radii 5/1/1, 60 s empty room | Match timings and protected areas; `empty-room-seconds` closes rooms left empty; `island-radius` is the island of arenas saved before the detection. |
+| `island.scan-radius`, `max-blocks`, `start-depth` | `40`, `400000`, `8` | Island detection at `/arena salvar`: how far from the spawn, how many blocks at most, and how far below the spawn to look for the ground. |
+| `island.margin`, `above`, `below` | `2`, `12`, `6` | How far around, above and below the detected island the base reaches in the match. |
+| `island.heal-pool.regen-seconds`, `particles`, `particle-every-seconds`, `particle-height`, `particle-range` | `5`, `25`, `2`, `4.5`, `64` | Regeneração na Ilha: effect length, particles per burst, seconds between bursts, height above the ground and distance they are seen from. |
 | `countdown.titles` | `30`, `10`, `5`...`1` | Titles of the start countdown. |
 | `preferences.*` | 4 rows, slots 11/13/15 | Texts, slots and dyes of the preferences menu. |
 | `favourite-color.*` | 6 rows, `Nenhuma` at slot 10, colours at 11 to 16 and 19 to 21 | Title, option lore (`choose`, `chosen`), slot and name of each team colour (keyed by its id: `vermelho`, `azul`...) and the back button of the favourite colour menu. |
@@ -657,6 +665,8 @@ Commands and queries in `br.com.muxe.minigame.bedwars.stats`: `RecordMatchComman
 - [x] The Mega forge drops the recorded 5x5 groups facing the spawn, with its own rates (`ForgeLayoutTest`, `ModeForgesTest`); its schedule, announcement and `/megabw` follow the rules above (`WeeklyScheduleTest`, `ScheduledGamesTest`, `ScheduledJoinsTest`, `MatchServiceTest`).
 - [ ] Mega checked in game, with a full map set up.
 - [x] An arena can be set up in game, with a checklist of what is missing (engine tests).
+- [x] `/arena salvar` stores the island of each team, split from bridges and generators and dropped over the void (`IslandShapeTest`, `IslandDetectionTest`); the match base is that island with its margin and height, moved to the room cell, and the heal particles stay over its ground (`IslandAreaTest`); the island settings load from the config (`IslandRulesTest`).
+- [ ] Island regeneration and traps checked in game on a saved arena.
 - [x] Scoreboards, team indicators and the forge, timeline, kill credit, level, XP and ranking rules follow the spec (`RoomTest`, `GameRulesTest`, `GeneratorTimerTest`, and the minigame API tests `MatchTest`, `MatchRuntimeTest`, `KillCreditTest`, `TimelineTest`, `RankingTest`).
 - [x] Shop and upgrade names and lore follow the exports (`ShopCatalogTest`, `UpgradeCatalogTest`).
 - [x] The hotbar editor menus, the one-slot-per-entry layout, the storage and the placement of bought items follow the rules above (`HotbarLayoutTest`, `HotbarPlacementTest`, `HotbarEditorTest`, `HotbarHandlersTest`, `PostgresHotbarRepositoryIntegrationTest`).

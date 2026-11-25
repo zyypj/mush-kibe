@@ -2,6 +2,7 @@ package br.com.muxe.minigame.bedwars.arena;
 
 import br.com.muxe.minigame.api.arena.ArenaView;
 import br.com.muxe.minigame.api.match.MatchArena;
+import br.com.muxe.minigame.bedwars.game.IslandShape;
 import br.com.muxe.minigame.engine.arena.LoadedArena;
 import br.com.muxe.minigame.engine.setup.Point;
 import br.com.muxe.minigame.engine.team.TeamColor;
@@ -27,7 +28,8 @@ public record BedWarsArena(
     List<Point> extraShops,
     List<Point> extraUpgrades,
     List<Point> extraIron,
-    List<Point> extraGold
+    List<Point> extraGold,
+    Map<TeamColor, IslandShape> islands
 ) implements MatchArena {
 
     @Override
@@ -67,7 +69,8 @@ public record BedWarsArena(
             arena.points(BedWarsSchema.EXTRA_SHOP),
             arena.points(BedWarsSchema.EXTRA_UPGRADES),
             arena.points(BedWarsSchema.EXTRA_IRON),
-            arena.points(BedWarsSchema.EXTRA_GOLD)
+            arena.points(BedWarsSchema.EXTRA_GOLD),
+            IslandDetection.read(loaded.arena())
         );
     }
 

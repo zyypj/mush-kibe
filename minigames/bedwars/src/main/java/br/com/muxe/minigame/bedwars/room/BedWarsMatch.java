@@ -84,7 +84,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
@@ -125,6 +124,7 @@ public final class BedWarsMatch implements MatchState {
     private final Map<UUID, Long> storedXp = new ConcurrentHashMap<>();
     private final Map<UUID, Map<Block, SpawnedHologram>> chestLabels = new HashMap<>();
     private List<Block> islandChests = List.of();
+    private IslandEffects islandEffects;
     private CustomRules rules = CustomRules.NONE;
     private CustomShop customShop;
     private final Map<TeamColor, Set<BedDefense.Pos>> defenses = new HashMap<>();
@@ -273,6 +273,8 @@ public final class BedWarsMatch implements MatchState {
 
     @Override
     public void started() {
+        islandEffects = new IslandEffects(runtime, room, milk, messages, core.clock(), settings.islands(), settings.timings().islandRadius(),
+            services.plugin().getLogger());
         findIslandChests();
         specials.start();
         if (randomItems()) {
@@ -339,7 +341,9 @@ public final class BedWarsMatch implements MatchState {
                 return;
             }
         }
-        islandEffects();
+        if (islandEffects != null) {
+            islandEffects.tick(runtime.seconds());
+        }
         forges.holograms(runtime.onlinePlayers(), runtime.seconds() % RESEND_EVERY == 0);
         updateChestLabels();
     }
@@ -802,57 +806,6 @@ public final class BedWarsMatch implements MatchState {
     static Text generatorUpgrade(MessageCatalog messages, Material generator, int tier) {
         String type = generator == Material.DIAMOND ? "generator-diamond" : "generator-emerald";
         return messages.text("generator-upgrade", "type", messages.text(type), "tier", BedWarsSettings.roman(tier));
-    }
-
-    private void islandEffects() {
-        int radius = settings.timings().islandRadius();
-        List<Player> online = runtime.onlinePlayers();
-        for (RoomTeam team : room.teams().values()) {
-            Location center = runtime.location(room.arena().teams().get(team.color()).spawn());
-            boolean heal = team.level(RoomTeam.Upgrade.HEAL_POOL) > 0;
-            boolean blindTrap = team.level(RoomTeam.Upgrade.TRAP_BLINDNESS) > 0;
-            int fatigueTrap = team.level(RoomTeam.Upgrade.TRAP_FATIGUE);
-            if (!heal && !blindTrap && fatigueTrap == 0) {
-                continue;
-            }
-            for (Player player : online) {
-                Participant participant = match.player(player.getUniqueId()).orElse(null);
-                if (participant == null || !participant.isAlive() || player.getLocation().distanceSquared(center) > (double) radius * radius) {
-                    continue;
-                }
-                if (participant.team() == team.color()) {
-                    if (heal) {
-                        player.addPotionEffect(new PotionEffect(PotionEffectType.REGENERATION, 60, 0, true, false), true);
-                    }
-                    continue;
-                }
-                if (!room.bedAlive(team.color()) || milk.shields(player.getUniqueId(), core.clock().instant())) {
-                    continue;
-                }
-                if (blindTrap) {
-                    player.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 160, 0), true);
-                    player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, 160, 0), true);
-                    team.upgrade(RoomTeam.Upgrade.TRAP_BLINDNESS, 0);
-                    alert(team);
-                    blindTrap = false;
-                }
-                if (fatigueTrap > 0) {
-                    player.addPotionEffect(new PotionEffect(PotionEffectType.SLOW_DIGGING, fatigueTrap == 1 ? 140 : 200, 0), true);
-                    team.upgrade(RoomTeam.Upgrade.TRAP_FATIGUE, 0);
-                    alert(team);
-                    fatigueTrap = 0;
-                }
-            }
-        }
-    }
-
-    private void alert(RoomTeam team) {
-        for (Participant member : match.members(team.color())) {
-            Player player = Bukkit.getPlayer(member.id());
-            if (player != null) {
-                player.sendMessage(messages.get(player, "trap-triggered"));
-            }
-        }
     }
 
     private void record(Optional<TeamColor> winner) {

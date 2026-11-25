@@ -21,6 +21,7 @@ public final class ArenaFiles {
 
     private static final String POINTS = "points";
     private static final String NUMBERS = "numbers";
+    private static final String DATA = "data";
 
     private final Path folder;
 
@@ -67,6 +68,9 @@ public final class ArenaFiles {
         }
         for (Map.Entry<String, Double> entry : draft.allNumbers().entrySet()) {
             yaml.set(NUMBERS + "." + entry.getKey(), entry.getValue());
+        }
+        for (Map.Entry<String, String> entry : draft.allData().entrySet()) {
+            yaml.set(DATA + "." + entry.getKey(), entry.getValue());
         }
         return yaml.saveToString();
     }
@@ -116,6 +120,14 @@ public final class ArenaFiles {
             for (String key : numbers.getKeys(true)) {
                 if (!numbers.isConfigurationSection(key)) {
                     draft.restoreNumber(key, numbers.getDouble(key));
+                }
+            }
+        }
+        ConfigurationSection data = yaml.getConfigurationSection(DATA);
+        if (data != null) {
+            for (String key : data.getKeys(true)) {
+                if (data.isString(key)) {
+                    draft.putData(key, data.getString(key));
                 }
             }
         }

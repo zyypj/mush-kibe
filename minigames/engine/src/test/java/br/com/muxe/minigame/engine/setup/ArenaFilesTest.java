@@ -49,6 +49,23 @@ class ArenaFilesTest {
     }
 
     @Test
+    void dataDerivedFromTheMapIsSavedWithTheArena() throws IOException {
+        ArenaFiles files = new ArenaFiles(folder);
+        ArenaDraft draft = ArenaDraft.create("solo_slip", "solo", schema);
+        draft.addTeam(TeamColor.ROSA, schema.teams("solo"));
+        draft.putData("island.rosa", "1:-60:-31:26:20:19:AQEB");
+        draft.putData("note", "pronto");
+
+        files.write(draft, false);
+        ArenaDraft read = files.read("solo_slip").orElseThrow().draft();
+
+        assertThat(read.data("island.rosa")).contains("1:-60:-31:26:20:19:AQEB");
+        assertThat(read.data("note")).contains("pronto");
+        assertThat(read.allData()).hasSize(2);
+        assertThat(Files.readString(files.file("solo_slip"))).doesNotContain("{");
+    }
+
+    @Test
     void aMissingArenaIsEmptyAndABrokenOneFailsClearly() throws IOException {
         ArenaFiles files = new ArenaFiles(folder);
         Files.writeString(files.file("solo_x"), "teams: [");

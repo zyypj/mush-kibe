@@ -29,7 +29,8 @@ public record BedWarsSettings(
     XpRewards xp,
     Holograms holograms,
     MatchSounds sounds,
-    ItemNames items
+    ItemNames items,
+    IslandRules islands
 ) {
 
     private static final String[] ROMAN = {"", "I", "II", "III", "IV", "V"};
@@ -54,7 +55,8 @@ public record BedWarsSettings(
             XpRewards.from(section(config, "xp-rewards")),
             Holograms.from(section(config, "holograms")),
             MatchSounds.from(config.getConfigurationSection("sounds")),
-            ItemNames.from(config.getConfigurationSection("item-names"))
+            ItemNames.from(config.getConfigurationSection("item-names")),
+            IslandRules.from(config.getConfigurationSection("island"))
         );
     }
 

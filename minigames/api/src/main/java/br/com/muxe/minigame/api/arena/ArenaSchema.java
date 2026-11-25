@@ -1,7 +1,9 @@
 package br.com.muxe.minigame.api.arena;
 
 import br.com.muxe.minigame.engine.mode.GameMode;
+import br.com.muxe.minigame.engine.setup.ArenaDraft;
 import br.com.muxe.minigame.engine.setup.LinkedBlock;
+import br.com.muxe.minigame.engine.setup.SetupBlocks;
 import br.com.muxe.minigame.engine.setup.SetupSchema;
 import br.com.muxe.minigame.engine.setup.SetupStep;
 import br.com.muxe.minigame.engine.setup.StepKind;
@@ -13,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.bukkit.configuration.ConfigurationSection;
@@ -32,6 +35,7 @@ public final class ArenaSchema implements SetupSchema {
     private final Map<String, List<SetupStep>> extraSteps;
     private final Optional<SetupStep> anchor;
     private final List<LinkedBlock> linked;
+    private final List<BiConsumer<ArenaDraft, SetupBlocks>> derivers;
 
     private ArenaSchema(Builder builder) {
         this.modes = builder.modes.stream().collect(Collectors.toMap(GameMode::id, Function.identity(), (first, second) -> first, LinkedHashMap::new));
@@ -40,6 +44,7 @@ public final class ArenaSchema implements SetupSchema {
         this.extraSteps = Map.copyOf(builder.extraSteps);
         this.anchor = builder.anchor;
         this.linked = List.copyOf(builder.linked);
+        this.derivers = List.copyOf(builder.derivers);
         fixedTeams.forEach((mode, teams) -> {
             GameMode gameMode = modes.get(mode);
             if (gameMode != null && gameMode.teams() != teams.size()) {
@@ -97,6 +102,11 @@ public final class ArenaSchema implements SetupSchema {
         return linked;
     }
 
+    @Override
+    public void derive(ArenaDraft draft, SetupBlocks blocks) {
+        derivers.forEach(deriver -> deriver.accept(draft, blocks));
+    }
+
     public static final class Builder {
 
         private final List<GameMode> modes;
@@ -104,6 +114,7 @@ public final class ArenaSchema implements SetupSchema {
         private final List<SetupStep> steps = new ArrayList<>();
         private final Map<String, List<SetupStep>> extraSteps = new LinkedHashMap<>();
         private final List<LinkedBlock> linked = new ArrayList<>();
+        private final List<BiConsumer<ArenaDraft, SetupBlocks>> derivers = new ArrayList<>();
         private Optional<SetupStep> anchor = Optional.empty();
 
         private Builder(List<GameMode> modes) {
@@ -146,6 +157,11 @@ public final class ArenaSchema implements SetupSchema {
 
         public Builder linked(LinkedBlock block) {
             linked.add(block);
+            return this;
+        }
+
+        public Builder deriving(BiConsumer<ArenaDraft, SetupBlocks> deriver) {
+            derivers.add(deriver);
             return this;
         }
 

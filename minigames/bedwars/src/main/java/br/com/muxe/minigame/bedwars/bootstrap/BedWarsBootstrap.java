@@ -68,6 +68,7 @@ import br.com.muxe.minigame.bedwars.room.BedWarsMatch;
 import br.com.muxe.minigame.bedwars.room.BedWarsServices;
 import br.com.muxe.minigame.bedwars.room.ShopGifts;
 import br.com.muxe.minigame.bedwars.settings.BedWarsSettings;
+import br.com.muxe.minigame.bedwars.settings.IslandRules;
 import br.com.muxe.minigame.bedwars.shop.QuickBuyEditor;
 import br.com.muxe.minigame.bedwars.shop.QuickBuys;
 import br.com.muxe.minigame.bedwars.shop.ShopCatalog;
@@ -124,7 +125,7 @@ public final class BedWarsBootstrap {
         MessageCatalog messages = SetupMessages.withOverrides(core.messages().merge(MessageCatalog.from(texts, "messages")));
         ConfigurationSection modeSection = section(config, "modes");
         List<GameMode> modes = GameModeLoader.modes(texts);
-        ArenaSchema schema = BedWarsSchema.from(modes, modeSection);
+        ArenaSchema schema = BedWarsSchema.from(modes, modeSection, IslandRules.from(config.getConfigurationSection("island")));
         Localized<BedWarsSettings> settings = BedWarsSettings.from(texts);
         Commands commands = Commands.of(plugin, messages);
         minigame = new MinigameBootstrap(plugin, core, GAME, modes, messages, commands, texts);

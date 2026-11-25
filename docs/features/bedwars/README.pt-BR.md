@@ -177,11 +177,14 @@ O NPC das melhorias abre `Melhorias do Time` com as sete melhorias dos exports, 
 | Reforço na Armadura I–IV | Proteção em todas as peças de armadura. |
 | Sem tempo Irmão I–II | Pressa permanente. |
 | Forja I–IV | Ferro e ouro da ilha 1,5×, 2×, um gerador de esmeralda na ilha, depois 3× e esmeraldas em dobro. |
-| Regeneração na Ilha | Regeneração para o time a até 17 blocos do spawn. |
-| É uma Cilada! | O próximo inimigo a até 17 blocos de um time com cama recebe Cegueira e Lentidão por 8 s. Usada uma vez. |
-| Fadiga I–II | O próximo inimigo recebe Fadiga por 7 ou 10 s. Usada uma vez. |
+| Regeneração na Ilha | Sempre ativa: a cada segundo os membros do time na ilha recebem Regeneração I por 5 s (sem partículas), e a cada 2 s aparecem 25 partículas de aldeão feliz em pontos aleatórios da ilha, vistas por todos. As duas param quando o time é eliminado. |
+| É uma Cilada! | O próximo inimigo que entra na ilha de um time com cama recebe Cegueira e Lentidão por 8 s, lê `&c&lÉ uma cilada...` e ouve o teleporte do enderman. Usada uma vez. |
+| Fadiga I–II | O próximo inimigo que entra na ilha de um time com cama recebe Fadiga por 7 ou 10 s, sem mensagem. Usada uma vez. |
 
 O time inteiro vê `<jogador> adquiriu a melhoria <melhoria>.`
+
+- **A ilha:** a base de cada time é a ilha como foi construída no mapa, não um círculo. Quando a staff usa `/arena salvar`, o setup percorre o chão embaixo de cada spawn: todo bloco sólido ligado a ele (diagonais incluídas), parando no void, a 40 blocos do spawn (`island.scan-radius`) e na metade do caminho para outro spawn ou gerador de diamante e esmeralda, então uma ponte construída no mapa é dividida entre as ilhas. O resultado fica salvo com a arena (`data.island.<time>`) e funciona para ilhas em qualquer posição e lado. Na partida a base é esse chão mais 2 blocos em volta (`island.margin`), de 6 blocos abaixo do bloco mais baixo até 12 acima do mais alto (`island.below`, `island.above`). Uma arena salva antes disso não tem ilha: usa um círculo de `timings.island-radius` (17) em volta do spawn e avisa no log até ser salva de novo.
+- **Uma armadilha disparando:** o time dono lê `&f&lARMADILHA » &cA sua Armadilha foi ativada!` (ou `&f&lFADIGA » &cA sua Fadiga foi ativada!`), vê o título `&c&lARMADILHA ATIVADA` / `&7A sua Armadilha foi ativada.` (ou `&c&lFADIGA ATIVADA` / `&7A sua Fadiga foi ativada.`) por 1 s (transição de 0,5 s) e ouve o teleporte do enderman (tom 0,5). As armadilhas só disparam enquanto o time dono tem cama, e nunca num jogador protegido pelo Leite Mágico.
 
 ### Cosméticos de destruição de cama
 
@@ -535,6 +538,8 @@ O Percevejo agora pode ser comprado: arremessada, a bola de neve faz surgir uma 
 | `custom-room.knockback` | os textos da página de knockback | `title`, `entries.<key>.name` e `.description`, e `values."off"`, `low`, `normal`, `high` da página de knockback da sala custom. Substitui `custom-room.knockback-title`. Use `"off"` entre aspas: sem aspas, o YAML lê como `false`. |
 | `messages.slingshot-label`, `messages.slingshot-item` | `ESTILINGUE:`, `Estilingue` | Rótulo da action bar e nome do item do estilingue. |
 | `messages.spider-label`, `messages.rewind-label`, `messages.parachute-label` | `SPIDER:`, `REBOBINAR:`, `PARA-QUEDAS:` | Rótulos da action bar das esperas do Spider, Rebobinar e Para-quedas. |
+| `messages.trap-blindness-alert`, `trap-blindness-title`, `trap-blindness-subtitle`, `trap-blindness-victim` | `&f&lARMADILHA » &cA sua Armadilha foi ativada!`, `&c&lARMADILHA ATIVADA`, `&7A sua Armadilha foi ativada.`, `&c&lÉ uma cilada...` | É uma Cilada! disparando: chat, título e subtítulo do time dono, e o chat do inimigo. |
+| `messages.trap-fatigue-alert`, `trap-fatigue-title`, `trap-fatigue-subtitle` | `&f&lFADIGA » &cA sua Fadiga foi ativada!`, `&c&lFADIGA ATIVADA`, `&7A sua Fadiga foi ativada.` | Fadiga disparando: chat, título e subtítulo do time dono. |
 | `messages.parachute-on-ground` | `&cUse o para-quedas enquanto estiver caindo.` | Dito quando o Para-quedas é usado no chão. |
 | `messages.decimal-separator`, `tnt-timer.decimal-separator` | `,` | Separador decimal dos tempos do estilingue e da TNT; o inglês usa `.`. |
 | `upgrades.free`, `shop.permanent-suffix` | `&aGrátis`, ` (Permanente)` | Rótulo de preço das melhorias grátis e sufixo dos itens permanentes da loja. |
@@ -547,7 +552,10 @@ O Percevejo agora pode ser comprado: arremessada, a bola de neve faz surgir uma 
 | `lobby-group` | `bedwars-lobby` | Para onde os jogadores vão quando a partida acaba ou quando saem da espera, e o grupo que recebe as listas de salas. |
 | `default-mode` | `solo` | O modo da sala em que o jogador entra ao chegar. |
 | `knockback.default` | `bedwars` | [Perfil de knockback](../../development/core-api/README.pt-BR.md#knockback) das partidas: vertical 0.6, horizontal 0.75, boosts 0.1 e 0.5, limite vertical 0.4, atritos 2.0, multiplicador de atacante 0.6, Y simulado, boost de sprint ignorado, limitador de cliques normal. |
-| `timings.*` | 5 s renascer, 180 s voltar, 30 s reiniciar, 3 s proteção, raio da ilha 17, raios de proteção 5/1/1, 60 s sala vazia | Tempos da partida e áreas protegidas; `empty-room-seconds` fecha as salas que ficaram vazias. |
+| `timings.*` | 5 s renascer, 180 s voltar, 30 s reiniciar, 3 s proteção, raio da ilha 17, raios de proteção 5/1/1, 60 s sala vazia | Tempos da partida e áreas protegidas; `empty-room-seconds` fecha as salas que ficaram vazias; `island-radius` é a ilha das arenas salvas antes da detecção. |
+| `island.scan-radius`, `max-blocks`, `start-depth` | `40`, `400000`, `8` | Detecção da ilha no `/arena salvar`: até que distância do spawn, quantos blocos no máximo e quanto abaixo do spawn procurar o chão. |
+| `island.margin`, `above`, `below` | `2`, `12`, `6` | Quanto em volta, acima e abaixo da ilha detectada a base vai na partida. |
+| `island.heal-pool.regen-seconds`, `particles`, `particle-every-seconds`, `particle-height`, `particle-range` | `5`, `25`, `2`, `4.5`, `64` | Regeneração na Ilha: duração do efeito, partículas por rajada, segundos entre rajadas, altura acima do chão e distância de onde são vistas. |
 | `countdown.titles` | `30`, `10`, `5`...`1` | Títulos da contagem para iniciar. |
 | `preferences.*` | 4 linhas, slots 11/13/15 | Textos, slots e corantes do menu de preferências. |
 | `favourite-color.*` | 6 linhas, `Nenhuma` no slot 10, cores nos slots 11 a 16 e 19 a 21 | Título, lore das opções (`choose`, `chosen`), slot e nome de cada cor de time (pela chave do id: `vermelho`, `azul`...) e o botão de voltar do menu de cor preferida. |
@@ -657,6 +665,8 @@ Comandos e consultas em `br.com.muxe.minigame.bedwars.stats`: `RecordMatchComman
 - [x] A forja do Mega solta os grupos 5x5 gravados, virada para o spawn, com as próprias taxas (`ForgeLayoutTest`, `ModeForgesTest`); o horário, o aviso e o `/megabw` seguem as regras acima (`WeeklyScheduleTest`, `ScheduledGamesTest`, `ScheduledJoinsTest`, `MatchServiceTest`).
 - [ ] Mega conferido no jogo, com um mapa completo montado.
 - [x] Uma arena pode ser configurada no jogo, com uma checklist do que falta (testes do motor).
+- [x] O `/arena salvar` guarda a ilha de cada time, separada de pontes e geradores e descartada sobre o void (`IslandShapeTest`, `IslandDetectionTest`); a base na partida é essa ilha com a margem e a altura, movida para a célula da sala, e as partículas de regeneração ficam sobre o chão dela (`IslandAreaTest`); as configurações da ilha são lidas da config (`IslandRulesTest`).
+- [ ] Regeneração na ilha e armadilhas conferidas no jogo numa arena salva.
 - [x] Placares, indicadores dos times e as regras de forja, linha do tempo, kills, níveis, XP e ranking seguem a especificação (`RoomTest`, `GameRulesTest`, `GeneratorTimerTest`, e os testes da API de minigames `MatchTest`, `MatchRuntimeTest`, `KillCreditTest`, `TimelineTest`, `RankingTest`).
 - [x] Nomes e lores da loja e das melhorias seguem os exports (`ShopCatalogTest`, `UpgradeCatalogTest`).
 - [x] Os menus do editor de hotbar, o layout com uma entrada por slot, o armazenamento e a colocação dos itens comprados seguem as regras acima (`HotbarLayoutTest`, `HotbarPlacementTest`, `HotbarEditorTest`, `HotbarHandlersTest`, `PostgresHotbarRepositoryIntegrationTest`).

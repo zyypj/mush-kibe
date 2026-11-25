@@ -45,6 +45,9 @@ public interface SetupSchema {
         return List.of();
     }
 
+    default void derive(ArenaDraft draft, SetupBlocks blocks) {
+    }
+
     default Optional<SetupStep> step(String mode, String id) {
         return steps(mode).stream().filter(step -> step.id().equals(id)).findFirst();
     }
