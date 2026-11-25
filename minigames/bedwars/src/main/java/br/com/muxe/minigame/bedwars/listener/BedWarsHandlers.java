@@ -12,6 +12,7 @@ import br.com.muxe.minigame.api.match.Participant;
 import br.com.muxe.minigame.api.runtime.MatchRuntime;
 import br.com.muxe.minigame.api.runtime.Playing;
 import br.com.muxe.minigame.bedwars.game.Activity;
+import br.com.muxe.minigame.bedwars.game.BlastProof;
 import br.com.muxe.minigame.bedwars.game.ChestDeposits;
 import br.com.muxe.minigame.bedwars.game.Cooldowns;
 import br.com.muxe.minigame.bedwars.game.EmptiedBucket;
@@ -311,7 +312,7 @@ public final class BedWarsHandlers implements GameHandlers<BedWarsMatch> {
 
     @Override
     public boolean explodes(Block block) {
-        return block.getType() != Material.GLASS && block.getType() != Material.STAINED_GLASS;
+        return !BlastProof.resists(block.getType());
     }
 
     @Override
