@@ -270,7 +270,7 @@ public final class MatchListener<S extends MatchState> implements Listener {
             return;
         }
         Match match = found.get().match();
-        event.blockList().removeIf(block -> !handlers.explodes(block) || rules.breakOnlyPlaced() && !match.wasPlaced(block.getX(), block.getY(), block.getZ()));
+        event.blockList().removeIf(block -> !handlers.explodes(event.getEntity(), block) || rules.breakOnlyPlaced() && !match.wasPlaced(block.getX(), block.getY(), block.getZ()));
         event.blockList().forEach(block -> match.unplaced(block.getX(), block.getY(), block.getZ()));
         handlers.exploded(found, event);
     }

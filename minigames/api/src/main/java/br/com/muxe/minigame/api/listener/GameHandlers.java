@@ -44,7 +44,7 @@ public interface GameHandlers<S extends MatchState> {
     default void emptyBucket(Playing<S> playing, PlayerBucketEmptyEvent event, Block target) {
     }
 
-    default boolean explodes(Block block) {
+    default boolean explodes(Entity source, Block block) {
         return true;
     }
 

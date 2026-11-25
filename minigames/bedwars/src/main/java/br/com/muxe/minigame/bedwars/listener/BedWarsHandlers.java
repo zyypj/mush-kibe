@@ -311,8 +311,8 @@ public final class BedWarsHandlers implements GameHandlers<BedWarsMatch> {
     }
 
     @Override
-    public boolean explodes(Block block) {
-        return !BlastProof.resists(block.getType());
+    public boolean explodes(Entity source, Block block) {
+        return !BlastProof.resists(block.getType(), source instanceof Fireball);
     }
 
     @Override
