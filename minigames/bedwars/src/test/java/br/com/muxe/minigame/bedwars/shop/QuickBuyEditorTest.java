@@ -71,7 +71,7 @@ class QuickBuyEditorTest {
 
     @Test
     void thePickerListsEveryItemTheShopSellsInCategoryOrder() {
-        assertThat(catalog.sellable()).hasSize(37).startsWith("la", "argila", "vidro", "pedra-do-fim").endsWith("rastreador", "estilingue")
+        assertThat(catalog.sellable()).hasSize(38).startsWith("la", "argila", "vidro", "pedra-do-fim", "escada", "madeira", "obsidian").endsWith("rastreador", "estilingue")
             .doesNotHaveDuplicates();
         assertThat(catalog.items().get("argila").editor().name()).isEqualTo("Argila");
     }

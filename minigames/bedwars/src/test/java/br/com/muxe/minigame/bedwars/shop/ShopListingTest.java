@@ -19,8 +19,18 @@ class ShopListingTest {
 
     @Test
     void aCustomRoomAlsoListsTheCustomItemsOfTheCategory() {
-        assertThat(ShopService.listed(catalog, "blocos", false)).doesNotContain("obsidian");
-        assertThat(ShopService.listed(catalog, "blocos", true)).endsWith("obsidian");
+        assertThat(ShopService.listed(catalog, "utilidades", false)).doesNotContain("troca-congelante");
+        assertThat(ShopService.listed(catalog, "utilidades", true)).endsWith("troca-congelante", "ressurreicao");
+    }
+
+    @Test
+    void obsidianIsSoldInEveryRoomAtTheEndOfTheBlocksWithoutALimit() {
+        ShopCatalog.ShopItem obsidian = catalog.items().get("obsidian");
+
+        assertThat(ShopService.listed(catalog, "blocos", false)).containsExactly("la", "argila", "vidro", "pedra-do-fim", "escada", "madeira", "obsidian");
+        assertThat(obsidian.enabled()).isTrue();
+        assertThat(obsidian.tiers().getFirst().price()).isEqualTo(4);
+        assertThat(obsidian.amount()).isEqualTo(4);
     }
 
     @Test

@@ -291,8 +291,8 @@ class HotbarEditorTest {
     void anItemWithoutDescriptionOnlyShowsTheClickLine() {
         Menu menu = editor.adding(0, AddingTab.ITEMS, 2, back);
 
-        assertThat(icon(menu, 19).name()).isEqualTo("§aMaçã Dourada");
-        assertThat(icon(menu, 19).lore()).containsExactly(" ", "§eClique para adicionar.");
+        assertThat(icon(menu, 20).name()).isEqualTo("§aMaçã Dourada");
+        assertThat(icon(menu, 20).lore()).containsExactly(" ", "§eClique para adicionar.");
     }
 
     @Test

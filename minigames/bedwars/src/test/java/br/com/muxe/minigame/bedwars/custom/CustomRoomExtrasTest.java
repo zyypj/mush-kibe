@@ -64,7 +64,7 @@ class CustomRoomExtrasTest {
         assertThat(SHOP.categories().get("rotativos").customItems()).containsExactly("ponte-de-gelo", "para-quedas", "rebobinar", "spider", "loja-portatil",
             "bau-do-fim");
         assertThat(ordinary.tier(swap, swap.tiers().getFirst(), SHOP.currencies())).isEmpty();
-        assertThat(ordinary.tier(obsidian, obsidian.tiers().getFirst(), SHOP.currencies())).isEmpty();
+        assertThat(ordinary.tier(obsidian, obsidian.tiers().getFirst(), SHOP.currencies())).isPresent();
         assertThat(on.tier(swap, swap.tiers().getFirst(), SHOP.currencies())).isPresent();
     }
 

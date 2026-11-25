@@ -18,7 +18,7 @@ class ShopCatalogTest {
     @Test
     void theQuickBuyKeepsTheExportedOrderAndEveryCategoryHasItsItems() {
         assertThat(catalog.quickBuy()).hasSize(21).startsWith("argila", "armadura-ferro", "tnt").endsWith("leite", "ovo-das-pontes");
-        assertThat(catalog.categories().get("blocos").items()).containsExactly("la", "argila", "vidro", "pedra-do-fim", "escada", "madeira");
+        assertThat(catalog.categories().get("blocos").items()).containsExactly("la", "argila", "vidro", "pedra-do-fim", "escada", "madeira", "obsidian");
         assertThat(catalog.tabs()).extracting(ShopCatalog.Tab::slot).containsExactly(0, 1, 2, 3, 4, 5, 6, 7, 8);
     }
 

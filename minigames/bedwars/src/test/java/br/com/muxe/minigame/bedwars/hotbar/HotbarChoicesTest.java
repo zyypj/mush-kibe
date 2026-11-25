@@ -22,8 +22,8 @@ class HotbarChoicesTest {
 
     @Test
     void everyItemThatIsNotArmorCanBeChosenInShopOrderWithoutRepeats() {
-        assertThat(choices.items()).hasSize(34).extracting(ShopItem::id).doesNotHaveDuplicates()
-            .startsWith("la", "argila", "vidro", "pedra-do-fim", "escada", "madeira", "espada-pedra")
+        assertThat(choices.items()).hasSize(35).extracting(ShopItem::id).doesNotHaveDuplicates()
+            .startsWith("la", "argila", "vidro", "pedra-do-fim", "escada", "madeira", "obsidian", "espada-pedra")
             .doesNotContain("armadura-malha", "armadura-ferro", "armadura-diamante")
             .endsWith("rastreador", "estilingue");
         assertThat(choices.items()).noneMatch(item -> item.type() == ShopCatalog.Type.ARMOR);

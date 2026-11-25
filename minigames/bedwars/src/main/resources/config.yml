@@ -1757,7 +1757,6 @@ shop:
         - pedra-do-fim
         - escada
         - madeira
-      custom-items:
         - obsidian
     combate:
       name: "Combate"
@@ -2201,7 +2200,6 @@ shop:
       name: "Obsidian"
       price: 4
       currency: emerald
-      enabled: false
       description:
         - "&7Proteção extrema para a sua cama."
     troca-congelante:
