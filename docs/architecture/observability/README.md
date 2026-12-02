@@ -22,7 +22,7 @@ http://<metrics.host>:<metrics.port>/metrics
 
 Every sample carries the labels `server` and `group` of the process, so one Prometheus can scrape the whole network.
 
-`/muxe metrics` shows a short summary in game.
+`/muxe metrics` shows a short summary in game. `/muxe latencia` shows the ping of each player on the server, how long their game took to answer after joining (also the `muxe_player_join_ready_seconds` timer) and the packets and kilobytes sent in their first 10 seconds, with the longest a packet waited to leave the server, and how long their game took to answer confirmation packets sent during the first 9 seconds, the database connections in use and waiting, the command and query handlers running and queued, and the 12 timers with the highest average since the server started (handlers, executor queue wait, packet latency), each with its count, average and maximum in milliseconds.
 
 ## Instruments
 
@@ -77,12 +77,32 @@ A growing share of `undecided` or `unknown` means Mojang is unreachable or rate-
 | Metric | Type | What it shows |
 |---|---|---|
 | `muxe_cqrs_handle_seconds{kind,message,outcome}` | histogram | Every command and query. `outcome` is `success`, `failure` (a `Result.Failure`) or `error` (an exception). |
+| `muxe_executor_tasks_active{executor}` | gauge | Handlers running now. `executor` is `commands` or `queries`. |
+| `muxe_executor_tasks_queued{executor}` | gauge | Handlers waiting for a free slot. |
+| `muxe_executor_queue_wait_seconds{executor}` | histogram | Time from `dispatch`/`ask` to the handler starting. Zero when a slot was free. |
+| `muxe_executor_tasks_rejected_total{executor,reason}` | counter | Commands and queries refused: `queue_full`, `queue_timeout` or `shutdown`. |
+
+### Backpressure
+
+Each CQRS bus runs at most `cqrs.max-concurrent` handlers at once. Extra commands and queries wait in a queue of `cqrs.max-queued`; submitting never blocks the caller, so the main thread can dispatch safely. When the queue is full, or a task waited longer than `cqrs.queue-timeout`, its future fails right away with `ExecutorSaturatedException` (an infrastructure failure, not a `Result.Failure`). A burst of logins therefore holds a bounded amount of memory instead of thousands of virtual threads parked on the PostgreSQL and Redis pools.
+
+| Key | Default | Description |
+|---|---|---|
+| `cqrs.max-concurrent` | `32` | Handlers each bus (commands, queries) runs at once. |
+| `cqrs.max-queued` | `1000` | Handlers each bus keeps waiting. `0` fails fast as soon as every slot is busy. |
+| `cqrs.queue-timeout` | `5s` | Longest wait in the queue before the task fails with `queue_timeout`. |
+
+`muxe_executor_tasks_queued` above zero for long, or any `queue_full`, means the database is too slow for the load or `cqrs.max-concurrent` is too low: compare with `muxe_db_connections_pending` before raising it.
+
+The shared virtual-thread executor (`MuxeCore.async()`, packet handlers, the metrics endpoint) is not limited: database work belongs in a command or query, where the bus limits it.
 
 ## Persistence
 
 | Metric | Type | What it shows |
 |---|---|---|
 | `muxe_db_transaction_seconds{operation,outcome}` | histogram | Every transaction, by operation and `commit`, `rollback` or `error`. |
+| `muxe_db_statement_seconds{statement,outcome}` | histogram | Every SQL statement, by statement name and `success` or `error`. See [Persistence](../persistence/README.md#statement-metrics). |
+| `muxe_db_slow_statements_total{statement}` | counter | Statements slower than `database.slow-statement-threshold` (default `250ms`), also logged as warnings. |
 | `muxe_db_connections_active` | gauge | Connections in use. |
 | `muxe_db_connections_idle` | gauge | Idle connections. |
 | `muxe_db_connections_pending` | gauge | Threads waiting for a connection. Above zero for long means the pool is too small or a query is too slow. |
@@ -109,9 +129,8 @@ A growing share of `undecided` or `unknown` means Mojang is unreachable or rate-
 
 | Metric | Type | What it shows |
 |---|---|---|
-| `muxe_matches_active{game}` | gauge | Matches currently open. |
-| `muxe_arenas_available{game}` | gauge | Arena instances ready to be used. |
-| `muxe_arenas_disabled{game}` | gauge | Arena instances disabled after failed resets. Above zero needs staff. |
+| `muxe_matches_active{game}` | gauge | Matches being played (BedWars: rooms playing or ending). |
+| `muxe_arenas_available{game}` | gauge | Ready arenas the server can play. Zero on a game server means nobody can play. |
 
 ## JVM
 

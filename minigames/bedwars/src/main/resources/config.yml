@@ -1,11 +1,4056 @@
 modes:
   solo:
-    display-name: BedWars Solo
-    min-players: 4
+    display-name: Solo
+    min-players: 6
     max-players: 8
-    countdown: 20s
-  quartets:
-    display-name: BedWars Quartetos
+    team-size: 1
+  duplas:
+    display-name: Duplas
     min-players: 8
     max-players: 16
-    countdown: 30s
+    team-size: 2
+  trios:
+    display-name: Trios
+    min-players: 6
+    max-players: 12
+    team-size: 3
+    fixed-teams:
+      - azul
+      - vermelho
+      - verde
+      - amarelo
+  quartetos:
+    display-name: Quartetos
+    min-players: 8
+    max-players: 16
+    team-size: 4
+    fixed-teams:
+      - azul
+      - vermelho
+      - verde
+      - amarelo
+  1v1:
+    display-name: 1v1
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  2v2:
+    display-name: 2v2
+    min-players: 4
+    max-players: 4
+    team-size: 2
+    fixed-teams:
+      - azul
+      - vermelho
+  3v3:
+    display-name: 3v3
+    min-players: 6
+    max-players: 6
+    team-size: 3
+    fixed-teams:
+      - azul
+      - vermelho
+  4v4:
+    display-name: 4v4
+    min-players: 8
+    max-players: 8
+    team-size: 4
+    fixed-teams:
+      - azul
+      - vermelho
+  4s:
+    display-name: 4s
+    min-players: 8
+    max-players: 8
+    team-size: 4
+    extra-islands: true
+    fixed-teams:
+      - azul
+      - vermelho
+  mega:
+    display-name: Mega
+    min-players: 20
+    max-players: 80
+    team-size: 10
+  pilares:
+    display-name: Pilares
+    min-players: 4
+    max-players: 8
+    team-size: 1
+    islands: false
+
+lobby-group: bedwars-lobby
+default-mode: solo
+
+knockback:
+  default: bedwars
+
+custom-room:
+  root: options
+  diamond-currency:
+    one: "Diamante"
+    many: "Diamantes"
+    color: "&b"
+    material: DIAMOND
+  shop-page-title: "Itens da loja ({page}/{pages})"
+  upgrades-page-title: "Melhorias (1/1)"
+  knockback:
+    title: "Alterar knockback"
+    entries:
+      vertical:
+        name: "Vertical"
+        description:
+          - "&7Valor base do impulso"
+          - "&7vertical."
+      horizontal:
+        name: "Horizontal"
+        description:
+          - "&7Valor base do impulso"
+          - "&7horizontal."
+      vertical-boost:
+        name: "Vertical (Boost)"
+        description:
+          - "&7Valor de boost do impulso"
+          - "&7vertical."
+      horizontal-boost:
+        name: "Horizontal (Boost)"
+        description:
+          - "&7Valor de boost do impulso"
+          - "&7horizontal."
+      vertical-limit:
+        name: "Vertical máximo"
+        description:
+          - "&7Valor máximo do impulso"
+          - "&7vertical base."
+      vertical-friction:
+        name: "Atrito Vertical"
+        description:
+          - "&7Divisor do impulso vertical"
+          - "&7anterior."
+      horizontal-friction:
+        name: "Atrito Horizontal"
+        description:
+          - "&7Divisor do impulso horizontal"
+          - "&7anterior."
+      attacker-multiplier:
+        name: "Multiplicador de atacante"
+        description:
+          - "&7Multiplicador horizontal"
+          - "&7aplicado ao atacar alguém."
+      restore-velocity:
+        name: "Restaurar impulso"
+        description:
+          - "&7Se o impulso anterior"
+          - "&7é restaurado após ser"
+          - "&7enviado ao jogador."
+      simulate-y:
+        name: "Simular Y"
+        description:
+          - "&7Faz uma simulação vertical"
+          - "&7do jogador baseado no"
+          - "&7ping antes de aplicar"
+          - "&7um impulso."
+      keep-sprint:
+        name: "Manter sprint"
+        description:
+          - "&7Mantém o estado de sprint"
+          - "&7ao causar um impulso."
+      ignore-sprint:
+        name: "Ignorar sprint"
+        description:
+          - "&7Desativa o boost especial"
+          - "&7de sprint."
+      use-rotation:
+        name: "Usar rotação"
+        description:
+          - "&7Utiliza a rotação do"
+          - "&7atacante para causar"
+          - "&7o impulso."
+      click-limiter:
+        name: "Limitador de cliques"
+        description:
+          - "&7Controla a força do"
+          - "&7limitador de cliques"
+          - "&7de knockback."
+    values:
+      "off": "Desativado"
+      low: "Baixo"
+      normal: "Normal"
+      high: "Alto"
+  shop-free-text: "&7Altera o preço de todos os itens da loja."
+  upgrades-free-text: "&7Altera o preço de todas as melhorias."
+  pages:
+    options:
+      title: "Opções"
+      rows: 4
+      back-slot: 30
+      entries:
+        team-size:
+          type: stepper
+          slot: 10
+          key: team-size
+          material: SKULL_ITEM
+          data: 3
+          name: "Tamanho do time"
+          description:
+            - "&7A quantidade de jogadores"
+            - "&7por time."
+          default: mode-team-size
+          min: "1"
+          max: mode-players
+          step: 1
+        teams:
+          type: link
+          slot: 11
+          material: BANNER
+          name: "Times"
+          page: teams
+          lore:
+            - "&7Altera a quantidade"
+            - "&7de times, ativa ou desativa"
+            - "&7e renomeia cada um."
+            - " "
+            - "&eClique para ver mais."
+        generators:
+          type: link
+          slot: 12
+          material: FURNACE
+          name: "Geradores"
+          page: generators
+          lore:
+            - "&7Altera a forja e os"
+            - "&7geradores de diamante"
+            - "&7e esmeralda."
+            - " "
+            - "&eClique para ver mais"
+        shop:
+          type: link
+          slot: 13
+          material: EMERALD
+          name: "Loja"
+          page: shop-1
+          lore:
+            - "&7Altera as opções dos"
+            - "&7itens disponíveis na"
+            - "&7loja."
+            - " "
+            - "&eClique para ver mais."
+        upgrades:
+          type: link
+          slot: 14
+          material: DIAMOND
+          name: "Melhorias"
+          page: upgrades
+          lore:
+            - "&7Altera o status e o"
+            - "&7preço das melhorias"
+            - "&7do time."
+            - " "
+            - "&eClique para ver mais."
+        events:
+          type: link
+          slot: 15
+          material: WATCH
+          name: "Eventos"
+          page: events
+          lore:
+            - "&7Altera o tempo e ativa"
+            - "&7ou desativa os eventos"
+            - "&7da partida."
+            - " "
+            - "&eClique para ver mais."
+        items:
+          type: link
+          slot: 16
+          material: CHEST
+          name: "Itens"
+          page: items
+          lore:
+            - "&7Altera as opções dos"
+            - "&7itens da partida."
+            - " "
+            - "&eClique para ver mais"
+        knockback:
+          type: link
+          slot: 19
+          material: STICK
+          name: "Knockback"
+          page: knockback
+          lore:
+            - "&7Valores de impulso dos"
+            - "&7hits."
+            - " "
+            - "&eClique para ver mais."
+        others:
+          type: link
+          slot: 20
+          material: PAPER
+          name: "Outros"
+          page: others
+          lore:
+            - "&7Altera outras opções"
+            - "&7da partida."
+            - " "
+            - "&eClique para ver mais"
+    teams:
+      title: "Times"
+      rows: 4
+      back-slot: 30
+      back-to: options
+      entries:
+        count:
+          type: stepper
+          slot: 10
+          key: teams.count
+          material: BANNER
+          name: "Quantidade de times"
+          description:
+            - "&7Aumente a quantidade"
+            - "&7de times disponíveis"
+            - "&7no mapa."
+          default: mode-teams
+          min: "2"
+          max: mode-teams
+          step: 1
+          amount-from-value: true
+        team-1:
+          type: team
+          slot: 11
+          index: 1
+        team-2:
+          type: team
+          slot: 12
+          index: 2
+        team-3:
+          type: team
+          slot: 13
+          index: 3
+        team-4:
+          type: team
+          slot: 14
+          index: 4
+        team-5:
+          type: team
+          slot: 15
+          index: 5
+        team-6:
+          type: team
+          slot: 16
+          index: 6
+        team-7:
+          type: team
+          slot: 19
+          index: 7
+        team-8:
+          type: team
+          slot: 20
+          index: 8
+    generators:
+      title: "Geradores"
+      rows: 3
+      back-slot: 21
+      back-to: options
+      entries:
+        forge-speed:
+          type: stepper
+          slot: 10
+          key: generators.forge.speed
+          material: FURNACE
+          name: "Velocidade da forja"
+          description:
+            - "&7Altera a velocidade"
+            - "&7de geração da forja."
+          default: "1"
+          min: "0.25"
+          max: "5"
+          step: 0.25
+          format: multiplier
+        diamond:
+          type: toggle
+          slot: 11
+          key: generators.diamond.enabled
+          material: DIAMOND_BLOCK
+          name: "Gerador de Diamante"
+          description:
+            - "&7Ativa ou desativa os"
+            - "&7geradores de Diamante."
+          default: true
+        diamond-speed:
+          type: stepper
+          slot: 12
+          key: generators.diamond.speed
+          material: DIAMOND
+          name: "Velocidade de Diamante"
+          description:
+            - "&7Altera a velocidade"
+            - "&7dos geradores de Diamante."
+          default: "1"
+          min: "0.25"
+          max: "5"
+          step: 0.25
+          format: multiplier
+        diamond-amount:
+          type: stepper
+          slot: 13
+          key: generators.diamond.amount
+          material: DIAMOND
+          name: "Quantidade de Diamante"
+          description:
+            - "&7Altera quantos itens"
+            - "&7os geradores de Diamante"
+            - "&7soltam por vez."
+          default: "1"
+          min: "1"
+          max: "16"
+          step: 1
+        emerald:
+          type: toggle
+          slot: 14
+          key: generators.emerald.enabled
+          material: EMERALD_BLOCK
+          name: "Gerador de Esmeralda"
+          description:
+            - "&7Ativa ou desativa os"
+            - "&7geradores de Esmeralda."
+          default: true
+        emerald-speed:
+          type: stepper
+          slot: 15
+          key: generators.emerald.speed
+          material: EMERALD
+          name: "Velocidade de Esmeralda"
+          description:
+            - "&7Altera a velocidade"
+            - "&7dos geradores de Esmeralda."
+          default: "1"
+          min: "0.25"
+          max: "5"
+          step: 0.25
+          format: multiplier
+        emerald-amount:
+          type: stepper
+          slot: 16
+          key: generators.emerald.amount
+          material: EMERALD
+          name: "Quantidade de Esmeralda"
+          description:
+            - "&7Altera quantos itens"
+            - "&7os geradores de Esmeralda"
+            - "&7soltam por vez."
+          default: "1"
+          min: "1"
+          max: "16"
+          step: 1
+    events:
+      title: "Eventos"
+      rows: 4
+      back-slot: 31
+      back-to: options
+      entries:
+        diamond-2:
+          type: timer
+          slot: 10
+          key: events.diamond-2
+          material: DIAMOND
+          name: "Diamante II"
+        emerald-2:
+          type: timer
+          slot: 11
+          key: events.emerald-2
+          material: EMERALD
+          name: "Esmeralda II"
+        diamond-3:
+          type: timer
+          slot: 12
+          key: events.diamond-3
+          material: DIAMOND_BLOCK
+          name: "Diamante III"
+        emerald-3:
+          type: timer
+          slot: 13
+          key: events.emerald-3
+          material: EMERALD_BLOCK
+          name: "Esmeralda III"
+        beds-destroyed:
+          type: timer
+          slot: 14
+          key: events.beds-destroyed
+          material: BED
+          name: "Sem Camas"
+        dragons:
+          type: timer
+          slot: 15
+          key: events.dragons
+          material: DIAMOND_SWORD
+          name: "Deathmatch"
+        game-end:
+          type: timer
+          slot: 16
+          key: events.game-end
+          material: WATCH
+          name: "Fim do Jogo"
+          toggleable: false
+    items:
+      title: "Itens"
+      rows: 3
+      back-slot: 21
+      back-to: options
+      entries:
+        fireball:
+          type: choice
+          slot: 10
+          key: items.fireball
+          material: FIREBALL
+          name: "Tipo da Bola de fogo"
+          description:
+            - "&7Altere as predefinições"
+            - "&7da bola de fogo."
+          default: default
+          values:
+            default:
+              label: "Padrão"
+            fireball-fight:
+              label: "Fireball Fight"
+        slingshot:
+          type: stepper
+          slot: 11
+          key: items.slingshot-cooldown
+          material: MAGMA_CREAM
+          name: "Recarga do Estilingue"
+          description:
+            - "&7Altera o tempo de espera"
+            - "&7entre os usos do Estilingue."
+          default: "7"
+          min: "0"
+          max: "60"
+          step: 1
+          format: seconds
+    others:
+      title: "Outros"
+      rows: 3
+      back-slot: 21
+      back-to: options
+      entries:
+        totem:
+          type: choice
+          slot: 10
+          key: others.totem
+          material: BED
+          name: "Totem"
+          description:
+            - "&7Altera o bloco que os"
+            - "&7times precisam proteger."
+          default: bed
+          values:
+            bed:
+              label: "Cama"
+              material: BED
+            dragon-egg:
+              label: "Ovo do Dragão"
+              material: DRAGON_EGG
+        creative:
+          type: toggle
+          slot: 11
+          key: others.creative
+          material: GRASS
+          name: "Criativo"
+          description:
+            - "&7Ativa o modo criativo"
+            - "&7para todos os jogadores"
+            - "&7da partida."
+          default: false
+
+
+timings:
+  respawn-seconds: 5
+  rejoin-seconds: 180
+  restart-seconds: 30
+  respawn-protection-seconds: 3
+  island-radius: 17
+  spawn-protection-radius: 5
+  npc-protection-radius: 1
+  generator-protection-radius: 1
+  empty-room-seconds: 60
+
+island:
+  scan-radius: 40
+  max-blocks: 400000
+  margin: 2
+  above: 12
+  below: 6
+  start-depth: 8
+  heal-pool:
+    regen-seconds: 5
+    particles: 25
+    particle-every-seconds: 2
+    particle-height: 4.5
+    particle-range: 64
+
+countdown:
+  titles:
+    '30': "&a30 segundos"
+    '10': "&610 segundos"
+    '5': "&c5"
+    '4': "&c4"
+    '3': "&c3"
+    '2': "&c2"
+    '1': "&c1"
+
+sounds:
+  countdown:
+    sound: CLICK
+    volume: 1
+    pitch: 1
+  match-start:
+    sound: NOTE_PLING
+    volume: 1
+    pitch: 2
+  died:
+    sound: ZOMBIE_UNFECT
+    volume: 1
+    pitch: 2
+  bought:
+    sound: NOTE_PLING
+    volume: 1
+    pitch: 1
+  upgrade:
+    sound: LEVEL_UP
+    volume: 1
+    pitch: 2
+  cannot-afford:
+    sound: VILLAGER_NO
+    volume: 1
+    pitch: 1
+  ender-chest:
+    sound: CHEST_OPEN
+    volume: 1
+    pitch: 1
+  deposited:
+    sound: CHICKEN_EGG_POP
+    volume: 1
+    pitch: 1.5
+  bed-destroyed:
+    sound: ENDERDRAGON_GROWL
+    volume: 1
+    pitch: 1
+  bed-lost:
+    sound: WITHER_DEATH
+    volume: 1
+    pitch: 1
+  kill:
+    sound: NOTE_PLING
+    volume: 1
+    pitch: 2
+  final-kill:
+    sound: NOTE_PLING
+    volume: 1
+    pitch: 2
+  eliminated:
+    sound: ZOMBIE_UNFECT
+    volume: 1
+    pitch: 2
+  team-eliminated:
+    sound: EXPLODE
+    volume: 1
+    pitch: 1
+  match-end:
+    sound: ENDERDRAGON_GROWL
+    volume: 1
+    pitch: 1
+  match-end-firework:
+    sound: FIREWORK_LAUNCH
+    volume: 1
+    pitch: 1
+
+forges:
+  stack-items: false
+  split-radius: 2
+  island:
+    iron:
+      delay: 0.9
+      amount-per-player: 1
+      max-amount: 4
+      spawn-limit: 48
+    gold:
+      delay: 7.0
+      amount: 1
+      spawn-limit: 14
+    emerald:
+      delay: 10.0
+      amount: 1
+      spawn-limit: 10
+  modes:
+    mega:
+      layout: 5x5
+      iron:
+        delay: 1.9
+        amount: 6
+        spawn-limit: 150
+      gold:
+        delay: 1.5
+        amount: 1
+        spawn-limit: 30
+  diamond:
+    tierI:
+      delay: 30.0
+      amount: 1
+      spawn-limit: 4
+    tierII:
+      delay: 20.0
+      amount: 1
+      spawn-limit: 4
+      start: 360
+    tierIII:
+      delay: 15.0
+      amount: 1
+      spawn-limit: 6
+      start: 1080
+  emerald:
+    tierI:
+      delay: 60.0
+      amount: 1
+      spawn-limit: 4
+    tierII:
+      delay: 40.0
+      amount: 1
+      spawn-limit: 4
+      start: 720
+    tierIII:
+      delay: 24.0
+      amount: 1
+      spawn-limit: 6
+      start: 1440
+
+events:
+  beds-destroyed: 1800
+  dragons: 2400
+  game-end: 2520
+  names:
+    diamond: "Diamante {tier}"
+    emerald: "Esmeralda {tier}"
+    beds-destroyed: "Camas destruídas"
+    dragons: "Morte súbita"
+    game-end: "Fim de jogo"
+  modes:
+    pilares:
+      beds-destroyed: 300
+      game-end: 600
+
+random-items:
+  modes:
+    - pilares
+  every-seconds: 5
+  shop-chance: 0.5
+  max-amount: 4
+  excluded:
+    - BEDROCK
+    - BARRIER
+    - COMMAND
+    - COMMAND_MINECART
+    - MOB_SPAWNER
+    - MONSTER_EGG
+    - MONSTER_EGGS
+    - ENDER_PORTAL_FRAME
+    - DRAGON_EGG
+    - CHEST
+    - BED
+
+levels:
+  badges:
+    "0": "&7[{level}&l✫&7]"
+    "10": "&a[{level}&l✶&a]"
+    "20": "&b[{level}&l✽&b]"
+    "30": "&d[{level}&l✿&d]"
+    "40": "&e[{level}&l✸&e]"
+    "50": "&6[{level}&l✹&6]"
+    "60": "&5[{level}&l✣&5]"
+    "70": "&2[{level}&l✦&2]"
+    "80": "&9[{level}&l✵&9]"
+    "90": "&c[{level}&l❊&c]"
+    "100": "&4[{level}&l❤&4]"
+    "200": "&e[&6{level}✪&e]"
+    "300": "&b[&3{level}❂&b]"
+    "400": "&d[&5{level}❁&d]"
+    "500": "&7[&f{level}❋&7]"
+    "600": "&1[&9{level}✟&1]"
+    "700": "&2[&a{level}&l۞&2]"
+    "800": "&6[&e{level}&l✌&6]"
+    "900": "&4[&c{level}&l⚝&4]"
+  rainbow:
+    from: 1000
+    open: "&c["
+    digits:
+      - "&6"
+      - "&e"
+      - "&a"
+      - "&b"
+    close: "&dΩ&5]"
+
+xp-rewards:
+  per-minute: 10
+  per-teammate: 5
+  game-win: 250
+  bed-destroyed: 100
+  regular-kill: 12
+  final-kill: 60
+
+hotbar:
+  waiting:
+    menu:
+      slot: 4
+      material: EMERALD
+      name: "&aMenu do Bed Wars"
+    leave:
+      slot: 8
+      material: BED
+      name: "&aVoltar ao Lobby"
+  spectator:
+    teleporter:
+      slot: 0
+      material: COMPASS
+      name: "&aTeleportador"
+    random-player:
+      slot: 3
+      material: IRON_SWORD
+      name: "&aTeleportar: Jogador aleatório"
+    player-in-combat:
+      slot: 4
+      material: DIAMOND_SWORD
+      name: "&aTeleportar: Jogador em combate"
+    play-again:
+      slot: 7
+      material: PAPER
+      name: "&aJogar novamente"
+    leave:
+      slot: 8
+      material: BED
+      name: "&aVoltar ao Lobby"
+  teleporter:
+    title: "Teleportador"
+    entry-lore:
+      - "&eClique para teleportar."
+
+scoreboard:
+  title: "&b&lBED WARS"
+  waiting:
+    - "&8{code}"
+    - ""
+    - "&fMapa: &a{map}"
+    - "&fJogadores: &a{players}/{max}"
+    - ""
+    - "&fAguardando..."
+    - ""
+    - "&fModo: &a{mode}"
+    - "&fWinstreak: &a{winstreak}"
+    - ""
+    - "&amuxe.com.br"
+  starting:
+    - "&8{code}"
+    - ""
+    - "&fMapa: &a{map}"
+    - "&fJogadores: &a{players}/{max}"
+    - ""
+    - "&fInicia em: &a{seconds}s"
+    - ""
+    - "&fModo: &a{mode}"
+    - "&fWinstreak: &a{winstreak}"
+    - ""
+    - "&amuxe.com.br"
+  playing:
+    - "&8{code}"
+    - ""
+    - "{event}"
+    - ""
+    - "{teams}"
+    - ""
+    - "&fKills: &a{kills}"
+    - "&fKills Finais: &a{final-kills}"
+    - "&fCamas Quebradas: &a{beds}"
+    - ""
+    - "&amuxe.com.br"
+  playing-eight-teams:
+    - "&8{code}"
+    - ""
+    - "{event}"
+    - ""
+    - "{teams}"
+    - ""
+    - "&amuxe.com.br"
+  event: "&f{event} em &a{time}"
+  no-event: "&fFim de jogo"
+  team: "{color}{letter} &f{name}: {status}{you}"
+  team-you: " &7VOCÊ"
+  status-online: "&a✔"
+  status-offline: "&e✔"
+  status-players: "&a{count}"
+  status-eliminated: "&c✘"
+
+holograms:
+  shop:
+    - "{color}&lLOJA"
+    - "&7Clique para ver mais."
+  shop-team:
+    - "{color}&lLOJA DA EQUIPE"
+    - "&7Clique para ver mais."
+  upgrades:
+    - "{color}&lMELHORIAS"
+    - "&7Clique para ver mais."
+  upgrades-team:
+    - "{color}&lMELHORIAS DA EQUIPE"
+    - "&7Clique para ver mais."
+  diamond:
+    - "&eNível &c{tier}"
+    - "&b&lDiamante"
+    - "&eGera em &c{seconds} &esegundos"
+  emerald:
+    - "&eNível &c{tier}"
+    - "&2&lEsmeralda"
+    - "&eGera em &c{seconds} &esegundos"
+
+missions:
+  daily-count: 3
+  weekly-count: 5
+  fast-win-seconds: 210
+  end-stone-radius: 3
+  end-stone-blocks: 10
+  bedbug-assist-seconds: 10
+  few-blocks-max: 16
+  sharpness-level: 2
+  daily:
+    ninguem-me-para:
+      name: "Ninguém me para!"
+      goal: KILL_STREAK
+      target: 2
+      xp: 625
+      description:
+        - "&fElimine 2 adversários"
+        - "&fseguidos em uma partida:"
+        - "&f{progress}"
+    quem-foi:
+      name: "Quem foi?"
+      goal: INVISIBLE_BED
+      target: 1
+      xp: 625
+      description:
+        - "&fDestrua 1 cama utilizando"
+        - "&fuma poção de invisibilidade:"
+        - "&f{progress}"
+    protecao-do-fim:
+      name: "Proteção do Fim"
+      goal: END_STONE_DEFENSE
+      target: 1
+      xp: 625
+      description:
+        - "&fProteja sua cama com 10"
+        - "&fPedras do Fim: {progress}"
+    rei-das-pontes:
+      name: "Rei das pontes"
+      goal: CLEAN_WIN
+      target: 1
+      xp: 625
+      description:
+        - "&fVença 1 partida sem utilizar"
+        - "&fexplosivos (TNT e Bola"
+        - "&fde Fogo): {progress}"
+    um-aliado-inesperado:
+      name: "Um aliado inesperado"
+      goal: BEDBUG_KILLS
+      target: 3
+      xp: 625
+      description:
+        - "&fElimine 3 adversários"
+        - "&fcom ajuda dos Percevejos:"
+        - "&f{progress}"
+    colecionador-de-esmeraldas:
+      name: "Colecionador de Esmeraldas"
+      goal: EMERALDS_IN_A_LIFE
+      target: 8
+      xp: 625
+      description:
+        - "&fColete 8 Esmeraldas sem"
+        - "&fmorrer: {progress}"
+    que-preguica:
+      name: "Que preguiça..."
+      goal: BRIDGE_EGGS
+      target: 2
+      xp: 625
+      description:
+        - "&fUtilize 2 Ovos das Pontes:"
+        - "&f{progress}"
+    fim-da-linha-diaria:
+      name: "Fim da linha"
+      goal: FINAL_KILLS
+      target: 5
+      xp: 625
+      description:
+        - "&fElimine 5 adversários"
+        - "&ffinais: {progress}"
+    pra-que-mais:
+      name: "Pra que mais?"
+      goal: FEW_BLOCKS_WIN
+      target: 1
+      xp: 625
+      description:
+        - "&fGanhe 1 partida comprando"
+        - "&fno máximo 16 blocos: {progress}"
+  weekly:
+    sou-eu-bola-de-fogo:
+      name: "Sou eu bola de fogo"
+      goal: FIREBALL_DAMAGE
+      target: 1000
+      xp: 2500
+      credits: 15
+      description:
+        - "&fCause 1.000 de dano utilizando"
+        - "&fBola de Fogo: {progress}"
+    fim-da-linha:
+      name: "Fim da linha"
+      goal: FINAL_KILLS
+      target: 35
+      xp: 2500
+      credits: 15
+      description:
+        - "&fElimine 35 adversários"
+        - "&ffinais: {progress}"
+    olha-a-explosao:
+      name: "Olha a explosão"
+      goal: EXPLOSIVE_BLOCKS
+      target: 1000
+      xp: 2500
+      credits: 15
+      description:
+        - "&fDestrua 1.000 blocos com"
+        - "&fTNT ou Bola de Fogo: {progress}"
+    ansiedade-mais-de-8000:
+      name: "Ansiedade mais de 8000"
+      goal: FAST_WIN
+      target: 1
+      xp: 2500
+      credits: 15
+      description:
+        - "&fGanhe 1 partida em 3:30"
+        - "&fminutos: {progress}"
+    artesao:
+      name: "Artesão"
+      goal: CLAY_BOUGHT
+      target: 50
+      xp: 2500
+      credits: 15
+      description:
+        - "&fCompre 50 blocos de Argila:"
+        - "&f{progress}"
+    colecionador-de-diamantes:
+      name: "Colecionador de Diamantes"
+      goal: DIAMONDS
+      target: 150
+      xp: 2500
+      credits: 15
+      description:
+        - "&fColete 150 diamantes:"
+        - "&f{progress}"
+    arqueiro:
+      name: "Arqueiro"
+      goal: BOW_DAMAGE
+      target: 500
+      xp: 2500
+      credits: 15
+      description:
+        - "&fCause 500 de dano com"
+        - "&fo arco: {progress}"
+    afiado:
+      name: "Afiado!"
+      goal: SHARPNESS_TWO
+      target: 1
+      xp: 2500
+      credits: 15
+      description:
+        - "&fMelhore sua espada para"
+        - "&fAfiação II em 1 partida:"
+        - "&f{progress}"
+    lutador-eficiente:
+      name: "Lutador eficiente"
+      goal: KILLS
+      target: 100
+      xp: 2500
+      credits: 15
+      description:
+        - "&fElimine 100 adversários:"
+        - "&f{progress}"
+    milkshake:
+      name: "Milkshake"
+      goal: MILK_CLEANSE
+      target: 3
+      xp: 2500
+      credits: 15
+      description:
+        - "&fRetire efeitos negativos"
+        - "&fcom o Leite Mágico em"
+        - "&f3 partidas: {progress}"
+  credit-path:
+    complecionista:
+      name: "Complecionista"
+      goal: WEEKLY_MISSIONS
+      target: 5
+      credits: 15
+      description:
+        - "&fComplete todas as missões"
+        - "&fsemanais: {progress}"
+  announce:
+    prefix: "&b&lMISSÕES &aVocê completou "
+    name: "&e{name} &7({category})"
+    description: "&7{description}"
+    progress: "&f{progress}/{target}"
+    xp: "&b+{xp} XP (Bed Wars)"
+    credits: "&d+{credits} créditos"
+  summary:
+    border: "&a----------------------------------------"
+    headers:
+      DAILY: "&aMISSÕES DIÁRIAS"
+      WEEKLY: "&6MISSÕES SEMANAIS"
+      CREDIT_PATH: "&dCAMINHO DOS CRÉDITOS"
+    line: " &e{name}: &7{progress}/{target} &a(+{added})"
+    completed: " &bCOMPLETO!"
+  menu:
+    title: "Missões do Bed Wars"
+    rows: 5
+    rows-with-back: 6
+    categories:
+      DAILY:
+        slot: 10
+        label: "Diária"
+        item:
+          material: INK_SACK
+          data: 10
+          name: "&aMissões diárias"
+      WEEKLY:
+        slot: 19
+        label: "Semanal"
+        item:
+          material: INK_SACK
+          data: 11
+          name: "&aMissões semanais"
+      CREDIT_PATH:
+        slot: 28
+        label: "Caminho dos créditos"
+        item:
+          material: DOUBLE_PLANT
+          name: "&aCaminho dos créditos"
+    category-lore:
+      - "&fProgresso:"
+      - "&a{done}/{total}"
+      - " "
+      - "&fTempo restante:"
+      - "&a{time}"
+    mission:
+      material: PAPER
+      name: "&e{name}"
+    completed-name: "&a{name}"
+    reward-one: "&eRecompensa:"
+    reward-many: "&eRecompensas:"
+    xp-reward: "&b+{xp} XP (Bed Wars)"
+    credits-reward: "&d+{credits} créditos"
+    in-progress: "&eEm progresso."
+    completed: "&aCompleta!"
+    progress: "&a{progress}/{target}"
+    back:
+      slot: 48
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Menu do Bed Wars"
+    time:
+      day: "1 dia"
+      days: "{n} dias"
+      hour: "1 hora"
+      hours: "{n} horas"
+      minute: "1 minuto"
+      minutes: "{n} minutos"
+
+messages:
+  room-requesting: "&aSolicitando nova sala..."
+  room-sending: "&aEnviando para {room}..."
+  room-created: "&aSala criada!"
+  room-unavailable: "&cNenhuma sala de &f{mode} &cdisponível no momento."
+  map-vip-only: "&cExclusivo para &aVIPs&c."
+  map-no-favourites: "&cVocê ainda não tem mapas favoritos."
+  map-search: "&eDigite no chat o nome do mapa. Para cancelar, digite &ccancelar&e."
+  map-search-none: "&cNenhum mapa com &f{search}&c."
+  no-arena: "&cNenhuma arena de Bed Wars {mode} está pronta neste servidor."
+  sending-to-room: "&aEnviando para {code}..."
+  bought: "&eVocê comprou &a{item}&e."
+  upgrade-bought: "{player} &eadquiriu a melhoria &a{upgrade}&e."
+  chest-locked: "&cEste baú é do {team-color}Time {team}&c. Você só pode abri-lo depois que esse time for eliminado."
+  ender-chest-title: "Baú do Fim"
+  global-usage: "&cUse /g <mensagem> para falar com todos."
+  global-prefix: "&6[G] "
+  chest-deposited: "&eVocê guardou: &a{item} ({amount}x) &eem seu baú."
+  chest-full: "&cO baú está cheio."
+  chest-kept: "&cVocê não pode guardar este item."
+  chest-last-one: "&cVocê não pode guardar só um deste item."
+  already-have: "&cVocê já tem este item."
+  chest-hologram:
+    - "&eBata para"
+    - "&eguardar!"
+  room-joined: "{player} &eentrou na sala (&b{players}&e/&b{max}&e)."
+  room-left: "{player} &esaiu da sala (&b{players}&e/&b{max}&e)."
+  countdown: "&eO jogo inicia em &c{seconds} &esegundos&e!"
+  countdown-one: "&eO jogo inicia em &c1 &esegundo&e!"
+  match-started:
+    - "&eO jogo iniciou!"
+    - ""
+    - "&4&lAVISO:"
+    - "&c - A aliança com outros jogadores é proibida e resultará em punição."
+  health-below-name: "&c❤"
+  level-up: "&b&lPARABÉNS &7Você subiu para o nível {level}&7!"
+  own-bed: "&cVocê não pode quebrar a sua própria cama."
+  xp: "&b+{xp} XP"
+  loot-iron-one: "&f+1 Ferro"
+  loot-iron-many: "&f+{amount} Ferros"
+  loot-gold-one: "&6+1 Ouro"
+  loot-gold-many: "&6+{amount} Ouros"
+  loot-diamond-one: "&b+1 Diamante"
+  loot-diamond-many: "&b+{amount} Diamantes"
+  loot-emerald-one: "&2+1 Esmeralda"
+  loot-emerald-many: "&2+{amount} Esmeraldas"
+  team-eliminated: "&f&lTIME ELIMINADO &f» &cO {team-color}Time {team} &cfoi eliminado."
+  cannot-place: "&cVocê não pode colocar blocos aqui."
+  cannot-break: "&cVocê não pode quebrar este bloco."
+  left-match: "&cVocê desconectou de uma partida de Bed Wars {mode} em andamento. Utilize /retornar para voltar a jogar."
+  reconnected: "{player} &7reconectou."
+  died-title: "&c&lVOCÊ MORREU"
+  respawn-subtitle: "&eRenascendo em &c{seconds} &esegundos."
+  respawn-subtitle-one: "&eRenascendo em &c1 &esegundo."
+  respawned: "&aVocê renasceu!"
+  spectator-subtitle: "&7Você agora é um espectador."
+  spectator-no-target: "&cNenhum jogador para teleportar."
+  spectator-no-combat: "&cNenhum jogador em combate agora."
+  generator-upgrade: "&eGeradores de {type} &emelhorados para nível &c{tier}&e."
+  generator-diamond: "&bDiamante"
+  generator-emerald: "&2Esmeralda"
+  beds-destroyed-event: "&c&lTODAS AS CAMAS FORAM DESTRUÍDAS!"
+  dragons-event: "&5&lMORTE SÚBITA! &dOs dragões apareceram!"
+  game-draw: "&eA partida terminou empatada."
+  result:
+    - ""
+    - "<center>&eVencedor: {team-color}Time {team}"
+    - "<center>&eTempo de partida: &a{time}"
+    - ""
+    - "<center>&b&lTOP KILLS FINAIS:"
+    - "{top-final-kills}"
+    - ""
+    - "<center>&b&lTOP CAMAS QUEBRADAS:"
+    - "{top-beds}"
+    - ""
+  result-draw:
+    - ""
+    - "<center>&eA partida terminou empatada."
+    - "<center>&eTempo de partida: &a{time}"
+    - ""
+  result-rank-1: "<center>&a1º {player} &7- {score}"
+  result-rank-2: "<center>&e2º {player} &7- {score}"
+  result-rank-3: "<center>&c3º {player} &7- {score}"
+  result-nobody: "<center>&7Ninguém"
+  coming-soon: "&cEste item chega em breve."
+  tower-cooldown: "&cAguarde {time}s para colocar outra torre."
+  random-item-label: "NOVO ITEM EM:"
+  unknown-mode: "&cModo inválido. Modos: &f{modes}&c."
+  forced-start: "&aA partida vai começar."
+  cannot-force-start: "&cVocê não está numa sala de espera."
+  forced-end: "&aPartida finalizada."
+  cannot-force-end: "&cVocê não está numa partida em andamento."
+  bedwars-usage:
+    - "&e/bedwars entrar <modo> &7- Entra numa sala do modo."
+    - "&e/bedwars iniciar &7- Começa a partida sem esperar o mínimo."
+    - "&e/bedwars finalizar &7- Encerra a partida sem vencedor."
+  inventory-full: "&cSeu inventário está cheio."
+  purchase-limit: "&cVocê atingiu o limite de compras deste item."
+  hotbar-slot-full: "&cEste slot da hotbar já tem o máximo de entradas."
+  trap-blindness-alert: "&f&lARMADILHA » &cA sua Armadilha foi ativada!"
+  trap-blindness-title: "&c&lARMADILHA ATIVADA"
+  trap-blindness-subtitle: "&7A sua Armadilha foi ativada."
+  trap-blindness-victim: "&c&lÉ uma cilada..."
+  trap-fatigue-alert: "&f&lFADIGA » &cA sua Fadiga foi ativada!"
+  trap-fatigue-title: "&c&lFADIGA ATIVADA"
+  trap-fatigue-subtitle: "&7A sua Fadiga foi ativada."
+  slingshot-label: "ESTILINGUE:"
+  spider-label: "SPIDER:"
+  rewind-label: "REBOBINAR:"
+  parachute-label: "PARA-QUEDAS:"
+  parachute-on-ground: "&cUse o para-quedas enquanto estiver caindo."
+  slingshot-item: "&cEstilingue"
+  decimal-separator: ","
+  cosmetic-selected: "&aVocê selecionou &f{name}&a."
+  cosmetic-bought: "&aVocê comprou &f{name} &apor &d{price} créditos&a."
+  cosmetic-not-enough: "&cVocê não tem créditos suficientes."
+  cosmetic-already-owned: "&cVocê já possui este cosmético."
+  cosmetic-unavailable: "&cEste cosmético não está disponível."
+  cosmetic-no-preview: "&cEste cosmético ainda não tem prévia."
+  cosmetic-failed: "&cNão foi possível concluir agora. Tente novamente em instantes."
+  preview-only-lobby: "&cVocê só pode visualizar cosméticos no lobby."
+  preview-busy: "&cVocê já está visualizando um cosmético."
+  preview-config-unknown-kind: "&cTipo de prévia desconhecido: &f{value}&c. Use: &f{kinds}&c."
+  preview-config-unknown-action: "&cAção desconhecida: &f{value}&c. Use: &f{actions}&c."
+  preview-config-not-supported: "&cA prévia &f{kind} &cnão aceita essa ação."
+  preview-config-bad-number: "&cDistância inválida: &f{value}&c. Use um número maior que 0."
+  preview-config-bad-duration: "&cDuração inválida: &f{value}&c. Use algo como &f60s&c ou &f2m&c."
+  preview-config-not-a-bed: "&cOlhe para uma cama, a até {distance} blocos de distância."
+  preview-config-spawn: "&aPonto de entrada da prévia &f{kind} &adefinido: &f{detail}&a."
+  preview-config-cama: "&aCama da prévia definida: &f{detail}&a."
+  preview-config-distancia: "&aDistância do alvo da prévia &f{kind} &adefinida para &f{detail} &ablocos."
+  preview-config-tempo: "&aTempo da prévia &f{kind} &adefinido para &f{detail}&a."
+  cosmetic-granted: "&aVocê deu &f{name} &apara &f{player}&a."
+  cosmetic-already-had: "&f{player} &cjá possui &f{name}&c."
+  cosmetic-unknown: "&cCosmético desconhecido: &f{id}&c."
+  player-unknown: "&cO jogador &f{player} &cnunca entrou no servidor."
+
+preferences:
+  title: "Preferências do Bed Wars"
+  rows: 4
+  value-on: "&7Valor: &aAtivado"
+  value-off: "&7Valor: &cDesativado"
+  click-off: "&eClique para desativar."
+  click-on: "&eClique para ativar."
+  status-on:
+    material: INK_SACK
+    data: 10
+  status-off:
+    material: INK_SACK
+    data: 8
+  show-level:
+    slot: 11
+    status-slot: 20
+    material: EXP_BOTTLE
+    name: "&aMostrar nível no chat"
+    description:
+      - "&7Escolha se o seu nível"
+      - "&7é mostrado no chat."
+  tnt-timer:
+    slot: 13
+    status-slot: 22
+    material: WATCH
+    name: "&aMostrar temporizador da TNT"
+    description:
+      - "&7Escolha se o holograma"
+      - "&7temporizador da TNT aparece."
+  chest-deposit:
+    slot: 15
+    status-slot: 24
+    material: CHEST
+    name: "&aGuardar itens clicando no baú"
+    description:
+      - "&7Escolha se deseja guardar"
+      - "&7itens clicando no baú."
+    option: "&7- {option}"
+    selected: "&a- {option}&7 (Selecionado)"
+    click: "&eClique para trocar para {option}."
+    options:
+      enabled:
+        name: "&aAtivado"
+        data: 10
+      no-holograms:
+        name: "&bSem hologramas"
+        data: 12
+      disabled:
+        name: "&cDesativado"
+        data: 8
+  back:
+    slot: 31
+    item:
+      material: ARROW
+      name: "&aVoltar"
+      lore:
+        - "&7Para Menu do Bed Wars"
+
+favourite-color:
+  title: "Cor preferida (1/1)"
+  rows: 6
+  choose:
+    - " "
+    - "&eClique para selecionar."
+  chosen:
+    - " "
+    - "&aSelecionada!"
+  none:
+    slot: 10
+    item:
+      material: BARRIER
+      name: "&aNenhuma"
+  colors:
+    vermelho:
+      slot: 11
+      name: "&cVermelho"
+    azul:
+      slot: 12
+      name: "&9Azul"
+    verde:
+      slot: 13
+      name: "&aVerde"
+    amarelo:
+      slot: 14
+      name: "&eAmarelo"
+    ciano:
+      slot: 15
+      name: "&bCiano"
+    branco:
+      slot: 16
+      name: "&fBranco"
+    laranja:
+      slot: 19
+      name: "&6Laranja"
+    rosa:
+      slot: 20
+      name: "&dRosa"
+    cinza:
+      slot: 21
+      name: "&8Cinza"
+  back:
+    slot: 48
+    item:
+      material: ARROW
+      hide-flags: false
+      name: "&aVoltar"
+      lore:
+        - "&7Para Cosméticos do Bed Wars"
+
+tnt-timer:
+  format: "{color}{seconds}s"
+  decimal-separator: ","
+  decimals: 2
+  height: 1.1
+  view-distance: 24
+  update-ticks: 1
+  green-threshold: 0.9
+  yellow-threshold: 0.6
+  orange-threshold: 0.3
+  colors:
+    green: "&2"
+    yellow: "&a"
+    orange: "&e"
+    red: "&c"
+
+item-names:
+  IRON_INGOT: "Barra de Ferro"
+  GOLD_INGOT: "Barra de Ouro"
+  DIAMOND: "Diamante"
+  EMERALD: "Esmeralda"
+  WOOL: "Lã"
+  HARD_CLAY: "Argila"
+  STAINED_CLAY: "Argila"
+  GLASS: "Vidro à Prova de Explosões"
+  STAINED_GLASS: "Vidro à Prova de Explosões"
+  ENDER_STONE: "Pedra do Fim"
+  LADDER: "Escada"
+  WOOD: "Madeira"
+  OBSIDIAN: "Obsidian"
+  WOOD_SWORD: "Espada de Madeira"
+  STONE_SWORD: "Espada de Pedra"
+  IRON_SWORD: "Espada de Ferro"
+  DIAMOND_SWORD: "Espada de Diamante"
+  STICK: "Graveto"
+  WOOD_PICKAXE: "Picareta de Madeira"
+  STONE_PICKAXE: "Picareta de Pedra"
+  IRON_PICKAXE: "Picareta de Ferro"
+  GOLD_PICKAXE: "Picareta de Ouro"
+  DIAMOND_PICKAXE: "Picareta de Diamante"
+  WOOD_AXE: "Machado de Madeira"
+  STONE_AXE: "Machado de Pedra"
+  IRON_AXE: "Machado de Ferro"
+  DIAMOND_AXE: "Machado de Diamante"
+  SHEARS: "Tesoura"
+  LEATHER_HELMET: "Capacete de Couro"
+  LEATHER_CHESTPLATE: "Peitoral de Couro"
+  LEATHER_LEGGINGS: "Calça de Couro"
+  LEATHER_BOOTS: "Bota de Couro"
+  CHAINMAIL_LEGGINGS: "Calça de Malha"
+  CHAINMAIL_BOOTS: "Bota de Malha"
+  IRON_LEGGINGS: "Calça de Ferro"
+  IRON_BOOTS: "Bota de Ferro"
+  DIAMOND_LEGGINGS: "Calça de Diamante"
+  DIAMOND_BOOTS: "Bota de Diamante"
+  ARROW: "Flecha"
+  BOW: "Arco"
+  GOLDEN_APPLE: "Maçã Dourada"
+  SNOW_BALL: "Percevejo"
+  FIREBALL: "Bola de Fogo"
+  MONSTER_EGG: "Golem de Ferro"
+  TNT: "TNT"
+  ENDER_PEARL: "Pérola do Fim"
+  WATER_BUCKET: "Balde de Água"
+  MILK_BUCKET: "Leite Mágico"
+  SPONGE: "Esponja"
+  CHEST: "Torre Compacta"
+  EGG: "Ovo das Pontes"
+  COMPASS: "Rastreador"
+  MAGMA_CREAM: "Estilingue"
+  POTION: "Poção"
+  BUCKET: "Balde"
+
+shop:
+  quick-buy-title: "Compra Rápida"
+  category-title: "Loja: {category}"
+  currencies:
+    iron:
+      material: IRON_INGOT
+      one: "Ferro"
+      many: "Ferros"
+      color: "&f"
+    gold:
+      material: GOLD_INGOT
+      one: "Ouro"
+      many: "Ouros"
+      color: "&6"
+    emerald:
+      material: EMERALD
+      one: "Esmeralda"
+      many: "Esmeraldas"
+      color: "&2"
+    diamond:
+      material: DIAMOND
+      one: "Diamante"
+      many: "Diamantes"
+      color: "&b"
+  price: "&7Preço: {color}{amount} {currency}"
+  level: "&7Nível: &e{level}"
+  quick-buy-add:
+    - "&bClique segurando Shift para adicionar"
+    - "&bà compra rápida."
+  quick-buy-remove:
+    - "&bClique segurando Shift para remover"
+    - "&bda compra rápida."
+  quick-buy-adding-title: "Adicionando à Compra Rápida..."
+  quick-buy-adding: "&eAdicionando à compra rápida..."
+  quick-buy-replace:
+    - "&eClique para substituir!"
+  quick-buy-empty-name: "&cEspaço vazio!"
+  quick-buy-empty-add:
+    - "&eClique para adicionar!"
+  quick-buy-empty:
+    - "&7Este é um espaço da compra rápida!"
+    - "&bClique segurando Shift em qualquer"
+    - "&bitem da loja para adicioná-lo aqui."
+  quick-buy-editor:
+    title: "Editando compra rápida..."
+    picker-title: "Selecionando item... ({page}/{pages})"
+    rows: 5
+    name: "&a{name}"
+    swap: "&eBotão esquerdo: &fTrocar"
+    remove: "&eBotão direito: &fRemover"
+    select: "&eClique para selecionar."
+    back:
+      slot: 39
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Menu do Bed Wars"
+    picker-back:
+      slot: 39
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Editando compra rápida..."
+    previous:
+      slot: 39
+      item:
+        material: ARROW
+        name: "&aPágina {page}"
+    next:
+      slot: 41
+      item:
+        material: ARROW
+        name: "&aPágina {page}"
+    import:
+      slot: 44
+      item:
+        material: BOOK_AND_QUILL
+        name: "&aImportar compra rápida"
+        lore:
+          - "&7Importe a compra rápida"
+          - "&7de outro jogador!"
+          - " "
+          - "&eClique para ver mais."
+    import-prompt: "Insira o usuário"
+    import-title: "Importando compra rápida..."
+    cancel:
+      slot: 38
+      item:
+        material: STAINED_CLAY
+        data: 14
+        name: "&cCancelar"
+        lore:
+          - "&7Voltar para modo edição."
+          - " "
+          - "&eClique para selecionar."
+    confirm:
+      slot: 42
+      item:
+        material: STAINED_CLAY
+        data: 13
+        name: "&aConfirmar"
+        lore:
+          - "&7Confirme a importação"
+          - "&7da compra rápida de"
+          - "&7{player}."
+          - " "
+          - "&eClique para selecionar."
+  cannot-afford: "&cVocê não tem {currency} o suficiente."
+  can-afford: "&eClique para comprar."
+  maxed: "&aJá adquirido."
+  owned: "&aJá adquirido."
+  open-category: "&eClique para ver."
+  name-affordable: "&a"
+  name-unaffordable: "&c"
+  permanent-suffix: " (Permanente)"
+  tracker-locked:
+    - "&cDisponível apenas quando não há camas inimigas"
+    - "&crestantes."
+  hotbar-editor:
+    slot: 53
+    material: BLAZE_POWDER
+    name: "&aEditor de hotbar"
+    lore:
+      - "&7Altere as predefinições"
+      - "&7da hotbar."
+      - ""
+      - "&eClique para ver mais."
+  hotbar-menus:
+    frame-ticks: 20
+    destinations:
+      bedwars-menu: "Menu do Bed Wars"
+      shop: "Compra Rápida"
+    editing:
+      title: "Editando hotbar..."
+      rows: 3
+      slot-name: "&aSlot #{slot}"
+      selected-one: "&eSelecionado:"
+      selected-many: "&eSelecionados:"
+      entry-shown: "&a- {name}"
+      entry-other: "&7- {name}"
+      add: "&eBotão esquerdo: &fAdicionar"
+      remove: "&eBotão direito: &fRemover"
+      back:
+        slot: 21
+        item:
+          material: ARROW
+          name: "&aVoltar"
+          lore:
+            - "&7Para {destination}"
+    adding:
+      title: "Adicionado no slot #{slot}..."
+      rows: 6
+      item-name: "&a{name}"
+      category-name: "&a{name}"
+      category-description:
+        - "&7Incluí todos os itens desta categoria."
+      add: "&eClique para adicionar."
+      other-tab: "&eClique para ver mais."
+      categories-tab:
+        slot: 0
+        item:
+          material: BOOK
+          name: "&aCategorias"
+      items-tab:
+        slot: 1
+        item:
+          material: DIAMOND_PICKAXE
+          name: "&aItens"
+      back:
+        slot: 48
+        item:
+          material: ARROW
+          name: "&aVoltar"
+          lore:
+            - "&7Para Editando hotbar..."
+      previous:
+        slot: 48
+        item:
+          material: ARROW
+          name: "&aPágina {page}"
+      next:
+        slot: 50
+        item:
+          material: ARROW
+          name: "&aPágina {page}"
+    removing:
+      title: "Removendo do slot #{slot}..."
+      rows: 4
+      remove: "&eClique para remover."
+      back:
+        slot: 30
+        item:
+          material: ARROW
+          name: "&aVoltar"
+          lore:
+            - "&7Para Editando hotbar..."
+  tabs:
+    - slot: 0
+      category: compra-rapida
+      material: NETHER_STAR
+      name: "&aCompra Rápida"
+    - slot: 1
+      category: blocos
+      material: HARD_CLAY
+      name: "&aBlocos"
+    - slot: 2
+      category: combate
+      material: GOLD_SWORD
+      name: "&aCombate"
+    - slot: 3
+      category: armadura
+      material: CHAINMAIL_BOOTS
+      name: "&aArmadura"
+    - slot: 4
+      category: ferramentas
+      material: STONE_PICKAXE
+      name: "&aFerramentas"
+    - slot: 5
+      category: arcos
+      material: BOW
+      name: "&aArcos"
+    - slot: 6
+      category: pocoes
+      material: BREWING_STAND_ITEM
+      name: "&aPoções"
+    - slot: 7
+      category: utilidades
+      material: TNT
+      name: "&aUtilidades"
+    - slot: 8
+      category: rotativos
+      material: NETHER_STAR
+      name: "&aRotativos"
+      hidden-when-empty: true
+  quick-buy:
+    - argila
+    - armadura-ferro
+    - tnt
+    - bola-de-fogo
+    - maca-dourada
+    - pocao-agilidade
+    - pocao-invisibilidade
+    - pedra-do-fim
+    - espada-ferro
+    - picareta
+    - machado
+    - estilingue
+    - armadura-diamante
+    - perola
+    - madeira
+    - escada
+    - espada-pedra
+    - la
+    - tesoura
+    - leite
+    - ovo-das-pontes
+  categories:
+    blocos:
+      name: "Blocos"
+      items:
+        - la
+        - argila
+        - vidro
+        - pedra-do-fim
+        - escada
+        - madeira
+        - obsidian
+    combate:
+      name: "Combate"
+      items:
+        - espada-pedra
+        - espada-ferro
+        - espada-diamante
+        - graveto
+    armadura:
+      name: "Armadura"
+      items:
+        - armadura-malha
+        - armadura-ferro
+        - armadura-diamante
+    ferramentas:
+      name: "Ferramentas"
+      items:
+        - tesoura
+        - picareta
+        - machado
+    arcos:
+      name: "Arcos"
+      items:
+        - flecha
+        - arco
+        - arco-forca
+        - arco-forca-impacto
+    pocoes:
+      name: "Poções"
+      items:
+        - pocao-agilidade
+        - pocao-pulo
+        - pocao-invisibilidade
+        - pocao-lentidao
+    utilidades:
+      name: "Utilidades"
+      items:
+        - maca-dourada
+        - percevejo
+        - bola-de-fogo
+        - golem
+        - tnt
+        - perola
+        - balde-de-agua
+        - leite
+        - esponja
+        - torre-compacta
+        - ovo-das-pontes
+        - rastreador
+        - estilingue
+      custom-items:
+        - troca-congelante
+        - ressurreicao
+    rotativos:
+      name: "Rotativos"
+      centered: true
+      custom-items:
+        - ponte-de-gelo
+        - para-quedas
+        - rebobinar
+        - spider
+        - loja-portatil
+        - bau-do-fim
+  items:
+    la:
+      type: wool
+      material: WOOL
+      amount: 16
+      name: "Lã"
+      price: 4
+      currency: iron
+      description:
+        - "&7Ótimo para fazer pontes."
+    argila:
+      type: block
+      material: HARD_CLAY
+      amount: 16
+      name: "Argila"
+      price: 12
+      currency: iron
+      description:
+        - "&7Bloco básico para proteger a sua"
+        - "&7cama."
+    vidro:
+      type: block
+      material: GLASS
+      amount: 4
+      name: "Vidro à prova de explosões"
+      price: 12
+      currency: iron
+      description:
+        - "&7Imune à explosão."
+    pedra-do-fim:
+      type: block
+      material: ENDER_STONE
+      amount: 12
+      name: "Pedra do Fim"
+      price: 24
+      currency: iron
+      description:
+        - "&7Bloco sólido para defender a sua"
+        - "&7cama."
+    escada:
+      type: block
+      material: LADDER
+      amount: 16
+      name: "Escada"
+      price: 4
+      currency: iron
+      description:
+        - "&7Perfeito para resgatar gatos presos"
+        - "&7em árvores."
+    madeira:
+      type: block
+      material: WOOD
+      amount: 16
+      name: "Madeira"
+      price: 4
+      currency: gold
+      description:
+        - "&7Ótimo bloco para defender a sua"
+        - "&7cama. Forte contra picaretas."
+    espada-pedra:
+      type: sword
+      material: STONE_SWORD
+      name: "Espada de Pedra"
+      price: 10
+      currency: iron
+    espada-ferro:
+      type: sword
+      material: IRON_SWORD
+      name: "Espada de Ferro"
+      price: 7
+      currency: gold
+    espada-diamante:
+      type: sword
+      material: DIAMOND_SWORD
+      name: "Espada de Diamante"
+      price: 4
+      currency: emerald
+    graveto:
+      type: item
+      material: STICK
+      name: "Graveto"
+      price: 5
+      currency: gold
+      enchantments:
+        - KNOCKBACK:1
+    armadura-malha:
+      type: armor
+      tier: 1
+      material: CHAINMAIL_BOOTS
+      name: "Armadura de Malha (Permanente)"
+      price: 20
+      currency: iron
+      description:
+        - "&7Bota e Calças de Cota de malha."
+    armadura-ferro:
+      type: armor
+      tier: 2
+      material: IRON_BOOTS
+      name: "Armadura de Ferro (Permanente)"
+      price: 12
+      currency: gold
+      description:
+        - "&7Bota e Calças de Ferro."
+    armadura-diamante:
+      type: armor
+      tier: 3
+      material: DIAMOND_BOOTS
+      name: "Armadura de Diamante (Permanente)"
+      price: 6
+      currency: emerald
+      description:
+        - "&7Bota e Calças de Diamante."
+    tesoura:
+      type: shears
+      material: SHEARS
+      name: "Tesoura (Permanente)"
+      price: 20
+      currency: iron
+      description:
+        - "&7Ótimo para destruir Lã."
+    picareta:
+      type: pickaxe
+      editor-name: "Picareta"
+      editor-material: DIAMOND_PICKAXE
+      editor-description: []
+      description:
+        - "&7Você sempre renascerá com ao mínimo"
+        - "&7o último nível."
+      tiers:
+        - material: WOOD_PICKAXE
+          name: "Picareta de Madeira (Eficiência I)"
+          price: 10
+          currency: iron
+        - material: STONE_PICKAXE
+          name: "Picareta de Pedra (Eficiência I)"
+          price: 10
+          currency: iron
+        - material: IRON_PICKAXE
+          name: "Picareta de Ferro (Eficiência II)"
+          price: 10
+          currency: iron
+        - material: GOLD_PICKAXE
+          name: "Picareta de Ouro (Eficiência III)"
+          price: 3
+          currency: gold
+        - material: DIAMOND_PICKAXE
+          name: "Picareta de Diamante (Eficiência III)"
+          price: 6
+          currency: gold
+    machado:
+      type: axe
+      editor-name: "Machado"
+      editor-material: DIAMOND_AXE
+      editor-description: []
+      description:
+        - "&7Você sempre renascerá com ao mínimo"
+        - "&7o último nível."
+      tiers:
+        - material: WOOD_AXE
+          name: "Machado de Madeira (Eficiência I)"
+          price: 10
+          currency: iron
+        - material: STONE_AXE
+          name: "Machado de Pedra (Eficiência I)"
+          price: 10
+          currency: iron
+        - material: IRON_AXE
+          name: "Machado de Ferro (Eficiência II)"
+          price: 3
+          currency: gold
+        - material: DIAMOND_AXE
+          name: "Machado de Diamante (Eficiência III)"
+          price: 6
+          currency: gold
+    flecha:
+      type: item
+      material: ARROW
+      amount: 8
+      name: "Flecha"
+      price: 2
+      currency: gold
+    arco:
+      type: item
+      material: BOW
+      name: "Arco"
+      price: 12
+      currency: gold
+      unbreakable: true
+    arco-forca:
+      type: item
+      material: BOW
+      name: "Arco (Força I)"
+      price: 24
+      currency: gold
+      unbreakable: true
+      enchantments:
+        - ARROW_DAMAGE:1
+    arco-forca-impacto:
+      type: item
+      material: BOW
+      name: "Arco (Força I e Impacto I)"
+      price: 6
+      currency: emerald
+      unbreakable: true
+      enchantments:
+        - ARROW_DAMAGE:1
+        - ARROW_KNOCKBACK:1
+    pocao-agilidade:
+      type: potion
+      data: 2
+      name: "Poção de Agilidade II (45 segundos)"
+      price: 1
+      currency: emerald
+      effect: SPEED
+      amplifier: 1
+      seconds: 45
+    pocao-pulo:
+      type: potion
+      data: 11
+      name: "Poção de Super Pulo V (45 segundos)"
+      price: 1
+      currency: emerald
+      effect: JUMP
+      amplifier: 4
+      seconds: 45
+    pocao-invisibilidade:
+      type: potion
+      data: 14
+      name: "Poção de Invisibilidade (30 segundos)"
+      price: 2
+      currency: emerald
+      effect: INVISIBILITY
+      amplifier: 0
+      seconds: 30
+    pocao-lentidao:
+      type: potion
+      data: 16394
+      name: "Poção de Lentidão Arremessável (15 segundos)"
+      price: 1
+      currency: emerald
+      effect: SLOW
+      amplifier: 0
+      seconds: 15
+    maca-dourada:
+      type: item
+      material: GOLDEN_APPLE
+      name: "Maçã Dourada"
+      price: 3
+      currency: gold
+    percevejo:
+      editor-description:
+        - "&7Invoque uma traça onde sua Bola"
+        - "&7de Neve cair para distrair os seus"
+        - "&7inimigos. Dura 15 segundos."
+      type: special
+      material: SNOW_BALL
+      name: "Percevejo"
+      price: 24
+      currency: iron
+      description:
+        - "&7Invoque uma traça onde sua Bola"
+        - "&7de Neve cair para distrair os"
+        - "&7seus inimigos. Dura 15 segundos."
+    bola-de-fogo:
+      editor-description:
+        - "&7Use Direito para lançar! Ótimo para"
+        - "&7empurrar jogadores fazendo ponte."
+      type: item
+      material: FIREBALL
+      name: "Bola de Fogo"
+      price: 40
+      currency: iron
+      description:
+        - "&7Use Direito para lançar! Ótimo"
+        - "&7para empurrar jogadores fazendo"
+        - "&7ponte."
+    golem:
+      editor-description:
+        - "&7Invoque um Golem de Ferro para proteger"
+        - "&7sua base. Dura 4 minutos."
+      type: special
+      material: MONSTER_EGG
+      data: 99
+      name: "Golem de Ferro"
+      price: 90
+      currency: iron
+      description:
+        - "&7Invoque um Golem de Ferro para"
+        - "&7proteger sua base. Dura 4 minutos."
+    tnt:
+      type: item
+      material: TNT
+      name: "TNT"
+      price: 4
+      currency: gold
+      description:
+        - "&7Explode imediatamente, apropriado"
+        - "&7para destruir coisas!"
+    perola:
+      editor-description:
+        - "&7A forma mais rápida de invadir bases"
+        - "&7inimigas."
+      type: item
+      material: ENDER_PEARL
+      name: "Pérola do Fim"
+      price: 2
+      currency: emerald
+      description:
+        - "&7A forma mais rápida de invadir"
+        - "&7bases inimigas."
+    balde-de-agua:
+      type: item
+      material: WATER_BUCKET
+      name: "Balde de Água"
+      price: 3
+      currency: gold
+      description:
+        - "&7Ótimo para atrasar inimigos. Também"
+        - "&7protege contra TNT."
+    leite:
+      editor-description:
+        - "&7Fique imune às Armadilhas por 30"
+        - "&7segundos após o consumo."
+      type: special
+      material: MILK_BUCKET
+      name: "Leite Mágico"
+      price: 2
+      currency: gold
+      description:
+        - "&7Fique imune às Armadilhas por"
+        - "&730 segundos após o consumo."
+    esponja:
+      type: item
+      material: SPONGE
+      amount: 4
+      name: "Esponja"
+      price: 1
+      currency: gold
+      description:
+        - "&7Ótimo para secar água."
+    torre-compacta:
+      type: special
+      material: CHEST
+      name: "Torre Compacta"
+      price: 16
+      currency: iron
+      description:
+        - "&7Coloca uma mini torre."
+    ovo-das-pontes:
+      type: special
+      material: EGG
+      name: "Ovo das Pontes"
+      price: 1
+      currency: emerald
+      description:
+        - "&7Utilize este ovo para criar uma"
+        - "&7ponte."
+    rastreador:
+      type: special
+      material: COMPASS
+      name: "Rastreador"
+      price: 2
+      currency: emerald
+      description:
+        - "&7Localize o time inimigo. Uso único."
+    estilingue:
+      type: special
+      material: MAGMA_CREAM
+      name: "Estilingue"
+      price: 7
+      currency: gold
+      description:
+        - "&7Dê um leve impulso."
+    obsidian:
+      type: block
+      material: OBSIDIAN
+      amount: 4
+      name: "Obsidian"
+      price: 4
+      currency: emerald
+      description:
+        - "&7Proteção extrema para a sua cama."
+    troca-congelante:
+      type: special
+      material: BARRIER
+      name: "Troca Congelante"
+      price: 2
+      currency: emerald
+      enabled: false
+      description:
+        - "&7Troque de lugar com o inimigo."
+    ponte-de-gelo:
+      type: special
+      material: ICE
+      name: "Ponte de Gelo"
+      price: 7
+      currency: gold
+      enabled: false
+      description:
+        - "&7Construa uma ponte de gelo."
+    para-quedas:
+      type: special
+      material: DAYLIGHT_DETECTOR
+      name: "Para-quedas"
+      price: 5
+      currency: gold
+      enabled: false
+      description:
+        - "&7Crie uma plataforma para se salvar."
+    rebobinar:
+      type: special
+      material: HOPPER
+      name: "Rebobinar"
+      price: 10
+      currency: gold
+      enabled: false
+      description:
+        - "&7Dê um salto temporal."
+    spider:
+      type: special
+      material: BLAZE_ROD
+      name: "Spider"
+      price: 4
+      currency: gold
+      enabled: false
+      description:
+        - "&7Lance teias contra seus inimigos."
+    loja-portatil:
+      type: special
+      material: BOOK
+      name: "Loja Portátil"
+      price: 5
+      currency: gold
+      enabled: false
+      description:
+        - "&7Compre a hora que quiser onde quiser!"
+        - "&7(Uso único)"
+    bau-do-fim:
+      type: special
+      material: ENDER_CHEST
+      name: "Baú do Fim"
+      price: 3
+      currency: gold
+      enabled: false
+      description:
+        - "&7Acesse seus itens onde estiver!"
+        - "&7(Uso único)"
+    ressurreicao:
+      type: special
+      material: BARRIER
+      name: "Ressurreição"
+      price: 4
+      currency: emerald
+      enabled: false
+      description:
+        - "&7Reviva um jogador morto de seu time."
+
+upgrades:
+  title: "Melhorias do Time"
+  tier-bought: "&a&l✓ &7"
+  tier-missing: "&c✗ &7"
+  price: "&7Preço: &b{amount} {currency}"
+  diamond-one: "Diamante"
+  diamond-many: "Diamantes"
+  free: "&aGrátis"
+  cannot-afford: "&cVocê não tem Diamantes o suficiente."
+  can-afford: "&eClique para melhorar."
+  maxed: "&aMelhorado ao máximo."
+  name-unaffordable: "&c"
+  name-affordable: "&e"
+  name-maxed: "&a"
+  list:
+    afiacao:
+      slot: 10
+      material: IRON_SWORD
+      name: "Afiação nas Espadas"
+      upgrade: SHARPNESS
+      description:
+        - "&7O seu time ganha Afiação"
+        - "&7permanente em todas"
+        - "&7as espadas."
+      tiers:
+        - label: "Nível 1: Afiação I, &b4 Diamantes"
+          price: 4
+        - label: "Nível 2: Afiação II, &b16 Diamantes"
+          price: 16
+    reforco:
+      slot: 11
+      material: IRON_CHESTPLATE
+      name: "Reforço na Armadura"
+      upgrade: PROTECTION
+      description:
+        - "&7O seu time ganha Proteção"
+        - "&7em todas as peças armaduras."
+      tiers:
+        - label: "Nível 1: Proteção I, &b2 Diamantes"
+          price: 2
+        - label: "Nível 2: Proteção II, &b4 Diamantes"
+          price: 4
+        - label: "Nível 3: Proteção III, &b8 Diamantes"
+          price: 8
+        - label: "Nível 4: Proteção IV, &b16 Diamantes"
+          price: 16
+    pressa:
+      slot: 12
+      material: GOLD_PICKAXE
+      name: "Sem tempo Irmão"
+      upgrade: HASTE
+      description:
+        - "&7O seu time ganha o efeito"
+        - "&7de Pressa permanente."
+      tiers:
+        - label: "Nível 1: Pressa I, &b2 Diamantes"
+          price: 2
+        - label: "Nível 2: Pressa II, &b4 Diamantes"
+          price: 4
+    forja:
+      slot: 13
+      material: FURNACE
+      name: "Forja"
+      upgrade: FORGE
+      description:
+        - "&7Aumente o número de"
+        - "&7recursos que nascem"
+        - "&7em sua ilha."
+      tiers:
+        - label: "Nível 1: +50% de Recursos, &b2 Diamantes"
+          price: 2
+        - label: "Nível 2: +100% de Recursos, &b4 Diamantes"
+          price: 4
+        - label: "Nível 3: Nasce Esmeraldas, &b6 Diamantes"
+          price: 6
+        - label: "Nível 4: +200% de Recursos, &b8 Diamantes"
+          price: 8
+    regeneracao:
+      slot: 14
+      material: BEACON
+      name: "Regeneração na Ilha"
+      upgrade: HEAL_POOL
+      single: true
+      description:
+        - "&7Crie um campo de Regeneração"
+        - "&7em volta de sua ilha."
+      tiers:
+        - label: ""
+          price: 1
+    cilada:
+      slot: 15
+      material: TRIPWIRE_HOOK
+      name: "É uma Cilada!"
+      upgrade: TRAP_BLINDNESS
+      single: true
+      description:
+        - "&7Cause Cegueira e Lentidão"
+        - "&7por 8 segundos em invasores."
+      tiers:
+        - label: ""
+          price: 1
+    fadiga:
+      slot: 16
+      material: REDSTONE_COMPARATOR
+      name: "Fadiga"
+      upgrade: TRAP_FATIGUE
+      description:
+        - "&7Cause Fadiga em invasores."
+      tiers:
+        - label: "Nível 1: Fadiga I por 7 segundos, &b1"
+          extra: "&bDiamante"
+          price: 1
+        - label: "Nível 2: Fadiga I por 10 segundos,"
+          extra: "&7&b2 Diamantes"
+          price: 2
+
+  custom-list:
+    protecao-cama:
+      slot: 19
+      material: BED
+      name: "Proteção da Cama"
+      upgrade: BED_PROTECTION
+      enabled: false
+      description:
+        - "&7Melhore a proteção da"
+        - "&7sua cama."
+      tiers:
+        - label: "Nível 1: Madeira, Lã, Vidro, &b2 Diamantes"
+          price: 2
+        - label: "Nível 2: Madeira, Lã, Pedra do Fim,"
+          extra: "&7&b4 Diamantes"
+          price: 4
+        - label: "Nível 3: Madeira, Lã, Pedra do Fim,"
+          extra: "&7Vidro, &b6 Diamantes"
+          price: 6
+
+cosmetics:
+  category: bedwars-cama
+  prices:
+    "1": 750
+    "2": 900
+    "3": 1300
+    "4": 1750
+    "5": 2000
+  bed-destruction:
+    ajudante-do-papai-noel:
+      name: "Ajudante de Papai Noel"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: 18f34a5a6b6a94e72823d6ed4bfa0b2b32e83f87ecf862cd7fde18709fbaf774
+      stars: 4
+      tag: "&cNatal 2025"
+      availability: EVENT
+    avalanche:
+      name: "Avalanche"
+      icon:
+        material: SNOW_BALL
+      stars: 3
+      tag: "&cNatal 2024"
+      availability: EVENT
+      description:
+        - "&7Causa uma nevasca na"
+        - "&7ilha de seu oponente!"
+    coelhos:
+      name: "Coelhos"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: 60dee41976e5d995408870bd9fe50056eec43bcb4e7b1222f599c1e6fab59773
+      stars: 5
+      tag: "&bPáscoa 2024"
+      availability: EVENT
+    passarinhos:
+      name: "Passarinhos"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: 161e257da263849c5d7c5105c558dcb7d1adb2804a57744e8956d9ba9d6e737c
+      stars: 4
+      tag: "&dCarnaval 2024"
+      availability: EVENT
+    friaca:
+      name: "Friaca"
+      icon:
+        material: ICE
+      stars: 4
+      tag: "&cNatal 2023"
+      availability: EVENT
+      description:
+        - "&7Uma destruição congelante"
+        - "&7para sua cama!"
+    fogos-de-artificio:
+      name: "Fogos de Artifício"
+      icon:
+        material: FIREWORK
+      stars: 1
+      availability: ULTRA
+      description:
+        - "&7Solta fogos de artifício"
+    raio:
+      name: "Raio"
+      icon:
+        material: WOOD_AXE
+      stars: 1
+      availability: ULTRA
+      description:
+        - "&7Invoque o poder do Thor"
+    colheita-de-aboboras:
+      name: "Colheita de Abóboras"
+      icon:
+        material: JACK_O_LANTERN
+      stars: 2
+      tag: "&6Halloween 2026"
+      availability: SALE
+    apavorante:
+      name: "Apavorante"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: cea1b8dd35f356cb66c682eea791df88447281c6d006b82cf853d6945ff6add7
+      stars: 4
+      tag: "&6Halloween 2026"
+      availability: SALE
+    deserto:
+      name: "Deserto"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: e156ffc119ecce75f09023f55e74debfcc798a3a0fd2f5388c121cf5497fceba
+      stars: 3
+      availability: SALE
+      description:
+        - "&7Mandacaru quando fulora..."
+        - "&7é sinal que a cama já"
+        - "&7se foi!"
+    tinta:
+      name: "Tinta"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: fef3490dc625bd4e7b5c24ae3d0a1669b30cd1c0064c47d00800e38a5408ec10
+      stars: 4
+      availability: SALE
+      description:
+        - "&7Cuidado, tinta fresca!"
+    bola-de-canhao:
+      name: "Bola de Canhão"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: 18ab5f9ee9e2d3dc6667fe38b07eca344975409daef4fcde19814c563f41e776
+      stars: 3
+      availability: SALE
+      description:
+        - "&7Fogo! Daquela cama só"
+        - "&7sobrou o enchimento."
+    enderman:
+      name: "Enderman"
+      icon:
+        material: ENDER_PEARL
+      stars: 4
+      availability: SALE
+      description:
+        - "&7Não olhe nos olhos dele..."
+        - "&7e esqueça a sua cama."
+    sal-na-ferida:
+      name: "Sal na Ferida"
+      icon:
+        material: SUGAR
+      stars: 1
+      availability: SALE
+      description:
+        - "&7Perder a cama já dói..."
+        - "&7deixa que a gente tempera."
+    tornado:
+      name: "Tornado"
+      icon:
+        material: FEATHER
+      stars: 4
+      availability: SALE
+      description:
+        - "&7Previsão do tempo: 100%"
+        - "&7de chance de cama voando."
+    tesouro-encontrado:
+      name: "Tesouro Encontrado"
+      icon:
+        material: DIAMOND_SPADE
+      stars: 3
+      availability: SALE
+      description:
+        - "&7X marca o lugar... e"
+        - "&7a cama era o tesouro!"
+    encantado:
+      name: "Encantado"
+      icon:
+        material: RED_ROSE
+      stars: 4
+      availability: SALE
+      description:
+        - "&7Era uma vez uma cama..."
+        - "&7até o jardim encantado"
+        - "&7tomar o que é dele."
+    garota-magica:
+      name: "Garota Mágica"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: faaae7b4bfa1b06cb752f6a46475c8d099a23129b13499b5b102805fc609c9ae
+      stars: 5
+      availability: SALE
+      description:
+        - "&7Um coração cintilante"
+        - "&7e uma chuva de estrelas"
+        - "&7mágicas!"
+    anoitecer:
+      name: "Anoitecer"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: 9869f67961f3ee5b68e38f79857068ed16cbdf0f8c9cea2d7504fc8df871d1d7
+      stars: 5
+      availability: SALE
+      description:
+        - "&7A lua surge, o céu escurece..."
+        - "&7e a cama vira ninho"
+        - "&7de coruja."
+    six-seven:
+      name: "Six Seven"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: 7881cc2747ba72cbcb06c3cc331742cd9de271a5bbffd0ecb14f1c6a8b69bc9e
+      stars: 5
+      availability: SALE
+    tubarao:
+      name: "Tubarão"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: 291fdf2bab089de689df75aa6cedb7a1b185aa72448cb50426eb20d0497595d2
+      stars: 5
+      tag: "&aAniversário 2026"
+      availability: EVENT
+    vulcanica:
+      name: "Vulcânica"
+      icon:
+        material: LAVA_BUCKET
+      stars: 5
+      tag: "&aAniversário 2026"
+      availability: EVENT
+    espiral-de-coelhos:
+      name: "Espiral de Coelhos"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: 13bde068fe41e458b0731333ef82821fff8669a06d115bfcd6f1f854fd788f78
+      stars: 5
+      tag: "&bPáscoa 2026"
+      availability: EVENT
+    explosao-da-vitoria:
+      name: "Explosão da Vitória"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: f97e2c8b8276276e38deca8850872d59ecc9c1f38f2adce40858edb9e634d7ba
+      stars: 5
+      tag: "&6Premiação de torneio"
+      availability: EVENT
+    assombrado:
+      name: "Assombrado"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: 8c6cff0af870be81347dc1a79ba1028786c1590e1e11e3af63862dd00b337d16
+      stars: 5
+      tag: "&6Halloween 2025"
+      availability: EVENT
+    chuva-de-bolos:
+      name: "Chuva de bolos"
+      icon:
+        material: CAKE
+      stars: 3
+      tag: "&aAniversário 2025"
+      availability: EVENT
+    carro:
+      name: "Carro"
+      icon:
+        material: MINECART
+      stars: 5
+      tag: "&6Premiação mensal"
+      availability: EVENT
+      description:
+        - "&7Vruuummmmmm"
+    ghor:
+      name: "Ghor"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: 1e421813ed40bd13393b958c9af3e5d5f3ecbfb60451c8b2c20b5e77b117b63f
+      stars: 5
+      availability: EVENT
+      description:
+        - "&7Do outro lado da fenda,"
+        - "&7um olho faminto... e"
+        - "&7ele já viu sua cama."
+    quarto-abandonado:
+      name: "Quarto Abandonado"
+      icon:
+        material: MONSTER_EGG
+        data: 65
+      stars: 2
+      tag: "&6Halloween 2023"
+      availability: EVENT
+      description:
+        - "&7Morcegos aparecem após"
+        - "&7quebrar sua cama"
+    baloes:
+      name: "Balões"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: 6d7f5e2e5235b679f8db9c42e859c88aa7827b1fb5182c07703c456e9125cf5f
+      stars: 5
+      tag: "&6Premiação de torneio"
+      availability: EVENT
+      description:
+        - "&7Comemore a sua destruição"
+        - "&7de cama com balões!"
+    kraken:
+      name: "Kraken"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: 64d62a402cb6b0794371b024082b7e48c169e24e64356c4e0f06db71415ac72d
+      stars: 5
+      availability: SALE
+      description:
+        - "&7Um Kraken surge do mar e"
+        - "&7esmaga a cama do oponente!"
+  wood-type:
+    category: bedwars-madeira
+    default: carvalho
+    cosmetics:
+      carvalho:
+        name: "Madeira de carvalho"
+        icon:
+          material: WOOD
+          data: 0
+        stars: 0
+        availability: DEFAULT
+      pinheiro:
+        name: "Madeira de pinheiro"
+        icon:
+          material: WOOD
+          data: 1
+        stars: 0
+        availability: VIP
+      eucalipto:
+        name: "Madeira de eucalipto"
+        icon:
+          material: WOOD
+          data: 2
+        stars: 0
+        availability: VIP
+      selva:
+        name: "Madeira da selva"
+        icon:
+          material: WOOD
+          data: 3
+        stars: 0
+        availability: ULTRA
+      acacia:
+        name: "Madeira de acácia"
+        icon:
+          material: WOOD
+          data: 4
+        stars: 0
+        availability: ULTRA
+      carvalho-escuro:
+        name: "Madeira de carvalho escuro"
+        icon:
+          material: WOOD
+          data: 5
+        stars: 0
+        availability: ULTRA_PLUS
+      tronco-carvalho:
+        name: "Tronco de carvalho"
+        icon:
+          material: LOG
+          data: 0
+        stars: 0
+        availability: ULTRA_PLUS
+      tronco-pinheiro:
+        name: "Tronco de pinheiro"
+        icon:
+          material: LOG
+          data: 1
+        stars: 0
+        availability: EVENT
+      tronco-eucalipto:
+        name: "Tronco de eucalipto"
+        icon:
+          material: LOG
+          data: 2
+        stars: 0
+        tag: "&6Premiação de torneio"
+        availability: EVENT
+      tronco-selva:
+        name: "Tronco de árvore da selva"
+        icon:
+          material: LOG
+          data: 3
+        stars: 0
+        availability: EVENT
+      tronco-acacia:
+        name: "Tronco de acácia"
+        icon:
+          material: LOG_2
+          data: 0
+        stars: 0
+        availability: EVENT
+      tronco-carvalho-escuro:
+        name: "Tronco de carvalho escuro"
+        icon:
+          material: LOG_2
+          data: 1
+        stars: 0
+        availability: EVENT
+  menus:
+    bedwars:
+      title: "Menu do Bed Wars"
+      rows: 5
+      cosmetics:
+        slot: 13
+        item:
+          material: RAW_FISH
+          data: 3
+          name: "&aCosméticos"
+          lore:
+            - "&7Visualize os cosméticos"
+            - "&7disponíveis."
+            - " "
+            - "&eClique para ver mais."
+      items:
+        "15":
+          material: PAPER
+          name: "&aLista de Níveis"
+          lore:
+            - " "
+            - "&7[0&l✫&7] &a[10&l✶&a] &b[20&l✽&b]"
+            - "&d[30&l✿&d] &e[40&l✸&e] &6[50&l✹&6]"
+            - "&5[60&l✣&5] &2[70&l✦&2] &9[80&l✵&9]"
+            - "&c[90&l❊&c] &4[100&l❤&4] &e[&6200✪&e]"
+            - "&b[&3300❂&b] &d[&5400❁&d] &7[&f500❋&7]"
+            - "&1[&9600✟&1] &2[&a700&l۞&2] &6[&e800&l✌&6]"
+            - "&4[&c900&l⚝&4] &c[&61&e0&a0&b0&dΩ&5]"
+      missions:
+        slot: 11
+        item:
+          material: STORAGE_MINECART
+          name: "&aMissões"
+          lore:
+            - "&7Complete as missões"
+            - "&7e ganhe recompensas."
+            - " "
+            - "&eClique para ver mais."
+      quick-buy:
+        slot: 29
+        item:
+          material: CHEST
+          name: "&aCompra rápida"
+          lore:
+            - "&7Customize os itens de"
+            - "&7sua compra rápida."
+            - " "
+            - "&eClique para ver mais."
+      preferences:
+        slot: 33
+        item:
+          material: DIODE
+          name: "&aPreferências"
+          lore:
+            - "&7Altere as preferências"
+            - "&7do modo."
+            - " "
+            - "&eClique para ver mais."
+      hotbar:
+        slot: 31
+        item:
+          material: BLAZE_POWDER
+          name: "&aEditor de hotbar"
+          lore:
+            - "&7Altere as predefinições"
+            - "&7da hotbar."
+            - " "
+            - "&eClique para ver mais."
+    categories:
+      title: "Cosméticos do Bed Wars"
+      rows: 6
+      bed-destruction:
+        slot: 10
+        item:
+          material: BED
+          name: "&aDestruição de Cama"
+          lore:
+            - "&8{owned}/{total} ({percent}%)"
+            - " "
+            - "&7Customize a sua animação"
+            - "&7de destruição de cama!"
+            - " "
+            - "&7Selecionado: &a{selected}"
+            - " "
+            - "&eClique para ver mais."
+      final-kill:
+        slot: 12
+        item:
+          material: DIAMOND_SWORD
+          name: "&aKill Final"
+          lore:
+            - "&8{owned}/{total} ({percent}%)"
+            - " "
+            - "&7Customize a sua animação"
+            - "&7de kill final!"
+            - " "
+            - "&7Selecionado: &a{selected}"
+            - " "
+            - "&eClique para ver mais."
+      victory-effect:
+        slot: 16
+        item:
+          material: GOLD_INGOT
+          name: "&aEfeito de Vitória"
+          lore:
+            - "&8{owned}/{total} ({percent}%)"
+            - " "
+            - "&7Customize o seu efeito"
+            - "&7de vitória!"
+            - " "
+            - "&7Selecionado: &a{selected}"
+            - " "
+            - "&eClique para ver mais."
+      aura:
+        slot: 33
+        item:
+          material: EMERALD
+          name: "&aAura"
+          lore:
+            - "&8{owned}/{total} ({percent}%)"
+            - " "
+            - "&7Customize a sua aura."
+            - " "
+            - "&7Selecionado: &a{selected}"
+            - " "
+            - "&eClique para ver mais."
+      projectile-trail:
+        slot: 27
+        item:
+          material: ARROW
+          name: "&aRastros de Projétil"
+          lore:
+            - "&8{owned}/{total} ({percent}%)"
+            - " "
+            - "&7Customize o rastro de"
+            - "&7seus projéteis."
+            - " "
+            - "&7Selecionado: &a{selected}"
+            - " "
+            - "&eClique para ver mais."
+      wood-type:
+        slot: 29
+        item:
+          material: WOOD
+          name: "&aTipos de madeira"
+          lore:
+            - "&8{owned}/{total} ({percent}%)"
+            - " "
+            - "&7Customize o tipo de"
+            - "&7madeira de sua loja."
+            - " "
+            - "&7Selecionado: &a{selected}"
+            - " "
+            - "&eClique para ver mais."
+      kill-message:
+        slot: 31
+        item:
+          material: PAPER
+          name: "&aMensagens de kill"
+          lore:
+            - "&8{owned}/{total} ({percent}%)"
+            - " "
+            - "&7Customize as suas mensagens"
+            - "&7de kill."
+            - " "
+            - "&7Selecionado: &a{selected}"
+            - " "
+            - "&eClique para ver mais."
+      soon:
+        "14":
+          material: SKULL_ITEM
+          data: 3
+          skull-texture: 5129b5aa639fa4f19dfc054577ceef100351661f56def257e8630ce68fdd1d85
+          name: "&aSkin dos Vendedores"
+          lore:
+            - "&80/4 (0%)"
+            - " "
+            - "&7Customize a skin dos"
+            - "&7vendedores da ilha."
+            - " "
+            - "&7Selecionado: &aAleatório"
+            - " "
+            - "&eClique para ver mais."
+      team-color:
+        slot: 35
+        item:
+          material: WOOL
+          data: 7
+          hide-flags: false
+          name: "&aCor preferida"
+          lore:
+            - "&7Escolha a sua cor preferida"
+            - "&7para a partida!"
+            - " "
+            - "&7Exclusivo para &d&lULTRA"
+            - " "
+            - "&eClique para ver mais."
+      back:
+        slot: 48
+        item:
+          material: ARROW
+          hide-flags: false
+          name: "&aVoltar"
+          lore:
+            - "&7Para Menu do Bed Wars"
+    final-kill:
+      title: "Kill Final ({page}/{pages})"
+      random:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: 103416095268d93265c4cfc219415335fcaa72a51bb1ebca3cefc5cb302e1941
+        name: "&aAleatório"
+        lore:
+          - "&7Seleciona um cosmético"
+          - "&7aleatório que você possui"
+    victory-effect:
+      title: "Efeito de Vitória ({page}/{pages})"
+      random:
+        material: NAME_TAG
+        name: "&aAleatório"
+        lore:
+          - "&7Seleciona um cosmético"
+          - "&7aleatório que você possui"
+    aura:
+      title: "Aura ({page}/{pages})"
+      random:
+        material: NAME_TAG
+        name: "&aAleatório"
+        lore:
+          - "&7Seleciona um cosmético"
+          - "&7aleatório que você possui"
+    projectile-trail:
+      title: "Rastros de Projétil ({page}/{pages})"
+      random:
+        material: NAME_TAG
+        name: "&aAleatório"
+        lore:
+          - "&7Seleciona um cosmético"
+          - "&7aleatório que você possui"
+    kill-message:
+      title: "Mensagens de kill ({page}/{pages})"
+      entries:
+        none: false
+        random-after: 1
+        owned-first: false
+        previews: false
+      random:
+        material: NAME_TAG
+        name: "&aAleatório"
+        lore:
+          - "&7Seleciona um cosmético"
+          - "&7aleatório que você possui"
+      lore:
+        header:
+          - " "
+        select-only:
+          - "&eBotão esquerdo: &fSelecionar"
+        select:
+          - "&eBotão esquerdo: &fSelecionar"
+        selected:
+          - "&aJá selecionado."
+        selected-with-preview:
+          - "&aJá selecionado."
+        unavailable:
+          - "&cIndisponível."
+    wood-type:
+      title: "Tipos de madeira ({page}/{pages})"
+      entries:
+        none: false
+        random: false
+        owned-first: false
+        previews: false
+        selected-icon: true
+      selected:
+        slot: 49
+        item:
+          material: WOOD
+          hide-flags: false
+          name: "&eSelecionado: &7{name}"
+          lore:
+            - "&7"
+      lore:
+        header:
+          - " "
+        select-only:
+          - "&eBotão esquerdo: &fSelecionar"
+        select:
+          - "&eBotão esquerdo: &fSelecionar"
+        selected:
+          - "&aJá selecionado."
+        selected-with-preview:
+          - "&aJá selecionado."
+        unavailable:
+          - "&cIndisponível."
+    bed-destruction:
+      title: "Destruição de Cama ({page}/{pages})"
+      rows: 6
+      slots:
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 19
+        - 20
+        - 21
+        - 22
+        - 23
+        - 24
+        - 25
+        - 28
+        - 29
+        - 30
+        - 31
+        - 32
+        - 33
+        - 34
+        - 37
+        - 38
+        - 39
+        - 40
+        - 41
+        - 42
+        - 43
+      none:
+        material: BARRIER
+        name: "&aNenhuma"
+      random:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: 178fceede7c5aa4dfd57a701aa2fe9556bbffdb5101902e320d33f39b2b503f9
+        name: "&aAleatório"
+        lore:
+          - "&7Seleciona um cosmético"
+          - "&7aleatório que você possui"
+      back:
+        slot: 48
+        item:
+          material: ARROW
+          hide-flags: false
+          name: "&aVoltar"
+          lore:
+            - "&7Para Cosméticos do Bed Wars"
+      previous:
+        slot: 48
+        item:
+          material: ARROW
+          hide-flags: false
+          name: "&aPágina {page}"
+      next:
+        slot: 50
+        item:
+          material: ARROW
+          hide-flags: false
+          name: "&aPágina {page}"
+      selected:
+        slot: 49
+        item:
+          material: NAME_TAG
+          hide-flags: false
+          name: "&eSelecionado: &7{name}"
+      shop:
+        slot: 53
+        item:
+          material: EMERALD
+          hide-flags: false
+          name: "&aLoja"
+          lore:
+            - " "
+            - "&7Confira os cosméticos"
+            - "&7à venda."
+            - " "
+            - "&eClique para ver mais."
+      lore:
+        star: "✩"
+        stars-on: "&6&l"
+        stars-off: "&7&l"
+        owned-name: "&a{name}"
+        locked-name: "&c{name}"
+        ultra-tag: "&7Incluso no &d&lULTRA"
+        select-only:
+          - "&eBotão esquerdo: &fSelecionar"
+        select:
+          - "&eBotão esquerdo: &fSelecionar"
+          - "&eBotão direito: &fVisualizar"
+        selected:
+          - "&aJá selecionado."
+        selected-with-preview:
+          - "&aJá selecionado."
+          - "&eBotão direito: &fVisualizar"
+        buy:
+          - "&7Preço: &d{price} créditos"
+          - "&cFaltam {missing} créditos!"
+          - " "
+          - "&eBotão esquerdo: &fComprar"
+          - "&eBotão direito: &fVisualizar"
+        buy-affordable:
+          - "&7Preço: &d{price} créditos"
+          - " "
+          - "&eBotão esquerdo: &fComprar"
+          - "&eBotão direito: &fVisualizar"
+        unavailable:
+          - "&cIndisponível."
+          - "&eBotão direito: &fVisualizar"
+
+end-titles:
+  victory:
+    word: "VITÓRIA"
+    accent: "&6"
+    highlight: "&e"
+    base: "&f"
+    sound:
+      sound: ENDERDRAGON_GROWL
+      volume: 1
+      pitch: 1
+  defeat:
+    word: "DERROTA"
+    accent: "&c"
+    highlight: "&c"
+    base: "&f"
+
+victory-preview:
+  world: previa_efeito_de_vitoria
+  spawn:
+    x: -19.5
+    y: 27.0
+    z: 68.5
+    yaw: -161.0
+    pitch: 2.0
+  middle:
+    x: 0.5
+    z: 0.5
+  countdown:
+    - "&a3..."
+    - "&a2..."
+    - "&a1..."
+  countdown-ticks: 20
+  timeout: 60s
+  return-delay: 1s
+  back-item:
+    slot: 8
+    material: BED
+    name: "&aVoltar ao Lobby"
+  scoreboard:
+    title: "&b&lMUXE"
+    lines:
+      - ""
+      - "&fVisualizando:"
+      - "&e{name}"
+      - ""
+      - "&amuxe.com.br"
+
+final-kill-preview:
+  world: previa_kill_final
+  spawn:
+    x: -3.5
+    y: 24.0
+    z: 2.5
+    yaw: 270.0
+    pitch: 3.0
+  target:
+    distance: 4
+    action-bar: "&eAcerte o jogador!"
+    weapon: WOOD_SWORD
+    names:
+      - "&7Lucas"
+      - "&7Pedro"
+      - "&7Gabriel"
+      - "&7Noah"
+      - "&7Theo"
+      - "&7Davi"
+      - "&7Enzo"
+      - "&7Arthur"
+  timeout: 60s
+  return-delay: 1s
+  back-item:
+    slot: 8
+    material: BED
+    name: "&aVoltar ao Lobby"
+  scoreboard:
+    title: "&b&lMUXE"
+    lines:
+      - ""
+      - "&fVisualizando:"
+      - "&e{name}"
+      - ""
+      - "&amuxe.com.br"
+
+aura-preview:
+  world: previa_aura
+  spawn:
+    x: 10.5
+    y: 19.0
+    z: 21.5
+    yaw: 180
+    pitch: 0.0
+  timeout: 60s
+  return-delay: 1s
+  back-item:
+    slot: 8
+    material: BED
+    name: "&aVoltar ao Lobby"
+  scoreboard:
+    title: "&b&lMUXE"
+    lines:
+      - ""
+      - "&fVisualizando:"
+      - "&e{name}"
+      - ""
+      - "&amuxe.com.br"
+
+projectile-trail-preview:
+  world: previa_aura
+  spawn:
+    x: 10.5
+    y: 19.0
+    z: 21.5
+    yaw: 180
+    pitch: 0.0
+  timeout: 60s
+  return-delay: 1s
+  back-item:
+    slot: 8
+    material: BED
+    name: "&aVoltar ao Lobby"
+  scoreboard:
+    title: "&b&lMUXE"
+    lines:
+      - ""
+      - "&fVisualizando:"
+      - "&e{name}"
+      - ""
+      - "&amuxe.com.br"
+  kit:
+    refill-ticks: 2
+    items:
+      "0":
+        material: SNOW_BALL
+        amount: 16
+        hide-flags: false
+      "1":
+        material: POTION
+        data: 16421
+        amount: 16
+        hide-flags: false
+      "2":
+        material: ENDER_PEARL
+        amount: 16
+        hide-flags: false
+      "3":
+        material: BOW
+        unbreakable: true
+        glow: true
+        hide-flags: false
+      "4":
+        material: FISHING_ROD
+        unbreakable: true
+        hide-flags: false
+      "9":
+        material: ARROW
+        hide-flags: false
+
+preview:
+  world: previa_quebra_de_cama
+  spawn:
+    x: 6.5
+    y: 11.0
+    z: 21.5
+    yaw: 180.0
+    pitch: 10.0
+  bed:
+    foot:
+      x: 6
+      y: 11
+      z: 17
+    head:
+      x: 6
+      z: 16
+  timeout: 120s
+  return-delay: 2s
+  action-bar: "&eQuebre a cama!"
+  back-item:
+    slot: 8
+    material: BED
+    name: "&aVoltar ao Lobby"
+  scoreboard:
+    title: "&b&lMUXE"
+    lines:
+      - ""
+      - "&fVisualizando:"
+      - "&e{name}"
+      - ""
+      - "&amuxe.com.br"
+
+lobby:
+  menu-item:
+    slot: 3
+    item:
+      material: EMERALD
+      name: "&aMenu do Bed Wars"
+  menus:
+    mode:
+      title: "Bed Wars {mode}"
+      rows: 3
+      play:
+        slot: 11
+        item:
+          material: EYE_OF_ENDER
+          name: "&aBed Wars ({mode})"
+          lore:
+            - "&7{players} jogando agora!"
+            - " "
+            - "&6&lTOP WINSTREAK DIÁRIO:"
+            - "{top}"
+            - " "
+            - "&eClique para jogar."
+      top-lines:
+        - "&a 1º &7{name}: &e{value}"
+        - "&e 2º &7{name}: &e{value}"
+        - "&c 3º &7{name}: &e{value}"
+      top-empty: "&7 Ninguém ainda."
+      map:
+        slot: 15
+        item:
+          material: PAPER
+          name: "&aSelecionar mapa"
+          lore:
+            - "&7Escolha o mapa que você"
+            - "&7quer jogar."
+            - " "
+            - "&cExclusivo para &aVIPs"
+      training:
+        slot: 26
+        item:
+          material: EXP_BOTTLE
+          name: "&aTreino: Ponte"
+          glow: true
+          lore:
+            - " "
+            - "&eClique para ver mais."
+      back:
+        slot: 21
+        item:
+          material: ARROW
+          name: "&aVoltar"
+          lore:
+            - "&7Para Bed Wars 1v1/2v2/3v3/4v4/4S"
+      back-modes:
+        - "1v1"
+        - "2v2"
+        - "3v3"
+        - "4v4"
+        - "4s"
+    duels:
+      title: "Bed Wars 1v1/2v2/3v3/4v4/4S"
+      rows: 3
+      item:
+        material: BED
+        name: "&a{mode}"
+        lore:
+          - "&7{players} jogando agora!"
+      entries:
+        "1v1":
+          slot: 9
+          amount: 1
+        "2v2":
+          slot: 11
+          amount: 2
+        "3v3":
+          slot: 13
+          amount: 3
+        "4v4":
+          slot: 15
+          amount: 4
+        "4s":
+          slot: 17
+          amount: 4
+    maps:
+      title: "Bed Wars {mode} ({page}/{pages})"
+      rows: 6
+      slots:
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 19
+        - 20
+        - 21
+        - 22
+        - 23
+        - 24
+        - 25
+        - 28
+        - 29
+        - 30
+        - 31
+        - 32
+        - 33
+        - 34
+      favourite:
+        material: MAP
+        name: "&6✰ &b{map}"
+        glow: true
+        lore:
+          - " "
+          - "&7Salas:"
+          - " &7Disponíveis: &e{available}"
+          - " &7Total: &e{total}"
+          - " "
+          - "&bClique com o direito"
+          - "&bpara remover dos favoritos."
+          - " "
+          - "&eClique para solicitar uma sala!"
+      other:
+        material: EMPTY_MAP
+        name: "&a{map}"
+        lore:
+          - " "
+          - "&7Salas:"
+          - " &7Disponíveis: &e{available}"
+          - " &7Total: &e{total}"
+          - " "
+          - "&bClique com o direito"
+          - "&bpara adicionar aos favoritos."
+          - " "
+          - "&eClique para solicitar uma sala!"
+      back:
+        slot: 48
+        item:
+          material: ARROW
+          name: "&aVoltar"
+          lore:
+            - "&7Para Bed Wars {mode}"
+      random:
+        slot: 49
+        item:
+          material: NAME_TAG
+          name: "&aMapa favorito aleatório"
+          lore:
+            - "&7Entre um mapa aleatório"
+            - "&7de seus favoritos."
+            - " "
+            - "&eClique para entrar!"
+      search:
+        slot: 53
+        item:
+          material: HOPPER
+          name: "&aPesquisar"
+          lore:
+            - "&7Filtre os mapas por"
+            - "&7nome."
+            - " "
+            - "&eClique para ver mais."
+      previous:
+        slot: 45
+        item:
+          material: ARROW
+          name: "&aPágina anterior"
+      next:
+        slot: 50
+        item:
+          material: ARROW
+          name: "&aPróxima página"
+    top-modes:
+      title: "Selecionar modo"
+      rows: 4
+      selected-lore:
+        - " "
+        - "&aSelecionado."
+      other-lore:
+        - " "
+        - "&eClique para selecionar."
+      entries:
+        "geral":
+          slot: 10
+          title: "GERAL"
+          item:
+            material: PAPER
+            name: "&aGeral"
+        "solo":
+          slot: 11
+          title: "SOLO"
+          item:
+            material: BED
+            name: "&aSolo"
+        "duplas":
+          slot: 12
+          title: "DUPLAS"
+          item:
+            material: BED
+            amount: 2
+            name: "&aDuplas"
+        "trios":
+          slot: 13
+          title: "TRIOS"
+          item:
+            material: BED
+            amount: 3
+            name: "&aTrios"
+        "quartetos":
+          slot: 14
+          title: "QUARTETOS"
+          item:
+            material: BED
+            amount: 4
+            name: "&aQuartetos"
+        "1v1":
+          slot: 15
+          title: "1V1"
+          item:
+            material: BED
+            name: "&a1v1"
+        "2v2":
+          slot: 16
+          title: "2V2"
+          item:
+            material: BED
+            amount: 2
+            name: "&a2v2"
+        "3v3":
+          slot: 19
+          title: "3V3"
+          item:
+            material: BED
+            amount: 3
+            name: "&a3v3"
+        "4v4":
+          slot: 20
+          title: "4V4"
+          item:
+            material: BED
+            amount: 4
+            name: "&a4v4"
+        "4s":
+          slot: 21
+          title: "4S"
+          item:
+            material: BED
+            amount: 4
+            name: "&a4s"
+        "mega":
+          slot: 22
+          title: "MEGA"
+          item:
+            material: BED
+            amount: 10
+            name: "&aMega"
+        "pilares":
+          slot: 23
+          title: "PILARES"
+          item:
+            material: BEDROCK
+            name: "&aPilares"
+    stats:
+      title: "Suas estatísticas (Bed Wars)"
+      rows: 6
+      general:
+        slot: 4
+        item:
+          material: PAPER
+          name: "&aGeral"
+          lore:
+            - "&7Nível: {level}"
+            - "&7XP: &a{xp}"
+            - " "
+            - "&7Partidas: &a{games}"
+            - " "
+            - "&7Camas quebradas: &a{beds-broken}"
+            - "&7Camas perdidas: &a{beds-lost}"
+            - " "
+            - "&7Kills: &a{kills}"
+            - "&7Mortes: &a{deaths}"
+            - "&7Assistências: &a{assists}"
+            - "&7Kills finais: &a{final-kills}"
+            - "&7Mortes finais: &a{final-deaths}"
+            - "&7Assistências finais: &a{final-assists}"
+            - " "
+            - "&7Vitórias: &a{wins}"
+            - "&7Derrotas: &a{losses}"
+            - " "
+            - "&7Winstreak: &a{winstreak}"
+            - "&7Maior Winstreak: &a{best-winstreak}"
+      lore:
+        - "&7Partidas: &a{games}"
+        - " "
+        - "&7Camas quebradas: &a{beds-broken}"
+        - "&7Camas perdidas: &a{beds-lost}"
+        - " "
+        - "&7Kills: &a{kills}"
+        - "&7Mortes: &a{deaths}"
+        - "&7Assistências: &a{assists}"
+        - "&7Kills finais: &a{final-kills}"
+        - "&7Mortes finais: &a{final-deaths}"
+        - "&7Assistências finais: &a{final-assists}"
+        - " "
+        - "&7Vitórias: &a{wins}"
+        - "&7Derrotas: &a{losses}"
+        - " "
+        - "&7Winstreak: &a{winstreak}"
+        - "&7Maior Winstreak: &a{best-winstreak}"
+      entries:
+        "solo":
+          slot: 10
+          item:
+            material: BED
+            name: "&aSolo"
+        "duplas":
+          slot: 12
+          item:
+            material: BED
+            amount: 2
+            name: "&aDuplas"
+        "trios":
+          slot: 14
+          item:
+            material: BED
+            amount: 3
+            name: "&aTrios"
+        "quartetos":
+          slot: 16
+          item:
+            material: BED
+            amount: 4
+            name: "&aQuartetos"
+        "1v1":
+          slot: 28
+          item:
+            material: BED
+            name: "&a1v1"
+        "2v2":
+          slot: 30
+          item:
+            material: BED
+            amount: 2
+            name: "&a2v2"
+        "3v3":
+          slot: 32
+          item:
+            material: BED
+            amount: 3
+            name: "&a3v3"
+        "4v4":
+          slot: 34
+          item:
+            material: BED
+            amount: 4
+            name: "&a4v4"
+        "mega":
+          slot: 40
+          item:
+            material: BED
+            amount: 64
+            name: "&aMega"
+  npcs:
+    solo:
+      action: solo
+      location:
+        world: lobby
+        x: -4.5
+        y: 77.375
+        z: 3.5
+        yaw: -104.0625
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTY0NTAyNDAxMTI2MCwKICAicHJvZmlsZUlkIiA6ICI3ZDAwNjBjNmQxMWQ0NWM2ODMxNmRlZDViNzRjYTU0NyIsCiAgInByb2ZpbGVOYW1lIiA6ICJnYWJyaWVsbGFhaCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS84OWY2Njc3Y2E1ZDY1ZTQyOTczMjI4Zjg0YWEyZmNlYjg1ZjRiZDIxMmIzMzVkNjlmOTQyODNiOWQxZmVhNzgiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+        signature: "FPU59uTKfrxwJhk2I4gXhIFUUNkaH8jDjFMKngS8pWSe2ALvjYtHmqycWqhEdnF9/5TcF6HoSnIt5N6MDWc7/Cfov0uhCQxTkSrsVCUCGiPnYM5JWdbNzZpWeThCeNOej/q9E3v08rjzyiEQBcEfAU2igbOKjRuHw7gSJPhgM/3aAG+K49iapGOvv3m04so01fL51b9W1WGUteZwJIVG0Iw0DK20orWziOVnwvu/gjPTLHHHsvnQXHJMqVObRAp+jE3/ge2wwrxlODSXLod7VoWVFye7Sy2vyPVCOMzD99TtZIbGFnJH9STd7/iUdKrTPGbMXpABwrgdIrDwp2pb63aHwE/YA7QgwbsarDunURl/XCce9ZiocMaAMRko1RNMWsqUK4pf/lUlqwNt+/WmfGbdmX2Umt28HN7Ikpdi5VsJnGfVX2p26/pKzFSKOONizBQoKhby2d0b4dGkhNaRnOG7RW/N0t+9nmS8BmODBln0nEqC+tNGVqH2qoqeTOfHLEWO+7uBBq7rHEugf089ud/t2bcBTf3Zi4O6tNgZYN/4pxQziR5Rh8Me/X3tTZLCsMrXmKYUXzJriNadHbsbZB+NmdS0EsAqOmQj87S4nt6lQApvbTQQ0M8+MTDdCs59r1Wcf+WNLg6cYyDN2tFoQrP6BSsRO9elBE4nVTxZAwI="
+      players:
+        - "solo"
+      lines:
+        - "&b&lSOLO"
+        - "&e{players} jogando"
+    duplas:
+      action: duplas
+      location:
+        world: lobby
+        x: -5.5
+        y: 77.375
+        z: -0.5
+        yaw: -97.03125
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTY0NTAyNDQ3NTc5MiwKICAicHJvZmlsZUlkIiA6ICI3ZDAwNjBjNmQxMWQ0NWM2ODMxNmRlZDViNzRjYTU0NyIsCiAgInByb2ZpbGVOYW1lIiA6ICJnYWJyaWVsbGFhaCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9kNTBiZDYwMWRmMzdhNmM4MzZlNTk0ZTJjMTBiNmMyZjg0M2E3MTgxN2NhODU1OTAxMjllNzc3ZDkwMWVmYjdiIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
+        signature: "FNelLFLqt5Y/kHdMO/XZTWhTUYunYy5ViIE2e64iSmPDvRTIiF/bm8riK2qMEFIO15pKAt/QAxRnAkVEj4cycJUru5z3gmPAvQAofITcAu3e/QL1O1ZcNLjIWrulCR9jqyfzLouEdoFJsEweo527UGCihPrs0q82c/NI636JGy6ZQn20NRrJdBnzub7nwwO01mPSy/Qm2BmsJmgMV6FL7rvAKGKknxmXUKY8IZNm8N0heQ381qPr3easmUaSn6jr4OxuIZoTi52jXs6K42aG3oL2bYOoHBr5/ENa1yIJ5N5jKcUFj4oLX09rrH/9Mt1og5zP2aogZhuUSSMZyHHYn1zCuQRLFJ6X67rQHn+dmDuhaZ+SVxruI2oe3jJvy+dwtwc5HAUiL5cVlow8VVDLKtX0PyT0AuvBfzszlEoOFJ0AF28A5WyQKBzZ0KxHZaoGFc/Vn0jhe3VQCcf9jt0wNIP5qqJNCaLqOAxBeNg/eiSDA0rty3gimOLl3EK98tgNLYjUAuGYlyBC0r5VQbve8NZXiZdHv18u+fKilbVlZRGNvUSZfzm1sIxySNbfHddtIgeLJXWdU+b+fd3iIyTY3zHpdHf7fgX9OSFcbl2h2lObjoZ5H9LqBHoAG3VvQPzKU4ULsC61qFZjL/NrkInrf3bo+WX8vIpYuYFLhKRMiyc="
+      players:
+        - "duplas"
+      lines:
+        - "&b&lDUPLAS"
+        - "&e{players} jogando"
+    trios:
+      action: trios
+      location:
+        world: lobby
+        x: -6.5
+        y: 77.375
+        z: -4.5
+        yaw: -90.0
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTY0NTAyNDkwMDIzMSwKICAicHJvZmlsZUlkIiA6ICI3ZDAwNjBjNmQxMWQ0NWM2ODMxNmRlZDViNzRjYTU0NyIsCiAgInByb2ZpbGVOYW1lIiA6ICJnYWJyaWVsbGFhaCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9mZGQ0MzU0MmQ0NDBmZWU2MmFlMWQ5ZmFjOTQ5ZWVlMzI3MDI0ODRlZmYyNDJhYzExYTQ0YWMyYTk5MzBhZTQ4IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
+        signature: "Y2aaazG/BkmcG5xKNmumJiN9+grRmpuyKZTJCJnmbwJ10FPEXs+ZKEAJvmiGn1nTy1f8XvHqMwanxTKf9TiAgjUR1UCBz3PUeA2bL6WzJ7xAhz3nYJfUlhufLFl7w7+Br4kgduT6jlXx733BtuWMKF9vpuA9tgDNT9Lfxx3NSSKqTq7H5OEp4gZLw2bF6zgmftDTWcFnkqRRrQm61NQMLgn0JK5l0/yYkLda2wTfzI0ouLreahNip2N21FmJ7l1u8M0Axg+GSNiP3Xti4sEuapreYZSVA/cHZPSNxyUsGDtHgkzZ+WqSbgynRGRPmfboOFKMeuG2Tc7h4gbRFddRJgyLf0ArfjmQzScNGze3WoDiJg9OgGzV3c8pZz58oKhYdUs9VYAJPAfIU3la3mng8c3mvI7D6ULra7qYiwqeNv7ZoXqeq21+3XcTHQBtN0UuQ/5/p+0UF+QOGWsNCzBYqNG7QUHWPzN6gt95Pv7isZaZN/4nmZ6ClQKst5k0Y/8rT67KxjbchFINXg49HkobBjXTR60tHyagHUmTQyFsJ2poPN1vSwok/oO3KBwyHOpiN73Y+Dgj6IHn+NcVpmP0eMtyLfDoN14JTbFxg2N/sHTr3WkuNqO5hxqGuQIpLXX6Rp8rJnhRKO9SMBbanpixm/yGcSFkpSE/XKwVwaiBPZI="
+      players:
+        - "trios"
+      lines:
+        - "&b&lTRIOS"
+        - "&e{players} jogando"
+    quartetos:
+      action: quartetos
+      location:
+        world: lobby
+        x: -5.5
+        y: 77.375
+        z: -8.5
+        yaw: -82.96875
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTY0NTAyNTE0MDM4NSwKICAicHJvZmlsZUlkIiA6ICI3ZDAwNjBjNmQxMWQ0NWM2ODMxNmRlZDViNzRjYTU0NyIsCiAgInByb2ZpbGVOYW1lIiA6ICJnYWJyaWVsbGFhaCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS80N2FiMTA3ZjQ4MjQ3ZWM1ZGVhYWEyZjBkYzM4ZTZlM2FhMjlkOTA5MjJiN2JkMDE3Yzg1NDg2MTFlOGUwY2Y4IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
+        signature: "VDaFjVesO8R8PZpPsrK3rAZWCcSgHeb3wdxlr1fdFz/auSYr6ICEHhChpyJFtbPhjOifB0NxvOV4a3bc4DtmKS7MOBQduOfJlNW4VbYfxclk8BAIMSzzWrQhpbzQ7KZHNh9bnOVmqRUUERUFG57Adjdj5euivYAZbZpuCJJmc96bKs5qxd0bbMP5kxNbxtytVKRTlNKnoUHGMreXwwWxkADST/lj2EGXOXoeuYGrPaw9jKxBDs1x1+4ZljmLPabe4wDYLWGQZf3H0OEJKm26H9aZ+6Bp23NAWYuTpCd2XiqegKbymHMy59XbSU7gicPB0ccZA28fp1ojpsOeQL9QN6bCSyP5ybDDhnCZgr+fqQm+/d1pCo2WKuaoqeb3WVAfHDi71gOLs2j4/tsZFtWS4bdqdnPN5qGone+CkdRG4C/2QkrOgkybv7/7SL3OqVY+Oery3ucTDm/KgIZ2tVs6WDTeqepsXLYIzk3POAHzPlVNRemp+Cqi1CaZw6XPVXZJJr+U2+mGyk0mh/ecEOgt+zX1ht3DoTprwZmjvGdAEwnw9uTh7DqYbqRbyM6WLjPc79948qqCyAxxaABeX/Z49K938mwxjH6r8JLvLXbrt0ePtYnDCFjc5CRcC2N7upFV+yagsWAehOvaP55jr/aEO9618s1oG/0b2oNQQnfyQIw="
+      players:
+        - "quartetos"
+      lines:
+        - "&b&lQUARTETOS"
+        - "&e{players} jogando"
+    duelos:
+      action: duelos
+      location:
+        world: lobby
+        x: -4.5
+        y: 77.375
+        z: -12.5
+        yaw: -74.53125
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTY0NTAyNTMyNzQ5NywKICAicHJvZmlsZUlkIiA6ICI3ZDAwNjBjNmQxMWQ0NWM2ODMxNmRlZDViNzRjYTU0NyIsCiAgInByb2ZpbGVOYW1lIiA6ICJnYWJyaWVsbGFhaCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS83ODAxMmM4YWIwNDk4YTIwNmEzZDRiNmRkYmU2ODBjODhhZjExZjRhYzRiMmU1MmRhNWI0Yjc2YmYyN2NmM2RmIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
+        signature: "b0ziNx6SzeSazGQbsbNhxFDjIxU4O/ytKIwmqsXhv8vZaERKFjcxf4hQKEM5OKmfxxHvxGwcntDioogK5haLtPvHrG6XOa1ki0MWUU82uC/SU3oBRlgiYXDtrHGC7za383wAf7m5zCOR+AcAloPUrkpr4Tm1EyEFhDgWNtgYA/zs2XC/Wyjruh+9Dhb5XE5/r/ViCnhzvzwiSRqguIidPxFnbdHlh5efzGrv12DXNZ2pp4rymSjtqpsbhidsmozhTvtli2ADjWAdukUhcwZCYheBXGbHUbLKVPdWsrL8DEZsixvWCr/UAgTzC3o3B4xY+w5gdZ8kkovErEQoA1CPFrlFCwZ2XEORHYffdET1ScGrNMisLqmaZitQp1B9mhkJx9TPCsixk728C21KQ3O6xnzhRP0W6vyyDyVbEz/Xi9y4AYecn7PIFPBknLR97aCjcvrxsAnNrOLbqPxr9S+Xj0KAB2lIjUUH70JcZPvQXOCAUHU87peBnF9O/r/fwNyPXoTZOhFeErNUC4mN66L6MTxlmY2q+3omH6fC1jfkwWSNEi8Ft3YF2bGA/sIXRPV5yNZotBdOQbC47YLp5tzvCcU7A6rRRTO0sLPVd7ChrcePO+UcwgtgM2xxxILrcCDSgW21N9qn9wXW9V0VuzD68AwhnX93xxyioeGyzvLnuWI="
+      players:
+        - "1v1"
+        - "2v2"
+        - "3v3"
+        - "4v4"
+        - "4s"
+      lines:
+        - "&6&lUTILIZE"
+        - "&a/duel <nome>"
+        - "&b&l1V1/2V2/3V3/4V4/4S"
+        - "&e{players} jogando"
+    mega:
+      action: mega
+      location:
+        world: lobby
+        x: 0.5
+        y: 77.375
+        z: -14.5
+        yaw: -68.90625
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTcwOTA1Nzg0MDAyOCwKICAicHJvZmlsZUlkIiA6ICI1ODAxMTliZDA5OGU0ODgyODM1YjE4YjQ0MTk4NGVlOCIsCiAgInByb2ZpbGVOYW1lIiA6ICJWaXRpbWlzbW8iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDc2OTA4MWQ0MjUzZDI2ZTA4NjVkYzI3NGE1NDU2YTNhZWZhM2FmZmQ2ZTExOWU3MTI1ZGYwOThlYjFiM2FiMSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+        signature: "n6zumOMkpBa54YRBiPydDJhZKyjlUPwx59rhV+9ryHI++B8qZx++ilmQmybk1qRJyt/a3Kyl4g5SUi9k06o0aFhO4kQMWQqpLWSgNY5lTZEPfXYw+i8K8hLyTBzp1ChpJG7O9U6cyHqYORI5MkGeSS1rmhB0HdKJCD8rfYMHFaKd1kJlE57l3BxoO10d/DnmxwAdFmcAgiOiPPYYbZUz/TTOgZvU3yEf6x6pfWEkcdyE2bDwTwPptbg5i1Gw4FqOg9kewWmvLvGsJlotkIUE/oCiyU72eTnq5iCGqUzxRb8zBrG7xKCjMJaOh9lxdFjohkp6EOK9KLlAzVJongXQ9sZas2W0Q0M4pROxZYWqIU8Km7pOa6IsbdyXOAZDeM3BLNuAoJLKQnL5PwN9JrQDMlaM8EVTzARJ7PCQBYMJj+4Hm5UuqEPRCEGf1NK3y8cQr9eOGQU1lr+ZycopY+RUTXkg/uVIOyMlvfpE+hBrecEqDiiOxMSYg3DzyRXrngeoqcnHCOh8BjDYz96vm6LZUKuLDmTD+BHS6l3CHDZWCfjSmrDfNF+7Lwue7JJY+17W3S+P+l5RmuoHvtmnjX9PQlX5H6IN6GFQ4SQN/qWvyKhoSWS9Ve9xHlwr2vOmpBz1Ao1vfBVhoPGQY2g+HAJdLt8mG4VbyCOuUb+aM4XShsg="
+      players:
+        - "mega"
+      lines:
+        - "&eSegunda a Sexta:"
+        - "&a19h"
+        - "&eFinal de semana:"
+        - "&a15h 17h 19h"
+        - "&b&lMEGA"
+        - "&e{players} jogando"
+    pilares:
+      action: pilares
+      location:
+        world: lobby
+        x: 0.5
+        y: 77.375
+        z: 5.5
+        yaw: -111.09375
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTc4NTAyMjMwOTQyOSwKICAicHJvZmlsZUlkIiA6ICJhNWM5MmJlODg5MGY0NDU0OTdkNGEwOTM2Yjg1NDc5OSIsCiAgInByb2ZpbGVOYW1lIiA6ICJDbG93ZGVyVGVjaCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9jMWViMjVkNTdkMWUwNjExZjE2OGZlMjIwYmE2ZjBiMTE4M2ZkMWQ0ZGZhYzQ5ZTYwY2Y4OTAwNGFhMzUwZTk4IiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
+        signature: "FoyCuXYBgHoAdCdbZaDMFMmWARIxiL0f4L4vG3Jyj4om3o8rhKRS2KlUw11vAH/PqJfs1QAlcOlqfvbapiAyD9uBDJL0hM9p+PhjMQOWzonY5af/Nh49fhozjCEu+LCNOvjIN/kNGN+Oomyuae2x08Ak3LKfIdjbbGvuM4nOQzrrf//KxNOc5rH1xX0cM/YpqhQuC/hNIc6MsFc5KaJ5jxDpHcqsG7og7ncc4dL6slwjQtMbYuGOpcBoF+iXaQw3pdSDdFbItg77oV3V9fqDwfMacrQaYCUCHC1Q8OmFmsub3cs2svlWR2JJoneBoOZkNUfEGdfmTyXtbvvuIwcGMzxJYtI/Nm77cNXXz3lJm8CBRaVFxO2XGghr0z/rr6rfK3JowoExkd0Sc3ZMjSzhxrV0yZTm4jdfUwZ9h6pnGe8rgKn75QA/5r8lJtRqtS7xxwHO6z9iAuxslPPDA5lfWwsDute4EOrEesx0UT/mCMWOt+snozaxSJ5sfx+j5HlIcD3l+SdS73CHcivxjlfrKQ5hMi/c/NqJZEwF5IKKpE7kJ+48iThu+zdPc5M5UgDmQ453jwob2E7biXoqtRt4CYCV2up0Q6LutnI975oMsbuNXCcV5Rl1edqgVsDEO0Wgbh/GFm5LwxhtIevDLrv/sYSnQkYOhOh1svc3GM3PAr4="
+      players:
+        - "pilares"
+      lines:
+        - "{blink}&lNOVO MODO"
+        - "{blink}&lTEMPORARIO!"
+        - "&b&lPILARES"
+        - "&e{players} jogando"
+    missoes:
+      action: missoes
+      location:
+        world: lobby
+        x: 24.5
+        y: 81.0
+        z: 8.5
+        yaw: -175.78125
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTc0NzAxNTk2Mjk4MCwKICAicHJvZmlsZUlkIiA6ICJhMDM1YzRhMmFmYzg0MjBmODhhNjA3NjRhN2NiMjFjMiIsCiAgInByb2ZpbGVOYW1lIiA6ICJBbGFib25vIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzgxZmQ4YzlhNDI2NGRjNmVmM2FkYTQ4YWI1MzcwMWU2ZjFjMTIzMWFlNGQwNjQyMTMyYjk2NGUxY2YxZTE3Y2QiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+        signature: "ndhVRqltiqVoLsLEm1C6EcQkpZ8HqTms3Ere1DlyWnT5GdOTxFnDnVxe+ovfxnOPw14SHFDmSbCmy9lfDZ4ZMAyrSIf/RnjaKDYEZewUtqCNCs1FVn4+YbeZ6LYdxzypARLCfsDYXgRE/LyTG1ciKrS8r5I2zOkT5/GSHUfl+BWlLJ8BGp39wClqsTLUx+la39hc9/uOoEJZFRBtwBY7xjsJV66D845Or6whmWFxJmOVujFDrCubJl/sCVDQF08pgdFzZmOSvEHu9oubhr4HiG+djp7WeDAjJDODT1cQnAlE2XWkUCI0cFvT998qjuSy3c0+BkAjVkLBXUZT+mVe50VaMQ7GWXxY07jmlSY2Rt7GARpzRaJ6RdDFufGBQe6DP9I8mcI5T1aaNSJA8HhTHHt+JMOEOmy5p49as1q/fjIIVLZ1m77qgAhG4E2fkR3igl5vQT9CWF0Oebhvf9awlvXOetHdK+X5+gI/pdyv9f+e24G6JXHuHrcJkbNYSf/CPw1jSdLIrfiZoLaj4KRSbgLOdqgL6RZKp4K4nfleT8gGDW357T7sASvAt9oFa95ym9hxk1GgLtkURau6S4+v1S/ihO+O9a4tt35QJDq21wyh7sAWkle97R+q8Fc6LcfrQQCaVBcfursbQE2By3ZmowILfzyoxj+de6CbSUU6o6I="
+      lines:
+        - "&b&lMISSÕES"
+        - "&eClique para ver!"
+  npc-labels:
+    bottom: 2.25625
+    gaps:
+      - 0.28125
+      - 0.46875
+    spacing: 0.28125
+  blink-colors:
+    - "&f"
+    - "&d"
+  scoreboard:
+    title: "&b&lBED WARS"
+    lines:
+      - ""
+      - "Seu nível: {level}"
+      - "{bar}"
+      - ""
+      - "{modes}"
+      - ""
+      - "Jogadores: &b{players}"
+      - ""
+      - "&amuxe.com.br"
+    mode-lines:
+      - "&e{mode}:"
+      - " Vitórias: &a{wins}"
+      - " Winstreak: &a{winstreak}"
+    default-modes:
+      - "1v1"
+      - "solo"
+    shown-modes: 2
+    bar-segments: 10
+  stats-npc:
+    location:
+      world: lobby
+      x: 22.5
+      y: 81.0
+      z: -1.5
+      yaw: -135.0
+    lines:
+      - "Seu nível: {level}"
+      - "{bar}"
+      - "Vitórias: &a{wins}"
+      - "Kills: &a{kills}"
+      - "Kills finais: &a{final-kills}"
+      - "Camas quebradas: &a{beds}"
+      - "Winstreak: &a{winstreak}"
+      - "&b&lSUAS ESTATÍSTICAS"
+      - "&eClique para ver!"
+    bar-segments: 12
+    labels:
+      bottom: 2.25625
+      gaps:
+        - 0.28125
+        - 0.46875
+        - 0.4375
+        - 0.28125
+        - 0.28125
+        - 0.28125
+        - 0.4375
+        - 0.28125
+      spacing: 0.28125
+  tops:
+    label-above-stand: 2.38125
+    boards:
+      kills-finais:
+        category: FINAL_KILLS
+        title: "&e&lKILLS FINAIS {mode}"
+        location:
+          world: lobby
+          x: -5.5
+          y: 79.781
+          z: 19.5
+        periods:
+          - WEEKLY
+          - MONTHLY
+          - TOTAL
+        modes: true
+      vitorias:
+        category: WINS
+        title: "&e&lVITÓRIAS {mode}"
+        location:
+          world: lobby
+          x: -18.5
+          y: 79.781
+          z: 17.5
+        periods:
+          - WEEKLY
+          - MONTHLY
+          - TOTAL
+        modes: true
+      winstreak:
+        category: WINSTREAK
+        title: "&e&lWINSTREAK {mode}"
+        location:
+          world: lobby
+          x: -12.5
+          y: 79.781
+          z: 19.5
+        periods:
+          - WEEKLY
+          - MONTHLY
+          - TOTAL
+        modes: true
+      nivel:
+        category: LEVEL
+        title: "&e&lNÍVEL"
+        location:
+          world: lobby
+          x: 0.5
+          y: 79.781
+          z: 17.5
+        periods:
+          - TOTAL
+          - MONTHLY
+          - WEEKLY
+        modes: false
+    header: "&b&lTOP 100&r &7({page}/{pages})"
+    entry: "&e{position}.&r &f{name}&r &7- &e{value}&r"
+    empty: "&e{position}.&r &f&7Ninguém&r &7- &e{value}&r"
+    click: "&6&lClique para trocar!"
+    period-selected: "&a&l{period}&r"
+    period-other: "&7{period}&r"
+    general: "GERAL"
+    period-names:
+      DAILY: "Diário"
+      WEEKLY: "Semanal"
+      MONTHLY: "Mensal"
+      TOTAL: "Total"
+    refresh-seconds: 60
+    click-sound: CLICK
+    spacing:
+      title: 0.28125
+      list: 0.375
+      entries: 0.28125
+      click: 0.375
+      periods: 0.34375
+    xp-value: "{xp} XP"
+    selector:
+      location:
+        world: lobby
+        x: -18.5
+        y: 77.78125
+        z: 12.5
+      list-offset: 0.375
+      list-spacing: 0.28125
+      footer-offset: 1.90625
+      visible-modes: 5
+      header: "&b&lSELECIONAR MODO"
+      footer: "&eClique para alterar."
+      selected: "&a{mode}"
+      other: "&7{mode}"
+      general-name: "Geral"

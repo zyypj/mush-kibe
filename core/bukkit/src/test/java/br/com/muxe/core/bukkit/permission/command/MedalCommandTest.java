@@ -17,6 +17,7 @@ import java.util.Optional;
 import net.md_5.bungee.api.chat.BaseComponent;
 import net.md_5.bungee.api.chat.ClickEvent;
 import net.md_5.bungee.api.chat.TextComponent;
+import net.md_5.bungee.chat.ComponentSerializer;
 import org.bukkit.entity.Player;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -38,16 +39,36 @@ class MedalCommandTest {
     }
 
     @Test
+    void everyMedalOfTheAdminIsListedInChatMessagesTheClientCanRead() {
+        kit.online("chefe", PermissionNode.group("admin", Optional.empty(), NOW));
+
+        List<MedalChoice> choices = list.choices(kit.resolved(uuid("chefe")).orElseThrow().medals(), kit.display(uuid("chefe")), "chefe");
+        List<BaseComponent[]> lines = list.lines(choices);
+
+        assertThat(choices).hasSize(88);
+        assertThat(lines.stream().mapToInt(line -> ComponentSerializer.toString(line).length()).sum()).isGreaterThan(ChoiceLine.MAX_JSON_LENGTH);
+        assertThat(lines).hasSizeGreaterThan(1).allSatisfy(line ->
+            assertThat(ComponentSerializer.toString(line).length()).isLessThanOrEqualTo(ChoiceLine.MAX_JSON_LENGTH));
+        assertThat(TextComponent.toLegacyText(lines.getFirst())).startsWith("§aMedalhas disponíveis: §7Nenhuma");
+        assertThat(lines.subList(1, lines.size())).allSatisfy(line -> assertThat(TextComponent.toLegacyText(line)).doesNotContain("Medalhas disponíveis"));
+        assertThat(lines.stream().flatMap(line -> clicks(line).stream()).toList())
+            .containsExactlyElementsOf(choices.stream().map(MedalChoice::command).toList());
+    }
+
+    @Test
     void theListStartsWithNoneThenTheUsableMedalsByWeightEachWithAPreviewAndAClick() {
         kit.online("tadeu", PermissionNode.group("ultra", Optional.empty(), NOW), PermissionNode.permanent("muxe.tag.enderlore", true, NOW));
         kit.sync.selectTag(uuid("tadeu"), Optional.of("enderlore")).join();
 
         List<MedalChoice> choices = list.choices(kit.resolved(uuid("tadeu")).orElseThrow().medals(), kit.display(uuid("tadeu")), "tadeu");
-        BaseComponent[] message = list.components(choices);
+        List<BaseComponent[]> lines = list.lines(choices);
+        BaseComponent[] message = lines.getFirst();
 
-        assertThat(choices).extracting(MedalChoice::label).containsExactly("§7Nenhuma", "§a☣", "§f☯", "§5♫", "§6⚡", "§c✌", "§4❤", "§e☕", "§6ツ");
+        assertThat(lines).hasSize(1);
+
+        assertThat(choices).extracting(MedalChoice::label).containsExactly("§7Nenhuma", "§a☣", "§f☯", "§5♫", "§6§l⚡", "§c✌", "§4❤", "§e☕", "§6§lツ");
         assertThat(TextComponent.toLegacyText(message)).isEqualTo(
-            "§aMedalhas disponíveis: §7Nenhuma§f, §a☣§f, §f☯§f, §5♫§f, §6⚡§f, §c✌§f, §4❤§f, §e☕§f, §6ツ");
+            "§aMedalhas disponíveis: §7Nenhuma§f, §a☣§f, §f☯§f, §5♫§f, §6§l⚡§f, §c✌§f, §4❤§f, §e☕§f, §6§lツ");
         assertThat(choices.get(7).hover()).containsExactly(
             "§eCafé", " ", "§fPrévia:", "§e☕ §5§lENDERLORE §5tadeu: §fOlá!", " ", "§eClique para selecionar!");
         assertThat(choices.getFirst().hover()).containsExactly(
@@ -200,8 +221,8 @@ class MedalCommandTest {
         assertThat(kit.framework.complete(tadeu.player(), "medalha ")).containsExactly("carinha", "nenhuma", "toxico", "yin-yang");
         assertThat(kit.framework.complete(staff.player(), "medalha d")).containsExactly("dar");
         assertThat(kit.framework.complete(staff.player(), "medalha dar A")).containsExactly("Ana");
-        assertThat(kit.framework.complete(staff.player(), "medalha dar Ana ca")).containsExactly("cacador-de-bruxas", "cafe", "carinha", "carnaval", "carta", "casa-de-gengibre");
-        assertThat(kit.framework.complete(staff.player(), "medalha remover Ana fl")).containsExactly("flash", "flor");
+        assertThat(kit.framework.complete(staff.player(), "medalha dar Ana ca")).containsExactly("cacador-de-bruxas", "cafe", "carinha", "carnaval", "carta", "casa-de-gengibre", "catapato");
+        assertThat(kit.framework.complete(staff.player(), "medalha remover Ana fl")).containsExactly("flash", "floco-de-neve", "flor");
         assertThat(kit.framework.complete(staff.player(), "medalha dar Ana cafe 3")).containsExactly("30d", "365d");
     }
 

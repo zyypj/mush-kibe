@@ -9,6 +9,28 @@ protection:
 arrival:
   fly-height: 5
 
+launch-pad:
+  enabled: true
+  block: SLIME_BLOCK
+  distance: 20
+  height: 5
+  cooldown: 1s
+  sound:
+    sound: FIREWORK_LAUNCH
+    volume: 1.0
+    pitch: 1.0
+  particles:
+    interval: 250ms
+    per-block: 1
+    view-radius: 32
+
+afk:
+  enabled: true
+  idle-after: 5m
+  server-group: afk
+  check-interval: 1s
+  origin-ttl: 12h
+
 bossbar:
   interval: 500ms
   frames:
@@ -33,7 +55,6 @@ scoreboard:
 messages:
   play-usage: "&eUso: /jogar <modo>. Modos: &f{games}"
   play-unknown: "&cModo desconhecido. Modos: &f{games}"
-  play-connecting: "&7Procurando uma sala de &b{game}&7..."
   play-failed: "&cNão foi possível entrar agora. Tente novamente."
   spawn-set: "&aSpawn do lobby definido."
   fly-enabled: "&eVocê ativou o &bmodo voar&e!"

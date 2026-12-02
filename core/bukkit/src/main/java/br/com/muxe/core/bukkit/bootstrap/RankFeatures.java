@@ -7,6 +7,7 @@ import br.com.muxe.core.bukkit.account.AccountProfiles;
 import br.com.muxe.core.bukkit.account.AccountSettings;
 import br.com.muxe.core.bukkit.api.MuxeCore;
 import br.com.muxe.core.bukkit.command.framework.Commands;
+import br.com.muxe.core.bukkit.credit.command.CreditCommand;
 import br.com.muxe.core.bukkit.permission.PermissionService;
 import br.com.muxe.core.bukkit.permission.command.EditorCommand;
 import br.com.muxe.core.bukkit.permission.command.MedalCommand;
@@ -22,6 +23,8 @@ import br.com.muxe.core.bukkit.permission.command.TargetLookup;
 import br.com.muxe.core.bukkit.permission.display.ChatFormatListener;
 import br.com.muxe.core.bukkit.permission.display.NameTag;
 import br.com.muxe.core.bukkit.permission.display.NameTagTeams;
+import br.com.muxe.core.bukkit.permission.display.NameTags;
+import br.com.muxe.core.bukkit.permission.display.TagFormatLook;
 import br.com.muxe.core.common.permission.domain.ResolvedPermissions;
 import br.com.muxe.core.common.permission.editor.EditorSessions;
 import java.util.Objects;
@@ -50,15 +53,17 @@ final class RankFeatures {
     static RankFeatures start(JavaPlugin plugin, MuxeCore core, FileConfiguration config, Commands commands) {
         Server server = plugin.getServer();
         PermissionService permissions = core.permissions();
-        NameTagTeams teams = new NameTagTeams(server, player -> NameTag.of(
-            permissions.resolved(player).flatMap(ResolvedPermissions::primaryGroup),
-            permissions.display(player)
-        ));
+        NameTags nameTags = core.nameTags();
+        NameTagTeams teams = new NameTagTeams(server, (player, format) -> nameTags.resolve(player, rank -> NameTag.of(
+            permissions.resolved(rank).flatMap(ResolvedPermissions::primaryGroup),
+            TagFormatLook.apply(format, permissions.display(rank))
+        )), permissions::format);
+        nameTags.attach(teams::update);
         permissions.onChange(teams::update);
         server.getPluginManager().registerEvents(teams, plugin);
         server.getScheduler().runTaskTimer(plugin, teams, NameTagTeams.PERIOD_TICKS, NameTagTeams.PERIOD_TICKS);
         String chatFormat = config.getString(CHAT_FORMAT, DEFAULT_CHAT_FORMAT);
-        server.getPluginManager().registerEvents(new ChatFormatListener(permissions::display, chatFormat), plugin);
+        server.getPluginManager().registerEvents(new ChatFormatListener(permissions::display, permissions::format, chatFormat), plugin);
 
         new PermissionSuggestions(
             permissions::data,
@@ -76,10 +81,12 @@ final class RankFeatures {
         commands.register(
             new TagCommand(permissions, targets, replies, new TagList(core.messages(), chatFormat)),
             new MedalCommand(permissions, targets, replies, new MedalList(core.messages(), chatFormat)),
-            new AccountCommands(new AccountProfiles(core.queries(), permissions), accountLines, new AccountMenu(accountSettings, accountLines, core.messages()), replies),
+            new AccountCommands(new AccountProfiles(core.queries(), permissions), accountLines, new AccountMenu(core.texts().map(root -> AccountSettings.from(Objects.requireNonNull(root.getConfigurationSection(ACCOUNT_MENU)))), accountLines,
+                core.messages()), replies),
             new RankCommand(permissions, targets, replies, reports),
             new PermissionCommand(permissions, targets, replies, reports),
-            new EditorCommand(editor, core.async(), config.getString(EDITOR_URL, DEFAULT_EDITOR_URL), replies)
+            new EditorCommand(editor, core.async(), config.getString(EDITOR_URL, DEFAULT_EDITOR_URL), replies),
+            new CreditCommand(core.commands(), core.queries(), targets, replies)
         );
         return new RankFeatures(teams);
     }

@@ -21,7 +21,8 @@ Como os jogadores são colocados nos servidores e levados de um para outro. Fica
   - Se nenhum outro lobby estiver vivo, mesmo com o servidor de autenticação ligado, o jogador logado é desconectado com a tela `server-restarting`. A mesma tela aparece quando todos os servidores desligam.
   - Um jogador que ainda está fazendo login só vai para outro servidor de autenticação quando o dele está desligando; sem outro, recebe `server-restarting`. Uma expulsão de propósito por um servidor de autenticação ligado (senha errada, tempo de login esgotado) continua como antes.
   - Um servidor conta como desligando quando já saiu da lista de servidores (o core dele avisou o desligamento), quando a expulsão não tem motivo ou quando o motivo é a mensagem de desligamento do Bukkit (`Server closed`).
-- **Mudando depois:** qualquer servidor pode publicar `player.connect` para enviar um jogador a um id de servidor ou ao servidor com menos jogadores de um grupo. O proxy ignora o pacote para jogadores não autenticados e avisa o jogador com `no-server` quando não há destino.
+- **Entrando num jogo:** o seletor de jogo, os NPCs de jogo e o `/jogar` mandam o jogador para o grupo do lobby do jogo (`<jogo>-lobby`, como `bedwars-lobby`) quando um servidor dele está vivo, e para o próprio grupo do jogo nos outros casos.
+- **Mudando depois:** qualquer servidor pode publicar `player.connect` para enviar um jogador a um id de servidor ou ao servidor com menos jogadores de um grupo. O proxy ignora o pacote para jogadores não autenticados e avisa o jogador com `no-server` quando não há destino. Quando a troca não acontece, o proxy responde no idioma do jogador com as próprias mensagens, e não com as do Velocity (que seguem o idioma do cliente do jogo): `already-connected`, `already-connecting` ou `connect-failed`. Um membro de party puxado para o servidor em que já está não recebe aviso.
 - **Menos jogadores:** entre os servidores vivos do grupo que têm vaga, o que tem menos jogadores; empates são desfeitos pelo id.
 - **Desconexão:** a passagem esquece o jogador.
 - **Lista de servidores:** o proxy responde todo ping com as `motd.lines` (uma barra nas cores do arco-íris com `&b&lMUXE` no meio, e depois `&a&lVENHA JOGAR`) e mostra `motd.max-players` (3000) como máximo. Cada linha ganha espaços para ficar no meio da lista de servidores (`TextWidth.center`, 271 pixels). O número de jogadores online continua o real, e o ícone é o `server-icon.png` do Velocity.
@@ -31,7 +32,8 @@ Como os jogadores são colocados nos servidores e levados de um para outro. Fica
 
 | Comando | Descrição | Permissão |
 |---|---|---|
-| `/lobby` (`/hub`, `/l`) | Envia o jogador para um lobby. Disponível em todos os servidores Spigot. | Nenhuma |
+| `/lobby` (`/hub`, `/l`) | Sobe o jogador um nível, sempre para o servidor com vaga menos cheio (`ServerDirectory.lobbyFor`): de uma partida para o lobby do jogo dela (`bedwars` para `bedwars-lobby`, `skywars` para `skywars-lobby`), ou para o lobby principal quando o jogo não tem lobby; de um lobby de jogo para o lobby principal (`network.lobby-group`); de um lobby principal para outro lobby principal, ou `no-other-lobby` quando ele é o único. Disponível em todos os servidores Spigot. | Nenhuma |
+| `/retornar` (`/reconectar`) | Manda o jogador de volta para a partida que ele deixou, quando o servidor dela guardou `match:return:<jogador>` no `MuxeCore.store()` (`MatchReturns`); senão responde `nothing-to-return`. Disponível em todos os servidores Spigot. | Nenhuma |
 
 ## Permissões
 
@@ -51,7 +53,7 @@ Não se aplica.
 | `messages.no-auth-server` | Tela de seis linhas: não foi possível conectar, motivo, dica para tentar de novo, uma linha em branco, onde acompanhar as notícias e o Discord da equipe | Mostrada quando o login é recusado porque nenhum servidor de autenticação está vivo. Uma lista YAML, um item por linha. |
 | `messages.server-restarting` | Tela de cinco linhas: desconectado, motivo (servidor reiniciando), dica para tentar de novo, uma linha em branco e o Discord para mais informações | Mostrada quando o servidor do jogador desliga e não há outro lobby, ou nenhum servidor. Uma lista YAML, um item por linha. |
 | `messages.server-moved` | `&eO servidor em que você estava está reiniciando. Você foi levado para outro servidor.` | Mensagem no chat depois de ser levado para outro servidor porque o seu desligou. |
-| `messages.no-lobby-server`, `no-server`, `must-authenticate` | Textos em português | Mensagens mostradas pelo proxy. |
+| `messages.no-lobby-server`, `no-server`, `must-authenticate`, `already-connected`, `already-connecting`, `connect-failed` | Textos em português | Mensagens mostradas pelo proxy. |
 | `authentication.*` | veja [Autenticação](../authentication/README.pt-BR.md#configuração) | Detecção de premium e sessões de login. |
 
 `config.yml` do Muxe-Core:
@@ -81,6 +83,7 @@ Não se aplica. A passagem fica na memória do proxy.
 
 - A [Autenticação](../authentication/README.pt-BR.md) publica `auth.authenticated`.
 - O [Lobby](../lobby/README.pt-BR.md) publica `player.connect` para o `/jogar`.
+- O [Servidor AFK](../afk/README.pt-BR.md) publica `player.connect` para levar os jogadores parados nos lobbies ao grupo `afk` e de volta ao servidor de onde vieram.
 
 ## Critérios de aceitação
 
@@ -108,5 +111,5 @@ Não se aplica. A passagem fica na memória do proxy.
 
 ## Limitações conhecidas
 
-- A escolha do servidor considera só a quantidade de jogadores; ainda não há noção de party, fila ou região.
+- A escolha do servidor considera só a quantidade de jogadores; ainda não há noção de fila ou região. As parties são tratadas pela procura de salas dos jogos e pelo `/party teleportar` (veja [Party](../party/README.pt-BR.md)).
 - Com vários proxies, a passagem fica na memória de cada proxy, mas as sessões de login ficam no Redis, então um jogador pirata que reconecta por outro proxy dentro da duração da sessão ainda entra.

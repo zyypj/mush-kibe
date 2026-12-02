@@ -7,7 +7,7 @@ import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.lobby.spawn.SpawnService;
 import org.bukkit.entity.Player;
 
-@Command(name = "setspawn", description = "Sets the lobby spawn at your position.")
+@Command(name = "setspawn", aliases = "setlobby", description = "Sets the lobby spawn at your position.")
 @Permission(SetSpawnCommand.PERMISSION)
 public final class SetSpawnCommand {
 
@@ -24,6 +24,6 @@ public final class SetSpawnCommand {
     @Default
     public void set(Player player) {
         spawn.set(player.getLocation());
-        player.sendMessage(messages.get("spawn-set"));
+        player.sendMessage(messages.get(player, "spawn-set"));
     }
 }

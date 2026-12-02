@@ -21,7 +21,8 @@ Everything about Muxe is documented here, in English and Portuguese. The rules f
 - [Persistence](architecture/persistence/README.md): PostgreSQL, transactions, migrations and the Redis cache.
 - [Observability](architecture/observability/README.md): every metric the network exports.
 - [Security](architecture/security/README.md): what is exposed and how servers, services and secrets are protected.
-- [Game engine](architecture/game-engine/README.md): matches, arenas and their lifecycles.
+- [Game engine](architecture/game-engine/README.md): worlds, maps, cells, arena setup and modes.
+- [Minigame API](architecture/minigame-api/README.md): the match runtime every game is built on, and how to build a new game.
 
 ## Decisions
 
@@ -34,9 +35,15 @@ Everything about Muxe is documented here, in English and Portuguese. The rules f
 - [Network routing](features/network-routing/README.md): how the proxy picks servers, `/lobby` and the access gate.
 - [Network administration](features/network-admin/README.md): `/muxe` commands for staff.
 - [Lobby](features/lobby/README.md): spawn, flight, protection, scoreboard, boss bar and `/jogar`.
+- [AFK server](features/afk/README.md): non-VIP players idle for 5 minutes in a lobby wait on the AFK server, without chat, and go back to their server when they move.
 - [Hotbar](features/hotbar/README.md): the lobby hotbar from Muxe-Core, with the game selector, profile, lobby selector and player visibility.
 - [NPCs and holograms](features/npcs-and-holograms/README.md): NPCs and text holograms placed by command and shared by the server group.
 - [Social media heads](features/social-heads/README.md): a player head that cycles through the network's social media and sends the link on click, shared by the server group.
+- [Credits and cosmetics](features/credits/README.md): the credit balance, `/creditos`, and owned and selected cosmetics that games build their catalogs on.
+- [Missions](features/missions/README.md): daily and weekly missions shared by every game, completed live, with a credit path.
+- [Preferences](features/preferences/README.md): the `Preferências` menu of `Meu perfil`: chat, `/lobby` confirmation, invites and privacy.
+- [Statistics](features/statistics/README.md): a player's statistics in every game, from `Meu perfil` or `/stats`, on any server.
+- [Ultra+](features/ultra-plus/README.md): emblems, the `Menu do Ultra+` with the monthly reward and tag levels, the `+` color, waiting-room flight and the chat interval.
 - [Parkour](features/parkour/README.md): a timed lobby parkour with checkpoints, items to restart or go back, and a personal record per map, shared by the server group.
 - [Shop](features/shop/README.md): `/loja`, the checkout menus, cash registers and the network promotion.
 - [SkyWars](features/skywars/README.md): plugin skeleton and modes.
@@ -45,6 +52,9 @@ Everything about Muxe is documented here, in English and Portuguese. The rules f
 - [Account location (GeoIP)](features/geoip/README.md): country, region, city and network of each login from MaxMind GeoLite2, without storing the address.
 - [Ranks and tags](features/ranks-and-tags/README.md): ranks, permissions and tags applied on every server, chat and tab prefixes, `/tag`, `/cargo`, `/permissao` and `/editor`.
 - [Account](features/account/README.md): `/account`, `/accountmenu` and the ranks on the profile head.
+- [Custom room](features/custom-room/README.md): private rooms of Ultra+ party leaders with every game rule open to change, presets and per-mode knockback.
+- [Party](features/party/README.md): network-wide parties, `/party`, `/pc`, `/canal`, leader-only queueing, teleport and team rules.
+- [Language](features/language/README.md): each player's language (Portuguese or English), `/idioma`, and how every text follows the reader.
 
 ## Documenting a new feature
 

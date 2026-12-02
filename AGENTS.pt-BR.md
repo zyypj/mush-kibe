@@ -13,7 +13,7 @@ Leia antes de alterar código, nesta ordem:
 1. [Visão geral da arquitetura](docs/architecture/overview/README.pt-BR.md): camadas, CQRS, organização de pacotes.
 2. [Convenções](docs/development/conventions/README.pt-BR.md): estilo de Java, nomes, pacotes, configuração e mensagens.
 3. [Desenvolvimento](docs/development/README.pt-BR.md): módulos, regras de dependência e comandos.
-4. O documento de arquitetura da área que você vai mexer ([mensageria](docs/architecture/messaging/README.pt-BR.md), [persistência](docs/architecture/persistence/README.pt-BR.md), [observabilidade](docs/architecture/observability/README.pt-BR.md), [segurança](docs/architecture/security/README.pt-BR.md), [motor de jogo](docs/architecture/game-engine/README.pt-BR.md)).
+4. O documento de arquitetura da área que você vai mexer ([mensageria](docs/architecture/messaging/README.pt-BR.md), [persistência](docs/architecture/persistence/README.pt-BR.md), [observabilidade](docs/architecture/observability/README.pt-BR.md), [segurança](docs/architecture/security/README.pt-BR.md), [motor de jogo](docs/architecture/game-engine/README.pt-BR.md), [API de minigames](docs/architecture/minigame-api/README.pt-BR.md)).
 5. A documentação das features em [docs/features/](docs/features/).
 
 ## Legal
@@ -42,6 +42,7 @@ Leia antes de alterar código, nesta ordem:
 - Nunca acesse o Redis diretamente a partir de uma feature. Use o `PacketBus` para mensagens e o `MuxeCore.store()` para valores de curta duração.
 - Utilitários reutilizáveis ficam no core, não em uma feature. Antes de escrever algo genérico (títulos, action bars, efeitos, itens, menus), confira a [API do core](docs/development/core-api/README.pt-BR.md); se faltar, adicione-o ao `core:bukkit` ou ao `core:common`, teste-o e documente-o lá.
 - Os textos para jogadores ficam no `config.yml` de cada plugin, em `messages`, em português, com códigos de cor `&`. Uma mensagem de várias linhas é uma lista YAML, com `""` para as linhas em branco, enviada com `MessageCatalog.lines`.
+- Todo texto legível de um `config.yml` tem a versão em inglês no mesmo caminho, no `lang/en.yml` do plugin. Todo texto sai no idioma de quem lê: passe o jogador ao `MessageCatalog` e nunca envie a mesma String já montada para vários jogadores. Veja [Idioma](docs/features/language/README.pt-BR.md).
 - O YAML usa o estilo de bloco expandido: nada de mapas nem listas inline.
 
 ## Testes
