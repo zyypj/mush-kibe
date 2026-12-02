@@ -103,6 +103,42 @@ time-units:
   minutes: "minutes"
   second: "second"
   seconds: "seconds"
+titles:
+  ping-colors:
+    - "80:&a"
+    - "150:&e"
+    - "300:&6"
+  ping-worst: "&c"
+  hour: "{hours} hour"
+  hours: "{hours} hours"
+  categories:
+    geral:
+      item:
+        name: "&aGeneral"
+      titles:
+        ping:
+          text: "&ePing: &a{ping}"
+          item:
+            name: "&aPing"
+        clan:
+          text: "&eMember of {clan}"
+          item:
+            name: "&aClan"
+        tempo-jogado:
+          text: "&eTime played: &b{played}"
+          item:
+            name: "&aTime played"
+        desde:
+          text: "&eSince &b{year}"
+          item:
+            name: "&aSince"
+        medalha:
+          item:
+            name: "&aYour medal"
+        nyan-cat:
+          preview: "&dNyan Cat &7(animated)"
+          item:
+            name: "&aNyan Cat"
 menus:
   game-selector:
     title: "Select game"
@@ -496,6 +532,99 @@ menus:
             - "&a"
             - "&b"
           close: "&dΩ&5]"
+  collectibles:
+    title: "Cosmetics"
+    count: "&8{owned}/{total} ({percent}%)"
+    selected: "&7Selected: &a{name}"
+    none: "None"
+    click: "&eClick to see more."
+    entries:
+      chapeus:
+        item:
+          name: "&aHats"
+          lore:
+            - " "
+            - "&cComing soon."
+      capas:
+        item:
+          name: "&aCapes"
+          lore:
+            - " "
+            - "&cComing soon."
+      efeitos:
+        item:
+          name: "&aEffects"
+          lore:
+            - " "
+            - "&cComing soon."
+      gadgets:
+        item:
+          name: "&aGadgets"
+          lore:
+            - " "
+            - "&cComing soon."
+      titulos:
+        description:
+          - "&7A title that shows"
+          - "&7above you."
+        item:
+          name: "&aTitles"
+      mensagem-de-entrada:
+        item:
+          name: "&aJoin message"
+          lore:
+            - " "
+            - "&cComing soon."
+      efeitos-de-entrada:
+        item:
+          name: "&aJoin effects"
+          lore:
+            - " "
+            - "&cComing soon."
+  titles:
+    title: "Titles"
+    category-lore:
+      - "&8{owned}/{total} ({percent}%)"
+      - " "
+      - "&eClick to see more."
+    back:
+      item:
+        name: "&aBack"
+        lore:
+          - "&7To Cosmetics"
+    own-title:
+      shown:
+        name: "&aSee own title"
+      hidden:
+        name: "&7See own title"
+      lore:
+        - "&7See your title above"
+        - "&7your head."
+      enable: "&eClick to turn on."
+      disable: "&eClick to turn off."
+  title-page:
+    title: "Titles: {category} ({page}/{pages})"
+    previous:
+      item:
+        name: "&aPrevious page"
+    next:
+      item:
+        name: "&aNext page"
+    back:
+      item:
+        name: "&aBack"
+        lore:
+          - "&7To Titles"
+    texts:
+      preview-title: "&7Preview:"
+      preview: "&f{preview}"
+      select: "&eLeft click: &fSelect"
+      selected: "&aSelected."
+      locked: "&cLocked."
+      access:
+        vip: "&7Included in &a&lVIP"
+        ultra: "&7Included in &b&lULTRA"
+        ultra-plus: "&7Included in &d&lULTRA&6+"
   tag-format:
     title: "Tag format"
     back:
@@ -1919,6 +2048,8 @@ messages:
   credits-not-enough: "&f{player} &cdoesn't have enough credits."
   credits-invalid-amount: "&cThe amount must be from 1 to {max}."
   preferences-soon: "&cComing soon."
+  title-locked: "&cYou do not own this title."
+  collectibles-soon: "&cComing soon."
   lobby-confirm: "&eType &f/lobby &eagain to go back to the lobby."
   statistics-hidden: "&f{player} &chas made their statistics private."
   party-invites-off: "&f{player} &cdoes not accept party invites."

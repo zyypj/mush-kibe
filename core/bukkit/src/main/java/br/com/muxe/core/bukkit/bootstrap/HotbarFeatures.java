@@ -3,7 +3,15 @@ package br.com.muxe.core.bukkit.bootstrap;
 import br.com.muxe.core.bukkit.api.MuxeCore;
 import br.com.muxe.core.bukkit.command.framework.Commands;
 import br.com.muxe.core.bukkit.hotbar.Hotbar;
+import br.com.muxe.core.bukkit.collectible.CollectiblesMenu;
+import br.com.muxe.core.bukkit.collectible.CollectiblesSettings;
 import br.com.muxe.core.bukkit.hotbar.HotbarActions;
+import br.com.muxe.core.bukkit.nms.PacketTitleLines;
+import br.com.muxe.core.bukkit.nms.PlayerPing;
+import br.com.muxe.core.bukkit.playtime.PlaytimeTracker;
+import br.com.muxe.core.bukkit.title.TitleMenus;
+import br.com.muxe.core.bukkit.title.TitleService;
+import br.com.muxe.core.bukkit.title.TitleSettings;
 import br.com.muxe.core.bukkit.hotbar.HotbarBuildHook;
 import br.com.muxe.core.bukkit.hotbar.HotbarListener;
 import br.com.muxe.core.bukkit.hotbar.HotbarSettings;
@@ -37,7 +45,7 @@ final class HotbarFeatures {
     }
 
     static void start(JavaPlugin plugin, MuxeCore core, FileConfiguration config, PlacedFeatures placed, Commands commands, PreferencesMenu preferences,
-                      UltraPlusMenus ultraPlus) {
+                      UltraPlusMenus ultraPlus, PlaytimeTracker playtime) {
         if (!config.isSet(HOTBAR_SECTION)) {
             plugin.getLogger().warning("The hotbar is off: config.yml has no '" + HOTBAR_SECTION + "' section");
             return;
@@ -62,7 +70,13 @@ final class HotbarFeatures {
 
         Hotbar hotbar = new Hotbar(settings, languages);
         VisibilityService visibility = new VisibilityService(core, FriendDirectory.NONE, hotbar, core.messages(), plugin.getLogger());
-        HotbarActions actions = new HotbarActions(games::open, profile::open, HotbarActions.NOTHING, visibility::toggle, lobbies::open);
+        TitleService titles = new TitleService(texts.map(TitleSettings::from), core.messages(), core.commands(), core.queries(), core.mainThread(), core.preferences(),
+            core.permissions(), playtime, PlayerPing.resolve(), new PacketTitleLines(plugin.getServer()), plugin.getServer(), plugin.getLogger());
+        plugin.getServer().getPluginManager().registerEvents(titles, plugin);
+        plugin.getServer().getScheduler().runTaskTimer(plugin, titles, 1L, 1L);
+        CollectiblesMenu collectibles = new CollectiblesMenu(texts.map(root -> CollectiblesSettings.from(section(root, CollectiblesSettings.SECTION))), titles,
+            new TitleMenus(titles, core.messages()), core.messages());
+        HotbarActions actions = new HotbarActions(games::open, profile::open, collectibles::open, visibility::toggle, lobbies::open);
         core.buildMode().addHook(new HotbarBuildHook(hotbar, visibility));
         plugin.getServer().getPluginManager().registerEvents(
             new HotbarListener(hotbar, actions, visibility, placed.spam(), core.buildMode(), core.messages()), plugin);

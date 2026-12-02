@@ -40,6 +40,7 @@ import br.com.muxe.core.bukkit.nms.JoinTraffic;
 import br.com.muxe.core.bukkit.party.PartyClient;
 import br.com.muxe.core.bukkit.permission.PermissionService;
 import br.com.muxe.core.bukkit.preference.LobbyConfirmations;
+import br.com.muxe.core.bukkit.playtime.PlaytimeTracker;
 import br.com.muxe.core.bukkit.preference.PreferenceService;
 import br.com.muxe.core.bukkit.preference.PreferencesMenu;
 import br.com.muxe.core.bukkit.preference.TagFormatMenu;
@@ -180,7 +181,10 @@ public final class CoreBukkitBootstrap {
         commands.register(new UltraPlusCommand(ultraPlusMenus));
         plugin.getServer().getPluginManager().registerEvents(ChatIntervalListener.from(config.getConfigurationSection("chat-interval"),
             new ChatInterval(runtime.clock()), messages), plugin);
-        HotbarFeatures.start(plugin, core, config, features, commands, preferencesMenu, ultraPlusMenus);
+        PlaytimeTracker playtime = new PlaytimeTracker(core.commands(), core.queries(), runtime.clock(), plugin.getLogger());
+        plugin.getServer().getPluginManager().registerEvents(playtime, plugin);
+        plugin.getServer().getScheduler().runTaskTimer(plugin, playtime, PlaytimeTracker.FLUSH_TICKS, PlaytimeTracker.FLUSH_TICKS);
+        HotbarFeatures.start(plugin, core, config, features, commands, preferencesMenu, ultraPlusMenus, playtime);
         CommandMapRegistrar.commandMap(plugin.getServer())
             .ifPresent(map -> {
                 new PermissionMessages(plugin, map, messages.get("no-permission")).start();
