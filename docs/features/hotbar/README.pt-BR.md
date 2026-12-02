@@ -23,7 +23,7 @@ Num servidor cujo tipo está em `hotbar.server-kinds` (só `LOBBY` por padrão; 
 |---|---|---|---|
 | 1 | Bússola | `&aSelecionar jogo` | Abre o seletor de jogo |
 | 2 | Cabeça do jogador | `&aMeu perfil` | Abre o perfil |
-| 5 | Baú | `&aCosméticos` | Nenhuma por enquanto |
+| 5 | Baú | `&aCosméticos` | Abre `Cosméticos`, com os [títulos](../titles/README.pt-BR.md) |
 | 8 | Corante | `&fJogadores: …` | Troca a visibilidade dos jogadores, veja abaixo |
 | 9 | Estrela do Nether, brilhando | `&aSelecionar lobby` | Abre o seletor de lobby |
 
@@ -238,7 +238,7 @@ O perfil lê a conta com `FindAccountQuery`.
 
 ## Limitações conhecidas
 
-- O item de cosméticos ainda não faz nada.
+- Em `Cosméticos` só os títulos funcionam por enquanto.
 - Os botões do perfil `Amigos` e `Sua skin` ainda não fazem nada.
 - Não existe sistema de amigos, então "Apenas amigos" esconde todo mundo.
 - Ainda não existem créditos: o perfil mostra `default-credits`.

@@ -21,6 +21,7 @@ class PreferencesTest {
         assertThat(preferences.on(Preference.SITE_DISCORD)).isTrue();
         assertThat(preferences.on(Preference.SITE_FREEZE_STATS)).isTrue();
         assertThat(preferences.tagFormat()).isEqualTo(TagFormat.DEFAULT);
+        assertThat(preferences.on(Preference.SHOW_OWN_TITLE)).isTrue();
     }
 
     @Test

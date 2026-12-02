@@ -23,7 +23,7 @@ On a server whose kind is in `hotbar.server-kinds` (only `LOBBY` by default; aut
 |---|---|---|---|
 | 1 | Compass | `&aSelecionar jogo` | Opens the game selector |
 | 2 | Player's head | `&aMeu perfil` | Opens the profile |
-| 5 | Chest | `&aCosméticos` | None yet |
+| 5 | Chest | `&aCosméticos` | Opens `Cosméticos`, with the [titles](../titles/README.md) |
 | 8 | Dye | `&fJogadores: …` | Changes the player visibility, see below |
 | 9 | Nether star, glowing | `&aSelecionar lobby` | Opens the lobby selector |
 
@@ -238,7 +238,7 @@ The profile reads the account with `FindAccountQuery`.
 
 ## Known limitations
 
-- The cosmetics item does nothing yet.
+- In `Cosméticos` only the titles work yet.
 - The profile buttons `Amigos` and `Sua skin` do nothing yet.
 - There is no friend system, so "Only friends" hides everyone.
 - There are no credits yet: the profile shows `default-credits`.

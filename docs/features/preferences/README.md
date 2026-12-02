@@ -64,7 +64,7 @@ None.
 
 ## Data
 
-`core.player_preferences` (migration V22): `player_id`, `preference` (`chat`, `confirm-lobby`, `private-messages`, `party-invites`, `clan-invites`, `friend-requests`, `stats-visible`, `site-discord`, `site-freeze-stats`, `tag-format`), `value` and `updated_at`. Only changed preferences have a row; the rest use the default. `ChangePreferenceCommand` saves one, `FindPreferencesQuery` reads all of a player.
+`core.player_preferences` (migration V22): `player_id`, `preference` (`chat`, `confirm-lobby`, `private-messages`, `party-invites`, `clan-invites`, `friend-requests`, `stats-visible`, `site-discord`, `site-freeze-stats`, `tag-format`, `show-own-title`), `value` and `updated_at`. Only changed preferences have a row; the rest use the default. `ChangePreferenceCommand` saves one, `FindPreferencesQuery` reads all of a player.
 
 ## Metrics
 

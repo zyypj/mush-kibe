@@ -62,6 +62,8 @@ import br.com.muxe.core.common.server.ServerIdentity;
 import br.com.muxe.core.common.server.directory.ServerDirectory;
 import br.com.muxe.core.common.server.directory.ServerDirectorySync;
 import br.com.muxe.core.common.server.heartbeat.ServerHeartbeat;
+import br.com.muxe.core.common.playtime.PlaytimeModule;
+import br.com.muxe.core.common.playtime.infrastructure.postgres.PostgresPlaytimeRepository;
 import br.com.muxe.core.common.preference.PreferenceModule;
 import br.com.muxe.core.common.preference.infrastructure.postgres.PostgresPreferenceRepository;
 import br.com.muxe.core.common.ultraplus.UltraPlusModule;
@@ -281,6 +283,7 @@ public final class CoreRuntime implements AutoCloseable {
             StatsModule.register(queries, new PostgresBedWarsTotalsRepository(), transactions);
             PreferenceModule.register(commands, queries, new PostgresPreferenceRepository(), transactions, clock);
             UltraPlusModule.register(commands, queries, ultraPlus, credits, transactions, clock);
+            PlaytimeModule.register(commands, queries, new PostgresPlaytimeRepository(), transactions, clock);
 
             ServerHeartbeat heartbeat = closer.register(new ServerHeartbeat(packets, identity, hooks.serverLoad(), directory, executors.scheduler(), clock, logger));
             transport.addConnectionListener(new ConnectionListener() {
