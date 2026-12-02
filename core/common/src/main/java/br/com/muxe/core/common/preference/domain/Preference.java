@@ -13,7 +13,8 @@ public enum Preference {
     STATS_VISIBLE("stats-visible", Kind.TOGGLE, "true"),
     SITE_DISCORD("site-discord", Kind.TOGGLE, "true"),
     SITE_FREEZE_STATS("site-freeze-stats", Kind.TOGGLE, "true"),
-    TAG_FORMAT("tag-format", Kind.TAG_FORMAT, TagFormat.DEFAULT.name());
+    TAG_FORMAT("tag-format", Kind.TAG_FORMAT, TagFormat.DEFAULT.name()),
+    SHOW_OWN_TITLE("show-own-title", Kind.TOGGLE, "true");
 
     private final String key;
     private final Kind kind;
