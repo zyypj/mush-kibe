@@ -15,6 +15,7 @@ Comandos da equipe para ver a rede de dentro do jogo. Fica no `core:bukkit` (`Mu
 - `/muxe servers` lista os servidores do diretório de servidores local: id, grupo, tipo e jogadores.
 - `/muxe find <player>` envia um `player.locate_request` para o proxy e mostra a resposta. Se o proxy não responder dentro de `messaging.request-timeout`, o motivo é mostrado.
 - `/muxe metrics` mostra os totais de pacotes publicados, recebidos, duplicados, rejeitados, as falhas de handler e o TPS atual.
+- `/muxe latencia` mostra o ping de cada jogador do servidor (a ida e volta até o jogo dele, passando pelo proxy), quanto tempo o jogo de cada jogador levou para responder depois de entrar e os pacotes e kilobytes que o servidor mandou nos primeiros 10 segundos (com os 6 tipos mais enviados e o maior tempo que um pacote esperou para sair do servidor), quanto tempo o jogo levou para responder a um pacote de confirmação enviado 0,5, 1, 2, 3, 4, 5, 7 e 9 segundos depois de entrar (o jogo responde na mesma thread que mostra titles e entidades, então uma resposta lenta quer dizer que o próprio jogo está atrasado), as conexões do banco em uso e esperando, os handlers de comandos e consultas rodando e na fila, e os 12 timers com a maior média desde que o servidor ligou, com contagem, média e máximo em milissegundos. Serve para achar o que deixa o servidor lento para responder quando o TPS está normal.
 
 ## Comandos
 
@@ -23,6 +24,8 @@ Comandos da equipe para ver a rede de dentro do jogo. Fica no `core:bukkit` (`Mu
 | `/muxe servers` | Lista os servidores vivos. | `muxe.admin` |
 | `/muxe find <player>` | Mostra em qual servidor um jogador está. | `muxe.admin` |
 | `/muxe metrics` | Mostra um resumo das métricas de pacotes e o TPS. | `muxe.admin` |
+| `/muxe latencia` | Mostra os pools de conexão, as filas e os timers mais lentos. | `muxe.admin` |
+| `/coreconfig ver\|definir\|adicionar\|remover\|local\|recarregar ...` | Vê e altera o `config.yml` do Muxe-Core dentro do jogo. Segredos (chaves com `password`, `secret`, `token`) nunca são mostrados nem alterados. | `muxe.admin.config` |
 
 O `/muxe find` completa os nomes dos jogadores online com tab.
 
@@ -31,8 +34,11 @@ O `/muxe find` completa os nomes dos jogadores online com tab.
 | Permissão | Libera | Padrão |
 |---|---|---|
 | `muxe.admin` | Todos os comandos `/muxe`. | op |
+| `muxe.admin.config` | `/coreconfig`, `/lobbyconfig` e `/bwconfig`: veja o [editor de configuração](../../development/core-api/README.pt-BR.md#editor-de-configuração). | op |
 
 ## Configuração
+
+Só o `join-greeting.*` vale ao vivo pelo `/coreconfig`; toda outra chave é salva e vale depois de reiniciar. Os textos do editor são `messages.config.*`.
 
 Mensagens em `messages.admin.*` no `config.yml` do Muxe-Core, além de `messages.no-permission` e das [mensagens de comandos](../../development/commands/README.pt-BR.md#mensagens).
 

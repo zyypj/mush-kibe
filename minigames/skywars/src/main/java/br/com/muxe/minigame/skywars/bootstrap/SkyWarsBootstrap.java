@@ -1,6 +1,10 @@
 package br.com.muxe.minigame.skywars.bootstrap;
 
 import br.com.muxe.core.bukkit.api.MuxeCore;
+import br.com.muxe.core.bukkit.command.framework.Commands;
+import br.com.muxe.core.bukkit.language.LocalizedConfig;
+import br.com.muxe.core.bukkit.text.MessageCatalog;
+import br.com.muxe.minigame.api.bootstrap.MinigameBootstrap;
 import br.com.muxe.minigame.engine.MinigameEngine;
 import br.com.muxe.minigame.engine.mode.GameMode;
 import br.com.muxe.minigame.engine.mode.GameModeLoader;
@@ -20,9 +24,11 @@ public final class SkyWarsBootstrap {
     public MinigameEngine enable() {
         plugin.saveDefaultConfig();
         MuxeCore core = MuxeCore.get();
-        List<GameMode> modes = GameModeLoader.load(plugin.getConfig().getConfigurationSection("modes"));
-        MinigameEngine engine = new MinigameEngine(GAME, modes, core.metrics());
-        plugin.getLogger().info("SkyWars ready with modes " + engine.modes().keySet());
-        return engine;
+        LocalizedConfig texts = LocalizedConfig.load(plugin);
+        MessageCatalog messages = core.messages().merge(MessageCatalog.from(texts, "messages"));
+        List<GameMode> modes = GameModeLoader.modes(texts);
+        MinigameBootstrap minigame = new MinigameBootstrap(plugin, core, GAME, modes, messages, Commands.of(plugin, messages), texts);
+        plugin.getLogger().info("SkyWars ready with modes " + minigame.engine().modes().keySet());
+        return minigame.engine();
     }
 }

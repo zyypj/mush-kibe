@@ -8,18 +8,29 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
+import org.bukkit.inventory.InventoryView;
 
 public final class MenuHolder implements InventoryHolder {
 
-    private final Menu menu;
+    private Menu menu;
     private final Map<Integer, MenuButton> buttons;
     private final Inventory inventory;
+    private int age;
 
     MenuHolder(Menu menu) {
         this.menu = menu;
         this.buttons = new HashMap<>(menu.buttons());
         this.inventory = Bukkit.createInventory(this, menu.size(), menu.title());
         buttons.forEach((slot, button) -> inventory.setItem(slot, button.icon().build()));
+    }
+
+    public static boolean closeOpen(Player player) {
+        InventoryView view = player.getOpenInventory();
+        if (view != null && view.getTopInventory() != null && view.getTopInventory().getHolder() instanceof MenuHolder) {
+            player.closeInventory();
+            return true;
+        }
+        return false;
     }
 
     public Menu menu() {
@@ -38,6 +49,21 @@ public final class MenuHolder implements InventoryHolder {
         inventory.setItem(slot, button.icon().build());
     }
 
+    void replace(Menu next) {
+        menu = next;
+        for (int slot = 0; slot < next.size(); slot++) {
+            MenuButton button = next.buttons().get(slot);
+            if (button == null) {
+                if (buttons.remove(slot) != null) {
+                    inventory.setItem(slot, null);
+                }
+            } else {
+                buttons.put(slot, button);
+                inventory.setItem(slot, button.icon().build());
+            }
+        }
+    }
+
     public void clear(int slot) {
         buttons.remove(slot);
         inventory.setItem(slot, null);
@@ -48,6 +74,15 @@ public final class MenuHolder implements InventoryHolder {
         if (button != null) {
             button.click().click(new ClickContext(player, type, slot, this));
         }
+    }
+
+    void tick() {
+        age++;
+        buttons.forEach((slot, button) -> {
+            if (button.changesAt(age)) {
+                inventory.setItem(slot, button.iconAt(age).build());
+            }
+        });
     }
 
     void closed(Player player) {

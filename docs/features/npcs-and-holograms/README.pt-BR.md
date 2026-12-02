@@ -29,7 +29,7 @@ NPCs e hologramas de texto que a equipe coloca por comando, em qualquer servidor
 
 | Ação | Palavra | Linhas acima do NPC | Clique |
 |---|---|---|---|
-| Jogo | O grupo, como `skywars` | `npcs.lines.game`: `&b&l{name}`, `&e{players} jogando` | Manda o jogador para o servidor com menos jogadores do grupo, ou responde `&cNenhuma sala de &f{name} &cdisponível no momento.` |
+| Jogo | O grupo, como `skywars` | `npcs.lines.game`: `&b&l{name}`, `&e{players} jogando` | Manda o jogador para o lobby do jogo, ou para o servidor com menos jogadores do grupo quando não há lobby, como o [seletor de jogo](../hotbar/README.pt-BR.md#seletor-de-jogo), ou responde `&cNenhuma sala de &f{name} &cdisponível no momento.` |
 | Loja | `loja` | `npcs.lines.shop`: `&b&l{name}`, `&eClique para abrir a loja` | Abre a [loja](../shop/README.pt-BR.md) na aba Ranks. |
 | Nenhuma | `nenhuma` | `npcs.lines.none`: `&b&l{name}` | Nada. |
 
@@ -143,7 +143,7 @@ Sem argumentos, ou com palavras faltando ou sobrando, cada comando mostra o seu 
 | `holograms.line-spacing` | `0.28` | Espaço entre as linhas do holograma. |
 | `spam.max-clicks`, `spam.window`, `spam.cooldown` | `3`, `1s`, `3s` | Anti-spam dos cliques nos NPCs, nas caixas registradoras, na hotbar, nas cabeças de redes sociais e nos itens do parkour. |
 | `messages.npc-*`, `messages.hologram-*`, `messages.placement-failed`, `messages.spam-cooldown` | Textos em português | Respostas dos comandos, listas de uso e mensagens de clique. |
-| `messages.game-connecting`, `messages.game-unavailable` | `&7Procurando uma sala de &b{name}&7...`, `&cNenhuma sala de &f{name} &cdisponível no momento.` | Mostradas ao clicar num NPC de jogo, compartilhadas com o [seletor de jogo](../hotbar/README.pt-BR.md#seletor-de-jogo). Substituem `npc-connecting` e `npc-unavailable`. |
+| `messages.game-unavailable` | `&cNenhuma sala de &f{name} &cdisponível no momento.` | Mostrada ao clicar num NPC de jogo quando o grupo não tem servidor vivo, compartilhada com o [seletor de jogo](../hotbar/README.pt-BR.md#seletor-de-jogo). Substitui `npc-unavailable`; entrar num jogo vivo não mostra mensagem. |
 
 O `/npc` não grava mais o `plugins/Muxe-Lobby/npcs.yml`; use o `import.yml` para trazer os NPCs antigos.
 

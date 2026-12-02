@@ -21,6 +21,7 @@ database:
   pool-size: 4
   connection-timeout: 5s
   run-migrations: true
+  slow-statement-threshold: 250ms
 
 redis:
   host: localhost
@@ -40,6 +41,11 @@ metrics:
   enabled: true
   host: 127.0.0.1
   port: 9410
+
+cqrs:
+  max-concurrent: 32
+  max-queued: 1000
+  queue-timeout: 5s
 
 editor:
   enabled: true
@@ -68,6 +74,12 @@ tab-list:
     - "&eDiscord &bmuxe.com.br/discord"
     - ""
 
+party:
+  invite-duration: 60s
+  offline-grace: 3m
+  gather-timeout: 3s
+  players-period: 3s
+
 geoip:
   enabled: true
   account-id: ""
@@ -91,6 +103,9 @@ messages:
   server-moved: "&eO servidor em que você estava está reiniciando. Você foi levado para outro servidor."
   no-lobby-server: "&cNenhum lobby disponível no momento. Use /lobby em instantes."
   no-server: "&cNenhum servidor disponível para &f{destination}&c."
+  already-connected: "&cVocê já está conectado a este servidor."
+  already-connecting: "&cVocê já está sendo conectado a um servidor. Aguarde."
+  connect-failed: "&cNão foi possível conectar você agora. Tente novamente em instantes."
   must-authenticate: "&cFaça login antes de trocar de servidor."
   name-case-conflict: "&cO nome &f{username} &cjá está registrado com outras letras maiúsculas/minúsculas. Entre com o nome exato."
   invalid-username: "&cO nome &f{username} &cnão é permitido."

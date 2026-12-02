@@ -11,7 +11,7 @@ Read these before changing code, in this order:
 1. [Architecture overview](docs/architecture/overview/README.md): layers, CQRS, package organization.
 2. [Conventions](docs/development/conventions/README.md): Java, naming, packages, configuration and message style.
 3. [Development](docs/development/README.md): modules, dependency rules and commands.
-4. The architecture document of the area you touch ([messaging](docs/architecture/messaging/README.md), [persistence](docs/architecture/persistence/README.md), [observability](docs/architecture/observability/README.md), [security](docs/architecture/security/README.md), [game engine](docs/architecture/game-engine/README.md)).
+4. The architecture document of the area you touch ([messaging](docs/architecture/messaging/README.md), [persistence](docs/architecture/persistence/README.md), [observability](docs/architecture/observability/README.md), [security](docs/architecture/security/README.md), [game engine](docs/architecture/game-engine/README.md), [minigame API](docs/architecture/minigame-api/README.md)).
 5. The feature documentation under [docs/features/](docs/features/).
 
 ## Legal
@@ -40,6 +40,7 @@ Read these before changing code, in this order:
 - Never reach Redis directly from a feature. Use `PacketBus` for messages and `MuxeCore.store()` for short-lived values.
 - Reusable helpers belong in the core, not in a feature. Before writing something generic (titles, action bars, effects, items, menus), check the [Core API](docs/development/core-api/README.md); if it is missing, add it to `core:bukkit` or `core:common`, test it and document it there.
 - Player-facing text lives in each plugin's `config.yml`, under `messages`, in Portuguese with `&` color codes. A message of several lines is one YAML list, with `""` for blank lines, sent with `MessageCatalog.lines`.
+- Every readable text of a `config.yml` has its English version at the same path in the plugin's `lang/en.yml`. Render every text in the reader's language: pass the player to `MessageCatalog`, and never send one rendered String to many players. See [Language](docs/features/language/README.md).
 - YAML uses expanded block style: no inline maps, no inline lists.
 
 ## Tests

@@ -15,6 +15,8 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.BiPredicate;
 import java.util.function.Function;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -36,19 +38,21 @@ public final class NpcService implements Listener {
     private final Plugin plugin;
     private final PacketNpcTransport transport;
     private final HologramTransport holograms;
-    private final NpcLabelLayout layout;
-    private final Function<Npc, List<String>> lines;
+    private final Function<Npc, NpcLabelLayout> layouts;
+    private final BiFunction<Player, Npc, List<String>> lines;
     private final Map<String, Placed> npcs = new ConcurrentHashMap<>();
     private final Map<UUID, Map<String, Seen>> viewers = new ConcurrentHashMap<>();
     private final Optional<PacketInterceptor> interceptor;
     private volatile BiConsumer<Player, Npc> clickHandler = (player, npc) -> {
     };
+    private volatile BiPredicate<Player, Npc> visibility = (player, npc) -> true;
 
-    private NpcService(Plugin plugin, PacketNpcTransport transport, HologramTransport holograms, NpcLabelLayout layout, Function<Npc, List<String>> lines) {
+    private NpcService(Plugin plugin, PacketNpcTransport transport, HologramTransport holograms, Function<Npc, NpcLabelLayout> layouts,
+                       BiFunction<Player, Npc, List<String>> lines) {
         this.plugin = plugin;
         this.transport = transport;
         this.holograms = holograms;
-        this.layout = layout;
+        this.layouts = layouts;
         this.lines = lines;
         this.interceptor = PacketInterceptor.start(plugin, this::onUse);
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
@@ -60,11 +64,27 @@ public final class NpcService implements Listener {
     }
 
     public static NpcService start(Plugin plugin, NpcLabelLayout layout, Function<Npc, List<String>> lines) {
-        return new NpcService(plugin, PacketNpcTransport.instance(), PacketHologramTransport.instance(), layout, lines);
+        return start(plugin, npc -> layout, lines);
+    }
+
+    public static NpcService start(Plugin plugin, Function<Npc, NpcLabelLayout> layouts, Function<Npc, List<String>> lines) {
+        return startForViewers(plugin, layouts, (viewer, npc) -> lines.apply(npc));
+    }
+
+    public static NpcService startForViewers(Plugin plugin, NpcLabelLayout layout, BiFunction<Player, Npc, List<String>> lines) {
+        return startForViewers(plugin, npc -> layout, lines);
+    }
+
+    public static NpcService startForViewers(Plugin plugin, Function<Npc, NpcLabelLayout> layouts, BiFunction<Player, Npc, List<String>> lines) {
+        return new NpcService(plugin, PacketNpcTransport.instance(), PacketHologramTransport.instance(), layouts, lines);
     }
 
     public void onClick(BiConsumer<Player, Npc> handler) {
         this.clickHandler = handler;
+    }
+
+    public void visibleTo(BiPredicate<Player, Npc> rule) {
+        this.visibility = rule;
     }
 
     public void put(Npc npc) {
@@ -109,7 +129,8 @@ public final class NpcService implements Listener {
             Map<String, Seen> seen = viewers.computeIfAbsent(viewer.getUniqueId(), ignored -> new ConcurrentHashMap<>());
             for (Placed placed : npcs.values()) {
                 Seen view = seen.get(placed.npc().id());
-                switch (NpcRange.decide(view != null, distanceSquared(viewer, placed.npc().location()))) {
+                double distance = visibility.test(viewer, placed.npc()) ? distanceSquared(viewer, placed.npc().location()) : Double.POSITIVE_INFINITY;
+                switch (NpcRange.decide(view != null, distance)) {
                     case SHOW -> seen.put(placed.npc().id(), show(viewer, placed));
                     case HIDE -> {
                         seen.remove(placed.npc().id());
@@ -129,8 +150,9 @@ public final class NpcService implements Listener {
         hideName(viewer.getScoreboard(), placed.npc().profileName());
         placed.body().show(viewer);
         plugin.getServer().getScheduler().runTaskLater(plugin, () -> placed.body().leaveTabList(viewer), TAB_LIST_DELAY_TICKS);
-        List<String> text = currentLines(placed.npc());
-        return new Seen(text, showHologram(viewer, placed.npc(), text));
+        List<String> text = currentLines(viewer, placed.npc());
+        List<HologramPixel> pixels = layouts.apply(placed.npc()).pixels(placed.npc().location(), text);
+        return new Seen(text, pixels, showHologram(viewer, pixels));
     }
 
     private void hide(Player viewer, Placed placed, Seen seen) {
@@ -141,24 +163,29 @@ public final class NpcService implements Listener {
     }
 
     private void refreshHologram(Player viewer, Placed placed, Seen view) {
-        List<String> text = currentLines(placed.npc());
+        List<String> text = currentLines(viewer, placed.npc());
         if (text.equals(view.lines())) {
             return;
         }
+        List<HologramPixel> pixels = layouts.apply(placed.npc()).pixels(placed.npc().location(), text);
+        Map<String, Seen> seen = viewers.get(viewer.getUniqueId());
+        if (NpcLabels.sameSpots(view.pixels(), pixels) && view.hologram().rename(pixels.stream().map(HologramPixel::name).toList())) {
+            seen.put(placed.npc().id(), new Seen(text, pixels, view.hologram()));
+            return;
+        }
         view.hologram().remove();
-        viewers.get(viewer.getUniqueId()).put(placed.npc().id(), new Seen(text, showHologram(viewer, placed.npc(), text)));
+        seen.put(placed.npc().id(), new Seen(text, pixels, showHologram(viewer, pixels)));
     }
 
-    private SpawnedHologram showHologram(Player viewer, Npc npc, List<String> text) {
-        List<HologramPixel> pixels = layout.pixels(npc.location(), text);
+    private SpawnedHologram showHologram(Player viewer, List<HologramPixel> pixels) {
         if (pixels.isEmpty()) {
             return SpawnedHologram.NONE;
         }
         return holograms.spawn(viewer, pixels);
     }
 
-    private List<String> currentLines(Npc npc) {
-        return lines.apply(npc).stream().map(Colors::translate).toList();
+    private List<String> currentLines(Player viewer, Npc npc) {
+        return lines.apply(viewer, npc).stream().map(Colors::translate).toList();
     }
 
     private void onUse(Player player, int entityId, EntityUse use) {
@@ -204,6 +231,6 @@ public final class NpcService implements Listener {
     private record Placed(Npc npc, NpcBody body) {
     }
 
-    private record Seen(List<String> lines, SpawnedHologram hologram) {
+    private record Seen(List<String> lines, List<HologramPixel> pixels, SpawnedHologram hologram) {
     }
 }

@@ -7,6 +7,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import br.com.muxe.core.bukkit.command.framework.FakeSender;
 import br.com.muxe.core.common.permission.domain.PermissionAction;
 import br.com.muxe.core.common.permission.domain.PermissionNode;
+import br.com.muxe.core.common.permission.domain.Tag;
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
@@ -45,6 +46,23 @@ class TagCommandTest {
     }
 
     @Test
+    void theListAndTheSelectionShowTheTagWithTheColorsThePlayerChose() {
+        kit.online("tadeu", PermissionNode.group("ultra", Optional.empty(), NOW));
+        kit.style = (player, display) -> display.withTag(display.tag().map(tag -> tag.id().equals("ultra")
+            ? new Tag(tag.id(), "Ultra&c+", "&6", tag.weight(), Optional.of("&6&lULTRA&c+ "), tag.decorative())
+            : tag));
+        FakeSender tadeu = FakeSender.named("tadeu");
+
+        List<TagChoice> choices = list.choices(kit.resolved(RankTestKit.uuid("tadeu")).orElseThrow().tags(), "tadeu", Optional.empty(),
+            display -> kit.styled(RankTestKit.uuid("tadeu"), display));
+        kit.framework.run(tadeu.player(), "tag ultra");
+
+        assertThat(choices).extracting(TagChoice::label).containsExactly("§7Membro", "§aVIP", "§9MVP", "§6Pro", "§6Ultra§c+");
+        assertThat(choices.getLast().hover().get(1)).isEqualTo("§6§lULTRA§c+ §6tadeu: §fOlá!");
+        assertThat(tadeu.messages()).containsExactly("§aVocê selecionou a tag §6Ultra§c+ §acom sucesso.");
+    }
+
+    @Test
     void lockedAndUnknownTagsAreRefused() {
         kit.online("tadeu", PermissionNode.group("vip", Optional.empty(), NOW));
         FakeSender tadeu = FakeSender.named("tadeu");
@@ -61,7 +79,10 @@ class TagCommandTest {
         kit.online("tadeu", PermissionNode.group("ultra", Optional.empty(), NOW), PermissionNode.permanent("muxe.tag.natal", true, NOW));
 
         List<TagChoice> choices = list.choices(kit.resolved(RankTestKit.uuid("tadeu")).orElseThrow().tags(), "tadeu", Optional.empty());
-        BaseComponent[] message = list.components(choices);
+        List<BaseComponent[]> lines = list.lines(choices);
+        BaseComponent[] message = lines.getFirst();
+
+        assertThat(lines).hasSize(1);
 
         assertThat(choices).extracting(TagChoice::label).containsExactly("§7Membro", "§aVIP", "§9MVP", "§6Pro", "§dUltra", "§cNatal");
         assertThat(choices.get(1).hover()).containsExactly("§fPrévia:", "§a§lVIP §atadeu: §fOlá!", " ", "§eClique para selecionar!");
@@ -134,7 +155,7 @@ class TagCommandTest {
         assertThat(kit.framework.complete(tadeu.player(), "tag ")).containsExactly("membro", "mvp", "vip");
         assertThat(kit.framework.complete(staff.player(), "tag d")).containsExactly("dar");
         assertThat(kit.framework.complete(staff.player(), "tag dar A")).containsExactly("Ana");
-        assertThat(kit.framework.complete(staff.player(), "tag dar Ana n")).containsExactly("natal");
+        assertThat(kit.framework.complete(staff.player(), "tag dar Ana n")).containsExactly("natal", "nitro");
         assertThat(kit.framework.complete(staff.player(), "tag dar Ana natal 3")).containsExactly("30d", "365d");
     }
 

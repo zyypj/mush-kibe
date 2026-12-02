@@ -49,10 +49,10 @@ public final class CommandCompleter {
         int position = last - index;
         node.method()
             .filter(method -> method.usableBy(sender))
-            .flatMap(method -> method.argumentAt(position))
+            .flatMap(method -> method.completionAt(position))
             .ifPresent(argument -> {
                 try {
-                    found.addAll(argument.suggestions(sender));
+                    found.addAll(argument.suggestions(sender, prefix));
                 } catch (RuntimeException exception) {
                     logger.log(Level.WARNING, "Suggestions for /" + command.name() + " failed", exception);
                 }
