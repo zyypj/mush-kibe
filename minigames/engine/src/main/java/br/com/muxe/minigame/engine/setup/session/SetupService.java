@@ -25,6 +25,7 @@ import br.com.muxe.minigame.engine.world.map.EditableMap;
 import br.com.muxe.minigame.engine.world.map.MapTemplate;
 import br.com.muxe.minigame.engine.world.server.MuxeWorlds;
 import br.com.muxe.minigame.engine.world.server.VoidGenerator;
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -40,6 +41,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 import java.util.logging.Level;
+import java.util.stream.Collectors;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -97,6 +99,17 @@ public final class SetupService implements Listener {
     public void start() {
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
         ticker = plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 20L, 20L);
+        Path container = plugin.getServer().getWorldContainer().toPath();
+        Set<String> loaded = plugin.getServer().getWorlds().stream().map(World::getName).collect(Collectors.toSet());
+        disk.execute(() -> {
+            try {
+                for (Path folder : ImportedFolders.leftovers(container, arenas, loaded)) {
+                    deleteImported(folder);
+                }
+            } catch (IOException exception) {
+                plugin.getLogger().log(Level.WARNING, "Could not look for world folders already imported into the arena store", exception);
+            }
+        });
     }
 
     public void stop() {
@@ -155,6 +168,7 @@ public final class SetupService implements Listener {
         }
         player.sendMessage(messages.get("setup-loading", "arena", name));
         Path folder = plugin.getServer().getWorldContainer().toPath().resolve(name);
+        boolean folderInUse = plugin.getServer().getWorld(name) != null;
         disk.execute(() -> {
             try {
                 Optional<StoredArena> stored = arenas.read(name);
@@ -173,6 +187,9 @@ public final class SetupService implements Listener {
                 SetupMap map = SetupMap.choose(arenas.map(name), folder);
                 if (stored.isEmpty() || map.needsSaving()) {
                     arenas.save(draft, stored.map(StoredArena::ready).orElse(false), map.template());
+                }
+                if (map.origin() == SetupMap.Origin.CONVERTED && !folderInUse) {
+                    deleteImported(folder);
                 }
                 main(() -> finishOpening(player, draft, map.template(), map.origin().messageKey()));
             } catch (Exception exception) {
@@ -736,6 +753,15 @@ public final class SetupService implements Listener {
             ids.add(color.id());
         }
         return String.join(", ", ids);
+    }
+
+    private void deleteImported(Path folder) {
+        try {
+            ImportedFolders.delete(folder);
+            plugin.getLogger().info("Deleted the world folder " + folder.getFileName() + ", already imported into the arena store");
+        } catch (IOException exception) {
+            plugin.getLogger().log(Level.WARNING, "Could not delete the imported world folder " + folder, exception);
+        }
     }
 
     private void main(Runnable task) {

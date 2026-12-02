@@ -69,7 +69,7 @@ Each game describes what an arena needs in a `SetupSchema`, and the engine gives
 `/arena criar <name> [mode]` opens an arena:
 
 1. If the store has a map with blocks for `<name>`, it is loaded from it.
-2. Otherwise (no map, or one saved empty), if the server folder has a world folder named `<name>`, it is converted to the Muxe map format right away, stored and loaded.
+2. Otherwise (no map, or one saved empty), if the server folder has a world folder named `<name>`, it is converted to the Muxe map format right away, stored and loaded, and the world folder is deleted once the map is stored. When the setup server starts it also deletes every world folder named like an arena whose map is already stored, unless a world of that name is loaded (`ImportedFolders`), so imported folders never pile up.
 3. Otherwise an empty world is created, and the player arrives at `0 60 0` to build or paste the map.
 
 The setup world is a `muxe_setup_<name>` world, edited in creative and flying. Several staff members may edit it together. `SetupService.onEnter` and `onLeave` run when a player starts and stops editing; a game can use them, for example, to put staff in build mode on a lobby. Editors may go below Y 0; falling below Y -60 brings the editor back to the start of the setup world instead of leaving it, and chat stays inside each setup: editors only hear the editors of the same arena, and players outside a setup do not hear them.
