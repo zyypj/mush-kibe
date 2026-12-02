@@ -1,5 +1,6 @@
 package br.com.muxe.core.bukkit.title;
 
+import br.com.muxe.core.bukkit.text.Colors;
 import java.util.List;
 import java.util.Optional;
 
@@ -13,6 +14,10 @@ public final class TitleText {
             return title.frames().get((int) ((tick / title.frameTicks()) % title.frames().size()));
         }
         return render(title, values, formats, false).map(List::of).orElse(List.of());
+    }
+
+    public static List<String> shown(TitleDefinition title, TitleValues values, TitleFormats formats, long tick) {
+        return lines(title, values, formats, tick).stream().map(Colors::translate).toList();
     }
 
     public static String preview(TitleDefinition title, TitleValues values, TitleFormats formats) {

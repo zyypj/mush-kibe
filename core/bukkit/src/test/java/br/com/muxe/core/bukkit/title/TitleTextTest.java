@@ -54,6 +54,15 @@ class TitleTextTest {
     }
 
     @Test
+    void theLinesSentAboveTheHeadCarryRealColoursInsteadOfTheConfigCodes() {
+        TitleDefinition nyan = SETTINGS.title("nyan-cat").orElseThrow();
+        TitleValues values = new TitleValues(OptionalInt.of(19), Optional.empty(), Duration.ZERO, Optional.empty(), Optional.empty());
+
+        assertThat(TitleText.shown(nyan, values, SETTINGS.formats(), 0)).allSatisfy(row -> assertThat(row).doesNotContain("&").startsWith("§"));
+        assertThat(TitleText.shown(SETTINGS.title("ping").orElseThrow(), values, SETTINGS.formats(), 0)).containsExactly("§ePing: §a§a19ms");
+    }
+
+    @Test
     void ultraPlusIncludesTheTitlesAndTheAllPermissionIncludesEverything() {
         assertThat(TitleAccess.ULTRA_PLUS.grants("muxe.cosmetic.ultraplus"::equals)).isTrue();
         assertThat(TitleAccess.ULTRA_PLUS.grants(TitleAccess.ALL_PERMISSION::equals)).isTrue();

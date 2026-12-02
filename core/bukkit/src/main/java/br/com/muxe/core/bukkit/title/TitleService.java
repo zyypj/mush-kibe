@@ -157,7 +157,7 @@ public final class TitleService implements Listener, Runnable {
                 continue;
             }
             TitleSettings current = settings(viewer);
-            current.title(title.id()).ifPresent(own -> wanted.put(viewer.getUniqueId(), TitleText.lines(own, values, current.formats(), tick)));
+            current.title(title.id()).ifPresent(own -> wanted.put(viewer.getUniqueId(), TitleText.shown(own, values, current.formats(), tick)));
         }
         TitleTag.Spot base = new TitleTag.Spot(at.getX(), at.getY() + title.height(), at.getZ());
         tags.computeIfAbsent(owner.getUniqueId(), ignored -> new TitleTag(packets)).sync(wanted, base, title.spacing());
