@@ -405,7 +405,14 @@ public final class MatchRuntime<S extends MatchState> {
             match.credit(credited, finalKill);
         });
         state.died(death);
-        match.die(dead, settings.timings().respawnSeconds());
+        int respawnSeconds = state.respawnSeconds(dead, settings.timings().respawnSeconds());
+        match.die(dead, respawnSeconds);
+        if (dead.state() == State.RESPAWNING && respawnSeconds <= 0) {
+            match.respawned(dead, now.plusSeconds(settings.timings().respawnProtectionSeconds()));
+            spawn(dead);
+            refreshBoards();
+            return;
+        }
         ghost(id, dead.state() != State.RESPAWNING);
         if (voidDeath) {
             stage.raiseTo(id, floor(dead));
@@ -422,6 +429,10 @@ public final class MatchRuntime<S extends MatchState> {
             checkEliminations();
         }
         refreshBoards();
+    }
+
+    public void respawnAt(UUID id) {
+        match.player(id).filter(Participant::isAlive).ifPresent(this::spawn);
     }
 
     public void fellIntoVoid(UUID id) {

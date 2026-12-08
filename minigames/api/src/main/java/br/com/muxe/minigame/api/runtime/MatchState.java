@@ -42,6 +42,10 @@ public interface MatchState {
     default void standingsChanged() {
     }
 
+    default int respawnSeconds(Participant player, int standard) {
+        return standard;
+    }
+
     default void ending() {
     }
 

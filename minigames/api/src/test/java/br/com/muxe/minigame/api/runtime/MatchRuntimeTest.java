@@ -91,6 +91,36 @@ class MatchRuntimeTest {
     }
 
     @Test
+    void aGameWithoutRespawnTimeSendsTheDeadStraightBackToTheirSpawn() {
+        MatchRuntime<RecordingState> runtime = started(RESPAWNING);
+        runtime.state().respawnSeconds = 0;
+        Point spawn = stage.positions.get(red);
+        stage.positions.remove(red);
+
+        runtime.die(red, true);
+
+        Participant player = runtime.match().player(red).orElseThrow();
+        assertThat(player.state()).isEqualTo(State.ALIVE);
+        assertThat(player.deaths()).isEqualTo(1);
+        assertThat(stage.looks).containsEntry(red, Look.PLAYER);
+        assertThat(stage.positions.get(red)).isEqualTo(spawn);
+        assertThat(runtime.state().calls).endsWith("spawned red");
+        assertThat(stage.raised).doesNotContainKey(red);
+    }
+
+    @Test
+    void respawningAPlayerOnPurposeSendsThemBackToTheirSpawn() {
+        MatchRuntime<RecordingState> runtime = started(RESPAWNING);
+        Point spawn = stage.positions.get(red);
+        stage.positions.remove(red);
+
+        runtime.respawnAt(red);
+
+        assertThat(stage.positions.get(red)).isEqualTo(spawn);
+        assertThat(runtime.state().calls).endsWith("spawned red");
+    }
+
+    @Test
     void aDeadPlayerIsThrownUpWhereTheyDiedInsteadOfTeleported() {
         MatchRuntime<RecordingState> runtime = started(RESPAWNING);
         Point spawn = stage.positions.get(red);
