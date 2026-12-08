@@ -1,0 +1,600 @@
+modes:
+  the_bridge:
+    display-name: "The Bridge 1v1"
+  the_bridge_2v2:
+    display-name: "The Bridge 2v2"
+  the_bridge_3v3:
+    display-name: "The Bridge 3v3"
+  the_bridge_4v4:
+    display-name: "The Bridge 4v4"
+  the_bridge_1v1v1v1:
+    display-name: "The Bridge 1v1v1v1"
+  sumo:
+    display-name: "Sumo 1v1"
+  boxing:
+    display-name: "Boxing 1v1"
+  sky_wars:
+    display-name: "Sky Wars 1v1"
+  sky_wars_2v2:
+    display-name: "Sky Wars 2v2"
+  uhc:
+    display-name: "UHC 1v1"
+  uhc_2v2:
+    display-name: "UHC 2v2"
+  uhc_4v4:
+    display-name: "UHC 4v4"
+  uhc_build:
+    display-name: "UHC Build 1v1"
+  classic:
+    display-name: "Classic 1v1"
+  classic_2v2:
+    display-name: "Classic 2v2"
+  bed_fight:
+    display-name: "Bed Fight 1v1"
+  bed_fight_2v2:
+    display-name: "Bed Fight 2v2"
+  fireball_fight:
+    display-name: "Fireball Fight 1v1"
+  fireball_fight_2v2:
+    display-name: "Fireball Fight 2v2"
+  bed_rush:
+    display-name: "Bed Rush 1v1"
+  block_sumo:
+    display-name: "Block Sumo Solo"
+  pearl_fight:
+    display-name: "Pearl Fight 1v1"
+  block_fight:
+    display-name: "Block Fight 1v1"
+  block_fight_2v2:
+    display-name: "Block Fight 2v2"
+  no_debuff:
+    display-name: "No Debuff 1v1"
+  no_debuff_2v2:
+    display-name: "No Debuff 2v2"
+  gladiator:
+    display-name: "Gladiator 1v1"
+  gladiator_2v2:
+    display-name: "Gladiator 2v2"
+  gladiator_hg:
+    display-name: "Gladiator HG 1v1"
+  gladiator_hg_2v2:
+    display-name: "Gladiator HG 2v2"
+  combo:
+    display-name: "Combo 1v1"
+  gapple:
+    display-name: "Gapple 1v1"
+  lava:
+    display-name: "Lava 1v1"
+
+families:
+  the_bridge:
+    name: "The Bridge"
+  sumo:
+    name: "Sumo"
+  boxing:
+    name: "Boxing"
+  sky_wars:
+    name: "Sky Wars"
+  uhc:
+    name: "UHC"
+  classic:
+    name: "Classic"
+  bed_fight:
+    name: "Bed Fight"
+  fireball_fight:
+    name: "Fireball Fight"
+  bed_rush:
+    name: "Bed Rush"
+  block_sumo:
+    name: "Block Sumo"
+  pearl_fight:
+    name: "Pearl Fight"
+  block_fight:
+    name: "Block Fight"
+  no_debuff:
+    name: "No Debuff"
+  gladiator:
+    name: "Gladiator"
+  combo:
+    name: "Combo"
+  gapple:
+    name: "Gapple"
+  lava:
+    name: "Lava"
+
+kits:
+  uhc:
+    items:
+      "40":
+        name: "&6Golden Head"
+
+countdown:
+  titles:
+    '5': "&c5"
+    '4': "&c4"
+    '3': "&c3"
+    '2': "&c2"
+    '1': "&c1"
+
+levels:
+  badges:
+    "0": "&7[{level}&l✫&7]"
+    "10": "&a[{level}&l✶&a]"
+    "20": "&b[{level}&l✽&b]"
+    "30": "&d[{level}&l✿&d]"
+    "40": "&e[{level}&l✸&e]"
+    "50": "&6[{level}&l✹&6]"
+    "60": "&5[{level}&l✣&5]"
+    "70": "&2[{level}&l✦&2]"
+    "80": "&9[{level}&l✵&9]"
+    "90": "&c[{level}&l❊&c]"
+    "100": "&4[{level}&l❤&4]"
+    "200": "&e[&6{level}✪&e]"
+    "300": "&b[&3{level}❂&b]"
+    "400": "&d[&5{level}❁&d]"
+    "500": "&7[&f{level}❋&7]"
+    "600": "&1[&9{level}✟&1]"
+    "700": "&2[&a{level}&l۞&2]"
+    "800": "&6[&e{level}&l✌&6]"
+    "900": "&4[&c{level}&l⚝&4]"
+  rainbow:
+    open: "&c["
+    close: "&dΩ&5]"
+
+hotbar:
+  waiting:
+    leave:
+      name: "&aBack to Lobby"
+  spectator:
+    teleporter:
+      name: "&aTeleporter"
+    play-again:
+      name: "&aPlay again"
+    leave:
+      name: "&aBack to Lobby"
+  teleporter:
+    title: "Teleporter"
+    entry-lore:
+      - "&eClick to teleport."
+
+scoreboard:
+  title: "&e&lDUELS"
+  waiting:
+    - "&8{code}"
+    - ""
+    - "&fMap: &a{map}"
+    - "&fPlayers: &a{players}/{max}"
+    - ""
+    - "&fWaiting..."
+    - ""
+    - "&fMode: &a{mode}"
+    - ""
+    - "&emuxe.com.br"
+  starting:
+    - "&8{code}"
+    - ""
+    - "&fMap: &a{map}"
+    - "&fPlayers: &a{players}/{max}"
+    - ""
+    - "&fStarts in: &a{seconds}s"
+    - ""
+    - "&fMode: &a{mode}"
+    - ""
+    - "&emuxe.com.br"
+  playing:
+    - "&8{code}"
+    - ""
+    - "&fTime left: &a{time-left}"
+    - ""
+    - "{teams}"
+    - ""
+    - "{objective}"
+    - "&fKills: &a{kills}"
+    - ""
+    - "&fMode: &a{mode}"
+    - ""
+    - "&emuxe.com.br"
+  playing-eight-teams:
+    - "&8{code}"
+    - ""
+    - "&fTime left: &a{time-left}"
+    - ""
+    - "{teams}"
+    - ""
+    - "&emuxe.com.br"
+  team: "{color}{letter} &f{name}: {status}{you}"
+  team-you: " &7YOU"
+  status-online: "&a✔"
+  status-offline: "&e✔"
+  status-players: "&a{count}"
+  status-eliminated: "&c✘"
+  objectives:
+    bridge: "&fGoals: &a{goals}&7/&a{target}"
+    boxing: "&fHits: &a{hits}&7/&a{target}"
+    lives: "&fLives: &a{lives}"
+    beds-alive: "&fYour bed: &a✔"
+    beds-broken: "&fYour bed: &c✘"
+
+messages:
+  map-vip-only: "&cExclusive to &aVIPs&c."
+  map-none: "&cNo map available for this mode right now."
+  room-requesting: "&aRequesting a new room..."
+  room-sending: "&aSending you to {room}..."
+  room-created: "&aRoom created!"
+  room-unavailable: "&cNo &f{mode} &croom available right now."
+  no-arena: "&cNo Duels {mode} arena is ready on this server."
+  sending-to-room: "&aSending you to {code}..."
+  room-joined: "{player} &ejoined the room (&b{players}&e/&b{max}&e)."
+  room-left: "{player} &eleft the room (&b{players}&e/&b{max}&e)."
+  countdown: "&eThe duel starts in &c{seconds} &eseconds&e!"
+  countdown-one: "&eThe duel starts in &c1 &esecond&e!"
+  match-started:
+    - "&eThe duel has started!"
+  health-below-name: "&c❤"
+  level-up: "&b&lCONGRATULATIONS &7You reached level {level} &7in &a{family}&7!"
+  xp: "&b+{xp} XP &7({family})"
+  team-eliminated: "&f&lTEAM ELIMINATED &f» &cThe {team-color}{team} Team &chas been eliminated."
+  cannot-place: "&cYou can't place blocks here."
+  cannot-break: "&cYou can't break this block."
+  left-match: "&cYou disconnected from a {mode} duel in progress. Use /retornar to get back in."
+  reconnected: "{player} &7reconnected."
+  died-title: "&c&lYOU DIED"
+  respawn-subtitle: "&eRespawning in &c{seconds} &eseconds."
+  respawn-subtitle-one: "&eRespawning in &c1 &esecond."
+  respawned: "&aYou respawned!"
+  spectator-subtitle: "&7You are now a spectator."
+  spectator-no-target: "&cNo player to teleport to."
+  spectator-no-combat: "&cNo player is fighting right now."
+  game-draw: "&eThe duel ended in a draw."
+  goal-scored: "{player} &escored a goal! {score}"
+  goal-title: "{player} &escored!"
+  goal-subtitle: "{score}"
+  own-goal: "&cYou can't jump into your own goal."
+  cage-opens: "&eThe cages open in &c{seconds}&e..."
+  cage-opened: "&aFight!"
+  bed-destroyed: "&f&lBED DESTROYED &f» &7The {team-color}{team} Team &7bed was destroyed by {player}&7!"
+  bed-destroyed-title: "&c&lBED DESTROYED"
+  bed-destroyed-subtitle: "&7You will no longer respawn."
+  own-bed: "&cYou can't break your own bed."
+  lives-left: "{player} &elost a life. &7({lives} left)"
+  last-life: "{player} &cis on their last life!"
+  hits-target: "&eThe first to land &c{target} &ehits wins!"
+  time-over: "&eTime is up!"
+  build-limit: "&cYou can't build that high."
+  result:
+    - ""
+    - "<center>&e&lDUEL OVER"
+    - ""
+    - "<center>&eWinner: {team-color}{team} Team"
+    - "<center>&eDuel time: &a{time}"
+    - ""
+  result-draw:
+    - ""
+    - "<center>&e&lDUEL OVER"
+    - ""
+    - "<center>&eThe duel ended in a draw."
+    - "<center>&eDuel time: &a{time}"
+    - ""
+  result-rank-1: "<center>&a1st {player} &7- {score}"
+  result-rank-2: "<center>&e2nd {player} &7- {score}"
+  result-rank-3: "<center>&c3rd {player} &7- {score}"
+  result-nobody: "<center>&7Nobody"
+  coming-soon: "&cThis item is coming soon."
+  unknown-mode: "&cUnknown mode. Modes: &f{modes}&c."
+  forced-start: "&aThe match is starting."
+  cannot-force-start: "&cYou are not in a waiting room."
+  forced-end: "&aMatch ended."
+  cannot-force-end: "&cYou are not in a match in progress."
+  duels-usage:
+    - "&e/duels entrar <mode> &7- Joins a room of the mode."
+    - "&e/duels iniciar &7- Starts the match without waiting for the minimum."
+    - "&e/duels finalizar &7- Ends the match without a winner."
+  decimal-separator: "."
+  kill: "{victim} &7was killed by {killer}&7."
+  death: "{victim} &7died."
+  cosmetic-selected: "&aYou selected &f{name}&a."
+  cosmetic-bought: "&aYou bought &f{name} &afor &d{price} credits&a."
+  cosmetic-not-enough: "&cYou don't have enough credits."
+  cosmetic-already-owned: "&cYou already own this cosmetic."
+  cosmetic-unavailable: "&cThis cosmetic is not available."
+  cosmetic-no-preview: "&cThis cosmetic has no preview yet."
+  cosmetic-failed: "&cThat couldn't be finished right now. Try again in a moment."
+  preview-only-lobby: "&cYou can only preview cosmetics in the lobby."
+  preview-busy: "&cYou are already previewing a cosmetic."
+  cosmetic-granted: "&aYou gave &f{name} &ato &f{player}&a."
+  cosmetic-already-had: "&f{player} &calready owns &f{name}&c."
+  cosmetic-unknown: "&cUnknown cosmetic: &f{id}&c."
+  player-unknown: "&cThe player &f{player} &chas never joined the server."
+
+end-titles:
+  victory:
+    word: "VICTORY"
+  defeat:
+    word: "DEFEAT"
+
+lobby:
+  tops:
+    boards:
+      vitorias:
+        title: "&e&lWINS {mode}"
+      nivel:
+        title: "&e&lLEVEL {mode}"
+      winstreak:
+        title: "&e&lWINSTREAK {mode}"
+        header: "&b&lTOP 10"
+    header: "&b&lTOP 100&r &7({page}/{pages})"
+    entry: "&e{position}.&r &f{name}&r &7- &e{value}&r"
+    empty: "&e{position}.&r &f&7Nobody&r &7- &e{value}&r"
+    click: "&6&lClick to switch!"
+    period-selected: "&a&l{period}&r"
+    period-other: "&7{period}&r"
+    general: "OVERALL"
+    period-names:
+      DAILY: "Daily"
+      WEEKLY: "Weekly"
+      MONTHLY: "Monthly"
+      TOTAL: "All Time"
+    xp-value: "{xp} XP"
+    selector:
+      header: "&b&lSELECT MODE"
+      footer: "&eClick to change."
+      selected: "&a{mode}"
+      other: "&7{mode}"
+      general-name: "Overall"
+  menus:
+    top:
+      lines:
+        - "&a 1st &7{name}: &e{value}"
+        - "&e 2nd &7{name}: &e{value}"
+        - "&c 3rd &7{name}: &e{value}"
+    mode-button:
+      name: "&a{mode}"
+      lore:
+        - "&7{players} playing now!"
+        - " "
+        - "&6&lTOP DAILY WINSTREAK:"
+        - "{top}"
+        - " "
+        - "&eClick to join."
+    map-button:
+      name: "&aSelect map ({variant})"
+      lore:
+        - "&7Choose the map you"
+        - "&7want to play."
+        - " "
+        - "&7Exclusive to &aVIPs"
+        - " "
+        - "&eClick to browse."
+    edit-button:
+      name: "&aEdit inventory"
+      lore:
+        - "&7Edit the way your"
+        - "&7inventory is organised."
+    back-button:
+      name: "&aBack"
+      lore:
+        - "&7To Duels: All modes"
+    families:
+      the_bridge:
+        title: "Play The Bridge"
+      sumo:
+        title: "Play Sumo"
+      boxing:
+        title: "Play Boxing"
+      uhc:
+        title: "Play UHC"
+      classic:
+        title: "Play Classic"
+      bed_fight:
+        title: "Play Bed Fight"
+      fireball_fight:
+        title: "Play Fireball Fight"
+      bed_rush:
+        title: "Play Bed Rush"
+      block_sumo:
+        title: "Play Block Sumo"
+      pearl_fight:
+        title: "Play Pearl Fight"
+      block_fight:
+        title: "Play Block Fight"
+      no_debuff:
+        title: "Play No Debuff"
+      gladiator:
+        title: "Play Gladiator"
+      combo:
+        title: "Play Combo"
+      gapple:
+        title: "Play Gapple"
+      lava:
+        title: "Play Lava"
+      sky_wars:
+        title: "Sky Wars 1v1/2v2"
+        name: "&a{variant}"
+        lore:
+          - "&7{players} playing now!"
+    maps:
+      title: "{mode} ({page}/{pages})"
+      map:
+        name: "&a{map}"
+        lore:
+          - " "
+          - "&7Rooms:"
+          - " &7Available: &e{available}"
+          - " &7Total: &e{total}"
+          - " "
+          - "&eClick to request a room!"
+      back:
+        item:
+          name: "&aBack"
+          lore:
+            - "&7To {family}"
+      previous:
+        item:
+          name: "&aPrevious page"
+      next:
+        item:
+          name: "&aNext page"
+    all:
+      title: "Duels: All modes"
+      lore:
+        - "&7{players} playing now!"
+        - " "
+        - "&6&lTOP DAILY WINSTREAK:"
+        - "{top}"
+        - " "
+        - "&eClick to see more."
+      separate-lore:
+        - "&8Separate mode."
+        - " "
+        - "&7{players} playing now!"
+        - " "
+        - "&eClick to see more."
+      entries:
+        sopa:
+          item:
+            name: "&aSoup"
+        gladiator:
+          item:
+            name: "&aGladiator"
+        no_debuff:
+          item:
+            name: "&aNo Debuff"
+        uhc:
+          item:
+            name: "&aUHC"
+        combo:
+          item:
+            name: "&aCombo"
+        gapple:
+          item:
+            name: "&aGapple"
+        lava:
+          item:
+            name: "&aLava"
+        the_bridge:
+          item:
+            name: "&aThe Bridge"
+        sumo:
+          item:
+            name: "&aSumo"
+        boxing:
+          item:
+            name: "&aBoxing"
+        bed_fight:
+          item:
+            name: "&aBed Fight"
+        fireball_fight:
+          item:
+            name: "&aFireball Fight"
+        hg_simulator:
+          item:
+            name: "&aHG Simulator"
+        bed_wars:
+          item:
+            name: "&aBed Wars"
+        sky_wars:
+          item:
+            name: "&aSky Wars"
+        pearl_fight:
+          item:
+            name: "&aPearl Fight"
+        bed_rush:
+          item:
+            name: "&aBed Rush"
+        classic:
+          item:
+            name: "&aClassic"
+        block_fight:
+          item:
+            name: "&aBlock Fight"
+        block_sumo:
+          item:
+            name: "&aBlock Sumo"
+  npcs:
+    classic:
+      lines:
+        - "{blink}&lNEW!"
+        - "&b&lCLASSIC"
+        - "&e{players} playing"
+    hg_simulator:
+      lines:
+        - "&b&lHG SIMULATOR"
+        - "&e{players} playing"
+    uhc:
+      lines:
+        - "&b&lUHC"
+        - "&e{players} playing"
+    boxing:
+      lines:
+        - "&b&lBOXING"
+        - "&e{players} playing"
+    gladiator:
+      lines:
+        - "&b&lGLADIATOR"
+        - "&e{players} playing"
+    sky_wars:
+      lines:
+        - "&b&lSKY WARS"
+        - "&e{players} playing"
+    sopa:
+      lines:
+        - "&b&lSOUP"
+        - "&e{players} playing"
+    bed_fight:
+      lines:
+        - "&b&lBED FIGHT"
+        - "&e{players} playing"
+    sumo:
+      lines:
+        - "&b&lSUMO"
+        - "&e{players} playing"
+    fireball_fight:
+      lines:
+        - "&b&lFIREBALL FIGHT"
+        - "&e{players} playing"
+    the_bridge:
+      lines:
+        - "&b&lTHE BRIDGE"
+        - "&e{players} playing"
+    bed_rush:
+      lines:
+        - "&b&lBED RUSH"
+        - "&e{players} playing"
+    pearl_fight:
+      lines:
+        - "&b&lPEARL FIGHT"
+        - "&e{players} playing"
+    block_sumo:
+      lines:
+        - "{blink}&lNEW!"
+        - "&b&lBLOCK SUMO"
+        - "&e{players} playing"
+    block_fight:
+      lines:
+        - "{blink}&lNEW!"
+        - "&b&lBLOCK FIGHT"
+        - "&e{players} playing"
+    todos:
+      lines:
+        - "&b&lALL MODES"
+        - "&e{players} playing"
+    missoes:
+      lines:
+        - "&b&lMISSIONS"
+        - "&eClick to view!"
+  scoreboard:
+    title: "&b&lDUELS"
+    lines:
+      - ""
+      - "&eChallenge players"
+      - "&eusing /duel <name>"
+      - ""
+      - "{families}"
+      - ""
+      - "&fPlayers: &b{players}"
+      - ""
+      - "&amuxe.com.br"
+    family-lines:
+      - "&e{family}: {level}"
+      - "&f Wins: &b{wins}"
+      - "&f Winstreak: &b{winstreak}"

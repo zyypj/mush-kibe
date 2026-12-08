@@ -1,0 +1,2336 @@
+modes:
+  the_bridge:
+    display-name: "The Bridge 1v1"
+    family: the_bridge
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  the_bridge_2v2:
+    display-name: "The Bridge 2v2"
+    family: the_bridge
+    min-players: 4
+    max-players: 4
+    team-size: 2
+    fixed-teams:
+      - azul
+      - vermelho
+  the_bridge_3v3:
+    display-name: "The Bridge 3v3"
+    family: the_bridge
+    min-players: 6
+    max-players: 6
+    team-size: 3
+    fixed-teams:
+      - azul
+      - vermelho
+  the_bridge_4v4:
+    display-name: "The Bridge 4v4"
+    family: the_bridge
+    min-players: 8
+    max-players: 8
+    team-size: 4
+    fixed-teams:
+      - azul
+      - vermelho
+  the_bridge_1v1v1v1:
+    display-name: "The Bridge 1v1v1v1"
+    family: the_bridge
+    min-players: 4
+    max-players: 4
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+      - verde
+      - amarelo
+  sumo:
+    display-name: "Sumô 1v1"
+    family: sumo
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  boxing:
+    display-name: "Boxing 1v1"
+    family: boxing
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  sky_wars:
+    display-name: "Sky Wars 1v1"
+    family: sky_wars
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  sky_wars_2v2:
+    display-name: "Sky Wars 2v2"
+    family: sky_wars
+    min-players: 4
+    max-players: 4
+    team-size: 2
+    fixed-teams:
+      - azul
+      - vermelho
+  uhc:
+    display-name: "UHC 1v1"
+    family: uhc
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  uhc_2v2:
+    display-name: "UHC 2v2"
+    family: uhc
+    min-players: 4
+    max-players: 4
+    team-size: 2
+    fixed-teams:
+      - azul
+      - vermelho
+  uhc_4v4:
+    display-name: "UHC 4v4"
+    family: uhc
+    min-players: 8
+    max-players: 8
+    team-size: 4
+    fixed-teams:
+      - azul
+      - vermelho
+  uhc_build:
+    display-name: "UHC Build 1v1"
+    family: uhc
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  classic:
+    display-name: "Classic 1v1"
+    family: classic
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  classic_2v2:
+    display-name: "Classic 2v2"
+    family: classic
+    min-players: 4
+    max-players: 4
+    team-size: 2
+    fixed-teams:
+      - azul
+      - vermelho
+  bed_fight:
+    display-name: "Bed Fight 1v1"
+    family: bed_fight
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  bed_fight_2v2:
+    display-name: "Bed Fight 2v2"
+    family: bed_fight
+    min-players: 4
+    max-players: 4
+    team-size: 2
+    fixed-teams:
+      - azul
+      - vermelho
+  fireball_fight:
+    display-name: "Fireball Fight 1v1"
+    family: fireball_fight
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  fireball_fight_2v2:
+    display-name: "Fireball Fight 2v2"
+    family: fireball_fight
+    min-players: 4
+    max-players: 4
+    team-size: 2
+    fixed-teams:
+      - azul
+      - vermelho
+  bed_rush:
+    display-name: "Bed Rush 1v1"
+    family: bed_rush
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  block_sumo:
+    display-name: "Block Sumô Solo"
+    family: block_sumo
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  pearl_fight:
+    display-name: "Pearl Fight 1v1"
+    family: pearl_fight
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  block_fight:
+    display-name: "Block Fight 1v1"
+    family: block_fight
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  block_fight_2v2:
+    display-name: "Block Fight 2v2"
+    family: block_fight
+    min-players: 4
+    max-players: 4
+    team-size: 2
+    fixed-teams:
+      - azul
+      - vermelho
+  no_debuff:
+    display-name: "No Debuff 1v1"
+    family: no_debuff
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  no_debuff_2v2:
+    display-name: "No Debuff 2v2"
+    family: no_debuff
+    min-players: 4
+    max-players: 4
+    team-size: 2
+    fixed-teams:
+      - azul
+      - vermelho
+  gladiator:
+    display-name: "Gladiator 1v1"
+    family: gladiator
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  gladiator_2v2:
+    display-name: "Gladiator 2v2"
+    family: gladiator
+    min-players: 4
+    max-players: 4
+    team-size: 2
+    fixed-teams:
+      - azul
+      - vermelho
+  gladiator_hg:
+    display-name: "Gladiator HG 1v1"
+    family: gladiator
+    kit: gladiator_hg
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  gladiator_hg_2v2:
+    display-name: "Gladiator HG 2v2"
+    family: gladiator
+    kit: gladiator_hg
+    min-players: 4
+    max-players: 4
+    team-size: 2
+    fixed-teams:
+      - azul
+      - vermelho
+  combo:
+    display-name: "Combo 1v1"
+    family: combo
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  gapple:
+    display-name: "Gapple 1v1"
+    family: gapple
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+  lava:
+    display-name: "Lava 1v1"
+    family: lava
+    min-players: 2
+    max-players: 2
+    team-size: 1
+    fixed-teams:
+      - azul
+      - vermelho
+
+lobby-group: duels-lobby
+default-mode: the_bridge
+
+timings:
+  respawn-seconds: 3
+  rejoin-seconds: 60
+  restart-seconds: 8
+  respawn-protection-seconds: 0
+  empty-room-seconds: 30
+
+countdown:
+  titles:
+    '5': "&c5"
+    '4': "&c4"
+    '3': "&c3"
+    '2': "&c2"
+    '1': "&c1"
+
+sounds:
+  countdown:
+    sound: CLICK
+    volume: 1
+    pitch: 1
+  match-start:
+    sound: NOTE_PLING
+    volume: 1
+    pitch: 2
+  died:
+    sound: ZOMBIE_UNFECT
+    volume: 1
+    pitch: 2
+  kill:
+    sound: NOTE_PLING
+    volume: 1
+    pitch: 2
+  final-kill:
+    sound: NOTE_PLING
+    volume: 1
+    pitch: 2
+  eliminated:
+    sound: ZOMBIE_UNFECT
+    volume: 1
+    pitch: 2
+  team-eliminated:
+    sound: EXPLODE
+    volume: 1
+    pitch: 1
+  match-end:
+    sound: ENDERDRAGON_GROWL
+    volume: 1
+    pitch: 1
+  match-end-firework:
+    sound: FIREWORK_LAUNCH
+    volume: 1
+    pitch: 1
+  goal:
+    sound: FIREWORK_BLAST
+    volume: 1
+    pitch: 1
+  bed-destroyed:
+    sound: ENDERDRAGON_GROWL
+    volume: 1
+    pitch: 1
+  bed-lost:
+    sound: WITHER_DEATH
+    volume: 1
+    pitch: 1
+  cage-open:
+    sound: NOTE_PLING
+    volume: 1
+    pitch: 2
+
+levels:
+  badges:
+    "0": "&7[{level}&l✫&7]"
+    "10": "&a[{level}&l✶&a]"
+    "20": "&b[{level}&l✽&b]"
+    "30": "&d[{level}&l✿&d]"
+    "40": "&e[{level}&l✸&e]"
+    "50": "&6[{level}&l✹&6]"
+    "60": "&5[{level}&l✣&5]"
+    "70": "&2[{level}&l✦&2]"
+    "80": "&9[{level}&l✵&9]"
+    "90": "&c[{level}&l❊&c]"
+    "100": "&4[{level}&l❤&4]"
+    "200": "&e[&6{level}✪&e]"
+    "300": "&b[&3{level}❂&b]"
+    "400": "&d[&5{level}❁&d]"
+    "500": "&7[&f{level}❋&7]"
+    "600": "&1[&9{level}✟&1]"
+    "700": "&2[&a{level}&l۞&2]"
+    "800": "&6[&e{level}&l✌&6]"
+    "900": "&4[&c{level}&l⚝&4]"
+  rainbow:
+    from: 1000
+    open: "&c["
+    digits:
+      - "&6"
+      - "&e"
+      - "&a"
+      - "&b"
+    close: "&dΩ&5]"
+
+xp-rewards:
+  game-played: 5
+  game-win: 30
+  kill: 3
+  goal: 10
+  bed-destroyed: 10
+
+hotbar:
+  waiting:
+    leave:
+      slot: 8
+      material: BED
+      name: "&aVoltar ao Lobby"
+  spectator:
+    teleporter:
+      slot: 0
+      material: COMPASS
+      name: "&aTeleportador"
+    play-again:
+      slot: 7
+      material: PAPER
+      name: "&aJogar novamente"
+    leave:
+      slot: 8
+      material: BED
+      name: "&aVoltar ao Lobby"
+  teleporter:
+    title: "Teleportador"
+    entry-lore:
+      - "&eClique para teleportar."
+
+scoreboard:
+  title: "&e&lDUELS"
+  waiting:
+    - "&8{code}"
+    - ""
+    - "&fMapa: &a{map}"
+    - "&fJogadores: &a{players}/{max}"
+    - ""
+    - "&fAguardando..."
+    - ""
+    - "&fModo: &a{mode}"
+    - ""
+    - "&emuxe.com.br"
+  starting:
+    - "&8{code}"
+    - ""
+    - "&fMapa: &a{map}"
+    - "&fJogadores: &a{players}/{max}"
+    - ""
+    - "&fInicia em: &a{seconds}s"
+    - ""
+    - "&fModo: &a{mode}"
+    - ""
+    - "&emuxe.com.br"
+  playing:
+    - "&8{code}"
+    - ""
+    - "&fTempo restante: &a{time-left}"
+    - ""
+    - "{teams}"
+    - ""
+    - "{objective}"
+    - "&fKills: &a{kills}"
+    - ""
+    - "&fModo: &a{mode}"
+    - ""
+    - "&emuxe.com.br"
+  playing-eight-teams:
+    - "&8{code}"
+    - ""
+    - "&fTempo restante: &a{time-left}"
+    - ""
+    - "{teams}"
+    - ""
+    - "&emuxe.com.br"
+  team: "{color}{letter} &f{name}: {status}{you}"
+  team-you: " &7VOCÊ"
+  status-online: "&a✔"
+  status-offline: "&e✔"
+  status-players: "&a{count}"
+  status-eliminated: "&c✘"
+  objectives:
+    bridge: "&fGols: &a{goals}&7/&a{target}"
+    boxing: "&fHits: &a{hits}&7/&a{target}"
+    lives: "&fVidas: &a{lives}"
+    beds-alive: "&fSua cama: &a✔"
+    beds-broken: "&fSua cama: &c✘"
+    none: ""
+
+knockback:
+  default: duels-classic
+  modes:
+    the_bridge: duels-the-bridge
+    the_bridge_2v2: duels-the-bridge
+    the_bridge_3v3: duels-the-bridge
+    the_bridge_4v4: duels-the-bridge
+    the_bridge_1v1v1v1: duels-the-bridge
+    sumo: duels-sumo
+    boxing: duels-boxing
+    sky_wars: skywars
+    sky_wars_2v2: skywars
+    uhc: duels-uhc
+    uhc_2v2: duels-uhc
+    uhc_4v4: duels-uhc
+    uhc_build: duels-uhc
+    classic: duels-classic
+    classic_2v2: duels-classic
+    bed_fight: duels-bed-fight
+    bed_fight_2v2: duels-bed-fight
+    fireball_fight: duels-fireball-fight
+    fireball_fight_2v2: duels-fireball-fight
+    bed_rush: duels-bed-rush
+    block_sumo: duels-block-sumo
+    pearl_fight: duels-pearl-fight
+    block_fight: duels-block-fight
+    block_fight_2v2: duels-block-fight
+    no_debuff: duels-no-debuff
+    no_debuff_2v2: duels-no-debuff
+    gladiator: duels-gladiator
+    gladiator_2v2: duels-gladiator
+    gladiator_hg: duels-gladiator
+    gladiator_hg_2v2: duels-gladiator
+    combo: duels-combo
+    gapple: duels-gapple
+    lava: duels-lava
+
+families:
+  the_bridge:
+    name: "The Bridge"
+    style: bridge
+    build: true
+    goals: 5
+    respawn-seconds: 0
+    arrow-regen-seconds: 4
+    time-limit-seconds: 900
+    cage-seconds: 5
+    build-height: 8
+  sumo:
+    name: "Sumô"
+    style: sumo
+    damage: false
+    time-limit-seconds: 180
+  boxing:
+    name: "Boxing"
+    style: boxing
+    damage: false
+    hits: 100
+    time-limit-seconds: 300
+    effects:
+      - "SPEED:1"
+  sky_wars:
+    name: "Sky Wars"
+    style: sky-wars
+    build: true
+    break-map: true
+    time-limit-seconds: 600
+  uhc:
+    name: "UHC"
+    build: true
+    natural-regen: false
+    golden-heads: true
+    time-limit-seconds: 900
+  classic:
+    name: "Classic"
+    time-limit-seconds: 600
+  bed_fight:
+    name: "Bed Fight"
+    style: beds
+    build: true
+    respawn-seconds: 3
+    time-limit-seconds: 900
+  fireball_fight:
+    name: "Fireball Fight"
+    style: beds
+    build: true
+    fireballs: true
+    respawn-seconds: 3
+    time-limit-seconds: 900
+  bed_rush:
+    name: "Bed Rush"
+    style: beds
+    build: true
+    respawn-seconds: 3
+    time-limit-seconds: 600
+  block_sumo:
+    name: "Block Sumô"
+    style: lives
+    damage: false
+    build: true
+    lives: 3
+    respawn-seconds: 0
+    time-limit-seconds: 600
+  pearl_fight:
+    name: "Pearl Fight"
+    style: lives
+    damage: false
+    build: true
+    lives: 3
+    respawn-seconds: 0
+    time-limit-seconds: 600
+  block_fight:
+    name: "Block Fight"
+    build: true
+    time-limit-seconds: 600
+  no_debuff:
+    name: "No Debuff"
+    time-limit-seconds: 900
+  gladiator:
+    name: "Gladiator"
+    build: true
+    soups: true
+    time-limit-seconds: 900
+  combo:
+    name: "Combo"
+    hit-delay-ticks: 3
+    time-limit-seconds: 600
+  gapple:
+    name: "Gapple"
+    time-limit-seconds: 900
+  lava:
+    name: "Lava"
+    soups: true
+    time-limit-seconds: 600
+
+kits:
+  gladiator:
+    armor:
+      - material: IRON_HELMET
+      - material: IRON_CHESTPLATE
+      - material: IRON_LEGGINGS
+      - material: IRON_BOOTS
+    fill:
+      material: MUSHROOM_SOUP
+    items:
+      "0":
+        material: IRON_HELMET
+      "1":
+        material: IRON_CHESTPLATE
+      "2":
+        material: IRON_LEGGINGS
+      "3":
+        material: IRON_BOOTS
+      "4":
+        material: BOWL
+        amount: 64
+      "5":
+        material: INK_SACK
+        data: 3
+        amount: 64
+      "6":
+        material: INK_SACK
+        data: 3
+        amount: 64
+      "7":
+        material: INK_SACK
+        data: 3
+        amount: 64
+      "8":
+        material: STONE_AXE
+      "9":
+        material: IRON_HELMET
+      "10":
+        material: IRON_CHESTPLATE
+      "11":
+        material: IRON_LEGGINGS
+      "12":
+        material: IRON_BOOTS
+      "13":
+        material: BOWL
+        amount: 64
+      "14":
+        material: INK_SACK
+        data: 3
+        amount: 64
+      "15":
+        material: INK_SACK
+        data: 3
+        amount: 64
+      "16":
+        material: INK_SACK
+        data: 3
+        amount: 64
+      "17":
+        material: STONE_PICKAXE
+      "18":
+        material: LAVA_BUCKET
+      "19":
+        material: LAVA_BUCKET
+      "36":
+        material: DIAMOND_SWORD
+        enchantments:
+          DAMAGE_ALL: 1
+      "37":
+        material: WATER_BUCKET
+      "38":
+        material: LAVA_BUCKET
+      "39":
+        material: WOOD
+        amount: 64
+      "44":
+        material: COBBLE_WALL
+        amount: 64
+  gladiator_hg:
+    fill:
+      material: MUSHROOM_SOUP
+    items:
+      "3":
+        material: INK_SACK
+        data: 3
+        amount: 32
+      "4":
+        material: BOWL
+        amount: 64
+      "5":
+        material: RED_MUSHROOM
+        amount: 64
+      "6":
+        material: BROWN_MUSHROOM
+        amount: 64
+      "7":
+        material: STONE_SWORD
+        enchantments:
+          DURABILITY: 3
+      "8":
+        material: WOOD_PICKAXE
+      "17":
+        material: STONE_AXE
+      "36":
+        material: STONE_SWORD
+        enchantments:
+          DURABILITY: 3
+      "37":
+        material: WOOD
+        amount: 64
+      "38":
+        material: STEP
+        data: 3
+        amount: 32
+  no_debuff:
+    armor:
+      - material: DIAMOND_HELMET
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 2
+          DURABILITY: 3
+      - material: DIAMOND_CHESTPLATE
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 2
+          DURABILITY: 3
+      - material: DIAMOND_LEGGINGS
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 2
+          DURABILITY: 3
+      - material: DIAMOND_BOOTS
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 2
+          DURABILITY: 3
+    fill:
+      material: POTION
+      data: 16421
+    items:
+      "8":
+        material: POTION
+        data: 34
+      "17":
+        material: POTION
+        data: 34
+      "26":
+        material: POTION
+        data: 34
+      "36":
+        material: DIAMOND_SWORD
+        enchantments:
+          DAMAGE_ALL: 3
+          FIRE_ASPECT: 2
+          DURABILITY: 3
+      "37":
+        material: ENDER_PEARL
+        amount: 16
+      "38":
+        material: POTION
+        data: 34
+      "39":
+        material: POTION
+        data: 67
+      "44":
+        material: COOKED_BEEF
+        amount: 64
+  uhc:
+    armor:
+      - material: DIAMOND_HELMET
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 2
+      - material: DIAMOND_CHESTPLATE
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 2
+      - material: DIAMOND_LEGGINGS
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 2
+      - material: DIAMOND_BOOTS
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 2
+    items:
+      "0":
+        material: ARROW
+        amount: 16
+      "24":
+        material: LAVA_BUCKET
+      "25":
+        material: WATER_BUCKET
+      "26":
+        material: WOOD
+        amount: 64
+      "36":
+        material: DIAMOND_SWORD
+        enchantments:
+          DAMAGE_ALL: 3
+      "37":
+        material: WOOD
+        amount: 64
+      "38":
+        material: FISHING_ROD
+      "39":
+        material: BOW
+        enchantments:
+          ARROW_DAMAGE: 2
+      "40":
+        material: SKULL_ITEM
+        data: 3
+        amount: 3
+        name: "&6Golden Head"
+        skull-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYzA4MWQ5Y2EyNzhhMWEyZTVjNmVkZTQyMzFlODkwNWM4ZWI3N2E1YjljNTkxYmY4NzJkOTE1Yzc3MTEzN2VkOSJ9fX0="
+      "41":
+        material: GOLDEN_APPLE
+        amount: 6
+      "42":
+        material: DIAMOND_AXE
+        enchantments:
+          DIG_SPEED: 5
+      "43":
+        material: WATER_BUCKET
+      "44":
+        material: LAVA_BUCKET
+  combo:
+    armor:
+      - material: DIAMOND_HELMET
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+      - material: DIAMOND_CHESTPLATE
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+      - material: DIAMOND_LEGGINGS
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+      - material: DIAMOND_BOOTS
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+    items:
+      "36":
+        material: DIAMOND_SWORD
+        enchantments:
+          DAMAGE_ALL: 3
+          FIRE_ASPECT: 2
+          DURABILITY: 3
+      "37":
+        material: GOLDEN_APPLE
+        data: 1
+        amount: 64
+      "38":
+        material: DIAMOND_HELMET
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+      "39":
+        material: DIAMOND_CHESTPLATE
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+      "40":
+        material: DIAMOND_LEGGINGS
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+      "41":
+        material: DIAMOND_BOOTS
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 10
+          DURABILITY: 10
+      "42":
+        material: POTION
+        data: 34
+      "43":
+        material: POTION
+        data: 9
+  gapple:
+    armor:
+      - material: DIAMOND_HELMET
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 4
+          DURABILITY: 3
+      - material: DIAMOND_CHESTPLATE
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 4
+          DURABILITY: 3
+      - material: DIAMOND_LEGGINGS
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 4
+          DURABILITY: 3
+      - material: DIAMOND_BOOTS
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 4
+          DURABILITY: 3
+    items:
+      "36":
+        material: DIAMOND_SWORD
+        enchantments:
+          DAMAGE_ALL: 5
+          FIRE_ASPECT: 2
+          DURABILITY: 3
+      "37":
+        material: GOLDEN_APPLE
+        data: 1
+        amount: 64
+      "38":
+        material: DIAMOND_HELMET
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 4
+          DURABILITY: 3
+      "39":
+        material: DIAMOND_CHESTPLATE
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 4
+          DURABILITY: 3
+      "40":
+        material: DIAMOND_LEGGINGS
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 4
+          DURABILITY: 3
+      "41":
+        material: DIAMOND_BOOTS
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 4
+          DURABILITY: 3
+      "42":
+        material: POTION
+        data: 98
+      "43":
+        material: POTION
+        data: 105
+  the_bridge:
+    armor:
+      - material: LEATHER_HELMET
+        team-color: true
+      - material: LEATHER_CHESTPLATE
+        team-color: true
+      - material: LEATHER_LEGGINGS
+        team-color: true
+      - material: LEATHER_BOOTS
+        team-color: true
+    items:
+      "0":
+        material: ARROW
+      "36":
+        material: IRON_SWORD
+      "37":
+        material: BOW
+      "38":
+        material: STAINED_CLAY
+        amount: 64
+        team-color: true
+      "39":
+        material: STAINED_CLAY
+        amount: 64
+        team-color: true
+      "40":
+        material: GOLDEN_APPLE
+        amount: 8
+      "44":
+        material: DIAMOND_PICKAXE
+        enchantments:
+          DIG_SPEED: 2
+  bed_fight:
+    armor:
+      - material: LEATHER_HELMET
+        team-color: true
+      - material: LEATHER_CHESTPLATE
+        team-color: true
+      - material: LEATHER_LEGGINGS
+        team-color: true
+      - material: LEATHER_BOOTS
+        team-color: true
+    items:
+      "36":
+        material: WOOD_SWORD
+      "37":
+        material: WOOL
+        amount: 64
+        team-color: true
+      "38":
+        material: WOOD_AXE
+        enchantments:
+          DIG_SPEED: 1
+      "43":
+        material: WOOD_PICKAXE
+        enchantments:
+          DIG_SPEED: 1
+      "44":
+        material: SHEARS
+  fireball_fight:
+    armor:
+      - material: LEATHER_HELMET
+        team-color: true
+      - material: LEATHER_CHESTPLATE
+        team-color: true
+      - material: LEATHER_LEGGINGS
+        team-color: true
+      - material: LEATHER_BOOTS
+        team-color: true
+    items:
+      "36":
+        material: STONE_SWORD
+      "37":
+        material: WOOL
+        amount: 64
+        team-color: true
+      "38":
+        material: ENDER_STONE
+        amount: 8
+      "39":
+        material: LADDER
+        amount: 8
+      "40":
+        material: SHEARS
+      "41":
+        material: WOOD_PICKAXE
+        enchantments:
+          DIG_SPEED: 1
+      "42":
+        material: WOOD_AXE
+        enchantments:
+          DIG_SPEED: 1
+      "43":
+        material: TNT
+        amount: 2
+      "44":
+        material: FIREBALL
+        amount: 6
+  pearl_fight:
+    items:
+      "36":
+        material: STICK
+        enchantments:
+          KNOCKBACK: 1
+      "37":
+        material: ENDER_PEARL
+        amount: 8
+      "38":
+        material: WOOL
+        amount: 16
+        team-color: true
+      "39":
+        material: SHEARS
+  bed_rush:
+    armor:
+      - material: LEATHER_HELMET
+        team-color: true
+      - material: LEATHER_CHESTPLATE
+        team-color: true
+      - material: LEATHER_LEGGINGS
+        team-color: true
+      - material: LEATHER_BOOTS
+        team-color: true
+    items:
+      "36":
+        material: STICK
+      "37":
+        material: WOOL
+        amount: 64
+        team-color: true
+      "38":
+        material: SHEARS
+      "39":
+        material: TNT
+      "40":
+        material: WOOD_PICKAXE
+        enchantments:
+          DIG_SPEED: 1
+      "41":
+        material: WOOD_AXE
+        enchantments:
+          DIG_SPEED: 1
+  classic:
+    armor:
+      - material: IRON_HELMET
+      - material: IRON_CHESTPLATE
+      - material: IRON_LEGGINGS
+      - material: IRON_BOOTS
+    items:
+      "0":
+        material: ARROW
+        amount: 5
+      "36":
+        material: IRON_SWORD
+      "37":
+        material: FISHING_ROD
+      "38":
+        material: BOW
+  block_fight:
+    armor:
+      - material: LEATHER_HELMET
+        team-color: true
+      - material: LEATHER_CHESTPLATE
+        team-color: true
+      - material: LEATHER_LEGGINGS
+        team-color: true
+      - material: LEATHER_BOOTS
+        team-color: true
+    items:
+      "36":
+        material: WOOD_SWORD
+        enchantments:
+          DAMAGE_ALL: 1
+      "37":
+        material: WOOL
+        amount: 64
+        team-color: true
+      "38":
+        material: WOOL
+        amount: 64
+        team-color: true
+      "39":
+        material: LADDER
+        amount: 16
+      "40":
+        material: ENDER_STONE
+        amount: 12
+      "42":
+        material: WOOD_PICKAXE
+        enchantments:
+          DIG_SPEED: 1
+      "43":
+        material: WOOD_AXE
+        enchantments:
+          DIG_SPEED: 1
+      "44":
+        material: SHEARS
+  block_sumo:
+    items:
+      "36":
+        material: SHEARS
+      "37":
+        material: WOOL
+        amount: 64
+        team-color: true
+  sumo:
+  boxing:
+    items:
+      "36":
+        material: DIAMOND_SWORD
+  lava:
+    fill:
+      material: MUSHROOM_SOUP
+  sky_wars:
+
+messages:
+  map-vip-only: "&cExclusivo para &aVIPs&c."
+  map-none: "&cNenhum mapa disponível para este modo agora."
+  room-requesting: "&aSolicitando nova sala..."
+  room-sending: "&aEnviando para {room}..."
+  room-created: "&aSala criada!"
+  room-unavailable: "&cNenhuma sala de &f{mode} &cdisponível no momento."
+  no-arena: "&cNenhuma arena de Duels {mode} está pronta neste servidor."
+  sending-to-room: "&aEnviando para {code}..."
+  room-joined: "{player} &eentrou na sala (&b{players}&e/&b{max}&e)."
+  room-left: "{player} &esaiu da sala (&b{players}&e/&b{max}&e)."
+  countdown: "&eO duelo inicia em &c{seconds} &esegundos&e!"
+  countdown-one: "&eO duelo inicia em &c1 &esegundo&e!"
+  match-started:
+    - "&eO duelo começou!"
+  health-below-name: "&c❤"
+  level-up: "&b&lPARABÉNS &7Você subiu para o nível {level} &7em &a{family}&7!"
+  xp: "&b+{xp} XP &7({family})"
+  team-eliminated: "&f&lTIME ELIMINADO &f» &cO {team-color}Time {team} &cfoi eliminado."
+  cannot-place: "&cVocê não pode colocar blocos aqui."
+  cannot-break: "&cVocê não pode quebrar este bloco."
+  left-match: "&cVocê desconectou de um duelo de {mode} em andamento. Utilize /retornar para voltar a jogar."
+  reconnected: "{player} &7reconectou."
+  died-title: "&c&lVOCÊ MORREU"
+  respawn-subtitle: "&eRenascendo em &c{seconds} &esegundos."
+  respawn-subtitle-one: "&eRenascendo em &c1 &esegundo."
+  respawned: "&aVocê renasceu!"
+  spectator-subtitle: "&7Você agora é um espectador."
+  spectator-no-target: "&cNenhum jogador para teleportar."
+  spectator-no-combat: "&cNenhum jogador em combate agora."
+  game-draw: "&eO duelo terminou empatado."
+  goal-scored: "{player} &emarcou um gol! {score}"
+  goal-title: "{player} &emarcou!"
+  goal-subtitle: "{score}"
+  own-goal: "&cVocê não pode pular no seu próprio gol."
+  cage-opens: "&eAs jaulas abrem em &c{seconds}&e..."
+  cage-opened: "&aLutem!"
+  bed-destroyed: "&f&lCAMA DESTRUÍDA &f» &7A cama do {team-color}Time {team} &7foi destruída por {player}&7!"
+  bed-destroyed-title: "&c&lCAMA DESTRUÍDA"
+  bed-destroyed-subtitle: "&7Você não vai mais renascer."
+  own-bed: "&cVocê não pode quebrar a sua própria cama."
+  lives-left: "{player} &eperdeu uma vida. &7({lives} restantes)"
+  last-life: "{player} &cestá na última vida!"
+  hits-target: "&eO primeiro a acertar &c{target} &egolpes vence!"
+  time-over: "&eO tempo acabou!"
+  build-limit: "&cVocê não pode construir tão alto."
+  result:
+    - ""
+    - "<center>&e&lDUELO FINALIZADO"
+    - ""
+    - "<center>&eVencedor: {team-color}Time {team}"
+    - "<center>&eTempo de duelo: &a{time}"
+    - ""
+  result-draw:
+    - ""
+    - "<center>&e&lDUELO FINALIZADO"
+    - ""
+    - "<center>&eO duelo terminou empatado."
+    - "<center>&eTempo de duelo: &a{time}"
+    - ""
+  result-rank-1: "<center>&a1º {player} &7- {score}"
+  result-rank-2: "<center>&e2º {player} &7- {score}"
+  result-rank-3: "<center>&c3º {player} &7- {score}"
+  result-nobody: "<center>&7Ninguém"
+  coming-soon: "&cEste item chega em breve."
+  unknown-mode: "&cModo inválido. Modos: &f{modes}&c."
+  forced-start: "&aA partida vai começar."
+  cannot-force-start: "&cVocê não está numa sala de espera."
+  forced-end: "&aPartida finalizada."
+  cannot-force-end: "&cVocê não está numa partida em andamento."
+  duels-usage:
+    - "&e/duels entrar <modo> &7- Entra numa sala do modo."
+    - "&e/duels iniciar &7- Começa a partida sem esperar o mínimo."
+    - "&e/duels finalizar &7- Encerra a partida sem vencedor."
+  decimal-separator: ","
+  kill: "{victim} &7foi morto por {killer}&7."
+  death: "{victim} &7morreu."
+  cosmetic-selected: "&aVocê selecionou &f{name}&a."
+  cosmetic-bought: "&aVocê comprou &f{name} &apor &d{price} créditos&a."
+  cosmetic-not-enough: "&cVocê não tem créditos suficientes."
+  cosmetic-already-owned: "&cVocê já possui este cosmético."
+  cosmetic-unavailable: "&cEste cosmético não está disponível."
+  cosmetic-no-preview: "&cEste cosmético ainda não tem prévia."
+  cosmetic-failed: "&cNão foi possível concluir agora. Tente novamente em instantes."
+  preview-only-lobby: "&cVocê só pode visualizar cosméticos no lobby."
+  preview-busy: "&cVocê já está visualizando um cosmético."
+  cosmetic-granted: "&aVocê deu &f{name} &apara &f{player}&a."
+  cosmetic-already-had: "&f{player} &cjá possui &f{name}&c."
+  cosmetic-unknown: "&cCosmético desconhecido: &f{id}&c."
+  player-unknown: "&cO jogador &f{player} &cnunca entrou no servidor."
+
+end-titles:
+  victory:
+    word: "VITÓRIA"
+    accent: "&6"
+    highlight: "&e"
+    base: "&f"
+    sound:
+      sound: ENDERDRAGON_GROWL
+      volume: 1
+      pitch: 1
+  defeat:
+    word: "DERROTA"
+    accent: "&c"
+    highlight: "&c"
+    base: "&f"
+
+sky-wars-loot:
+  rolls-min: 4
+  rolls-max: 7
+  items:
+    stone-sword:
+      material: STONE_SWORD
+      weight: 6
+    iron-sword:
+      material: IRON_SWORD
+      weight: 3
+    diamond-sword:
+      material: DIAMOND_SWORD
+      weight: 1
+    bow:
+      material: BOW
+      weight: 2
+    arrows:
+      material: ARROW
+      weight: 3
+      amount-min: 4
+      amount-max: 12
+    iron-helmet:
+      material: IRON_HELMET
+      weight: 3
+    iron-chestplate:
+      material: IRON_CHESTPLATE
+      weight: 3
+    iron-leggings:
+      material: IRON_LEGGINGS
+      weight: 3
+    iron-boots:
+      material: IRON_BOOTS
+      weight: 3
+    diamond-helmet:
+      material: DIAMOND_HELMET
+      weight: 1
+    diamond-chestplate:
+      material: DIAMOND_CHESTPLATE
+      weight: 1
+    diamond-boots:
+      material: DIAMOND_BOOTS
+      weight: 1
+    stone:
+      material: STONE
+      weight: 6
+      amount-min: 16
+      amount-max: 32
+    planks:
+      material: WOOD
+      weight: 5
+      amount-min: 16
+      amount-max: 32
+    golden-apple:
+      material: GOLDEN_APPLE
+      weight: 3
+      amount-min: 1
+      amount-max: 2
+    ender-pearl:
+      material: ENDER_PEARL
+      weight: 1
+    snowballs:
+      material: SNOW_BALL
+      weight: 3
+      amount-min: 8
+      amount-max: 16
+    water-bucket:
+      material: WATER_BUCKET
+      weight: 2
+    lava-bucket:
+      material: LAVA_BUCKET
+      weight: 2
+    steak:
+      material: COOKED_BEEF
+      weight: 4
+      amount-min: 4
+      amount-max: 8
+    stone-pickaxe:
+      material: STONE_PICKAXE
+      weight: 3
+    iron-pickaxe:
+      material: IRON_PICKAXE
+      weight: 1
+    stone-axe:
+      material: STONE_AXE
+      weight: 2
+
+lobby:
+  tops:
+    label-above-stand: 2.38125
+    boards:
+      vitorias:
+        category: WINS
+        title: "&e&lVITÓRIAS {mode}"
+        location:
+          world: lobby
+          x: 11.5
+          y: 62.375
+          z: 22.5
+        periods:
+          - WEEKLY
+          - MONTHLY
+          - TOTAL
+      nivel:
+        category: LEVEL
+        title: "&e&lNÍVEL {mode}"
+        location:
+          world: lobby
+          x: 11.5
+          y: 62.375
+          z: 27.5
+        periods:
+          - TOTAL
+          - MONTHLY
+          - WEEKLY
+      winstreak:
+        category: WINSTREAK
+        title: "&e&lWINSTREAK {mode}"
+        header: "&b&lTOP 10"
+        pages: 1
+        location:
+          world: lobby
+          x: 11.5
+          y: 62.375
+          z: 32.5
+        periods:
+          - WEEKLY
+          - MONTHLY
+          - TOTAL
+    header: "&b&lTOP 100&r &7({page}/{pages})"
+    entry: "&e{position}.&r &f{name}&r &7- &e{value}&r"
+    empty: "&e{position}.&r &f&7Ninguém&r &7- &e{value}&r"
+    click: "&6&lClique para trocar!"
+    period-selected: "&a&l{period}&r"
+    period-other: "&7{period}&r"
+    general: "GERAL"
+    period-names:
+      DAILY: "Diário"
+      WEEKLY: "Semanal"
+      MONTHLY: "Mensal"
+      TOTAL: "Total"
+    refresh-seconds: 60
+    click-sound: CLICK
+    spacing:
+      title: 0.28125
+      list: 0.375
+      entries: 0.28125
+      click: 0.375
+      periods: 0.34375
+    xp-value: "{xp} XP"
+    mode-order:
+      - the_bridge
+      - sumo
+      - boxing
+      - bed_fight
+      - fireball_fight
+      - bed_rush
+      - pearl_fight
+      - block_fight
+      - block_sumo
+      - classic
+      - uhc
+      - no_debuff
+      - gladiator
+      - combo
+      - gapple
+      - lava
+      - sky_wars
+    selector:
+      location:
+        world: lobby
+        x: 13.5
+        y: 59.875
+        z: 35.5
+      list-offset: 0.375
+      list-spacing: 0.28125
+      footer-offset: 1.90625
+      visible-modes: 5
+      header: "&b&lSELECIONAR MODO"
+      footer: "&eClique para alterar."
+      selected: "&a{mode}"
+      other: "&7{mode}"
+      general-name: "Geral"
+  menus:
+    top:
+      lines:
+        - "&a 1º &7{name}: &e{value}"
+        - "&e 2º &7{name}: &e{value}"
+        - "&c 3º &7{name}: &e{value}"
+      nobody: "..."
+    mode-button:
+      name: "&a{mode}"
+      lore:
+        - "&7{players} jogando agora!"
+        - " "
+        - "&6&lTOP WINSTREAK DIÁRIO:"
+        - "{top}"
+        - " "
+        - "&eClique para entrar."
+    map-button:
+      material: PAPER
+      name: "&aSelecionar mapa ({variant})"
+      lore:
+        - "&7Escolha o mapa que você"
+        - "&7quer jogar."
+        - " "
+        - "&7Exclusivo para &aVIPs"
+        - " "
+        - "&eClique para navegar."
+    edit-button:
+      material: ANVIL
+      name: "&aEditar inventário"
+      lore:
+        - "&7Edite a forma que o"
+        - "&7seu inventário é organizado."
+    back-button:
+      material: ARROW
+      name: "&aVoltar"
+      lore:
+        - "&7Para Duels: Todos os modos"
+    families:
+      the_bridge:
+        title: "Jogar The Bridge"
+        rows: 4
+        edit-slot: 35
+        back-slot: 31
+        modes:
+          the_bridge:
+            slot: 9
+            map-slot: 18
+            item:
+              material: STAINED_CLAY
+              data: 11
+          the_bridge_2v2:
+            slot: 11
+            map-slot: 20
+            item:
+              material: STAINED_CLAY
+              data: 11
+              amount: 2
+          the_bridge_3v3:
+            slot: 13
+            map-slot: 22
+            item:
+              material: STAINED_CLAY
+              data: 11
+              amount: 3
+          the_bridge_4v4:
+            slot: 15
+            map-slot: 24
+            item:
+              material: STAINED_CLAY
+              data: 11
+              amount: 4
+          the_bridge_1v1v1v1:
+            slot: 17
+            map-slot: 26
+            item:
+              material: STAINED_CLAY
+              data: 14
+      sumo:
+        title: "Jogar Sumô"
+        rows: 4
+        back-slot: 31
+        modes:
+          sumo:
+            slot: 13
+            map-slot: 22
+            item:
+              material: STICK
+      boxing:
+        title: "Jogar Boxing"
+        rows: 4
+        back-slot: 31
+        modes:
+          boxing:
+            slot: 13
+            map-slot: 22
+            item:
+              material: INK_SACK
+              data: 1
+      uhc:
+        title: "Jogar UHC"
+        rows: 4
+        edit-slot: 35
+        back-slot: 31
+        modes:
+          uhc:
+            slot: 10
+            map-slot: 19
+            item:
+              material: FISHING_ROD
+          uhc_2v2:
+            slot: 12
+            map-slot: 21
+            item:
+              material: FISHING_ROD
+              amount: 2
+          uhc_4v4:
+            slot: 14
+            map-slot: 23
+            item:
+              material: FISHING_ROD
+              amount: 4
+          uhc_build:
+            slot: 16
+            map-slot: 25
+            item:
+              material: GOLD_BLOCK
+      classic:
+        title: "Jogar Classic"
+        rows: 4
+        edit-slot: 35
+        back-slot: 31
+        modes:
+          classic:
+            slot: 12
+            map-slot: 21
+            item:
+              material: WOOD_SWORD
+          classic_2v2:
+            slot: 14
+            map-slot: 23
+            item:
+              material: WOOD_SWORD
+              amount: 2
+      bed_fight:
+        title: "Jogar Bed Fight"
+        rows: 4
+        edit-slot: 35
+        back-slot: 31
+        modes:
+          bed_fight:
+            slot: 12
+            map-slot: 21
+            item:
+              material: BED
+          bed_fight_2v2:
+            slot: 14
+            map-slot: 23
+            item:
+              material: BED
+              amount: 2
+      fireball_fight:
+        title: "Jogar Fireball Fight"
+        rows: 4
+        edit-slot: 35
+        back-slot: 31
+        modes:
+          fireball_fight:
+            slot: 12
+            map-slot: 21
+            item:
+              material: FIREBALL
+          fireball_fight_2v2:
+            slot: 14
+            map-slot: 23
+            item:
+              material: FIREBALL
+              amount: 2
+      bed_rush:
+        title: "Jogar Bed Rush"
+        rows: 4
+        edit-slot: 35
+        back-slot: 31
+        modes:
+          bed_rush:
+            slot: 13
+            map-slot: 22
+            item:
+              material: INK_SACK
+              data: 14
+      block_sumo:
+        title: "Jogar Block Sumô"
+        rows: 4
+        edit-slot: 35
+        back-slot: 31
+        modes:
+          block_sumo:
+            slot: 13
+            map-slot: 22
+            item:
+              material: GOLD_BLOCK
+      pearl_fight:
+        title: "Jogar Pearl Fight"
+        rows: 4
+        edit-slot: 35
+        back-slot: 31
+        modes:
+          pearl_fight:
+            slot: 13
+            map-slot: 22
+            item:
+              material: ENDER_PEARL
+      block_fight:
+        title: "Jogar Block Fight"
+        rows: 4
+        edit-slot: 35
+        back-slot: 31
+        modes:
+          block_fight:
+            slot: 12
+            map-slot: 21
+            item:
+              material: WOOL
+              data: 14
+          block_fight_2v2:
+            slot: 14
+            map-slot: 23
+            item:
+              material: WOOL
+              data: 14
+              amount: 2
+      no_debuff:
+        title: "Jogar No Debuff"
+        rows: 4
+        edit-slot: 35
+        back-slot: 31
+        modes:
+          no_debuff:
+            slot: 12
+            map-slot: 21
+            item:
+              material: POTION
+              data: 16421
+              glow: true
+          no_debuff_2v2:
+            slot: 14
+            map-slot: 23
+            item:
+              material: POTION
+              data: 16421
+              amount: 2
+              glow: true
+      gladiator:
+        title: "Jogar Gladiator"
+        rows: 3
+        edit-slot: 26
+        back-slot: 22
+        modes:
+          gladiator:
+            slot: 10
+            item:
+              material: IRON_FENCE
+          gladiator_2v2:
+            slot: 12
+            item:
+              material: IRON_FENCE
+              amount: 2
+          gladiator_hg:
+            slot: 14
+            item:
+              material: MUSHROOM_SOUP
+          gladiator_hg_2v2:
+            slot: 16
+            item:
+              material: MUSHROOM_SOUP
+              amount: 2
+      combo:
+        title: "Jogar Combo"
+        rows: 4
+        edit-slot: 35
+        back-slot: 31
+        modes:
+          combo:
+            slot: 13
+            map-slot: 22
+            item:
+              material: DIAMOND_SWORD
+      gapple:
+        title: "Jogar Gapple"
+        rows: 4
+        edit-slot: 35
+        back-slot: 31
+        modes:
+          gapple:
+            slot: 13
+            map-slot: 22
+            item:
+              material: GOLDEN_APPLE
+              data: 1
+              glow: true
+      lava:
+        title: "Jogar Lava"
+        rows: 4
+        back-slot: 31
+        modes:
+          lava:
+            slot: 13
+            map-slot: 22
+            item:
+              material: SKULL_ITEM
+              data: 3
+      sky_wars:
+        title: "Sky Wars 1v1/2v2"
+        rows: 3
+        back-slot: 22
+        name: "&a{variant}"
+        lore:
+          - "&7{players} jogando agora!"
+        modes:
+          sky_wars:
+            slot: 12
+            item:
+              material: EYE_OF_ENDER
+          sky_wars_2v2:
+            slot: 14
+            item:
+              material: EYE_OF_ENDER
+              amount: 2
+    maps:
+      title: "{mode} ({page}/{pages})"
+      rows: 6
+      slots:
+        - 10
+        - 11
+        - 12
+        - 13
+        - 14
+        - 15
+        - 16
+        - 19
+        - 20
+        - 21
+        - 22
+        - 23
+        - 24
+        - 25
+        - 28
+        - 29
+        - 30
+        - 31
+        - 32
+        - 33
+        - 34
+      map:
+        material: EMPTY_MAP
+        name: "&a{map}"
+        lore:
+          - " "
+          - "&7Salas:"
+          - " &7Disponíveis: &e{available}"
+          - " &7Total: &e{total}"
+          - " "
+          - "&eClique para solicitar uma sala!"
+      back:
+        slot: 48
+        item:
+          material: ARROW
+          name: "&aVoltar"
+          lore:
+            - "&7Para {family}"
+      previous:
+        slot: 45
+        item:
+          material: ARROW
+          name: "&aPágina anterior"
+      next:
+        slot: 53
+        item:
+          material: ARROW
+          name: "&aPróxima página"
+    all:
+      title: "Duels: Todos os modos"
+      rows: 5
+      lore:
+        - "&7{players} jogando agora!"
+        - " "
+        - "&6&lTOP WINSTREAK DIÁRIO:"
+        - "{top}"
+        - " "
+        - "&eClique para ver mais."
+      separate-lore:
+        - "&8Modo separado."
+        - " "
+        - "&7{players} jogando agora!"
+        - " "
+        - "&eClique para ver mais."
+      entries:
+        sopa:
+          slot: 10
+          action: soon
+          item:
+            material: MUSHROOM_SOUP
+            name: "&aSopa"
+        gladiator:
+          slot: 11
+          action: family
+          item:
+            material: IRON_FENCE
+            name: "&aGladiator"
+        no_debuff:
+          slot: 12
+          action: family
+          item:
+            material: POTION
+            data: 16421
+            glow: true
+            name: "&aNo Debuff"
+        uhc:
+          slot: 13
+          action: family
+          item:
+            material: FISHING_ROD
+            name: "&aUHC"
+        combo:
+          slot: 14
+          action: family
+          item:
+            material: DIAMOND_SWORD
+            name: "&aCombo"
+        gapple:
+          slot: 15
+          action: family
+          item:
+            material: GOLDEN_APPLE
+            data: 1
+            glow: true
+            name: "&aGapple"
+        lava:
+          slot: 16
+          action: family
+          item:
+            material: SKULL_ITEM
+            data: 3
+            name: "&aLava"
+        the_bridge:
+          slot: 19
+          action: family
+          item:
+            material: STAINED_CLAY
+            data: 11
+            name: "&aThe Bridge"
+        sumo:
+          slot: 20
+          action: family
+          item:
+            material: STICK
+            name: "&aSumô"
+        boxing:
+          slot: 21
+          action: family
+          item:
+            material: INK_SACK
+            data: 1
+            name: "&aBoxing"
+        bed_fight:
+          slot: 22
+          action: family
+          item:
+            material: BED
+            name: "&aBed Fight"
+        fireball_fight:
+          slot: 23
+          action: family
+          item:
+            material: FIREBALL
+            name: "&aFireball Fight"
+        hg_simulator:
+          slot: 24
+          action: soon
+          item:
+            material: COBBLE_WALL
+            name: "&aHG Simulator"
+        bed_wars:
+          slot: 25
+          action: game
+          group: bedwars
+          item:
+            material: BED
+            name: "&aBed Wars"
+        sky_wars:
+          slot: 28
+          action: separate
+          item:
+            material: EYE_OF_ENDER
+            name: "&aSky Wars"
+        pearl_fight:
+          slot: 29
+          action: family
+          item:
+            material: ENDER_PEARL
+            glow: true
+            name: "&aPearl Fight"
+        bed_rush:
+          slot: 30
+          action: family
+          item:
+            material: INK_SACK
+            data: 14
+            name: "&aBed Rush"
+        classic:
+          slot: 31
+          action: family
+          item:
+            material: WOOD_SWORD
+            name: "&aClassic"
+        block_fight:
+          slot: 32
+          action: family
+          item:
+            material: WOOL
+            data: 14
+            name: "&aBlock Fight"
+        block_sumo:
+          slot: 33
+          action: family
+          item:
+            material: GOLD_BLOCK
+            name: "&aBlock Sumô"
+  npc-labels:
+    bottom: 2.35
+    gaps:
+      - 0.28125
+      - 0.46875
+    spacing: 0.28125
+  blink-colors:
+    - "&f"
+    - "&d"
+  npcs:
+    classic:
+      action: classic
+      location:
+        world: lobby
+        x: 21.5
+        y: 60.0
+        z: 27.5
+        yaw: -90.0
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTc4NjM5MDA1NDI0NiwKICAicHJvZmlsZUlkIiA6ICJlNjE1ZDRiNGJkNDg0NzcyODA2ZDdkMWUzMjQ1NGYyYyIsCiAgInByb2ZpbGVOYW1lIiA6ICJJc2FhcXVlZSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS85MGYzZjEyYjhkNDRlZTY1YWVhOTAyMjYzM2UwZWI5NjExMWE1ZWJjMDA0MjNhYWVlNzNmNjc4YzY5MzhmMTY4IgogICAgfQogIH0KfQ=="
+        signature: "Cwdpho1r8bPWOSoQ4lL3RZifjh85Ie+1rIFXwfvUt+wLOhK2mVjckIGj3RvZ1PcPhTom+rv6lhCxFgHu2BkB7nlfk44pmWc1yc88SIKw4SMV1JgQdn0H4E9azCfYMCZvuFs0JNi3RK6pL2nQnQ0c+4bsJ61TrDTxMOjcqsePKKZBMqERFdOyveGAT70EtQ2HUb7CD1Sd8l7+H84rueXW6/thn/s/u2THEk1fibznTOJId/E9aGM9ptxzHCtUDqKHKxGKikiuisGYXkCdyakE1tFH59xxQ1Ig+f8+RMLwtq733wQPKbv/kYDN8brhPKrp9TA5mGLmpbRyZ45hFG/rw1VyH+4ldsJbaZ1+do902nWS2d1E/0UHYeoP8KiG3Uxz53UYWKDR6j9gF99FXC+OVsYVWCC+T5Oz8p/ZPLZyOPZOvrKIUBihbQZ0bMBHmgMykD7MegJZ2czUdWC7bnu9xdaflWD86zqBIHRpYWmmfJ/arlSluGzuXABtQTjTxXyskAdfvC6Iq8g5m55lWebKnVe3POYmjv9g+v+6On/6jotVPI3tz3AYVm0iYO0ptnZjSZggXnFNL0seu1d/oJXRydftHCUxy03TNaPKDILsQBpw6oDzXl+y4a+iTq+A253XGpt+V1Tgx+DCzDE1Jb2OPPTAs2otb6JeRtLjc3E8KNc="
+      players:
+        - classic
+        - classic_2v2
+      lines:
+        - "{blink}&lNOVO!"
+        - "&b&lCLASSIC"
+        - "&e{players} jogando"
+    hg_simulator:
+      action: nenhuma
+      location:
+        world: lobby
+        x: 23.0
+        y: 60.0
+        z: 23.0
+        yaw: -80.156
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTcxNDA3MDk1NzE4OCwKICAicHJvZmlsZUlkIiA6ICI5NmEwZWRlMGRiYzg0NzJkOWIxMjlmMWEwMmVhYzI4MiIsCiAgInByb2ZpbGVOYW1lIiA6ICJHVUlMRFJBXyIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS84YWIwZTU1YjIwOWNlMmQwMGFkOGE4YTM4ODY3NDY0MTEzZTJjMzg5NWVlMjBjMzkwOGUxMjQyNzMxMGI0Yzc2IgogICAgfQogIH0KfQ=="
+        signature: "Uw8g+O7LavPqSSPSY2dyJbLQBH/KaYP31gzceNKFOnzqjafRXyYIHSWg7+C/5SV0qccrm+y7Cpw4hVKq3+yoGsxb/OfVNNJ3yEMgTgvogpXk+SyfITSXRgtvESf0u6lqpXv5QFqKVVyANZePuyPmhCcRsPK2BVOU8vvlsZJEsHqm5G0QAsN7DkxHO6q0BthNa18P+0ripXZVon5r8ptmba1XdqrvevVSUgWiTSqBHWyDC4pBl1tEkpwVeQt4dkWnLs0wzGEv9Sk1LN8UfFPaQ3A21FuFUtO5NHsk4HtfdPtYIg7WzD9BQT00HAi+IB2qPGAe3bd5EOYCP6xzoKo94tRBupKkAAZM0B4FgVeYUL7ZGtW9KRWbZNryvHgI0TWPCI3e+4Qy7DI6cAfghbicXvuZMOunpyHg+hq5AVTkkjKG2cJecs1DqIn7zBrza3H4H92w5JbRWQ/KWoJF+h4NLvu2qEO7aU1z41aIDv7NLcUBj8sYmgi2U4oxCPkgBfKp1a4v91V7ovseGQ39owjTcAtQpK+u8xtttYoikmKJeUIBTdL/dU/0Upi+IxS9cLb2s2i2YhBkdiv5XLlvl7kWH2v2fl2QdsoRVS8KX5nx36tnrIGGkUuz/SgRrVuHUgI3VljYOc/DP+GDi5DkWxO0U9BEcSaFSCk14qNG+EceasA="
+      lines:
+        - "&b&lHG SIMULATOR"
+        - "&e{players} jogando"
+    uhc:
+      action: uhc
+      location:
+        world: lobby
+        x: 23.0
+        y: 60.0
+        z: 32.0
+        yaw: -101.25
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTYzMDQxNTYyMzUzNSwKICAicHJvZmlsZUlkIiA6ICI4MjQ3OGQ3ZTY2OWE0MjE4YjZhZTRkMjZkNTdlNDc0NiIsCiAgInByb2ZpbGVOYW1lIiA6ICJHb2xkZW5fV2Fycmlvcl8iLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2I1YjdlNTc5ZTdkMTUyNzYxYzcwM2Q0OGY2M2I1YTU4N2ZjMzM0ZGJmZTM5NjI0NGNhNzQxNjgyYTlhMzc5OSIKICAgIH0KICB9Cn0="
+        signature: "ygld1G8K8osGNKzuH9fE8Ax3e2VHpFymQIr7Egu4gfj2jUT+ClD/9ksq4y+mu9kcLGFycDjaxazcrFRd7vkNuyXy0koItYgX2tTOH4tq1cQ/0kbcmqBnSn+PzSiCnzdu85l2Oe16MNFEuIQpCpxxYvpj3lvFOuME2Zytu8yGWabU6JpzpPYfn/f33+JGqZa5jhZj2F+tTw6wfLNzF1UNmMbjs0OqQY1TjhiKCzze4gz0UdJm7LYFdGn8XFmMN9mGGuQZFN9McVpxeAdbebSZiFsYAoFRfk0HyfVk7zBeBxxM4ErQyQzrV06JSBy0IS2yLMAKaEH5PX/MA/gi+iLMe0dfvfiC8Yl6vmqf4XfIS208bIDoas7BSVDIl6ij4DxeRSbLv9vzp2e7DwC+VJCf1lIm0XrB+jbF2zrvjn+Rx9sX3YNuEhL6EN2Luf3mCxnV1dOOFRiQN/VBgMRs03Ko8JQ70OE5JS25/+VPJsCtKesQnJtwyQAxUgDPb7RhAWyZcXPRyrunLzbY1Wwr+Id/NCZrX3BhKvn46i+/w1mVxvc5Qfgfr6tmC69ib/xm1/PGkd0cpmWnI84WdwoYUbaAfdHHkR8nz7BbgqEPcIBMKq/P8NioMl7qxg4WzS+tqYn9wc7LiIOnuVH6pY0aGqEkJnv1loECtVOvV+J6Tijz6AI="
+      players:
+        - uhc
+        - uhc_2v2
+        - uhc_4v4
+        - uhc_build
+      lines:
+        - "&b&lUHC"
+        - "&e{players} jogando"
+    boxing:
+      action: boxing
+      location:
+        world: lobby
+        x: 24.0
+        y: 60.0
+        z: 20.0
+        yaw: -73.125
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTY4Njk4MjA5MDkxNSwKICAicHJvZmlsZUlkIiA6ICI0YWMwZjAyY2M2Njk0MmFhODk5MzZiZTdjMDQzYTYwZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJhd2hvZG9pY29uIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2NlMzAwM2YzMmE5MjVlMjFjN2VlYjhkMTJmMTk1YTRhNTk4N2I0NzA2YWFhMmI3MjRlNTZhYWQ3ZTIyZjFiZDYiCiAgICB9CiAgfQp9"
+        signature: "cQt1fCap+ut+lt062pF7LjVxmvcR/yUPzjYMnF9LAbA/6R4tIKKlCms4KohGSShJRP/RhcnoeuhqxWaUzqzUV3cTaeIFauav1uDbLJNu6t4johnH3ylVXalQ3W28LpZvSGUUB3ZKaniR2ruTwjEhmjOOb0JuTU1RyI2lLwNdbYcCCrY33gzxDLNSNPJmAdIwlFmqkto6rPyoo2bx0mNoFlbHGd6bUzR0h9MnyMDWxVg+KW9iUZFl8zPslJGI9rqoczRuqTsl9KUg9KWbytOviH0n4VpciFdZib+Frzqt05RiPmBizthVjqg/bELTg/5Ueq3rQMittT4HaRFxsjbMCdbgxyeuSlFhnUSKO9YCKqHLGoQK8F4l27l769kTHa1xcza1XjcOKWODFV4NQ3JtxuJFLesoLB8vg5liLxoh4NfZHNCgb2JLLHYQd34DdRYZRISek9z7/s/WH0IdSdTuFYr6D1B3jj/fx+udVBIkJ8X24EUZs/T+UweZSOCF4mEL12WCSeX85NGQ5Q//MPfkyyBJZDmhOAxw9w51T/x2Np2SBXMg1aMrqkVE/H0jixEj0c5mJIdzKwD8icnj8nqj82a0SQWAqAb8CSga3Sdm+yqwdBIvHIrcSybg1Ui9Z2WRM6oeoYu+7m3yqRsIXuBoDlg9Y1svpwAAs9aDDei8aUU="
+      players:
+        - boxing
+      lines:
+        - "&b&lBOXING"
+        - "&e{players} jogando"
+    gladiator:
+      action: gladiator
+      location:
+        world: lobby
+        x: 24.0
+        y: 60.0
+        z: 35.0
+        yaw: -108.281
+      skin:
+        value: "eyJ0aW1lc3RhbXAiOjE1NzY5MDUwMTUwNTcsInByb2ZpbGVJZCI6Ijk2ODY5NmM1N2RhYTQyMzdiN2QwNzg4YTUzZDViNDJlIiwicHJvZmlsZU5hbWUiOiI2d2VzdDgiLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzk5YWMxYTEzYzAxYWFkMzgxNzFjODYyNjBhZDFkNTMyYmZkMzRiZGE4YTg5MDcxMmU4ZGMyYzU3NDZmMzQ1MjgifX19"
+        signature: "KqbggJ+xe6smrF/bdSGTryI5TDVWdZ/u9CDgmDNYI2tzf8ymY52HdzhHqBq0lN1ZxbSEAxu6zR78oxVw1UEkMtIOx7temKnvwl7erYWzty79CTWQ2BK9/ItI4lnYP/+sSa01JotG86VQdWSEqu+c/NlHEi2LZSwHaFpRd6m0VvnncFh2VQFzhHFafyfMhZK6OslEyp5qTAuGEVgiY/WSZTQ7B7CIeGwV9AD4AiyT5v7cJeCl+T5TyVy7+kfTEsFFIGg6/uq3AZouVYETExCd/vfEWLEPoQa0JXkAdjEaRm918SRExQgpYBC6t950HrjWpdyYstkxe0AucNxe4j9WQ1HJizHQzDwATxIvRtRBYoci5LLGS2aomrpjpM2ewaOV2cWLCD3wgUPCXg8kQYMsR9E9caHU4m5Rgveg7JiUePKEEYRPus9zidAmzGY7kWI29mSODDmMPb4KV/JoyWoUQEZE0MXyUOUNaCo+GKRoAVvYNreeTaTU6+9vcoDF9JOgrEe/v4HXQmlw/+UlRu0xr2vO/JwcQGKeTbHWdnXGOqmPsDem76qcRAkov4CTvSm3CA7TE8QylcKUXXDhNHsE69YpcegFc+rRD4CO7ga0HQBw181513E+AdItkjGIdmCPA4O+bw/swoYA8HBIu53QP9qYyC8H442I8DSG3qcWiic="
+      players:
+        - gladiator
+        - gladiator_2v2
+        - gladiator_hg
+        - gladiator_hg_2v2
+      lines:
+        - "&b&lGLADIATOR"
+        - "&e{players} jogando"
+    sky_wars:
+      action: sky_wars
+      location:
+        world: lobby
+        x: 25.0
+        y: 60.0
+        z: 17.0
+        yaw: -66.094
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTcwNDY5MDYzMTkxMCwKICAicHJvZmlsZUlkIiA6ICJkOWFhYjQ2Y2Y5MjY0MTRlYjFlMGQ2MmM1NjE4ZTEyYiIsCiAgInByb2ZpbGVOYW1lIiA6ICJhbWFuZGluaHgiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzNhY2I2MDQxZTNlZmU0ZWUwNmE4ZDMwYzQ5ZWZmZDcwMTczNWU4YzA5ZjkxYWM2YzgyNmJkNjY3ZTc0OTQ3NSIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+        signature: "U6jxY24AzjuoFumM71/iQcok1q6BC4dtcB8BIkTETYueebb4XRDRtx4/wIBYP1gNauLi6usq2wUtSeK6S4y8VPpKI3hcZZJhEC0h2j4HvBCn3zPdfJhCHTEK4a8Q9i5ex8H6XC+/FgagbWND15I/lW0tW9RlgCmQRq05bxnVYmbLJbxy5Qu8i/Rsa0ZvmypfRPJGw8QjUzmQKk5NPxLY9f7EU07OZLUbE7pHvWcyIH/oKdFFZz3Jppq1UADagojnH3lzY+x3+0m8IDYFfy9cCmdTd3CFk/5JrYgvKBrNXlt0ZW5M859Npfn3zMSmrPQyqWsZ7y6iJydBArg9iF0X5t+9WkfB7b4rVvIOQcdf0k2+Qkwx0XuVUxeQ2ky2WCGrpMysK0WDhLn+Se9TzOAbzMQSILHSiNmv29CdY6eJ6Fua+702GWX7l8pIgf0zHhxUJaZPb3q8cU8EBXAV+Bf5MNFZNKUvhXb5LuS1Zk1Rr4XECPT7j7UksG2QhuqOGojWl2KrfS/bS6WX5N9gxQ4AxjXZBlkV5l6283LdO1cYFTnjbufZQz5fpPgI73ufXFtx2H0cWY0C2bqw3zE6QWXPAzBRYrlH2NUO/NGrARMNbhDXpfHIquHgiT53k0cDiwXuDFTcG/Yjd2hXh0msgeUIv8x8ocY4EqXR6Dp4bZwp12o="
+      players:
+        - sky_wars
+        - sky_wars_2v2
+      lines:
+        - "&b&lSKY WARS"
+        - "&e{players} jogando"
+    sopa:
+      action: nenhuma
+      location:
+        world: lobby
+        x: 25.0
+        y: 60.0
+        z: 38.0
+        yaw: -115.312
+      skin:
+        value: "eyJ0aW1lc3RhbXAiOjE1NzY5MDQ5MzE0MDIsInByb2ZpbGVJZCI6ImMxYmY2YzU1ZjJiMDQxMDA5NDg5YzVjNmI5YWIxODllIiwicHJvZmlsZU5hbWUiOiJiYXJuYWJ5YWFyb24iLCJzaWduYXR1cmVSZXF1aXJlZCI6dHJ1ZSwidGV4dHVyZXMiOnsiU0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2MzOWEwYzJkNTY4MTlkY2Y4NTgwMGExYzQwOTcxMTg5YzMxMzNlZjYwZDlkYmY0NGU0OWE3YWI5NDNiOTM0OTkifX19"
+        signature: "Eu6KSo24y0EerAyhj7nv+8CY/pLMdkeukOtcok3FZFwOIjxu44GD4s7xD7odyhhtghDX43krtlyG0Xjs5U1MOvqB/tUwpsHe+h0H8ghCbtaS+xTYhvOKbknGbLSfhJGRbmSzRw5yKuNhYLKhHufegsyrCp7NP5BmyjfTBniiXeBamDfGP5vUCrxNeIHA3uLzhIRxeEtASFueBgjghRVYXs8PXBVw0/kR/NxWD9690e0jKJiHiqfSuFsPklgMf5SLtyXn9vdGqEM28rDMkJ1vF7PTCjGojFHLZzgKcBYfdJ4UQ8IZ5HFT8DIXanyP9XBKL3hB490xGd06HzvrBAeTpAwSBPJwh8wNbs+3UcSHomyO9HwbaGae/vqhKgy9oq/Qu8wTv5jvt67dLtWurlKesj/YJ3hjWavJY+6wg6aGzgmDZreivL6QyeidcSfYRCbEaGuiPoyEvmscl8p1iez5fp/XxrskkoP8CkFJNHvwBSHk5w/CP+9StCqsJxxxPb+cZQc5XYO0q6uB55k7bXyuF2mQhUkhuz2NdK82Cat0/aLmpViXo/0wU+9bRozMD5z20/+sn+rGDOLh/83pUWxaFVhrLtL2JEzGFLnAaINE3Z1RFdoTFsqB26eZCR3R5FN7cbczDSBofJxyL3u/YmHOv2kBg6DRtqWZKZ/UNDq+9N4="
+      lines:
+        - "&b&lSOPA"
+        - "&e{players} jogando"
+    bed_fight:
+      action: bed_fight
+      location:
+        world: lobby
+        x: 32.0
+        y: 60.0
+        z: 17.0
+        yaw: -57.656
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTY0NTAyNDAxMTI2MCwKICAicHJvZmlsZUlkIiA6ICI3ZDAwNjBjNmQxMWQ0NWM2ODMxNmRlZDViNzRjYTU0NyIsCiAgInByb2ZpbGVOYW1lIiA6ICJnYWJyaWVsbGFhaCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS84OWY2Njc3Y2E1ZDY1ZTQyOTczMjI4Zjg0YWEyZmNlYjg1ZjRiZDIxMmIzMzVkNjlmOTQyODNiOWQxZmVhNzgiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+        signature: "FPU59uTKfrxwJhk2I4gXhIFUUNkaH8jDjFMKngS8pWSe2ALvjYtHmqycWqhEdnF9/5TcF6HoSnIt5N6MDWc7/Cfov0uhCQxTkSrsVCUCGiPnYM5JWdbNzZpWeThCeNOej/q9E3v08rjzyiEQBcEfAU2igbOKjRuHw7gSJPhgM/3aAG+K49iapGOvv3m04so01fL51b9W1WGUteZwJIVG0Iw0DK20orWziOVnwvu/gjPTLHHHsvnQXHJMqVObRAp+jE3/ge2wwrxlODSXLod7VoWVFye7Sy2vyPVCOMzD99TtZIbGFnJH9STd7/iUdKrTPGbMXpABwrgdIrDwp2pb63aHwE/YA7QgwbsarDunURl/XCce9ZiocMaAMRko1RNMWsqUK4pf/lUlqwNt+/WmfGbdmX2Umt28HN7Ikpdi5VsJnGfVX2p26/pKzFSKOONizBQoKhby2d0b4dGkhNaRnOG7RW/N0t+9nmS8BmODBln0nEqC+tNGVqH2qoqeTOfHLEWO+7uBBq7rHEugf089ud/t2bcBTf3Zi4O6tNgZYN/4pxQziR5Rh8Me/X3tTZLCsMrXmKYUXzJriNadHbsbZB+NmdS0EsAqOmQj87S4nt6lQApvbTQQ0M8+MTDdCs59r1Wcf+WNLg6cYyDN2tFoQrP6BSsRO9elBE4nVTxZAwI="
+      players:
+        - bed_fight
+        - bed_fight_2v2
+      lines:
+        - "&b&lBED FIGHT"
+        - "&e{players} jogando"
+    sumo:
+      action: sumo
+      location:
+        world: lobby
+        x: 32.0
+        y: 60.0
+        z: 38.0
+        yaw: -123.75
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTY4Njk4MTk4MjAzMiwKICAicHJvZmlsZUlkIiA6ICI3NDg1YzI1ODk1Yzk0NWFiOWIwZTZlNDU2NDZmODY5MyIsCiAgInByb2ZpbGVOYW1lIiA6ICJPVEZTVU1PIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2ViMTBhM2NmZjYyY2MyZDk2MjBjZjIzNjgzYzE3Y2QzNGJhOTZmZGM4MWZmN2U3Mzg3NzE0NzMxN2I3NDVmYWIiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+        signature: "R0sg5DY/q+O14304BL2E8U6tEYheKmJgpHbfHf81uOGSOGS3jXrnaEArzis4gTT4AhhVwsL+E4AUACP1xImu4SE6L/RY6CjuJOM3OwqnkFequYmYpW/FkGX/RtfUOz33Hu9E3qyszy58ahpt10nPMq70WMOXH0f7HXNACKZZNvROeh5y6t7gjOmhF3IdOYuAXT1T64ZbrX0VPaIHWu+3zHGjnE7k8U42iXmT50UNgf0jjH2IfiGDRMILWjyQu1GZ0FyEZtIpRFogmssxgrN33onU/zXM0LfAeKMiGUJs+c9llmey5rVB0404QO7YYijhS21J6GkWRLtCcqh6r3TqN7Vbnu5BGYLQZ7Tzmw3Mpl5yqpx1lQCKhQdfXSbxNupMGqGUYBjl0CT6dO97aFv9Gej7IahkBwvBWa07AYBbOJdO10x80dCys6mZF5S65uI1LyIrieTH/Rfa46iRQF/o5GNs6UgAdiD74SMnDAcep8slp1vmytskw1auPCBZgrJGye1WtbPPEVVGID6QE9GmI/rKR/Eh3N5zVoV6fbTLckcxDZgKzCIPUMv7q+dQImGcPeivPTrTHe0H0QRBsY6RK+ZDS7hExj9lCEvU0xIphwz5P4NrD2w5wpR+qdISmJUjM7o7TliDDtwqHYWeYB4Qe2Yulota3NJwGN+vYUIu/J4="
+      players:
+        - sumo
+      lines:
+        - "&b&lSUMÔ"
+        - "&e{players} jogando"
+    fireball_fight:
+      action: fireball_fight
+      location:
+        world: lobby
+        x: 33.0
+        y: 60.0
+        z: 20.0
+        yaw: -64.688
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTY0NTAyNDQ3NTc5MiwKICAicHJvZmlsZUlkIiA6ICI3ZDAwNjBjNmQxMWQ0NWM2ODMxNmRlZDViNzRjYTU0NyIsCiAgInByb2ZpbGVOYW1lIiA6ICJnYWJyaWVsbGFhaCIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9kNTBiZDYwMWRmMzdhNmM4MzZlNTk0ZTJjMTBiNmMyZjg0M2E3MTgxN2NhODU1OTAxMjllNzc3ZDkwMWVmYjdiIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0="
+        signature: "FNelLFLqt5Y/kHdMO/XZTWhTUYunYy5ViIE2e64iSmPDvRTIiF/bm8riK2qMEFIO15pKAt/QAxRnAkVEj4cycJUru5z3gmPAvQAofITcAu3e/QL1O1ZcNLjIWrulCR9jqyfzLouEdoFJsEweo527UGCihPrs0q82c/NI636JGy6ZQn20NRrJdBnzub7nwwO01mPSy/Qm2BmsJmgMV6FL7rvAKGKknxmXUKY8IZNm8N0heQ381qPr3easmUaSn6jr4OxuIZoTi52jXs6K42aG3oL2bYOoHBr5/ENa1yIJ5N5jKcUFj4oLX09rrH/9Mt1og5zP2aogZhuUSSMZyHHYn1zCuQRLFJ6X67rQHn+dmDuhaZ+SVxruI2oe3jJvy+dwtwc5HAUiL5cVlow8VVDLKtX0PyT0AuvBfzszlEoOFJ0AF28A5WyQKBzZ0KxHZaoGFc/Vn0jhe3VQCcf9jt0wNIP5qqJNCaLqOAxBeNg/eiSDA0rty3gimOLl3EK98tgNLYjUAuGYlyBC0r5VQbve8NZXiZdHv18u+fKilbVlZRGNvUSZfzm1sIxySNbfHddtIgeLJXWdU+b+fd3iIyTY3zHpdHf7fgX9OSFcbl2h2lObjoZ5H9LqBHoAG3VvQPzKU4ULsC61qFZjL/NrkInrf3bo+WX8vIpYuYFLhKRMiyc="
+      players:
+        - fireball_fight
+        - fireball_fight_2v2
+      lines:
+        - "&b&lFIREBALL FIGHT"
+        - "&e{players} jogando"
+    the_bridge:
+      action: the_bridge
+      location:
+        world: lobby
+        x: 33.0
+        y: 60.0
+        z: 35.0
+        yaw: -116.719
+      skin:
+        value: "eyJ0aW1lc3RhbXAiOjE1MjQ5MDI2MTE0NjcsInByb2ZpbGVJZCI6ImVhYjVjMTY5YzI3MTQwYzZhYmEyMmYzYzNmMjNjN2MwIiwicHJvZmlsZU5hbWUiOiJQb3NleSIsInNpZ25hdHVyZVJlcXVpcmVkIjp0cnVlLCJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYWZhZDI4YTUyMGU1MThmOTA3MmQxODRhMDNlNjRmMWNlMzZkZWM0Y2MzYTYwY2NjZjdhOTIxZjgyYTk5MTE5In19fQ=="
+        signature: "xEn2+btNOX8v2WmeijHxSib09zDCFpQG1pOnMmkZOUfPpud4CPpQEPeP4fUx0ZlHRJOeJatGjEzVTc4qGNKoZbAHwMd1aC7BDbAecMFnKx32A3Ofz6FSVs1+LZNDcZsUBmsCBH0Iz3eJ6T2FQ1Bs0fmGUwyhN9H7s1LX8KH6HE44wgDTGFLYBurfyPY8yNdK41g5fuM1lcuJ42bYDk1nb5PpszaHwU8IRTlv7HqBwW0mOWfE500LQ7Z/v6pc7ATy3gCg7rgn8cD4i0aQUR7SoCkxdHZuU95fpbED9/VlqiMFjIoeRFFmGzbGgLvd1lKYRQ3vjecy/f+dFqKp1SnnsjsOdW16a7sSmlcLULdrtUO9uWXeUdMjwRhgkzCwBVytc9WYJlEZVSDAaAgexlBh9DyM6FqdKjlgJHFBdUpwPFBqWoGzd3lHcrE/RGjBXnmylf25k0Zr5oAHk9JPE0+TT25xMxwgCwWpvMNvDi/GQR3M3V8d5/HKbvKm6X4JzU7ud+sXjzhQDzENjsrkFb5bxx7JAwiyecn8ZQvLmeN9d9HMxjS6XHQRghP/NqsuDGvE+SJxNECFsUrgmCxwBE7J2kUDCOHt25b0EzmfH0UNJ03wQiAOOh6AFdbeTRIvvQgal5TT05VhH4PxCNfwHJDPkPNhBJwI3wlC4iZNI+FnXig="
+      players:
+        - the_bridge
+        - the_bridge_2v2
+        - the_bridge_3v3
+        - the_bridge_4v4
+        - the_bridge_1v1v1v1
+      lines:
+        - "&b&lTHE BRIDGE"
+        - "&e{players} jogando"
+    bed_rush:
+      action: bed_rush
+      location:
+        world: lobby
+        x: 34.0
+        y: 60.0
+        z: 23.0
+        yaw: -73.125
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTc1MTA2NTgwNjAwNywKICAicHJvZmlsZUlkIiA6ICJlNjY3ZTI3OTdkMGM0Y2VjYWEyOWRlODljNjM4OGVjMCIsCiAgInByb2ZpbGVOYW1lIiA6ICJDcmVic1RoZURpZGR5IiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2Y1ZTRjYjA3NGM3MmQ5YzEwY2VlYThkMGNmYjg0YWNkYzVhMmQ4M2VjOTJiODMxODk3MzM1MTJhMTRiYjE5NDIiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+        signature: "JU3Ngv/RdCKxNTz1FzpYcrAjZ++MoysrYGAqghLuXP0JVGctCQFHumnGXSo4GBBE03f5wLiqJ+3UVtI6we5KHSaQN/3bFEz9s3BPFZetHS1Rp5PDFAI032oLXb0joImbk+3ZHO9SqClhwa1SIB15qM5I7mr4+u2uGAdd4Iv9Q0LoQA2rE/ZAz2haXIFqKmePDHl871Q1CQYsWxm08mju/pjXTpvHoWSf3kDio3FjatokvjhbleYXF6NQl3TN6Tw943JymEXalv1E5d0DWd8VGhiYdT+yLtrU7MiwZZrISiVGCsnImpn6HbTcC+HpL4gXq1H5NhxD1U1ChRvesPfg41F/jcLkJt6rUGM5QCdzLpdHMNObIpx/ktjVJjrtNsV3Lu7gO/EmQPGBsCr+HM4EpbgIrQl2+DdOOF0jEg5W1dY/nNa9Dc7QVKeyMIrbkJYbhGMTiScHYscBKoe7qt3wuTrR2tTuZ3a1TPayNJWh89PWaSBE+zSdECC6DIVQlcVP3O1BKuFfNmmZeQQNVHc7C4G2brKxeHCzGuHaXRQTtNH7JwJeN9P+vGCtz2MP5Rs3IZgRhp6H6AaHigY1ki9CLUKewhJsOER3l6T0MyxALqu6rCXeMKZd/kNOR7PAIhTJNFeuRBh5NopVAiOES8ZbjA/UkahupaAnpUqufPHCbYM="
+      players:
+        - bed_rush
+      lines:
+        - "&b&lBED RUSH"
+        - "&e{players} jogando"
+    pearl_fight:
+      action: pearl_fight
+      location:
+        world: lobby
+        x: 34.0
+        y: 60.0
+        z: 32.0
+        yaw: -108.281
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTczOTg5MzY3MDQ3NywKICAicHJvZmlsZUlkIiA6ICI4YmM3MjdlYThjZjA0YWUzYTI4MDVhY2YzNjRjMmQyNCIsCiAgInByb2ZpbGVOYW1lIiA6ICJub3RpbnZlbnRpdmUiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDg2ZjM3NTg2ZTNmOTlhOThjMWFjOGRhOTk4YzdlYzNiZWFhOGY1OGYzYmRiNzg2M2E4YWQ5NzBlZDc3NWY3NiIKICAgIH0KICB9Cn0="
+        signature: "W1W+epyaGx1kgTenLC03Y8OPyVAc+S5e6J670lVCuFMs8gJJj5GJscYFpaozjdrputh4pdS7xPiIZvtx5UlwUybR1faiNwAXMbIMEF9rzU6fHyBwew4KAJpS6/2qC7QlZA6THNEqWJyC3gHMU8u4j28fSS6+Iy5iEDnkusLUD4c0qo0+BDQUDKaAuyrB69GfuZ7IhDgiz8blEdrlXPxI7zE6QRZOoA6HMDvGmt3PJ4TxfzAMWDKh54Cv+jc0cQ1cwhiAQotIkWbds73ZKW3Zxku8K/miMvL6gxGgsHTf2HgdpQsFcZW1+TCOHDEGQMZqLfpL0KWEKl+uVFFJJLtkkkPg5rLus7AUejPml3mk+N8THLPtQsEuY7QXSK5CpSkK70QtFDsY3tlzcmlvGJ31mJJahRZArj+rAlucWXHzbYwJ7LJ//XTHi5n5Q8klRJR6aBrdCfos5795nsJDHeOfYCHQo+ctxiyrpxcr0X6SppD9/XxsKtYfExbKBRTuBFHXZlb8bc8buvzObKfor94sprgswl380mDa4gmt5l6EQFTbmo+aaOqkkPzDB0hzp063a/PdjxAk2f9OdxTmG1xTU4b9OI0pmaziqWhi3B+NxDEjez6anJnBqf6dkn/xr5Na6k+evDa38M0j2Olmu0Irsn9QS4i4ybIpZlAIiy4hIMM="
+      players:
+        - pearl_fight
+      lines:
+        - "&b&lPEARL FIGHT"
+        - "&e{players} jogando"
+    block_sumo:
+      action: block_sumo
+      location:
+        world: lobby
+        x: 35.0
+        y: 60.0
+        z: 26.0
+        yaw: -84.375
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTc4NTM3NTY0NjA3OCwKICAicHJvZmlsZUlkIiA6ICJlNjE1ZDRiNGJkNDg0NzcyODA2ZDdkMWUzMjQ1NGYyYyIsCiAgInByb2ZpbGVOYW1lIiA6ICJJc2FhcXVlZSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8yMWY1YTRiN2U5NWMyZWFhNGI4ZTc3YTI5ZTZkYTcwMDQ1ZTFkYjM3M2RhZmZiMWU3MDJmYjQ4NDljY2RjNzdhIgogICAgfQogIH0KfQ=="
+        signature: "WsgFdQznZTBVs1n3iYHYLzuNidk1uvMW2uuJf3Fvpj0Ilgp4Y+PkZ+go1aZ14GxvzGiTVGRV1DrFJobIVTBBIymYjmc+I1/FKJpDSqESem2lnRwTGi7gYjkNxsFDRLrPLblv6Ad3Z82Sgq1rtVIusrEEXXvn2fB9HhI1LC2JnbGPkPtWlreoW9NGtbIJfHP8vFY+GOVUtcoswn+6J8Xytge87BofHjFin1QTylWRji+YFI+wDpXRO1pMImYk0/vxRt3Rau8/FZyJHJTYgU6AFYW4vriq2+gIvnU6eK8CFUNaczHQIOjGPWwayX0vetjTzTzPmrIdqSReeJdYjF+lO+NaO1FYQUDQ1JxjrFAJPnMyz/MRhWWHO9cGxKIX/yRffc5wYvCIia7wLvTpdGmwWZGON2VVrZjZnwOutFWMnCS42WDmwoIwfbW97wBfXIavQt1fVbtBCq1S4tZTDV+lw7v06ExQfIynssKYp/aAPSIGvXofxDwE5tuS6gDBrGRc/QBYZDb8ku27ti5vI7UWNVQ7MtAOOPHeAK++CGHtIjyQhqcpB77Sfu6dBWggs/oNqQ7BfQzwn8ZDsFUbWe2/EMAGQrfAPcU5R1JeuCQxFbEBmfhaiKperq0hmznMgGEpVEYp8HSynLov+IURwcLrsofRnUVcWRtnr1yAxN4noWU="
+      players:
+        - block_sumo
+      lines:
+        - "{blink}&lNOVO!"
+        - "&b&lBLOCK SUMÔ"
+        - "&e{players} jogando"
+    block_fight:
+      action: block_fight
+      location:
+        world: lobby
+        x: 35.0
+        y: 60.0
+        z: 29.0
+        yaw: -97.031
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTc4NjI0NDIzMTU3MCwKICAicHJvZmlsZUlkIiA6ICJlNjE1ZDRiNGJkNDg0NzcyODA2ZDdkMWUzMjQ1NGYyYyIsCiAgInByb2ZpbGVOYW1lIiA6ICJJc2FhcXVlZSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8xODYyNGNjMmIxZDcyMTljODIxMDlhODNkYWUyMWE4Njk4ZGY3M2U4ZTlhODRlYjM4ZTM0ZjQ5NWQ1MDJhM2JhIgogICAgfQogIH0KfQ=="
+        signature: "TIA862c8gFEr0CsZvXK3xNJinHHmEnvZClOE470QOT7NF8LUt4kSuY/nM8bLoFO2r7HCUqbSpbi0uHb+K8rgurEXOFx1weYqjocDwjKUejw2wILuZlbfCdaVMeHhuzRvilT0S7gtYmbsJyIfta06ysey5pid45UuQmd/Qi5atCwUvIZ8HE6VlKH5SJa6igsB1HGVPaqF8j1u8csCPPHYj/4sg7BVZlViBpuYS6IZQ7YjV4C8DLo/6kiuD++LqDGLo5ItRuHWEN50Vaq1v439tkDdhqqzZVBrx0aNMTZX2zbevjGihyywnRmTtOOOGFBEW7SAQ4DqZnVSSM/0Rg0QkYq+080zyJkCv2v5iJMf2Mu1Ydx9BTFTutb46clj/0HOdTthCrW1CiCVEQyUCQfKODp/iE0/fPaF6MDAxIOAB62n/ivDwTS+oUVyhmAgoF0HIzi/OF0wxJK+ZB8vGk2tJ3J1QsX9BVC1LK0VJqfgbQI5oFIXwpemQSuath9k/r5w5GRb9pTS4Nr30kKcRmkzML+nAmO5kUge1MN+9jOWLt5A/6FB7YR5Z5/c9GDvGcdq6k5LUBNnY05IKOwxGED3zNZmiYFXMx6etv2A57LeA6Ue/qfej9mr1W5hjEpAzvNlnOoG6QmbxH28tGLNc/ZE7lwWs/wjpe3E0ON48iiN/wU="
+      players:
+        - block_fight
+        - block_fight_2v2
+      lines:
+        - "{blink}&lNOVO!"
+        - "&b&lBLOCK FIGHT"
+        - "&e{players} jogando"
+    todos:
+      action: todos
+      location:
+        world: lobby
+        x: 37.5
+        y: 59.5
+        z: 27.5
+        yaw: -88.594
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTYyOTI4OTkzNzQ4NCwKICAicHJvZmlsZUlkIiA6ICI0NWY3YTJlNjE3ODE0YjJjODAwODM5MmRmN2IzNWY0ZiIsCiAgInByb2ZpbGVOYW1lIiA6ICJfSnVzdERvSXQiLAogICJzaWduYXR1cmVSZXF1aXJlZCIgOiB0cnVlLAogICJ0ZXh0dXJlcyIgOiB7CiAgICAiU0tJTiIgOiB7CiAgICAgICJ1cmwiIDogImh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTk5OTU4NDQ0ODAzZDFiY2IzN2JkYzcwMDVkMDJkNTJmZmI2N2RiNjAzYjFiNjgyYmVkMDdkMTcyODMzYjY0NyIsCiAgICAgICJtZXRhZGF0YSIgOiB7CiAgICAgICAgIm1vZGVsIiA6ICJzbGltIgogICAgICB9CiAgICB9CiAgfQp9"
+        signature: "dENL7mEDveBwO3tLB8UyTw88M58b2Dvn8Sdgv8j55iituzUzHNSP1OMFyqoja9MNYl2KV2bs/cOOTdi3xwDQ4IobIGF5W054kAPWuOdIrrpnhftse4emMB0DyWl7tN/1Vg0Kce/wH9nrZ+ye+1HQDu5DG9mf+pDC5wD4NFrOfFqwXkPJWYLby+d/Z+QSwTwqCzjAk5FLR9rckN4U3g21AQPc2RxPdyRmw+lfnsNGGtqD+ZWKqIQsy+uLAY8O1wpmrPeF68Y+erY+qCGsc+7OHJ22v/mzGIhmkPEapSWkLed82j8Uq4ry/cjb+t12xqW3uNSohCtQOG0CFQMtYFpiljVkHseRswq79LzTHiP59iCu3+RMcMTTQpLCGIxMfj9AWFBWkRlQLpXAl6ds3bNQ6m0IfEx7giIeeu+ThkSVwQwAiZFq6rgCbhWqrusL+TUb+1Pmu/aSRcDffCrwHuEuqotoJCaFyEAwGk5XHSCK9V9rmvF4Ayd+3F+yf6atFb9ngfjpcO/yK65c0i7GYJQta4AiutDjTDwi7Jp7JwgX2R/UL4emRKr5vWejRZx5GnC6Ubm0LacKmIrWFnbCvO9SrTQtR5zIxDeZCzoHyhPgm3WV+JhteXsM8vpNHd/qiV2hzL3P4nJExD7oj/W0IQfB5ntiyv2FI4nHIUiJVhJ8Aew="
+      players:
+        - the_bridge
+        - the_bridge_2v2
+        - the_bridge_3v3
+        - the_bridge_4v4
+        - the_bridge_1v1v1v1
+        - sumo
+        - boxing
+        - sky_wars
+        - sky_wars_2v2
+        - uhc
+        - uhc_2v2
+        - uhc_4v4
+        - uhc_build
+        - classic
+        - classic_2v2
+        - bed_fight
+        - bed_fight_2v2
+        - fireball_fight
+        - fireball_fight_2v2
+        - bed_rush
+        - block_sumo
+        - pearl_fight
+        - block_fight
+        - block_fight_2v2
+        - no_debuff
+        - no_debuff_2v2
+        - gladiator
+        - gladiator_2v2
+        - gladiator_hg
+        - gladiator_hg_2v2
+        - combo
+        - gapple
+        - lava
+      lines:
+        - "&b&lTODOS OS MODOS"
+        - "&e{players} jogando"
+    missoes:
+      action: missoes
+      location:
+        world: lobby
+        x: 46.5
+        y: 62.0
+        z: 24.5
+        yaw: -33.75
+      skin:
+        value: "ewogICJ0aW1lc3RhbXAiIDogMTc0NzAxNTk2Mjk4MCwKICAicHJvZmlsZUlkIiA6ICJhMDM1YzRhMmFmYzg0MjBmODhhNjA3NjRhN2NiMjFjMiIsCiAgInByb2ZpbGVOYW1lIiA6ICJBbGFib25vIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzgxZmQ4YzlhNDI2NGRjNmVmM2FkYTQ4YWI1MzcwMWU2ZjFjMTIzMWFlNGQwNjQyMTMyYjk2NGUxY2YxZTE3Y2QiLAogICAgICAibWV0YWRhdGEiIDogewogICAgICAgICJtb2RlbCIgOiAic2xpbSIKICAgICAgfQogICAgfQogIH0KfQ=="
+        signature: "ndhVRqltiqVoLsLEm1C6EcQkpZ8HqTms3Ere1DlyWnT5GdOTxFnDnVxe+ovfxnOPw14SHFDmSbCmy9lfDZ4ZMAyrSIf/RnjaKDYEZewUtqCNCs1FVn4+YbeZ6LYdxzypARLCfsDYXgRE/LyTG1ciKrS8r5I2zOkT5/GSHUfl+BWlLJ8BGp39wClqsTLUx+la39hc9/uOoEJZFRBtwBY7xjsJV66D845Or6whmWFxJmOVujFDrCubJl/sCVDQF08pgdFzZmOSvEHu9oubhr4HiG+djp7WeDAjJDODT1cQnAlE2XWkUCI0cFvT998qjuSy3c0+BkAjVkLBXUZT+mVe50VaMQ7GWXxY07jmlSY2Rt7GARpzRaJ6RdDFufGBQe6DP9I8mcI5T1aaNSJA8HhTHHt+JMOEOmy5p49as1q/fjIIVLZ1m77qgAhG4E2fkR3igl5vQT9CWF0Oebhvf9awlvXOetHdK+X5+gI/pdyv9f+e24G6JXHuHrcJkbNYSf/CPw1jSdLIrfiZoLaj4KRSbgLOdqgL6RZKp4K4nfleT8gGDW357T7sASvAt9oFa95ym9hxk1GgLtkURau6S4+v1S/ihO+O9a4tt35QJDq21wyh7sAWkle97R+q8Fc6LcfrQQCaVBcfursbQE2By3ZmowILfzyoxj+de6CbSUU6o6I="
+      lines:
+        - "&b&lMISSÕES"
+        - "&eClique para ver!"
+  scoreboard:
+    title: "&b&lDUELS"
+    lines:
+      - ""
+      - "&eDesafie jogadores"
+      - "&eusando /duel <nome>"
+      - ""
+      - "{families}"
+      - ""
+      - "&fJogadores: &b{players}"
+      - ""
+      - "&amuxe.com.br"
+    family-lines:
+      - "&e{family}: {level}"
+      - "&f Vitórias: &b{wins}"
+      - "&f Winstreak: &b{winstreak}"
+    default-families:
+      - the_bridge
+      - bed_fight
+    shown-families: 2

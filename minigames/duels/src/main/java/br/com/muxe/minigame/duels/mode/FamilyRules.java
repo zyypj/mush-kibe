@@ -1,0 +1,60 @@
+package br.com.muxe.minigame.duels.mode;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import org.bukkit.configuration.ConfigurationSection;
+
+public record FamilyRules(String id, String name, DuelStyle style, boolean damage, boolean build, boolean breakMap, boolean naturalRegen, boolean soups,
+                          boolean goldenHeads, boolean fireballs, int hitDelayTicks, int arrowRegenSeconds, int goals, int hits, int lives,
+                          int respawnSeconds, int timeLimitSeconds, int cageSeconds, int buildHeight, List<Effect> effects) {
+
+    public static final int STANDARD_HIT_DELAY = 20;
+
+    public FamilyRules {
+        effects = List.copyOf(effects);
+    }
+
+    public static FamilyRules from(String id, ConfigurationSection section) {
+        List<Effect> effects = new ArrayList<>();
+        for (String effect : section.getStringList("effects")) {
+            effects.add(Effect.parse(effect));
+        }
+        DuelStyle style = DuelStyle.find(section.getString("style", DuelStyle.LAST_STANDING.id()));
+        return new FamilyRules(
+            id,
+            section.getString("name", id),
+            style,
+            section.getBoolean("damage", true),
+            section.getBoolean("build", false),
+            section.getBoolean("break-map", false),
+            section.getBoolean("natural-regen", true),
+            section.getBoolean("soups", false),
+            section.getBoolean("golden-heads", false),
+            section.getBoolean("fireballs", false),
+            section.getInt("hit-delay-ticks", STANDARD_HIT_DELAY),
+            section.getInt("arrow-regen-seconds", 0),
+            section.getInt("goals", 0),
+            section.getInt("hits", 0),
+            section.getInt("lives", 1),
+            section.getInt("respawn-seconds", 5),
+            section.getInt("time-limit-seconds", 0),
+            section.getInt("cage-seconds", 0),
+            section.getInt("build-height", 0),
+            effects
+        );
+    }
+
+    public boolean respawns() {
+        return style.respawns();
+    }
+
+    public record Effect(String type, int amplifier) {
+
+        public static Effect parse(String value) {
+            String[] parts = value.split(":");
+            int amplifier = parts.length > 1 ? Integer.parseInt(parts[1].trim()) : 0;
+            return new Effect(parts[0].trim().toUpperCase(Locale.ROOT), amplifier);
+        }
+    }
+}

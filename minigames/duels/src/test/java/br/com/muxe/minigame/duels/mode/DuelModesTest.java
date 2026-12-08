@@ -1,0 +1,99 @@
+package br.com.muxe.minigame.duels.mode;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import br.com.muxe.core.bukkit.language.LocalizedConfig;
+import br.com.muxe.minigame.api.settings.KnockbackChoice;
+import br.com.muxe.minigame.duels.DuelsPlugin;
+import br.com.muxe.minigame.duels.mode.DuelModes.DuelMode;
+import java.util.List;
+import java.util.Set;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.MemoryConfiguration;
+import org.junit.jupiter.api.Test;
+
+class DuelModesTest {
+
+    private static final Set<String> EMPTY_KITS = Set.of("sumo", "sky_wars");
+
+    private final ConfigurationSection config = LocalizedConfig.bundled(DuelsPlugin.class, "config.yml").standard();
+    private final DuelModes modes = DuelModes.from(config);
+
+    @Test
+    void everyBundledModeHasAFamilyAKitAndAKnockbackProfile() {
+        Set<String> kits = config.getConfigurationSection("kits").getKeys(false);
+        KnockbackChoice knockback = KnockbackChoice.from(config.getConfigurationSection("knockback"));
+
+        assertThat(modes.modes()).hasSize(33);
+        for (DuelMode mode : modes.modes()) {
+            assertThat(modes.family(mode.family())).as(mode.id()).isPresent();
+            assertThat(kits.contains(mode.kit()) || EMPTY_KITS.contains(mode.kit())).as(mode.id()).isTrue();
+            assertThat(knockback.modes()).as(mode.id()).containsKey(mode.id());
+        }
+    }
+
+    @Test
+    void sopaAndHgSimulatorAreNotPlayedHere() {
+        assertThat(modes.mode("sopa")).isEmpty();
+        assertThat(modes.mode("hg_simulator")).isEmpty();
+    }
+
+    @Test
+    void theBridgeScoresGoalsAndRespawnsAtOnce() {
+        FamilyRules bridge = modes.rules("the_bridge_2v2");
+
+        assertThat(bridge.style()).isEqualTo(DuelStyle.BRIDGE);
+        assertThat(bridge.goals()).isEqualTo(5);
+        assertThat(bridge.respawnSeconds()).isZero();
+        assertThat(bridge.respawns()).isTrue();
+        assertThat(modes.modesWith(DuelStyle.BRIDGE)).containsExactly("the_bridge", "the_bridge_2v2", "the_bridge_3v3", "the_bridge_4v4", "the_bridge_1v1v1v1");
+    }
+
+    @Test
+    void boxingCountsHitsAndDealsNoDamage() {
+        FamilyRules boxing = modes.rules("boxing");
+
+        assertThat(boxing.damage()).isFalse();
+        assertThat(boxing.hits()).isEqualTo(100);
+        assertThat(boxing.effects()).containsExactly(new FamilyRules.Effect("SPEED", 1));
+    }
+
+    @Test
+    void lastStandingModesNeverRespawn() {
+        assertThat(modes.rules("classic").respawns()).isFalse();
+        assertThat(modes.rules("sumo").respawns()).isFalse();
+        assertThat(modes.rules("bed_fight").respawns()).isTrue();
+        assertThat(modes.rules("block_sumo").lives()).isEqualTo(3);
+    }
+
+    @Test
+    void theGladiatorHgVariantsUseTheirOwnKit() {
+        assertThat(modes.require("gladiator_hg_2v2").kit()).isEqualTo("gladiator_hg");
+        assertThat(modes.require("gladiator_2v2").kit()).isEqualTo("gladiator");
+        assertThat(modes.modesOf("uhc")).extracting(DuelMode::id).containsExactly("uhc", "uhc_2v2", "uhc_4v4", "uhc_build");
+    }
+
+    @Test
+    void aModeOfAnUnknownFamilyIsRefused() {
+        MemoryConfiguration broken = new MemoryConfiguration();
+        broken.set("modes.solo.family", "nada");
+
+        assertThatThrownBy(() -> DuelModes.from(broken)).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("nada");
+    }
+
+    @Test
+    void anUnknownStyleIsRefused() {
+        MemoryConfiguration broken = new MemoryConfiguration();
+        broken.set("families.estranho.style", "voando");
+
+        assertThatThrownBy(() -> DuelModes.from(broken)).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void effectsReadTheirAmplifier() {
+        assertThat(FamilyRules.Effect.parse("speed")).isEqualTo(new FamilyRules.Effect("SPEED", 0));
+        assertThat(FamilyRules.Effect.parse(" jump : 2 ")).isEqualTo(new FamilyRules.Effect("JUMP", 2));
+        assertThat(List.of(DuelStyle.values())).extracting(DuelStyle::respawns).containsExactly(false, true, false, false, true, true, false);
+    }
+}

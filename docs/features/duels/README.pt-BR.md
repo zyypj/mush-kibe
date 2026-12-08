@@ -1,0 +1,142 @@
+[English](README.md) | **Português**
+
+# Duels
+
+O Duels da rede Muxe. Fica em `minigames:duels` (`Muxe-Duels`). O mesmo plugin roda o lobby do Duels (servidores do grupo `duels-lobby`, `lobby-group`) e as partidas (servidores do grupo `duels`). As partidas são feitas sobre a [Minigame API](../../architecture/minigame-api/README.pt-BR.md).
+
+## Histórias de usuário
+
+- Como jogador, quero escolher um modo do Duels por um NPC ou um menu e ser enviado a uma partida desse modo.
+- Como jogador, quero que cada modo tenha o seu jeito de jogar, com o seu kit e o seu knockback.
+- Como jogador, quero ver o meu nível, vitórias e winstreak nas duas famílias em que sou mais forte.
+- Como jogador, quero ver os melhores jogadores de cada modo nos tops do lobby.
+- Como jogador VIP, quero escolher o mapa da minha partida.
+- Como membro da equipe, quero colocar o parkour e o caixa do lobby sem editar o mapa.
+
+## Como funciona
+
+### Famílias e modos
+
+Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são guardados por família; as estatísticas diárias e totais também são guardadas por modo.
+
+| Família | Estilo | Modos |
+|---|---|---|
+| The Bridge | `bridge`: marcar 5 gols, jaulas por 5 s, construir até 8 blocos | 1v1, 2v2, 3v3, 4v4, 1v1v1v1 |
+| Sumô | `sumo`: sem dano, perde quem cai | 1v1 |
+| Boxing | `boxing`: sem dano, 100 hits vencem, Velocidade I | 1v1 |
+| Sky Wars | `sky-wars`: ilhas com baús (`sky-wars-loot`), o mapa pode ser quebrado | 1v1, 2v2 |
+| UHC | construção, sem regeneração natural, cabeças douradas | 1v1, 2v2, 4v4, Build |
+| Classic | padrão | 1v1, 2v2 |
+| Bed Fight | `beds`: quebrar a cama inimiga, renascer em 3 s | 1v1, 2v2 |
+| Fireball Fight | `beds` com bolas de fogo | 1v1, 2v2 |
+| Bed Rush | `beds` | 1v1 |
+| Block Sumô | `lives`: 3 vidas, sem dano, construção | 1v1 |
+| Pearl Fight | `lives`: 3 vidas, sem dano, construção | 1v1 |
+| Block Fight | construção | 1v1, 2v2 |
+| No Debuff | padrão | 1v1, 2v2 |
+| Gladiator | construção, sopas | 1v1, 2v2, HG, HG 2v2 |
+| Combo | atraso de hit de 3 ticks | 1v1 |
+| Gapple | padrão | 1v1 |
+| Lava | sopas | 1v1 |
+
+- Cada família tem o seu tempo limite (`families.<id>.time-limit-seconds`) e o seu knockback (`knockback.modes.<id>`, com `knockback.default` quando não houver).
+- Os kits ficam em `kits`. Sumô e Sky Wars não têm kit (os itens do Sky Wars vêm dos baús); Boxing é uma espada de diamante; Lava é só sopa.
+- Sopa e HG Simulator são jogados em outros servidores e, por enquanto, aparecem como em breve.
+
+### Níveis
+
+- Cada família tem o seu nível. Ir do nível `n` para o `n + 1` custa `500 * ((n + 1) / 10 + 1)` XP (divisão inteira): 500 XP por nível até o nível 9, 1000 até o 19, e assim por diante.
+- O XP vem de `xp-rewards`: 5 por partida jogada, 30 por vitória, 3 por kill, 10 por gol e 10 por cama.
+- A insígnia segue `levels.badges` e, a partir do nível 1000, a insígnia arco-íris (`levels.rainbow`).
+
+### Lobby
+
+- **Scoreboard** (`lobby.scoreboard`): `DUELS`, a dica de desafio `/duel <nome>`, depois, para as duas famílias (`shown-families`) com mais XP (empate: mais vitórias, depois a ordem de `families`), o nome da família com a insígnia do nível, `Vitórias` e `Winstreak`, a quantidade de jogadores e `muxe.com.br`. Um jogador com menos de duas famílias jogadas recebe The Bridge e Bed Fight (`default-families`). As estatísticas recarregam a cada 30 s.
+- **Chat**: as mensagens no lobby começam com a insígnia de nível da família escolhida nas configurações do jogador ou, sem escolha, da família com mais XP. Um jogador novo mostra o nível 0.
+- **NPCs** (`lobby.npcs`): um por família, mais `TODOS OS MODOS` e `MISSÕES`, com as skins capturadas, os jogadores dos grupos em `players` e um `NOVO!` piscando (`{blink}`, cores `lobby.blink-colors`). Um clique abre o menu da família; `TODOS OS MODOS` abre o menu de todos os modos.
+- **Menu da família** (`lobby.menus.families.<id>`): um botão por modo, com a quantidade de jogadores (como quantidade do item, de 1 a 64), o top 3 de winstreak diária daquele modo e `Clique para entrar.`. Um clique entra no modo. Abaixo de cada modo, o botão de mapa deixa um jogador com `muxe.duels.map-select` escolher a arena (menu de mapas com páginas); os outros recebem `map-vip-only`. A bigorna abre o editor de kit. O menu só tem `Voltar` quando é aberto pelo menu de todos os modos.
+- **Todos os modos** (`lobby.menus.all`): um item por família. A maioria abre o menu da família; Bed Wars envia o jogador ao grupo `bedwars`; Sopa e HG Simulator dizem em breve.
+- **Tops** (`lobby.tops`): `VITÓRIAS`, `NÍVEL` (top 100, 10 páginas) e `WINSTREAK` (top 10, uma página) da família selecionada, com Semanal, Mensal e Total (Total primeiro no top de nível). Funcionam como os [tops do BedWars](../bedwars/README.pt-BR.md): um clique nos nomes troca a página, um clique na parte de baixo troca o período. O suporte `SELECIONAR MODO` passa por `lobby.tops.mode-order`, começando no The Bridge.
+- **Parkour e caixa**: recursos do Muxe-Core. `minigames/duels/placements/import.yml` tem o parkour capturado (início, 15 checkpoints e fim) e o caixa `duels`; copie para `plugins/Muxe-Core/import.yml` em um lobby do Duels e use `/npc importar`.
+
+## Comandos
+
+| Comando | Descrição | Permissão |
+|---|---|---|
+| `/duels entrar <modo>` | Entra em uma partida desse modo. | |
+| `/duels iniciar` | Inicia agora a partida em que você está. | `muxe.duels.admin` |
+| `/duels finalizar` | Encerra a partida em que você está. | `muxe.duels.admin` |
+| `/arena ...` | Cria e configura arenas (Minigame API). | `muxe.minigame.setup` |
+
+## Permissões
+
+| Permissão | Padrão | Descrição |
+|---|---|---|
+| `muxe.duels.admin` | op | `/duels iniciar` e `/duels finalizar`. |
+| `muxe.minigame.setup` | op | `/arena`. |
+| `muxe.duels.map-select` | op | Escolher o mapa de uma partida do Duels no menu da família. |
+| `muxe.cosmetics.admin`, `muxe.cosmetic.*` | veja o `plugin.yml` | Cosméticos do Duels. |
+
+## Configuração
+
+| Chave | Padrão | Descrição |
+|---|---|---|
+| `lobby-group` | `duels-lobby` | Grupo cujos servidores rodam o lobby em vez de partidas. |
+| `modes.<id>` | os modos acima | `family`, `team-size`, `kit`. |
+| `families.<id>` | as famílias acima | Nome, `style` e regras. |
+| `knockback.default`, `knockback.modes.<id>` | | Knockback por família. |
+| `kits.<id>` | | Itens de cada kit. |
+| `levels.badges`, `levels.rainbow` | | Insígnias de nível. |
+| `xp-rewards.*` | veja acima | XP por ação. |
+| `lobby.scoreboard.*` | a captura | `title`, `lines` (`{families}`, `{players}`), `family-lines` (`{family}`, `{level}`, `{wins}`, `{winstreak}`), `default-families`, `shown-families`. |
+| `lobby.npcs.<id>` | a captura | `location`, `skin`, `players` (grupos contados), `lines`, `action`. |
+| `lobby.npc-labels` | 2.35, depois 0.28125 e 0.46875 | Altura das linhas dos NPCs. |
+| `lobby.menus.*` | as transcrições | Botões de modo, mapa, edição e voltar, os menus das famílias, o menu de mapas e o menu de todos os modos. |
+| `lobby.tops.boards.<id>` | os três tops | `category` (`WINS`, `LEVEL`, `WINSTREAK`), `title`, `location`, `periods`, `pages` (padrão 10), `header` (padrão `lobby.tops.header`). |
+| `lobby.tops.mode-order` | todas as famílias | Ordem do seletor de modo; a primeira é a padrão. |
+| `lobby.tops.*` | como no BedWars | Textos, espaçamentos, recarga e o seletor. |
+
+Todo texto legível tem a sua versão em inglês no mesmo caminho em `lang/en.yml`.
+
+## Pacotes
+
+O Duels usa os pacotes de sala da Minigame API para listar as partidas e enviar jogadores a elas. Não tem pacote próprio.
+
+## Dados
+
+Migração `db/migration/duels/V1__create_stats_settings_and_kit_layouts.sql`:
+
+- `player_stats`: contadores e XP por jogador, escopo (família ou modo), alvo e período (`DAILY`, `WEEKLY`, `MONTHLY`, `TOTAL`). Uma partida atualiza todos os períodos da sua família e as linhas diária e total do seu modo.
+- `recorded_matches`: partidas já contadas, para que uma nova tentativa nunca conte duas vezes.
+- `player_settings`: preferências, incluindo a família do chat.
+- `kit_layouts`: a hotbar salva de cada kit.
+
+## Métricas
+
+Nenhuma própria; as métricas da Minigame API cobrem as partidas.
+
+## Integrações
+
+- [Minigame API](../../architecture/minigame-api/README.pt-BR.md): partidas, salas e os NPCs e tops de lobby compartilhados.
+- [Parkour](../parkour/README.pt-BR.md) e [Loja](../shop/README.pt-BR.md): parkour e caixa do lobby.
+- [Idioma](../language/README.pt-BR.md): todo texto no idioma de quem lê.
+
+## Critérios de aceitação
+
+- [x] Todo modo pertence a uma família com as suas regras, kit e knockback.
+- [x] A scoreboard do lobby mostra as duas famílias mais fortes do jogador.
+- [x] Os NPCs do lobby abrem os menus das famílias, com os jogadores de cada modo.
+- [x] Os menus das famílias mostram o top 3 de winstreak diária de cada modo e entram nele com um clique.
+- [x] A escolha de mapa é limitada a `muxe.duels.map-select`.
+- [x] Os tops do lobby mostram vitórias, nível e winstreak por família, com o seletor de modo.
+- [x] O chat do lobby mostra a insígnia de nível escolhida ou a mais forte.
+
+## Falhas e recuperação
+
+- Uma falha ao carregar as estatísticas vira um aviso no log, e a scoreboard mantém as últimas estatísticas que tinha (ou zero). Uma falha ao carregar um top vira um aviso no log, e o top mostra `Ninguém`.
+- Escolher o mapa de um modo sem arenas envia `map-none` em vez de abrir o menu de mapas.
+
+## Limitações conhecidas
+
+- Desafios com `/duel <nome>`, o editor de kit, as missões, o menu do Duels na hotbar, as preferências e o menu de níveis ainda não estão prontos; os seus botões dizem em breve.
+- A arena de teste substitui os mapas reais.

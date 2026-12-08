@@ -49,6 +49,7 @@ Tudo sobre a Muxe está documentado aqui, em inglês e português. As regras de 
 - [Loja](features/shop/README.pt-BR.md): `/loja`, os menus de compra, as caixas registradoras e a promoção da rede.
 - [SkyWars](features/skywars/README.pt-BR.md): esqueleto do plugin e modos.
 - [BedWars](features/bedwars/README.pt-BR.md): esqueleto do plugin e modos.
+- [Duels](features/duels/README.pt-BR.md): duelos 1v1 e em times em 17 famílias, cada uma com as suas regras, kit e knockback, e o lobby do Duels.
 - [Editor de permissões](features/permission-editor/README.pt-BR.md): um site servido pelo proxy para editar cargos, herança, permissões, tags, trilhas e jogadores, aberto com `/editor`.
 - [Localização da conta (GeoIP)](features/geoip/README.pt-BR.md): país, região, cidade e rede de cada login pela MaxMind GeoLite2, sem guardar o endereço.
 - [Cargos e tags](features/ranks-and-tags/README.pt-BR.md): cargos, permissões e tags aplicados em todo servidor, prefixos no chat e no tab, `/tag`, `/cargo`, `/permissao` e `/editor`.
