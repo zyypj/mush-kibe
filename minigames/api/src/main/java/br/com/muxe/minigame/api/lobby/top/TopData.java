@@ -1,10 +1,6 @@
-package br.com.muxe.minigame.bedwars.lobby.top;
+package br.com.muxe.minigame.api.lobby.top;
 
 import br.com.muxe.core.bukkit.api.MuxeCore;
-import br.com.muxe.minigame.bedwars.stats.application.query.FindTopQuery;
-import br.com.muxe.minigame.bedwars.stats.domain.StatsPeriod;
-import br.com.muxe.minigame.bedwars.stats.domain.TopCategory;
-import br.com.muxe.minigame.bedwars.stats.domain.TopEntry;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
@@ -16,10 +12,11 @@ import org.bukkit.plugin.Plugin;
 
 public final class TopData {
 
-    public static final int SIZE = FindTopQuery.MAX_LIMIT;
+    public static final int SIZE = TopState.PAGES * TopState.PAGE_SIZE;
 
     private final Plugin plugin;
     private final MuxeCore core;
+    private final TopSource source;
     private final Duration maxAge;
     private final Map<Key, List<TopEntry>> tops = new ConcurrentHashMap<>();
     private final Map<Key, Instant> loadedAt = new ConcurrentHashMap<>();
@@ -27,9 +24,10 @@ public final class TopData {
     private volatile Runnable onChange = () -> {
     };
 
-    public TopData(Plugin plugin, MuxeCore core, Duration maxAge) {
+    public TopData(Plugin plugin, MuxeCore core, TopSource source, Duration maxAge) {
         this.plugin = plugin;
         this.core = core;
+        this.source = source;
         this.maxAge = maxAge;
     }
 
@@ -37,7 +35,7 @@ public final class TopData {
         this.onChange = listener;
     }
 
-    public List<TopEntry> get(TopCategory category, String mode, StatsPeriod period) {
+    public List<TopEntry> get(String category, String mode, String period) {
         Key key = new Key(category, mode, period);
         Instant at = loadedAt.get(key);
         if (at == null || at.plus(maxAge).isBefore(core.clock().instant())) {
@@ -50,7 +48,7 @@ public final class TopData {
         if (!loading.add(key)) {
             return;
         }
-        core.queries().ask(new FindTopQuery(key.category(), key.mode(), key.period(), SIZE)).whenCompleteAsync((entries, error) -> {
+        source.load(key.category(), key.mode(), key.period(), SIZE).whenCompleteAsync((entries, error) -> {
             loading.remove(key);
             loadedAt.put(key, core.clock().instant());
             if (error != null) {
@@ -62,6 +60,6 @@ public final class TopData {
         }, core.mainThread());
     }
 
-    private record Key(TopCategory category, String mode, StatsPeriod period) {
+    private record Key(String category, String mode, String period) {
     }
 }

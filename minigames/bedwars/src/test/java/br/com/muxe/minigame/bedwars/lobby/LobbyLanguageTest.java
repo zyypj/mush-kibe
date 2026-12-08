@@ -7,11 +7,11 @@ import br.com.muxe.core.bukkit.scoreboard.SidebarContent;
 import br.com.muxe.core.bukkit.stats.LevelBadges;
 import br.com.muxe.core.common.language.domain.Language;
 import br.com.muxe.core.common.language.domain.Localized;
+import br.com.muxe.minigame.api.lobby.npc.LobbyNpc;
+import br.com.muxe.minigame.api.lobby.top.TopTexts;
 import br.com.muxe.minigame.bedwars.BedWarsPlugin;
-import br.com.muxe.minigame.bedwars.lobby.settings.LobbyNpc;
 import br.com.muxe.minigame.bedwars.lobby.settings.LobbyScoreboardSettings;
 import br.com.muxe.minigame.bedwars.lobby.settings.StatsNpcSettings;
-import br.com.muxe.minigame.bedwars.lobby.top.TopTexts;
 import br.com.muxe.minigame.bedwars.stats.domain.PlayerStats;
 import br.com.muxe.minigame.bedwars.stats.domain.StatsPeriod;
 import br.com.muxe.minigame.engine.mode.ModeNames;
@@ -61,7 +61,7 @@ class LobbyLanguageTest {
         TopTexts portuguese = TopTexts.from(TEXTS.in(Language.PORTUGUESE).getConfigurationSection("lobby.tops"));
         TopTexts english = TopTexts.from(TEXTS.in(Language.ENGLISH).getConfigurationSection("lobby.tops"));
 
-        assertThat(english.periodNames().get(StatsPeriod.DAILY)).isNotEqualTo(portuguese.periodNames().get(StatsPeriod.DAILY));
+        assertThat(english.periodName(StatsPeriod.DAILY.name())).isNotEqualTo(portuguese.periodName(StatsPeriod.DAILY.name()));
         assertThat(english.refreshSeconds()).isEqualTo(portuguese.refreshSeconds());
         assertThat(english.spacing()).isEqualTo(portuguese.spacing());
     }

@@ -1,6 +1,7 @@
 package br.com.muxe.minigame.bedwars.lobby.settings;
 
 import br.com.muxe.core.bukkit.npc.NpcLabelLayout;
+import br.com.muxe.minigame.api.lobby.Spot;
 import java.util.List;
 import java.util.Objects;
 import org.bukkit.configuration.ConfigurationSection;

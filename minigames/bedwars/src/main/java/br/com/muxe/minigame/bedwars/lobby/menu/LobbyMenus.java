@@ -11,19 +11,19 @@ import br.com.muxe.core.common.language.domain.Localized;
 import br.com.muxe.core.common.stats.domain.BedWarsLevels;
 import br.com.muxe.minigame.api.arena.ArenaSchema;
 import br.com.muxe.minigame.api.cosmetic.menu.MenuSlot;
+import br.com.muxe.minigame.api.lobby.top.TagColors;
+import br.com.muxe.minigame.api.lobby.top.TopData;
+import br.com.muxe.minigame.api.lobby.top.TopEntry;
 import br.com.muxe.minigame.api.matchmaking.MatchConnector;
 import br.com.muxe.minigame.api.matchmaking.RoomDirectory;
 import br.com.muxe.minigame.api.network.ArenaInfo;
 import br.com.muxe.minigame.bedwars.lobby.LobbyLines;
-import br.com.muxe.minigame.bedwars.lobby.top.TagColors;
-import br.com.muxe.minigame.bedwars.lobby.top.TopData;
 import br.com.muxe.minigame.bedwars.stats.application.command.ToggleFavouriteMapCommand;
 import br.com.muxe.minigame.bedwars.stats.application.query.FindFavouriteMapsQuery;
 import br.com.muxe.minigame.bedwars.stats.application.query.FindPlayerStatsQuery;
 import br.com.muxe.minigame.bedwars.stats.domain.PlayerStats;
 import br.com.muxe.minigame.bedwars.stats.domain.StatsPeriod;
 import br.com.muxe.minigame.bedwars.stats.domain.TopCategory;
-import br.com.muxe.minigame.bedwars.stats.domain.TopEntry;
 import br.com.muxe.minigame.engine.mode.ModeNames;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -229,7 +229,7 @@ public final class LobbyMenus {
     }
 
     private List<String> expandTop(List<String> lore, String mode, LobbyMenuSettings settings) {
-        List<TopEntry> top = tops.get(TopCategory.WINSTREAK, mode, StatsPeriod.DAILY);
+        List<TopEntry> top = tops.get(TopCategory.WINSTREAK.name(), mode, StatsPeriod.DAILY.name());
         List<String> expanded = new ArrayList<>();
         for (String line : lore) {
             if (!line.contains("{top}")) {

@@ -1,6 +1,6 @@
-package br.com.muxe.minigame.bedwars.lobby.top;
+package br.com.muxe.minigame.api.lobby.top;
 
-import br.com.muxe.minigame.bedwars.lobby.settings.Spot;
+import br.com.muxe.minigame.api.lobby.Spot;
 import java.util.Objects;
 import java.util.Optional;
 import org.bukkit.configuration.ConfigurationSection;

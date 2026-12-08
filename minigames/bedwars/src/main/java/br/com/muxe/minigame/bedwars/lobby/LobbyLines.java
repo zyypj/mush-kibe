@@ -12,17 +12,6 @@ public final class LobbyLines {
     private LobbyLines() {
     }
 
-    public static List<String> npc(List<String> lines, int players, String blink) {
-        return lines.stream().map(line -> line.replace("{players}", CreditFormat.format(players)).replace("{blink}", blink)).toList();
-    }
-
-    public static String blink(List<String> colors, long millis, long periodMillis) {
-        if (colors.isEmpty()) {
-            return "";
-        }
-        return colors.get((int) ((millis / periodMillis) % colors.size()));
-    }
-
     public static List<String> stats(List<String> lines, StatCounters general, LevelBadges badges, int segments) {
         BedWarsLevels.Progress progress = BedWarsLevels.progress(Math.max(0, general.xp()));
         return lines.stream().map(line -> counters(line, general)

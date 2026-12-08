@@ -1,4 +1,4 @@
-package br.com.muxe.minigame.bedwars.lobby.top;
+package br.com.muxe.minigame.api.lobby.top;
 
 import br.com.muxe.core.bukkit.hologram.HologramPixel;
 import br.com.muxe.core.bukkit.hologram.LineAim;
@@ -6,11 +6,9 @@ import br.com.muxe.core.bukkit.hologram.SpawnedHologram;
 import br.com.muxe.core.bukkit.hologram.TextHolograms;
 import br.com.muxe.core.bukkit.nms.EntityUse;
 import br.com.muxe.core.bukkit.nms.PacketInterceptor;
-import br.com.muxe.core.bukkit.stats.LevelBadges;
 import br.com.muxe.core.common.language.domain.Language;
 import br.com.muxe.core.common.language.domain.LanguageLookup;
 import br.com.muxe.core.common.language.domain.Localized;
-import br.com.muxe.minigame.bedwars.stats.domain.PlayerStats;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -18,6 +16,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
+import java.util.function.LongFunction;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -37,7 +36,8 @@ public final class TopBoards implements Listener {
     private final TopTexts texts;
     private final TopData data;
     private final TagColors colors;
-    private final LevelBadges badges;
+    private final LongFunction<String> levelOfXp;
+    private final String defaultMode;
     private final BiFunction<Language, String, String> modeTitle;
     private final ModeChooser chooser;
     private final Localized<Optional<TopSelectorSettings>> selectors;
@@ -51,16 +51,17 @@ public final class TopBoards implements Listener {
     private Optional<PacketInterceptor> interceptor = Optional.empty();
     private boolean refreshQueued;
 
-    public TopBoards(Plugin plugin, Localized<List<TopBoardSettings>> boards, Localized<TopTexts> texts, TopData data, TagColors colors, LevelBadges badges,
+    public TopBoards(Plugin plugin, Localized<List<TopBoardSettings>> boards, Localized<TopTexts> texts, TopData data, TagColors colors, LongFunction<String> levelOfXp,
                      BiFunction<Language, String, String> modeTitle, ModeChooser chooser, Localized<Optional<TopSelectorSettings>> selectors,
-                     List<String> modeOrder, BiFunction<Language, String, String> modeName, LanguageLookup languages) {
+                     List<String> modeOrder, String defaultMode, BiFunction<Language, String, String> modeName, LanguageLookup languages) {
         this.plugin = plugin;
         this.boards = boards.map(List::copyOf);
         this.localizedTexts = texts;
         this.texts = texts.standard();
         this.data = data;
         this.colors = colors;
-        this.badges = badges;
+        this.levelOfXp = levelOfXp;
+        this.defaultMode = defaultMode;
         this.modeTitle = modeTitle;
         this.chooser = chooser;
         this.selectors = selectors;
@@ -160,7 +161,7 @@ public final class TopBoards implements Listener {
     }
 
     private String mode(Player player) {
-        return modes.getOrDefault(player.getUniqueId(), PlayerStats.GENERAL);
+        return modes.getOrDefault(player.getUniqueId(), defaultMode);
     }
 
     private List<String> selectorModes(TopSelectorSettings settings, String mode, Language language) {
@@ -221,8 +222,8 @@ public final class TopBoards implements Listener {
     }
 
     private List<String> lines(TopBoardSettings board, TopState state, Language language) {
-        String mode = board.modes() ? state.mode() : PlayerStats.GENERAL;
-        return TopView.lines(board, localizedTexts.in(language), state, data.get(board.category(), mode, TopView.period(board, state)), colors::of, badges,
+        String mode = board.modes() ? state.mode() : TopState.GENERAL;
+        return TopView.lines(board, localizedTexts.in(language), state, data.get(board.category(), mode, TopView.period(board, state)), colors::of, levelOfXp,
             id -> modeTitle.apply(language, id));
     }
 
@@ -277,7 +278,7 @@ public final class TopBoards implements Listener {
         Location top = top(board);
         double boundary = top.getY() - TopView.clickBoundary(texts.spacing());
         if (LineAim.heightAt(player.getEyeLocation(), top.getX(), top.getZ()) >= boundary) {
-            view.state().nextPage();
+            view.state().nextPage(board.pages());
         } else {
             view.state().nextPeriod(board.periods().size());
         }

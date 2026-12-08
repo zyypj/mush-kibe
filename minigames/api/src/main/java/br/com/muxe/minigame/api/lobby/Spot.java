@@ -1,4 +1,4 @@
-package br.com.muxe.minigame.bedwars.lobby.settings;
+package br.com.muxe.minigame.api.lobby;
 
 import org.bukkit.Location;
 import org.bukkit.Server;

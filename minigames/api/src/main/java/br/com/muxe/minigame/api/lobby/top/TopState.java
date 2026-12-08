@@ -1,15 +1,14 @@
-package br.com.muxe.minigame.bedwars.lobby.top;
-
-import br.com.muxe.minigame.bedwars.stats.domain.PlayerStats;
+package br.com.muxe.minigame.api.lobby.top;
 
 public final class TopState {
 
     public static final int PAGES = 10;
     public static final int PAGE_SIZE = 10;
+    public static final String GENERAL = "geral";
 
     private int page;
     private int period;
-    private String mode = PlayerStats.GENERAL;
+    private String mode = GENERAL;
 
     public int page() {
         return page;
@@ -24,7 +23,11 @@ public final class TopState {
     }
 
     public void nextPage() {
-        page = (page + 1) % PAGES;
+        nextPage(PAGES);
+    }
+
+    public void nextPage(int pages) {
+        page = (page + 1) % Math.max(1, Math.min(PAGES, pages));
     }
 
     public void nextPeriod(int periods) {

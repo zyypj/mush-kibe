@@ -1,6 +1,7 @@
-package br.com.muxe.minigame.bedwars.lobby.settings;
+package br.com.muxe.minigame.api.lobby.npc;
 
 import br.com.muxe.core.bukkit.npc.NpcSkin;
+import br.com.muxe.minigame.api.lobby.Spot;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;

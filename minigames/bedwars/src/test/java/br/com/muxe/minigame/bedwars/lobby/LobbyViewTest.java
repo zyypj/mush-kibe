@@ -4,30 +4,32 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import br.com.muxe.core.bukkit.scoreboard.SidebarContent;
 import br.com.muxe.core.bukkit.stats.LevelBadges;
+import br.com.muxe.minigame.api.lobby.npc.LobbyNpc;
+import br.com.muxe.minigame.api.lobby.npc.NpcLines;
+import br.com.muxe.minigame.api.lobby.top.TopBoardSettings;
+import br.com.muxe.minigame.api.lobby.top.TopEntry;
+import br.com.muxe.minigame.api.lobby.top.TopSelectorSettings;
+import br.com.muxe.minigame.api.lobby.top.TopSelectorView;
+import br.com.muxe.minigame.api.lobby.top.TopState;
+import br.com.muxe.minigame.api.lobby.top.TopTexts;
+import br.com.muxe.minigame.api.lobby.top.TopView;
 import br.com.muxe.minigame.api.network.ArenaInfo;
 import br.com.muxe.minigame.bedwars.lobby.menu.LobbyMenuSettings;
 import br.com.muxe.minigame.bedwars.lobby.menu.MapList;
-import br.com.muxe.minigame.bedwars.lobby.settings.LobbyNpc;
 import br.com.muxe.minigame.bedwars.lobby.settings.LobbyScoreboardSettings;
 import br.com.muxe.minigame.bedwars.lobby.settings.StatsNpcSettings;
-import br.com.muxe.minigame.bedwars.lobby.top.TopBoardSettings;
-import br.com.muxe.minigame.bedwars.lobby.top.TopSelectorSettings;
-import br.com.muxe.minigame.bedwars.lobby.top.TopSelectorView;
-import br.com.muxe.minigame.bedwars.lobby.top.TopState;
-import br.com.muxe.minigame.bedwars.lobby.top.TopTexts;
-import br.com.muxe.minigame.bedwars.lobby.top.TopView;
 import br.com.muxe.minigame.bedwars.room.RoomFixtures;
 import br.com.muxe.minigame.bedwars.stats.domain.PlayerStats;
 import br.com.muxe.minigame.bedwars.stats.domain.StatCounters;
 import br.com.muxe.minigame.bedwars.stats.domain.StatsPeriod;
 import br.com.muxe.minigame.bedwars.stats.domain.TopCategory;
-import br.com.muxe.minigame.bedwars.stats.domain.TopEntry;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
+import java.util.function.LongFunction;
 import java.util.stream.IntStream;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -36,6 +38,7 @@ import org.junit.jupiter.api.Test;
 class LobbyViewTest {
 
     private static final LevelBadges BADGES = LevelBadges.from(RoomFixtures.CONFIG.getConfigurationSection("levels"));
+    private static final LongFunction<String> LEVELS = BedWarsTops.levels(BADGES);
     private static final TopTexts TEXTS = TopTexts.from(RoomFixtures.CONFIG.getConfigurationSection("lobby.tops"));
     private static final List<TopBoardSettings> BOARDS = TopBoardSettings.from(RoomFixtures.CONFIG.getConfigurationSection("lobby.tops.boards"));
 
@@ -52,8 +55,8 @@ class LobbyViewTest {
         assertThat(npcs.get(6).action()).isEqualTo("pilares");
         assertThat(npcs.get(6).players()).containsExactly("pilares");
         assertThat(stats.spot().x()).isEqualTo(22.5);
-        assertThat(BOARDS).extracting(TopBoardSettings::category).containsExactly(TopCategory.FINAL_KILLS, TopCategory.WINS, TopCategory.WINSTREAK, TopCategory.LEVEL);
-        assertThat(BOARDS.getLast().periods()).containsExactly(StatsPeriod.TOTAL, StatsPeriod.MONTHLY, StatsPeriod.WEEKLY);
+        assertThat(BOARDS).extracting(TopBoardSettings::category).containsExactly(TopCategory.FINAL_KILLS.name(), TopCategory.WINS.name(), TopCategory.WINSTREAK.name(), TopCategory.LEVEL.name());
+        assertThat(BOARDS.getLast().periods()).containsExactly(StatsPeriod.TOTAL.name(), StatsPeriod.MONTHLY.name(), StatsPeriod.WEEKLY.name());
         assertThat(BOARDS.getLast().modes()).isFalse();
     }
 
@@ -64,7 +67,7 @@ class LobbyViewTest {
             .toList();
         TopState state = new TopState();
 
-        List<String> first = TopView.lines(BOARDS.getFirst(), TEXTS, state, entries, id -> "&7", BADGES, mode -> mode.toUpperCase());
+        List<String> first = TopView.lines(BOARDS.getFirst(), TEXTS, state, entries, id -> "&7", LEVELS, mode -> mode.toUpperCase());
 
         assertThat(first).hasSize(TopView.UPPER_LINES + 2);
         assertThat(first.get(0)).isEqualTo("&b&lTOP 100&r &7(1/10)");
@@ -75,7 +78,7 @@ class LobbyViewTest {
 
         state.nextPage();
         state.nextPage();
-        List<String> third = TopView.lines(BOARDS.getFirst(), TEXTS, state, entries, id -> "&d", BADGES, mode -> mode.toUpperCase());
+        List<String> third = TopView.lines(BOARDS.getFirst(), TEXTS, state, entries, id -> "&d", LEVELS, mode -> mode.toUpperCase());
 
         assertThat(third.get(0)).isEqualTo("&b&lTOP 100&r &7(3/10)");
         assertThat(third.get(2)).isEqualTo("&e21.&r &f&7Ninguém&r &7- &e0&r");
@@ -83,14 +86,14 @@ class LobbyViewTest {
 
     @Test
     void anEmptyTopListsNobodyWithZero() {
-        List<String> lines = TopView.lines(BOARDS.getLast(), TEXTS, new TopState(), List.of(), id -> "&b", BADGES, mode -> mode);
+        List<String> lines = TopView.lines(BOARDS.getLast(), TEXTS, new TopState(), List.of(), id -> "&b", LEVELS, mode -> mode);
 
         assertThat(lines.subList(2, 12)).allMatch(line -> line.endsWith("&f&7Ninguém&r &7- &e0&r"));
         assertThat(lines.get(2)).isEqualTo("&e1.&r &f&7Ninguém&r &7- &e0&r");
 
         TopState monthly = new TopState();
         monthly.nextPeriod(3);
-        List<String> xp = TopView.lines(BOARDS.getLast(), TEXTS, monthly, List.of(), id -> "&b", BADGES, mode -> mode);
+        List<String> xp = TopView.lines(BOARDS.getLast(), TEXTS, monthly, List.of(), id -> "&b", LEVELS, mode -> mode);
         assertThat(xp.get(2)).isEqualTo("&e1.&r &f&7Ninguém&r &7- &e0 XP&r");
         assertThat(xp.get(13)).isEqualTo("&7Total&r &a&lMensal&r &7Semanal&r");
         assertThat(TEXTS.clickSound()).contains(Sound.CLICK);
@@ -164,23 +167,23 @@ class LobbyViewTest {
         state.nextPeriod(3);
 
         assertThat(state.page()).isZero();
-        assertThat(TopView.period(BOARDS.getFirst(), state)).isEqualTo(StatsPeriod.MONTHLY);
+        assertThat(TopView.period(BOARDS.getFirst(), state)).isEqualTo(StatsPeriod.MONTHLY.name());
 
         state.nextPeriod(3);
         state.nextPeriod(3);
         state.nextPage();
         state.mode("solo");
 
-        assertThat(TopView.period(BOARDS.getFirst(), state)).isEqualTo(StatsPeriod.WEEKLY);
+        assertThat(TopView.period(BOARDS.getFirst(), state)).isEqualTo(StatsPeriod.WEEKLY.name());
         assertThat(state.page()).isZero();
-        assertThat(TopView.lines(BOARDS.getFirst(), TEXTS, state, List.of(), id -> "", BADGES, mode -> "SOLO").get(1)).isEqualTo("&e&lKILLS FINAIS SOLO");
+        assertThat(TopView.lines(BOARDS.getFirst(), TEXTS, state, List.of(), id -> "", LEVELS, mode -> "SOLO").get(1)).isEqualTo("&e&lKILLS FINAIS SOLO");
     }
 
     @Test
     void theLevelTopShowsTheLevelBadgeOfTheTotalXp() {
         TopEntry first = new TopEntry(1, UUID.randomUUID(), "tadeu", 900, 5_000L + 5_000 * 9 + 10_000);
 
-        List<String> lines = TopView.lines(BOARDS.getLast(), TEXTS, new TopState(), List.of(first), id -> "&b", BADGES, mode -> mode);
+        List<String> lines = TopView.lines(BOARDS.getLast(), TEXTS, new TopState(), List.of(first), id -> "&b", LEVELS, mode -> mode);
 
         assertThat(lines.get(1)).isEqualTo("&e&lNÍVEL");
         assertThat(lines.get(2)).isEqualTo("&e1.&r &f&btadeu&r &7- &e&a[11&l✶&a]&r");
@@ -193,16 +196,16 @@ class LobbyViewTest {
         TopState state = new TopState();
         state.nextPeriod(3);
 
-        List<String> monthly = TopView.lines(BOARDS.getLast(), TEXTS, state, List.of(first), id -> "&7", BADGES, mode -> mode);
+        List<String> monthly = TopView.lines(BOARDS.getLast(), TEXTS, state, List.of(first), id -> "&7", LEVELS, mode -> mode);
 
-        assertThat(TopView.period(BOARDS.getLast(), state)).isEqualTo(StatsPeriod.MONTHLY);
+        assertThat(TopView.period(BOARDS.getLast(), state)).isEqualTo(StatsPeriod.MONTHLY.name());
         assertThat(monthly.get(1)).isEqualTo("&e&lNÍVEL");
         assertThat(monthly.get(2)).isEqualTo("&e1.&r &f&7liyazita&r &7- &e402.987 XP&r");
         assertThat(monthly.get(13)).isEqualTo("&7Total&r &a&lMensal&r &7Semanal&r");
 
         state.nextPeriod(3);
 
-        assertThat(TopView.lines(BOARDS.getLast(), TEXTS, state, List.of(first), id -> "&7", BADGES, mode -> mode).get(2)).endsWith("&e402.987 XP&r");
+        assertThat(TopView.lines(BOARDS.getLast(), TEXTS, state, List.of(first), id -> "&7", LEVELS, mode -> mode).get(2)).endsWith("&e402.987 XP&r");
     }
 
     @Test
@@ -232,10 +235,10 @@ class LobbyViewTest {
 
     @Test
     void npcLinesCountPlayersAndBlink() {
-        assertThat(LobbyLines.npc(List.of("{blink}&lNOVO MODO", "&e{players} jogando"), 1750, "&d")).containsExactly("&d&lNOVO MODO", "&e1.750 jogando");
-        assertThat(LobbyLines.blink(List.of("&f", "&d"), 0, 500)).isEqualTo("&f");
-        assertThat(LobbyLines.blink(List.of("&f", "&d"), 500, 500)).isEqualTo("&d");
-        assertThat(LobbyLines.blink(List.of("&f", "&d"), 1000, 500)).isEqualTo("&f");
+        assertThat(NpcLines.of(List.of("{blink}&lNOVO MODO", "&e{players} jogando"), 1750, "&d")).containsExactly("&d&lNOVO MODO", "&e1.750 jogando");
+        assertThat(NpcLines.blink(List.of("&f", "&d"), 0, 500)).isEqualTo("&f");
+        assertThat(NpcLines.blink(List.of("&f", "&d"), 500, 500)).isEqualTo("&d");
+        assertThat(NpcLines.blink(List.of("&f", "&d"), 1000, 500)).isEqualTo("&f");
     }
 
     @Test

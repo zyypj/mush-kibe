@@ -1,6 +1,5 @@
-package br.com.muxe.minigame.bedwars.lobby.top;
+package br.com.muxe.minigame.api.lobby.top;
 
-import br.com.muxe.minigame.bedwars.stats.domain.PlayerStats;
 import java.util.List;
 import java.util.function.Function;
 
@@ -20,6 +19,6 @@ public final class TopSelectorView {
     }
 
     private static String name(TopSelectorSettings settings, String mode, Function<String, String> names) {
-        return PlayerStats.GENERAL.equals(mode) ? settings.generalName() : names.apply(mode);
+        return TopState.GENERAL.equals(mode) ? settings.generalName() : names.apply(mode);
     }
 }

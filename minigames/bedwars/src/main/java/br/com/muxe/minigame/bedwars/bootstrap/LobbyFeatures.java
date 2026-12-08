@@ -10,23 +10,27 @@ import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.common.language.domain.Language;
 import br.com.muxe.core.common.language.domain.Localized;
 import br.com.muxe.minigame.api.arena.ArenaSchema;
+import br.com.muxe.minigame.api.lobby.npc.LobbyNpc;
+import br.com.muxe.minigame.api.lobby.npc.LobbyNpcs;
+import br.com.muxe.minigame.api.lobby.npc.PersonalNpc;
+import br.com.muxe.minigame.api.lobby.top.TagColors;
+import br.com.muxe.minigame.api.lobby.top.TopBoardSettings;
+import br.com.muxe.minigame.api.lobby.top.TopBoards;
+import br.com.muxe.minigame.api.lobby.top.TopData;
+import br.com.muxe.minigame.api.lobby.top.TopSelectorSettings;
+import br.com.muxe.minigame.api.lobby.top.TopTexts;
 import br.com.muxe.minigame.api.matchmaking.MatchConnector;
+import br.com.muxe.minigame.bedwars.lobby.BedWarsTops;
 import br.com.muxe.minigame.bedwars.lobby.LevelChat;
-import br.com.muxe.minigame.bedwars.lobby.LobbyNpcs;
+import br.com.muxe.minigame.bedwars.lobby.LobbyLines;
 import br.com.muxe.minigame.bedwars.lobby.LobbySidebar;
 import br.com.muxe.minigame.bedwars.lobby.StatsCache;
 import br.com.muxe.minigame.bedwars.lobby.menu.LobbyMenuSettings;
 import br.com.muxe.minigame.bedwars.lobby.menu.LobbyMenus;
-import br.com.muxe.minigame.bedwars.lobby.settings.LobbyNpc;
 import br.com.muxe.minigame.bedwars.lobby.settings.LobbyScoreboardSettings;
 import br.com.muxe.minigame.bedwars.lobby.settings.StatsNpcSettings;
-import br.com.muxe.minigame.bedwars.lobby.top.TagColors;
-import br.com.muxe.minigame.bedwars.lobby.top.TopBoardSettings;
-import br.com.muxe.minigame.bedwars.lobby.top.TopBoards;
-import br.com.muxe.minigame.bedwars.lobby.top.TopData;
-import br.com.muxe.minigame.bedwars.lobby.top.TopSelectorSettings;
-import br.com.muxe.minigame.bedwars.lobby.top.TopTexts;
 import br.com.muxe.minigame.bedwars.preferences.PlayerPreferences;
+import br.com.muxe.minigame.bedwars.stats.domain.PlayerStats;
 import br.com.muxe.minigame.engine.level.LevelUps;
 import br.com.muxe.minigame.engine.mode.ModeNames;
 import java.time.Duration;
@@ -61,16 +65,20 @@ public final class LobbyFeatures {
         stats.start();
         plugin.getServer().getPluginManager().registerEvents(new LevelChat(stats, badges, preferences), plugin);
         TagColors colors = new TagColors(core);
-        TopData tops = new TopData(plugin, core, Duration.ofSeconds(topTexts.standard().refreshSeconds()));
+        TopData tops = new TopData(plugin, core, BedWarsTops.source(core), Duration.ofSeconds(topTexts.standard().refreshSeconds()));
         LobbyMenus menus = new LobbyMenus(plugin, core, texts.map(root -> LobbyMenuSettings.from(section(root, "lobby.menus"))), schema, modeNames, connector, tops,
             colors, badges, messages);
+        Localized<StatsNpcSettings> statsNpc = texts.map(root -> StatsNpcSettings.from(section(root, "lobby.stats-npc")));
+        StatsNpcSettings statsLayout = statsNpc.standard();
+        PersonalNpc personal = new PersonalNpc(statsLayout.spot(), statsLayout.labels(), (owner, language) ->
+            LobbyLines.stats(statsNpc.in(language).lines(), stats.of(owner).general(), badges, statsLayout.barSegments()));
         LobbyNpcs npcs = new LobbyNpcs(plugin, texts.map(root -> LobbyNpc.from(section(root, "lobby.npcs"))), NpcLabelLayout.from(lobby.getConfigurationSection("npc-labels")),
-            lobby.getStringList("blink-colors"), texts.map(root -> StatsNpcSettings.from(section(root, "lobby.stats-npc"))), core.languages(), connector.directory(), stats,
-            badges, (player, action) -> act(core, player, action, menus, schema, missions));
+            lobby.getStringList("blink-colors"), Optional.of(personal), core.languages(), connector.directory(),
+            (player, action) -> act(core, player, action, menus, schema, missions));
         npcs.start();
-        TopBoards boards = new TopBoards(plugin, texts.map(root -> TopBoardSettings.from(section(root, "lobby.tops.boards"))), topTexts, tops, colors, badges,
+        TopBoards boards = new TopBoards(plugin, texts.map(root -> TopBoardSettings.from(section(root, "lobby.tops.boards"))), topTexts, tops, colors, BedWarsTops.levels(badges),
             menus::modeTitle, menus::openTopModes, texts.map(root -> TopSelectorSettings.from(root.getConfigurationSection("lobby.tops.selector"))),
-            menus.topModeOrder(), menus::modeLabel, core.languages());
+            menus.topModeOrder(), PlayerStats.GENERAL, menus::modeLabel, core.languages());
         boards.start();
         core.languages().onChange(boards::refresh);
         Localized<LobbyScoreboardSettings> scoreboards = texts.map(root -> LobbyScoreboardSettings.from(section(root, "lobby.scoreboard")));
@@ -96,7 +104,7 @@ public final class LobbyFeatures {
             missions.open(player, Optional.empty());
         } else if (DUELS_ACTION.equals(action)) {
             menus.openDuels(player);
-        } else if (LobbyNpcs.STATS_ACTION.equals(action)) {
+        } else if (LobbyNpcs.PERSONAL_ACTION.equals(action)) {
             menus.openStats(player);
         } else if (!NO_ACTION.equals(action) && schema.modes().contains(action)) {
             menus.openMode(player, action);
