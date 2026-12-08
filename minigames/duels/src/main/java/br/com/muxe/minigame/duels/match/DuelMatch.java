@@ -1,0 +1,458 @@
+package br.com.muxe.minigame.duels.match;
+
+import br.com.muxe.core.bukkit.text.Colors;
+import br.com.muxe.core.bukkit.text.MessageCatalog;
+import br.com.muxe.core.bukkit.text.Title;
+import br.com.muxe.core.common.language.domain.Language;
+import br.com.muxe.minigame.api.match.Match;
+import br.com.muxe.minigame.api.match.MatchPhase;
+import br.com.muxe.minigame.api.match.Participant;
+import br.com.muxe.minigame.api.runtime.Death;
+import br.com.muxe.minigame.api.runtime.MatchRuntime;
+import br.com.muxe.minigame.api.runtime.MatchState;
+import br.com.muxe.minigame.duels.arena.DuelsArena;
+import br.com.muxe.minigame.duels.game.Lives;
+import br.com.muxe.minigame.duels.game.TeamTally;
+import br.com.muxe.minigame.duels.game.TimeLimit;
+import br.com.muxe.minigame.duels.kit.Kit;
+import br.com.muxe.minigame.duels.level.LevelCurve;
+import br.com.muxe.minigame.duels.mode.DuelModes.DuelMode;
+import br.com.muxe.minigame.duels.mode.DuelStyle;
+import br.com.muxe.minigame.duels.mode.FamilyRules;
+import br.com.muxe.minigame.duels.settings.DuelSounds;
+import br.com.muxe.minigame.duels.settings.Objectives;
+import br.com.muxe.minigame.duels.stats.application.command.RecordDuelCommand;
+import br.com.muxe.minigame.duels.stats.application.query.FindDuelStatsQuery;
+import br.com.muxe.minigame.duels.stats.domain.DuelOutcome;
+import br.com.muxe.minigame.duels.stats.domain.DuelResult;
+import br.com.muxe.minigame.engine.team.TeamColor;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ThreadLocalRandom;
+import java.util.logging.Level;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
+import org.bukkit.entity.Player;
+
+public final class DuelMatch implements MatchState {
+
+    public static final String GAME = "duels";
+
+    private static final String SCORE_SEPARATOR = "&7 - ";
+    private static final BlockFace[] SIDES = {BlockFace.NORTH, BlockFace.SOUTH, BlockFace.EAST, BlockFace.WEST};
+
+    private final MatchRuntime<DuelMatch> runtime;
+    private final DuelServices services;
+    private final MessageCatalog messages;
+    private final DuelsArena arena;
+    private final Match match;
+    private final DuelMode mode;
+    private final FamilyRules rules;
+    private final Kit kit;
+    private final TimeLimit limit;
+    private final BridgeCages cages = new BridgeCages();
+    private final Map<UUID, Integer> goalsBy = new HashMap<>();
+    private final Map<UUID, Integer> hits = new HashMap<>();
+    private final Map<UUID, Integer> bedsBroken = new HashMap<>();
+    private final Map<TeamColor, Location> beds = new EnumMap<>(TeamColor.class);
+    private final Map<UUID, Long> storedXp = new ConcurrentHashMap<>();
+    private TeamTally goals = new TeamTally(List.of());
+    private TeamTally teamHits = new TeamTally(List.of());
+    private Lives lives = new Lives(1, List.of());
+    private int cageLeft;
+
+    public DuelMatch(MatchRuntime<DuelMatch> runtime, DuelServices services, DuelsArena arena) {
+        this.runtime = runtime;
+        this.services = services;
+        this.messages = services.messages();
+        this.arena = arena;
+        this.match = runtime.match();
+        this.mode = services.modes().require(match.mode().id());
+        this.rules = services.modes().rules(mode.id());
+        this.kit = services.kits().kit(mode.kit()).orElseGet(() -> Kit.empty(mode.kit()));
+        this.limit = new TimeLimit(rules.timeLimitSeconds());
+    }
+
+    public MatchRuntime<DuelMatch> runtime() {
+        return runtime;
+    }
+
+    public FamilyRules rules() {
+        return rules;
+    }
+
+    public DuelsArena arena() {
+        return arena;
+    }
+
+    public boolean caged() {
+        return cageLeft > 0;
+    }
+
+    public boolean isCage(Block block) {
+        return cages.isCage(block);
+    }
+
+    @Override
+    public void arrived(UUID player) {
+        services.core().queries().ask(new FindDuelStatsQuery(player)).whenComplete((stats, error) -> {
+            if (error != null) {
+                services.plugin().getLogger().log(Level.WARNING, "Could not load the Duels stats of " + player, error);
+                return;
+            }
+            storedXp.put(player, stats.family(rules.id()).xp());
+        });
+    }
+
+    @Override
+    public void starting() {
+        if (!rules.respawns()) {
+            match.teams().values().forEach(team -> team.stopRespawning(null));
+        }
+        goals = new TeamTally(match.teams().keySet());
+        teamHits = new TeamTally(match.teams().keySet());
+        lives = new Lives(rules.lives(), match.players().stream().map(Participant::id).toList());
+        arena.beds().forEach((team, point) -> beds.put(team, runtime.location(point)));
+    }
+
+    @Override
+    public void spawned(Participant participant) {
+        runtime.player(participant.id()).ifPresent(player -> KitDelivery.give(player, kit, services.profiles().layout(player.getUniqueId(), kit.id()),
+            participant.team(), rules));
+        if (rules.style() == DuelStyle.LIVES && lives.lastLife(participant.id()) && participant.team() != null) {
+            match.team(participant.team()).stopRespawning(null);
+        }
+    }
+
+    @Override
+    public void started() {
+        switch (rules.style()) {
+            case BRIDGE -> closeCages();
+            case SKY_WARS -> ChestLoot.fill(runtime.world(), match.cell(), services.settings().loot(), ThreadLocalRandom.current());
+            case BOXING -> runtime.announce("hits-target", "target", String.valueOf(rules.hits()));
+            default -> {
+            }
+        }
+    }
+
+    @Override
+    public void playing() {
+        if (cageLeft > 0) {
+            cageLeft--;
+            if (cageLeft == 0) {
+                cages.open();
+                for (Player player : runtime.onlinePlayers()) {
+                    Title.of(messages.get(player, "cage-opened"), "").send(player);
+                    DuelSounds.play(services.settings().sounds().cageOpen(), player);
+                }
+            } else {
+                for (Player player : runtime.onlinePlayers()) {
+                    Title.of("", messages.get(player, "cage-opens", "seconds", String.valueOf(cageLeft))).send(player);
+                }
+            }
+        }
+        if (limit.over(match.elapsed())) {
+            runtime.announce("time-over");
+            runtime.end(leader());
+        }
+    }
+
+    @Override
+    public int respawnSeconds(Participant player, int standard) {
+        return rules.respawnSeconds();
+    }
+
+    @Override
+    public void died(Death death) {
+        if (death.cause() == Death.Cause.QUIT || death.cause() == Death.Cause.TIMEOUT) {
+            return;
+        }
+        Participant victim = death.victim();
+        if (rules.style() == DuelStyle.LIVES) {
+            int left = lives.lose(victim.id());
+            if (left == 1) {
+                runtime.announce("last-life", "player", runtime.coloredName(victim));
+            } else if (left > 1) {
+                runtime.announce("lives-left", "player", runtime.coloredName(victim), "lives", String.valueOf(left));
+            }
+        }
+        death.killer().flatMap(killer -> runtime.player(killer.id())).ifPresent(killer -> DuelSounds.play(services.settings().sounds().kill(), killer));
+    }
+
+    @Override
+    public void ended(Optional<TeamColor> winner) {
+        List<DuelOutcome> outcomes = new ArrayList<>();
+        for (Participant participant : match.players()) {
+            if (participant.team() == null || !match.ranked(participant.id())) {
+                continue;
+            }
+            boolean won = winner.filter(participant.team()::equals).isPresent();
+            DuelResult result = winner.isEmpty() ? DuelResult.DRAW : won ? DuelResult.WIN : DuelResult.LOSS;
+            long scored = goalsBy.getOrDefault(participant.id(), 0);
+            long xp = services.settings().xp().of(won, participant.kills(), scored, bedsBroken.getOrDefault(participant.id(), 0));
+            outcomes.add(new DuelOutcome(participant.id(), mode.id(), rules.id(), participant.kills(), participant.deaths(), scored, result, xp));
+            reward(participant.id(), xp);
+        }
+        if (outcomes.isEmpty() || match.matchId().isEmpty()) {
+            return;
+        }
+        services.core().commands().dispatch(new RecordDuelCommand(match.matchId().get(), outcomes)).whenComplete((result, error) -> {
+            if (error != null || !result.isSuccess()) {
+                services.plugin().getLogger().log(Level.WARNING, "Could not save the stats of duel " + match.code(), error);
+            }
+        });
+    }
+
+    @Override
+    public void closed() {
+        cages.open();
+    }
+
+    @Override
+    public Map<String, String> placeholders(Optional<Participant> viewer, Language language) {
+        int elapsed = match.elapsed();
+        String time = MatchRuntime.clock(rules.timeLimitSeconds() > 0 ? limit.left(elapsed) : elapsed);
+        return Map.of("time-left", time, "objective", objective(viewer, services.objectives().in(language)));
+    }
+
+    @Override
+    public int score(String ranking, Participant player) {
+        return switch (ranking) {
+            case "goals" -> goalsBy.getOrDefault(player.id(), 0);
+            case "hits" -> hits.getOrDefault(player.id(), 0);
+            default -> MatchState.super.score(ranking, player);
+        };
+    }
+
+    @Override
+    public String chatBadge(UUID player) {
+        Long xp = storedXp.get(player);
+        return xp == null ? "" : services.badges().of(LevelCurve.of(xp).level()) + " ";
+    }
+
+    public void moved(Player player, Location to) {
+        if (match.phase() != MatchPhase.PLAYING || !match.isAlive(player.getUniqueId())) {
+            return;
+        }
+        Optional<Participant> participant = match.player(player.getUniqueId());
+        if (participant.isEmpty() || participant.get().team() == null) {
+            return;
+        }
+        if (rules.style() == DuelStyle.SUMO && isWater(to.getBlock().getType())) {
+            runtime.die(player.getUniqueId(), true);
+            return;
+        }
+        if (rules.style() != DuelStyle.BRIDGE || caged()) {
+            return;
+        }
+        Optional<TeamColor> goal = arena.goalAt(mapX(to.getX()), to.getBlockY(), mapZ(to.getZ()));
+        if (goal.isEmpty()) {
+            return;
+        }
+        if (goal.get() == participant.get().team()) {
+            player.sendMessage(messages.get(player, "own-goal"));
+            runtime.respawnAt(player.getUniqueId());
+            return;
+        }
+        score(participant.get());
+    }
+
+    public boolean mayBuild(Block block) {
+        int x = mapX(block.getX() + 0.5);
+        int z = mapZ(block.getZ() + 0.5);
+        if (arena.goalAt(x, block.getY(), z).isPresent()) {
+            return false;
+        }
+        return arena.buildLimit().stream().allMatch(limit -> block.getY() <= limit);
+    }
+
+    public void hit(Participant attacker) {
+        if (rules.style() != DuelStyle.BOXING || attacker.team() == null) {
+            return;
+        }
+        int landed = hits.merge(attacker.id(), 1, Integer::sum);
+        teamHits.add(attacker.team(), 1);
+        runtime.refreshBoards();
+        if (rules.hits() > 0 && landed >= rules.hits()) {
+            later(() -> runtime.end(Optional.of(attacker.team())));
+        }
+    }
+
+    public Optional<TeamColor> bedOwner(Block block) {
+        if (block.getType() != Material.BED_BLOCK) {
+            return Optional.empty();
+        }
+        for (Map.Entry<TeamColor, Location> bed : beds.entrySet()) {
+            Block head = bed.getValue().getBlock();
+            if (head.equals(block)) {
+                return Optional.of(bed.getKey());
+            }
+            for (BlockFace side : SIDES) {
+                if (head.getRelative(side).equals(block)) {
+                    return Optional.of(bed.getKey());
+                }
+            }
+        }
+        return Optional.empty();
+    }
+
+    public void breakBed(Player breaker, Block block, TeamColor owner) {
+        Optional<Participant> participant = match.player(breaker.getUniqueId());
+        if (participant.isEmpty()) {
+            return;
+        }
+        if (participant.get().team() == owner) {
+            breaker.sendMessage(messages.get(breaker, "own-bed"));
+            return;
+        }
+        removeBed(block);
+        beds.remove(owner);
+        match.team(owner).stopRespawning(breaker.getUniqueId());
+        bedsBroken.merge(breaker.getUniqueId(), 1, Integer::sum);
+        runtime.announce("bed-destroyed", "team-color", Colors.translate(owner.color()), "team", match.teamText(owner), "player",
+            runtime.coloredName(participant.get()));
+        DuelSounds.play(services.settings().sounds().bedDestroyed(), breaker);
+        for (Participant member : match.members(owner)) {
+            runtime.player(member.id()).ifPresent(player -> {
+                Title.of(messages.get(player, "bed-destroyed-title"), messages.get(player, "bed-destroyed-subtitle")).send(player);
+                DuelSounds.play(services.settings().sounds().bedLost(), player);
+            });
+        }
+        runtime.refreshBoards();
+    }
+
+    public boolean bedAlive(TeamColor team) {
+        return beds.containsKey(team);
+    }
+
+    private void score(Participant scorer) {
+        TeamColor team = scorer.team();
+        int teamGoals = goals.add(team, 1);
+        goalsBy.merge(scorer.id(), 1, Integer::sum);
+        String score = scoreText();
+        String name = runtime.coloredName(scorer);
+        runtime.announce("goal-scored", "player", name, "score", score);
+        for (Player player : runtime.onlinePlayers()) {
+            Title.of(messages.get(player, "goal-title", "player", name), messages.get(player, "goal-subtitle", "score", score)).send(player);
+            DuelSounds.play(services.settings().sounds().goal(), player);
+        }
+        if (rules.goals() > 0 && teamGoals >= rules.goals()) {
+            later(() -> runtime.end(Optional.of(team)));
+            return;
+        }
+        later(this::nextRound);
+    }
+
+    private void nextRound() {
+        if (match.phase() != MatchPhase.PLAYING) {
+            return;
+        }
+        for (Participant participant : match.players()) {
+            runtime.respawnAt(participant.id());
+        }
+        closeCages();
+        runtime.refreshBoards();
+    }
+
+    private void closeCages() {
+        cageLeft = rules.cageSeconds();
+        if (cageLeft <= 0) {
+            return;
+        }
+        for (TeamColor team : match.teams().keySet()) {
+            cages.build(runtime.location(arena.spawn(team)), team.woolData());
+        }
+    }
+
+    private Optional<TeamColor> leader() {
+        return switch (rules.style()) {
+            case BRIDGE -> goals.leader();
+            case BOXING -> teamHits.leader();
+            case LIVES -> {
+                TeamTally left = new TeamTally(match.teams().keySet());
+                match.players().stream().filter(player -> player.team() != null && player.isAlive())
+                    .forEach(player -> left.add(player.team(), lives.of(player.id())));
+                yield left.leader();
+            }
+            default -> Optional.empty();
+        };
+    }
+
+    private String objective(Optional<Participant> viewer, Objectives objectives) {
+        Optional<TeamColor> team = viewer.map(Participant::team);
+        return switch (rules.style()) {
+            case BRIDGE -> objectives.bridge().replace("{goals}", String.valueOf(team.map(goals::of).orElse(0)))
+                .replace("{target}", String.valueOf(rules.goals()));
+            case BOXING -> objectives.boxing().replace("{hits}", String.valueOf(viewer.map(player -> hits.getOrDefault(player.id(), 0)).orElse(0)))
+                .replace("{target}", String.valueOf(rules.hits()));
+            case LIVES -> objectives.lives().replace("{lives}", String.valueOf(viewer.map(player -> lives.of(player.id())).orElse(0)));
+            case BEDS -> team.filter(this::bedAlive).isPresent() ? objectives.bedAlive() : objectives.bedBroken();
+            default -> "";
+        };
+    }
+
+    private String scoreText() {
+        List<String> parts = new ArrayList<>();
+        for (TeamColor team : arena.teamColors()) {
+            parts.add(team.color() + goals.of(team));
+        }
+        return Colors.translate(String.join(SCORE_SEPARATOR, parts));
+    }
+
+    private void reward(UUID id, long xp) {
+        runtime.player(id).ifPresent(player -> player.sendMessage(messages.get(player, "xp", "xp", String.valueOf(xp), "family", familyName(player))));
+        Long before = storedXp.get(id);
+        if (before == null) {
+            return;
+        }
+        long after = before + xp;
+        storedXp.put(id, after);
+        int level = LevelCurve.of(after).level();
+        if (level > LevelCurve.of(before).level()) {
+            runtime.player(id).ifPresent(player -> player.sendMessage(messages.get(player, "level-up", "level", services.badges().of(level), "family",
+                familyName(player))));
+        }
+    }
+
+    private String familyName(Player player) {
+        return services.names().in(runtime.language(player.getUniqueId())).family(rules.id()).map(FamilyRules::name).orElse(rules.name());
+    }
+
+    private void removeBed(Block block) {
+        for (BlockFace side : SIDES) {
+            Block other = block.getRelative(side);
+            if (other.getType() == Material.BED_BLOCK) {
+                other.setType(Material.AIR, false);
+            }
+        }
+        block.setType(Material.AIR, false);
+    }
+
+    private int mapX(double worldX) {
+        return (int) Math.floor(match.cell().toMapX(worldX));
+    }
+
+    private int mapZ(double worldZ) {
+        return (int) Math.floor(match.cell().toMapZ(worldZ));
+    }
+
+    private void later(Runnable action) {
+        services.plugin().getServer().getScheduler().runTask(services.plugin(), () -> {
+            if (match.phase() == MatchPhase.PLAYING) {
+                action.run();
+            }
+        });
+    }
+
+    private static boolean isWater(Material type) {
+        return type == Material.WATER || type == Material.STATIONARY_WATER;
+    }
+}

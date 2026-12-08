@@ -4,14 +4,23 @@ import br.com.muxe.core.common.account.AccountDetailsModule;
 import br.com.muxe.core.common.account.AccountModule;
 import br.com.muxe.core.common.account.infrastructure.postgres.PostgresAccountDetailsRepository;
 import br.com.muxe.core.common.account.infrastructure.postgres.PostgresAccountRepository;
+import br.com.muxe.core.common.arena.ArenaModule;
+import br.com.muxe.core.common.arena.infrastructure.postgres.PostgresArenaRepository;
 import br.com.muxe.core.common.concurrent.MuxeExecutors;
+import br.com.muxe.core.common.concurrent.bounded.BoundedExecutor;
 import br.com.muxe.core.common.config.settings.MuxeSettings;
+import br.com.muxe.core.common.cosmetic.CosmeticModule;
+import br.com.muxe.core.common.cosmetic.infrastructure.postgres.PostgresCosmeticRepository;
 import br.com.muxe.core.common.cqrs.bus.SimpleCommandBus;
 import br.com.muxe.core.common.cqrs.bus.SimpleQueryBus;
 import br.com.muxe.core.common.cqrs.command.CommandBus;
 import br.com.muxe.core.common.cqrs.middleware.HandlerMiddleware;
 import br.com.muxe.core.common.cqrs.middleware.MetricsMiddleware;
 import br.com.muxe.core.common.cqrs.query.QueryBus;
+import br.com.muxe.core.common.credit.CreditModule;
+import br.com.muxe.core.common.credit.infrastructure.postgres.PostgresCreditRepository;
+import br.com.muxe.core.common.customroom.CustomRoomModule;
+import br.com.muxe.core.common.customroom.infrastructure.postgres.PostgresPresetRepository;
 import br.com.muxe.core.common.messaging.MessagingConfig;
 import br.com.muxe.core.common.messaging.bus.DefaultPacketBus;
 import br.com.muxe.core.common.messaging.bus.PacketBus;
@@ -23,6 +32,8 @@ import br.com.muxe.core.common.messaging.packet.PacketRegistry;
 import br.com.muxe.core.common.messaging.security.HmacEnvelopeSigner;
 import br.com.muxe.core.common.messaging.transport.ConnectionListener;
 import br.com.muxe.core.common.messaging.transport.redis.RedisMessageTransport;
+import br.com.muxe.core.common.language.LanguageModule;
+import br.com.muxe.core.common.language.infrastructure.postgres.PostgresLanguageRepository;
 import br.com.muxe.core.common.metrics.MetricRegistry;
 import br.com.muxe.core.common.metrics.Tags;
 import br.com.muxe.core.common.metrics.export.MetricsConfig;
@@ -30,24 +41,37 @@ import br.com.muxe.core.common.metrics.export.MetricsHttpServer;
 import br.com.muxe.core.common.metrics.export.PrometheusTextFormat;
 import br.com.muxe.core.common.metrics.jvm.JvmMetrics;
 import br.com.muxe.core.common.metrics.simple.SimpleMetricRegistry;
+import br.com.muxe.core.common.mission.MissionModule;
+import br.com.muxe.core.common.mission.domain.MissionGames;
+import br.com.muxe.core.common.mission.infrastructure.postgres.PostgresMissionRepository;
 import br.com.muxe.core.common.network.NetworkPackets;
-import br.com.muxe.core.common.persistence.database.Database;
-import br.com.muxe.core.common.persistence.migration.MigrationReport;
-import br.com.muxe.core.common.persistence.migration.MigrationRunner;
-import br.com.muxe.core.common.persistence.transaction.JdbcTransactions;
-import br.com.muxe.core.common.persistence.transaction.Transactions;
-import br.com.muxe.core.common.redis.RedisConnector;
 import br.com.muxe.core.common.parkour.ParkourModule;
 import br.com.muxe.core.common.parkour.infrastructure.postgres.PostgresParkourRecordRepository;
 import br.com.muxe.core.common.permission.PermissionModule;
 import br.com.muxe.core.common.permission.infrastructure.postgres.PostgresPermissionRepository;
+import br.com.muxe.core.common.persistence.database.Database;
+import br.com.muxe.core.common.persistence.migration.MigrationReport;
+import br.com.muxe.core.common.persistence.migration.MigrationRunner;
+import br.com.muxe.core.common.persistence.sql.observe.StatementMetrics;
+import br.com.muxe.core.common.persistence.transaction.JdbcTransactions;
+import br.com.muxe.core.common.persistence.transaction.Transactions;
 import br.com.muxe.core.common.placement.PlacementModule;
 import br.com.muxe.core.common.placement.infrastructure.postgres.PostgresPlacementRepository;
+import br.com.muxe.core.common.redis.RedisConnector;
 import br.com.muxe.core.common.server.ServerIdentity;
 import br.com.muxe.core.common.server.directory.ServerDirectory;
 import br.com.muxe.core.common.server.directory.ServerDirectorySync;
 import br.com.muxe.core.common.server.heartbeat.ServerHeartbeat;
+import br.com.muxe.core.common.playtime.PlaytimeModule;
+import br.com.muxe.core.common.playtime.infrastructure.postgres.PostgresPlaytimeRepository;
+import br.com.muxe.core.common.preference.PreferenceModule;
+import br.com.muxe.core.common.preference.infrastructure.postgres.PostgresPreferenceRepository;
+import br.com.muxe.core.common.ultraplus.UltraPlusModule;
+import br.com.muxe.core.common.ultraplus.domain.UltraPlusGrants;
+import br.com.muxe.core.common.ultraplus.infrastructure.postgres.PostgresUltraPlusRepository;
 import br.com.muxe.core.common.shop.ShopModule;
+import br.com.muxe.core.common.stats.StatsModule;
+import br.com.muxe.core.common.stats.infrastructure.postgres.PostgresBedWarsTotalsRepository;
 import br.com.muxe.core.common.shop.infrastructure.postgres.PostgresPromotionRepository;
 import br.com.muxe.core.common.store.ExpiringStore;
 import br.com.muxe.core.common.store.redis.RedisExpiringStore;
@@ -79,6 +103,7 @@ public final class CoreRuntime implements AutoCloseable {
     private final CommandBus commands;
     private final QueryBus queries;
     private final ExpiringStore store;
+    private final MissionGames missions;
 
     private CoreRuntime(Wiring wiring) {
         this.settings = wiring.settings;
@@ -95,6 +120,7 @@ public final class CoreRuntime implements AutoCloseable {
         this.commands = wiring.commands;
         this.queries = wiring.queries;
         this.store = wiring.store;
+        this.missions = wiring.missions;
     }
 
     public static CoreRuntime start(MuxeSettings settings, PlatformHooks hooks) {
@@ -160,6 +186,10 @@ public final class CoreRuntime implements AutoCloseable {
         return queries;
     }
 
+    public MissionGames missions() {
+        return missions;
+    }
+
     public ExpiringStore store() {
         return store;
     }
@@ -186,6 +216,7 @@ public final class CoreRuntime implements AutoCloseable {
         private CommandBus commands;
         private QueryBus queries;
         private ExpiringStore store;
+        private final MissionGames missions = new MissionGames();
 
         private Wiring(MuxeSettings settings, PlatformHooks hooks) {
             this.settings = settings;
@@ -205,7 +236,8 @@ public final class CoreRuntime implements AutoCloseable {
                 MigrationReport report = migrations.migrate(CORE_MODULE, CoreRuntime.class.getClassLoader());
                 logger.info("Schema '" + report.module() + "' at version " + report.schemaVersion() + " (" + report.migrationsExecuted() + " applied)");
             }
-            transactions = new JdbcTransactions(database.dataSource(), hooks.mainThreadGuard(), metrics);
+            transactions = new JdbcTransactions(database.dataSource(), hooks.mainThreadGuard(), metrics,
+                new StatementMetrics(metrics, settings.database().slowStatementThreshold(), logger));
 
             RedisConnector redis = closer.register(RedisConnector.connect(settings.redis(), "muxe-" + identity.id()));
             RedisMessageTransport transport = closer.register(new RedisMessageTransport(redis, executors.io(), executors.scheduler(), metrics, logger));
@@ -231,15 +263,27 @@ public final class CoreRuntime implements AutoCloseable {
             metrics.gauge("muxe_network_players_online", directory::onlinePlayers);
 
             List<HandlerMiddleware> middlewares = List.of(new MetricsMiddleware(metrics));
-            commands = new SimpleCommandBus(executors.io(), middlewares);
-            queries = new SimpleQueryBus(executors.io(), middlewares);
+            commands = new SimpleCommandBus(new BoundedExecutor("commands", executors.io(), settings.cqrs(), clock, metrics), middlewares);
+            queries = new SimpleQueryBus(new BoundedExecutor("queries", executors.io(), settings.cqrs(), clock, metrics), middlewares);
             AccountModule.register(commands, queries, new PostgresAccountRepository(), transactions, clock);
             AccountDetailsModule.register(commands, queries, new PostgresAccountDetailsRepository(), transactions, clock);
-            PermissionModule.register(commands, queries, new PostgresPermissionRepository(), transactions, clock);
+            PostgresUltraPlusRepository ultraPlus = new PostgresUltraPlusRepository();
+            PermissionModule.register(commands, queries, new PostgresPermissionRepository(), transactions, clock, new UltraPlusGrants(ultraPlus));
             PlacementModule.register(commands, queries, new PostgresPlacementRepository(), transactions);
             ParkourModule.register(commands, queries, new PostgresParkourRecordRepository(), transactions, clock);
             ShopModule.register(commands, queries, new PostgresPromotionRepository(), transactions, clock);
             VisibilityModule.register(commands, queries, new PostgresVisibilityRepository(), transactions, clock);
+            LanguageModule.register(commands, queries, new PostgresLanguageRepository(), transactions, clock);
+            PostgresCreditRepository credits = new PostgresCreditRepository();
+            CreditModule.register(commands, queries, credits, transactions, clock);
+            CosmeticModule.register(commands, queries, new PostgresCosmeticRepository(), credits, transactions, clock);
+            MissionModule.register(commands, queries, missions, new PostgresMissionRepository(), credits, transactions, clock, MissionModule.ZONE);
+            ArenaModule.register(commands, queries, new PostgresArenaRepository(), transactions, clock);
+            CustomRoomModule.register(commands, queries, new PostgresPresetRepository(), transactions, clock);
+            StatsModule.register(queries, new PostgresBedWarsTotalsRepository(), transactions);
+            PreferenceModule.register(commands, queries, new PostgresPreferenceRepository(), transactions, clock);
+            UltraPlusModule.register(commands, queries, ultraPlus, credits, transactions, clock);
+            PlaytimeModule.register(commands, queries, new PostgresPlaytimeRepository(), transactions, clock);
 
             ServerHeartbeat heartbeat = closer.register(new ServerHeartbeat(packets, identity, hooks.serverLoad(), directory, executors.scheduler(), clock, logger));
             transport.addConnectionListener(new ConnectionListener() {

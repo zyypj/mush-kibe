@@ -10,7 +10,7 @@ SkyWars para a rede Muxe. Fica no `minigames:skywars` (`Muxe-SkyWars`) e roda no
 
 ## Como funciona
 
-Hoje o plugin carrega os seus modos de jogo da configuração, cria o [motor de jogo](../../architecture/game-engine/README.pt-BR.md) para o SkyWars e registra as suas métricas. A jogabilidade (ilhas, baús, kits, abates, vitória) ainda não foi implementada.
+Hoje o plugin carrega os seus modos de jogo da configuração e sobe pelo bootstrap da [API de minigames](../../architecture/minigame-api/README.pt-BR.md), que cria o [motor de jogo](../../architecture/game-engine/README.pt-BR.md) para o SkyWars e registra as suas métricas. A jogabilidade (ilhas, baús, kits, abates, vitória) ainda não foi implementada.
 
 ## Comandos
 
@@ -26,10 +26,11 @@ Nenhuma ainda.
 
 | Chave | Padrão | Descrição |
 |---|---|---|
+| `knockback.default` | `skywars` | [Perfil de knockback](../../development/core-api/README.pt-BR.md#knockback) das partidas, por enquanto com os mesmos valores do BedWars. |
 | `modes.<id>.display-name` | `SkyWars Solo`, `SkyWars Duplas` | Nome mostrado aos jogadores. |
 | `modes.<id>.min-players` | `2` (solo), `4` (duplas) | Jogadores necessários para iniciar a contagem regressiva. |
 | `modes.<id>.max-players` | `12` (solo), `24` (duplas) | Jogadores por partida. |
-| `modes.<id>.countdown` | `15s`, `20s` | Contagem regressiva antes de a partida começar. |
+| `modes.<id>.team-size` | `1` (solo), `2` (duplas) | Jogadores por time. |
 
 ## Pacotes
 
@@ -47,6 +48,7 @@ Nenhum ainda.
 
 - [Lobby](../lobby/README.pt-BR.md): `/jogar skywars`.
 - [Motor de jogo](../../architecture/game-engine/README.pt-BR.md).
+- [API de minigames](../../architecture/minigame-api/README.pt-BR.md): como a jogabilidade será feita.
 
 ## Critérios de aceitação
 

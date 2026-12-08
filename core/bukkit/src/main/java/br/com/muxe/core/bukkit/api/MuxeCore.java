@@ -1,14 +1,26 @@
 package br.com.muxe.core.bukkit.api;
 
 import br.com.muxe.core.bukkit.buildmode.BuildMode;
+import br.com.muxe.core.bukkit.combat.knockback.KnockbackService;
+import br.com.muxe.core.bukkit.customroom.CustomRoomKit;
+import br.com.muxe.core.bukkit.language.LocalizedConfig;
+import br.com.muxe.core.bukkit.language.PlayerLanguages;
 import br.com.muxe.core.bukkit.network.NetworkGateway;
+import br.com.muxe.core.bukkit.party.Parties;
 import br.com.muxe.core.bukkit.permission.PermissionService;
+import br.com.muxe.core.bukkit.permission.display.NameTags;
+import br.com.muxe.core.bukkit.preference.PreferenceService;
+import br.com.muxe.core.bukkit.scheduledgame.ScheduledGames;
+import br.com.muxe.core.bukkit.scheduledgame.ScheduledPlay;
+import br.com.muxe.core.bukkit.scoreboard.SidebarOverrides;
+import br.com.muxe.core.bukkit.stats.StatsMenus;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.common.cqrs.command.CommandBus;
 import br.com.muxe.core.common.cqrs.query.QueryBus;
 import br.com.muxe.core.common.messaging.bus.PacketBus;
 import br.com.muxe.core.common.messaging.packet.PacketRegistry;
 import br.com.muxe.core.common.metrics.MetricRegistry;
+import br.com.muxe.core.common.mission.domain.MissionGames;
 import br.com.muxe.core.common.persistence.migration.MigrationRunner;
 import br.com.muxe.core.common.persistence.transaction.Transactions;
 import br.com.muxe.core.common.server.ServerIdentity;
@@ -62,7 +74,31 @@ public interface MuxeCore {
 
     MessageCatalog messages();
 
+    PlayerLanguages languages();
+
+    LocalizedConfig texts();
+
     BuildMode buildMode();
 
     PermissionService permissions();
+
+    NameTags nameTags();
+
+    SidebarOverrides sidebars();
+
+    MissionGames missions();
+
+    Parties parties();
+
+    KnockbackService knockback();
+
+    CustomRoomKit customRooms();
+
+    ScheduledGames scheduledGames();
+
+    ScheduledPlay scheduledPlay();
+
+    StatsMenus statistics();
+
+    PreferenceService preferences();
 }

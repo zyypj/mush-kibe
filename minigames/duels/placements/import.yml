@@ -1,0 +1,137 @@
+registers:
+  duels:
+    location:
+      world: lobby
+      x: 55.5
+      y: 62.0
+      z: 31.5
+      yaw: 90.0
+      pitch: 0.0
+    seller:
+      world: lobby
+      x: 55.5
+      y: 62.0
+      z: 31.5
+      yaw: 90.0
+      pitch: 0.0
+parkour:
+  start:
+    world: lobby
+    x: 51.5
+    y: 62.0
+    z: 23.5
+    yaw: 0.0
+    pitch: 0.0
+  checkpoints:
+    1:
+      world: lobby
+      x: 64.5
+      y: 68.0
+      z: 27.5
+      yaw: 0.0
+      pitch: 0.0
+    2:
+      world: lobby
+      x: 41.5
+      y: 76.0
+      z: 73.5
+      yaw: 0.0
+      pitch: 0.0
+    3:
+      world: lobby
+      x: 28.5
+      y: 95.0
+      z: 105.5
+      yaw: 0.0
+      pitch: 0.0
+    4:
+      world: lobby
+      x: 1.5
+      y: 95.0
+      z: 97.5
+      yaw: 0.0
+      pitch: 0.0
+    5:
+      world: lobby
+      x: -25.5
+      y: 99.0
+      z: 94.5
+      yaw: 0.0
+      pitch: 0.0
+    6:
+      world: lobby
+      x: -48.5
+      y: 102.0
+      z: 56.5
+      yaw: 0.0
+      pitch: 0.0
+    7:
+      world: lobby
+      x: -34.5
+      y: 99.0
+      z: 19.5
+      yaw: 0.0
+      pitch: 0.0
+    8:
+      world: lobby
+      x: -61.5
+      y: 100.0
+      z: -13.5
+      yaw: 0.0
+      pitch: 0.0
+    9:
+      world: lobby
+      x: -34.5
+      y: 90.0
+      z: -38.5
+      yaw: 0.0
+      pitch: 0.0
+    10:
+      world: lobby
+      x: -31.5
+      y: 80.0
+      z: -68.5
+      yaw: 0.0
+      pitch: 0.0
+    11:
+      world: lobby
+      x: -14.5
+      y: 86.0
+      z: -92.5
+      yaw: 0.0
+      pitch: 0.0
+    12:
+      world: lobby
+      x: 45.5
+      y: 106.0
+      z: -83.5
+      yaw: 0.0
+      pitch: 0.0
+    13:
+      world: lobby
+      x: 3.5
+      y: 132.0
+      z: -95.5
+      yaw: 0.0
+      pitch: 0.0
+    14:
+      world: lobby
+      x: -40.5
+      y: 80.0
+      z: -82.5
+      yaw: 0.0
+      pitch: 0.0
+    15:
+      world: lobby
+      x: -73.5
+      y: 79.0
+      z: -52.5
+      yaw: 0.0
+      pitch: 0.0
+  end:
+    world: lobby
+    x: -77.5
+    y: 81.0
+    z: -24.5
+    yaw: 0.0
+    pitch: 0.0

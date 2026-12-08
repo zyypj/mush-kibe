@@ -29,7 +29,7 @@ NPCs and text holograms that staff place by command, on any server. They live in
 
 | Action | Word | Lines above the NPC | Click |
 |---|---|---|---|
-| Game | The group, such as `skywars` | `npcs.lines.game`: `&b&l{name}`, `&e{players} jogando` | Sends the player to the least loaded server of the group, or answers `&cNenhuma sala de &f{name} &cdisponível no momento.` |
+| Game | The group, such as `skywars` | `npcs.lines.game`: `&b&l{name}`, `&e{players} jogando` | Sends the player to the game's lobby, or to the least loaded server of the group when it has no lobby, like the [game selector](../hotbar/README.md#game-selector), or answers `&cNenhuma sala de &f{name} &cdisponível no momento.` |
 | Shop | `loja` | `npcs.lines.shop`: `&b&l{name}`, `&eClique para abrir a loja` | Opens the [shop](../shop/README.md) on the Ranks tab. |
 | None | `nenhuma` | `npcs.lines.none`: `&b&l{name}` | Nothing. |
 
@@ -143,7 +143,7 @@ Without arguments, or with missing or extra words, each command shows its usage.
 | `holograms.line-spacing` | `0.28` | Space between hologram lines. |
 | `spam.max-clicks`, `spam.window`, `spam.cooldown` | `3`, `1s`, `3s` | Anti-spam for NPC, cash register, hotbar, social media head and parkour item clicks. |
 | `messages.npc-*`, `messages.hologram-*`, `messages.placement-failed`, `messages.spam-cooldown` | Portuguese texts | Command answers, usage lists and click messages. |
-| `messages.game-connecting`, `messages.game-unavailable` | `&7Procurando uma sala de &b{name}&7...`, `&cNenhuma sala de &f{name} &cdisponível no momento.` | Shown when a game NPC is clicked, shared with the [game selector](../hotbar/README.md#game-selector). They replace `npc-connecting` and `npc-unavailable`. |
+| `messages.game-unavailable` | `&cNenhuma sala de &f{name} &cdisponível no momento.` | Shown when a game NPC is clicked and the group has no live server, shared with the [game selector](../hotbar/README.md#game-selector). It replaces `npc-unavailable`; joining a live game shows no message. |
 
 `/npc` no longer writes `plugins/Muxe-Lobby/npcs.yml`; use `import.yml` to bring old NPCs in.
 

@@ -13,6 +13,7 @@ database:
   pool-size: 4
   connection-timeout: 5s
   run-migrations: true
+  slow-statement-threshold: 250ms
 
 redis:
   host: localhost
@@ -32,6 +33,11 @@ metrics:
   enabled: true
   host: 127.0.0.1
   port: 9400
+
+cqrs:
+  max-concurrent: 32
+  max-queued: 1000
+  queue-timeout: 5s
 
 startup:
   shutdown-on-failure: true
@@ -149,21 +155,34 @@ parkour:
   holograms:
     start:
       - text: "&b&lPARKOUR"
-        height: 2.075
+        height: 2.56875
       - text: "&aInício"
-        height: 1.79375
+        height: 2.2875
       - text: "&eRecorde pessoal: &7{record}"
-        height: 1.2625
+        height: 1.75625
     checkpoint:
       - text: "&b&lPARKOUR"
-        height: 1.54375
+        height: 2.0375
       - text: "&eCheckpoint &a#{number}"
-        height: 1.2625
+        height: 1.75625
     end:
       - text: "&b&lPARKOUR"
-        height: 1.54375
+        height: 2.0375
       - text: "&cFim"
-        height: 1.2625
+        height: 1.75625
+  sounds:
+    start:
+      sound: NOTE_PLING
+      volume: 1.0
+      pitch: 1.0
+    restart:
+      sound: NOTE_PLING
+      volume: 1.0
+      pitch: 1.0
+    checkpoint:
+      sound: NOTE_PLING
+      volume: 1.0
+      pitch: 1.0
   finish-firework:
     type: BALL_LARGE
     colors:
@@ -213,6 +232,83 @@ hotbar:
       name: "&aSelecionar lobby"
       glow: true
 
+titles:
+  ping: "{color}{ping}ms"
+  ping-colors:
+    - "80:&a"
+    - "150:&e"
+    - "300:&6"
+  ping-worst: "&c"
+  hour: "{hours} hora"
+  hours: "{hours} horas"
+  no-clan: "&7..."
+  no-medal: "&7..."
+  height: 2.09375
+  categories:
+    geral:
+      slot: 10
+      item:
+        material: PAPER
+        name: "&aGeral"
+      titles:
+        ping:
+          slot: 10
+          access: ultra-plus
+          text: "&ePing: &a{ping}"
+          item:
+            material: PAPER
+            name: "&aPing"
+        clan:
+          slot: 11
+          access: ultra-plus
+          text: "&eMembro de {clan}"
+          item:
+            material: PAPER
+            name: "&aClan"
+        tempo-jogado:
+          slot: 12
+          access: ultra-plus
+          text: "&eTempo jogado: &b{played}"
+          item:
+            material: PAPER
+            name: "&aTempo jogado"
+        desde:
+          slot: 13
+          access: ultra-plus
+          text: "&eDesde &b{year}"
+          item:
+            material: PAPER
+            name: "&aDesde"
+        medalha:
+          slot: 14
+          access: ultra-plus
+          text: "{medal}"
+          item:
+            material: PAPER
+            name: "&aSua medalha"
+        nyan-cat:
+          slot: 15
+          access: ultra-plus
+          animation: nyan-cat
+          preview: "&dNyan Cat &7(animado)"
+          height: 2.34375
+          spacing: 0.2296875
+          frame-ticks: 4
+          item:
+            material: PAPER
+            name: "&aNyan Cat"
+time-units:
+  day: "dia"
+  days: "dias"
+  hour: "hora"
+  hours: "horas"
+  minute: "minuto"
+  minutes: "minutos"
+  second: "segundo"
+  seconds: "segundos"
+chat-interval:
+  seconds: 3
+  fast-seconds: 1
 menus:
   game-selector:
     title: "Selecionar jogo"
@@ -361,7 +457,7 @@ menus:
             - "&aClique para entrar!"
       custom-room:
         slot: 35
-        shop: ultra-plus
+        command: salacustom
         item:
           material: BREWING_STAND_ITEM
           name: "&aSala customizada (/salacustom)"
@@ -437,6 +533,924 @@ menus:
             - "&7Leve as estatísticas para outra conta."
             - " "
             - "&eClique para ver mais."
+  statistics:
+    title: "Suas estatísticas"
+    title-other: "Estatísticas de {name}"
+    rows: 4
+    back:
+      slot: 31
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Meu perfil"
+    games:
+      "hg":
+        slot: 10
+        opens: nothing
+        item:
+          material: MUSHROOM_SOUP
+          name: "&aHG"
+          lore:
+            - "&7Vitórias Totais: &a0"
+            - "&7Kills Totais: &a0"
+            - "&7Mortes Totais: &a0"
+            - "&7Assists Totais: &a0"
+            - " "
+            - "&7Vitórias Minimuxe: &a0"
+            - "&7Kills Minimuxe: &a0"
+            - "&7Mortes Minimuxe: &a0"
+            - " "
+            - "&7Coins: &60"
+      "duels":
+        slot: 11
+        opens: soon
+        item:
+          material: DIAMOND_SWORD
+          name: "&aDuels"
+          lore:
+            - "&eClique para ver mais."
+      "pvp":
+        slot: 12
+        opens: nothing
+        item:
+          material: IRON_CHESTPLATE
+          name: "&aPvP"
+          lore:
+            - "&7Arena: Kills: &a0"
+            - "&7Arena: Mortes: &a0"
+            - "&7Arena: Maior Killstreak: &a0"
+            - " "
+            - "&7FPS: Kills: &a0"
+            - "&7FPS: Mortes: &a0"
+            - "&7FPS: Maior Killstreak: &a0"
+      "skywars":
+        slot: 13
+        opens: soon
+        item:
+          material: EYE_OF_ENDER
+          name: "&aSky Wars"
+          lore:
+            - "&eClique para ver mais."
+      "bedwars":
+        slot: 14
+        opens: bedwars
+        item:
+          material: BED
+          name: "&aBed Wars"
+          lore:
+            - "&eClique para ver mais."
+      "quick-builders":
+        slot: 15
+        opens: nothing
+        item:
+          material: DIAMOND_PICKAXE
+          name: "&aQuick Builders"
+          lore:
+            - "&7Nível: &7[0&l✫&7]"
+            - " "
+            - "&7Partidas: &a0"
+            - "&7Vitórias: &a0"
+            - "&7Derrotas: &a0"
+            - "&7% de Vitória: &a0%"
+            - " "
+            - "&7Construções: &a0"
+            - "&7Construções perfeitas: &a0"
+            - "&7% de Perfeição: &a0%"
+            - " "
+            - "&7Winstreak: &a0"
+            - "&7Maior Winstreak: &a0"
+            - " "
+            - "&7Perfect Streak: &a0"
+            - "&7Maior Perfect Streak: &a0"
+      "ctf":
+        slot: 16
+        opens: nothing
+        item:
+          material: WOOL
+          data: 11
+          name: "&aCTF"
+          lore:
+            - "&7Kills: &a0"
+            - "&7Capturas: &a0"
+            - "&7Retornos: &a0"
+            - "&7Partidas: &a0"
+      "murder":
+        slot: 19
+        opens: nothing
+        item:
+          material: REDSTONE
+          name: "&aMurder"
+          lore:
+            - "&7Partidas: &a0"
+            - " "
+            - "&7Vitórias: &a0"
+            - "&7Derrotas: &a0"
+            - " "
+            - "&7Kills: &a0"
+            - "&7Casos resolvidos: &a0"
+            - "&7Mortes: &a0"
+            - " "
+            - "&7Esmeraldas coletadas: &a0"
+      "build-battle":
+        slot: 20
+        opens: nothing
+        item:
+          material: WORKBENCH
+          name: "&aBuild Battle"
+          lore:
+            - "&7Nível: &7[0&l✫&7]"
+            - " "
+            - "&7Partidas: &a0"
+            - " "
+            - "&7Vitórias: &a0"
+            - "&7Derrotas: &a0"
+            - " "
+            - "&7Winstreak: &a0"
+            - "&7Maior Winstreak: &a0"
+            - " "
+            - "&7Perfeitos: &a0"
+            - "&7Pontos: &a0"
+      "hide-and-seek":
+        slot: 21
+        opens: nothing
+        item:
+          material: MELON_BLOCK
+          name: "&aHide and Seek"
+          lore:
+            - "&7Partidas: &a0"
+            - " "
+            - "&7Winstreak: &a0"
+            - "&7Maior Winstreak: &a0"
+            - " "
+            - "&7Vitórias: &a0"
+            - "&7Derrotas: &a0"
+            - "&7Mortes: &a0"
+            - " "
+            - "&7Trocas de blocos: &a0"
+            - "&7Vezes congelado: &a0"
+            - "&7Caçadores atordoados: &a0"
+            - " "
+            - "&7Blocos abatidos: &a0"
+            - "&7Blocos detectados: &a0"
+    bedwars:
+      title: "Suas estatísticas (Bed Wars)"
+      title-other: "Estatísticas de {name} (Bed Wars)"
+      rows: 6
+      back:
+        slot: 49
+        item:
+          material: ARROW
+          name: "&aVoltar"
+          lore:
+            - "&7Para {parent}"
+      general:
+        slot: 4
+        item:
+          material: PAPER
+          name: "&aGeral"
+          lore:
+            - "&7Nível: {level}"
+            - "&7XP: &a{xp}"
+            - " "
+            - "&7Partidas: &a{games}"
+            - " "
+            - "&7Camas quebradas: &a{beds-broken}"
+            - "&7Camas perdidas: &a{beds-lost}"
+            - " "
+            - "&7Kills: &a{kills}"
+            - "&7Mortes: &a{deaths}"
+            - "&7Assistências: &a{assists}"
+            - "&7Kills finais: &a{final-kills}"
+            - "&7Mortes finais: &a{final-deaths}"
+            - "&7Assistências finais: &a{final-assists}"
+            - " "
+            - "&7Vitórias: &a{wins}"
+            - "&7Derrotas: &a{losses}"
+            - " "
+            - "&7Winstreak: &a{winstreak}"
+            - "&7Maior Winstreak: &a{best-winstreak}"
+      lore:
+        - "&7Partidas: &a{games}"
+        - " "
+        - "&7Camas quebradas: &a{beds-broken}"
+        - "&7Camas perdidas: &a{beds-lost}"
+        - " "
+        - "&7Kills: &a{kills}"
+        - "&7Mortes: &a{deaths}"
+        - "&7Assistências: &a{assists}"
+        - "&7Kills finais: &a{final-kills}"
+        - "&7Mortes finais: &a{final-deaths}"
+        - "&7Assistências finais: &a{final-assists}"
+        - " "
+        - "&7Vitórias: &a{wins}"
+        - "&7Derrotas: &a{losses}"
+        - " "
+        - "&7Winstreak: &a{winstreak}"
+        - "&7Maior Winstreak: &a{best-winstreak}"
+      modes:
+        "solo":
+          slot: 10
+          item:
+            material: BED
+            name: "&aSolo"
+        "duplas":
+          slot: 12
+          item:
+            material: BED
+            amount: 2
+            name: "&aDuplas"
+        "trios":
+          slot: 14
+          item:
+            material: BED
+            amount: 3
+            name: "&aTrios"
+        "quartetos":
+          slot: 16
+          item:
+            material: BED
+            amount: 4
+            name: "&aQuartetos"
+        "1v1":
+          slot: 28
+          item:
+            material: BED
+            name: "&a1v1"
+        "2v2":
+          slot: 30
+          item:
+            material: BED
+            amount: 2
+            name: "&a2v2"
+        "3v3":
+          slot: 32
+          item:
+            material: BED
+            amount: 3
+            name: "&a3v3"
+        "4v4":
+          slot: 34
+          item:
+            material: BED
+            amount: 4
+            name: "&a4v4"
+        "mega":
+          slot: 40
+          item:
+            material: BED
+            amount: 64
+            name: "&aMega"
+      level-badges:
+        badges:
+          "0": "&7[{level}&l✫&7]"
+          "10": "&a[{level}&l✶&a]"
+          "20": "&b[{level}&l✽&b]"
+          "30": "&d[{level}&l✿&d]"
+          "40": "&e[{level}&l✸&e]"
+          "50": "&6[{level}&l✹&6]"
+          "60": "&5[{level}&l✣&5]"
+          "70": "&2[{level}&l✦&2]"
+          "80": "&9[{level}&l✵&9]"
+          "90": "&c[{level}&l❊&c]"
+          "100": "&4[{level}&l❤&4]"
+          "200": "&e[&6{level}✪&e]"
+          "300": "&b[&3{level}❂&b]"
+          "400": "&d[&5{level}❁&d]"
+          "500": "&7[&f{level}❋&7]"
+          "600": "&1[&9{level}✟&1]"
+          "700": "&2[&a{level}&l۞&2]"
+          "800": "&6[&e{level}&l✌&6]"
+          "900": "&4[&c{level}&l⚝&4]"
+        rainbow:
+          from: 1000
+          open: "&c["
+          digits:
+            - "&6"
+            - "&e"
+            - "&a"
+            - "&b"
+          close: "&dΩ&5]"
+  collectibles:
+    title: "Cosméticos"
+    rows: 5
+    count: "&8{owned}/{total} ({percent}%)"
+    selected: "&7Selecionado: &a{name}"
+    none: "Nenhuma"
+    click: "&eClique para ver mais."
+    entries:
+      chapeus:
+        slot: 11
+        item:
+          material: GOLD_HELMET
+          name: "&aChapéus"
+          lore:
+            - " "
+            - "&cEm breve."
+      capas:
+        slot: 13
+        item:
+          material: ENCHANTMENT_TABLE
+          name: "&aCapas"
+          lore:
+            - " "
+            - "&cEm breve."
+      efeitos:
+        slot: 15
+        item:
+          material: NETHER_STAR
+          name: "&aEfeitos"
+          lore:
+            - " "
+            - "&cEm breve."
+      gadgets:
+        slot: 28
+        item:
+          material: LEASH
+          name: "&aGadgets"
+          lore:
+            - " "
+            - "&cEm breve."
+      titulos:
+        slot: 30
+        opens: titles
+        description:
+          - "&7Um título que aparece"
+          - "&7em cima de você."
+        item:
+          material: PAPER
+          name: "&aTítulos"
+      mensagem-de-entrada:
+        slot: 32
+        item:
+          material: BOOK_AND_QUILL
+          name: "&aMensagem de entrada"
+          lore:
+            - " "
+            - "&cEm breve."
+      efeitos-de-entrada:
+        slot: 34
+        item:
+          material: FIREWORK
+          name: "&aEfeitos de entrada"
+          lore:
+            - " "
+            - "&cEm breve."
+  titles:
+    title: "Títulos"
+    rows: 5
+    category-lore:
+      - "&8{owned}/{total} ({percent}%)"
+      - " "
+      - "&eClique para ver mais."
+    back:
+      slot: 39
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Cosméticos"
+    own-title:
+      slot: 44
+      shown:
+        material: INK_SACK
+        data: 10
+        name: "&aVer próprio título"
+      hidden:
+        material: INK_SACK
+        data: 8
+        name: "&7Ver próprio título"
+      lore:
+        - "&7Veja o seu título em"
+        - "&7cima de sua cabeça."
+      enable: "&eClique para ativar."
+      disable: "&eClique para desativar."
+  title-page:
+    title: "Títulos: {category} ({page}/{pages})"
+    rows: 5
+    slots:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+    previous:
+      slot: 18
+      item:
+        material: ARROW
+        name: "&aPágina anterior"
+    next:
+      slot: 26
+      item:
+        material: ARROW
+        name: "&aPróxima página"
+    back:
+      slot: 39
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Títulos"
+    texts:
+      preview-title: "&7Prévia:"
+      preview: "&f{preview}"
+      select: "&eBotão esquerdo: &fSelecionar"
+      selected: "&aSelecionado."
+      locked: "&cBloqueado."
+      access:
+        vip: "&7Incluso no &a&lVIP"
+        ultra: "&7Incluso no &b&lULTRA"
+        ultra-plus: "&7Incluso no &d&lULTRA&6+"
+  tag-format:
+    title: "Formato da tag"
+    rows: 3
+    example: "{prefix}{color}{player}"
+    back:
+      slot: 21
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Preferências"
+    texts:
+      example: "&7Exemplo:"
+      exclusive: "&7Exclusivo para &d&lULTRA&6+"
+      selected: "&aSelecionado."
+      select: "&eClique para selecionar."
+      locked: "&cBloqueado."
+    formats:
+      default:
+        slot: 10
+        exclusive: false
+        item:
+          material: INK_SACK
+          data: 15
+          name: "&aPadrão"
+      color:
+        slot: 11
+        exclusive: true
+        item:
+          material: INK_SACK
+          data: 14
+          name: "&aCor"
+      brackets-upper:
+        slot: 12
+        exclusive: true
+        item:
+          material: INK_SACK
+          data: 13
+          name: "&aColchetes (Maiúsculo)"
+      brackets:
+        slot: 13
+        exclusive: true
+        item:
+          material: INK_SACK
+          data: 12
+          name: "&aColchetes (Normal)"
+      default-white:
+        slot: 14
+        exclusive: true
+        item:
+          material: INK_SACK
+          data: 11
+          name: "&aPadrão (Branco)"
+      default-gray:
+        slot: 15
+        exclusive: true
+        item:
+          material: INK_SACK
+          data: 10
+          name: "&aPadrão (Cinza)"
+  preferences:
+    title: "Preferências"
+    rows: 6
+    first-pane: 9
+    tab-selected:
+      - " "
+      - "&aSelecionado."
+    tab-unselected:
+      - " "
+      - "&eClique para selecionar."
+    name-on: "&a{name}"
+    name-off: "&7{name}"
+    value: "&7Valor: {value}"
+    enabled: "&aAtivado"
+    disabled: "&cDesativado"
+    click-enable: "&eClique para ativar."
+    click-disable: "&eClique para desativar."
+    option-selected: "&a- {option}&7 (Selecionado)"
+    option-other: "&7- {option}"
+    click-cycle: "&eClique para trocar para {option}."
+    options:
+      public:
+        name: "&aPúblico"
+        dye: 2
+      limited:
+        name: "&eLimitado"
+        dye: 11
+      friends:
+        name: "&bAmigos"
+        dye: 12
+      "off":
+        name: "&cDesativado"
+        dye: 8
+    back:
+      slot: 49
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Meu perfil"
+    tabs:
+      geral:
+        slot: 1
+        item:
+          material: DIODE
+          name: "&aGeral"
+        entries:
+          chat:
+            slot: 29
+            preference: chat
+            item:
+              material: BOOK_AND_QUILL
+              name: "Bate-papo"
+              lore:
+                - "&7Mostrar o bate-papo geral."
+          confirm-lobby:
+            slot: 31
+            preference: confirm-lobby
+            item:
+              material: BED
+              name: "Confirmar voltar para o lobby"
+          tag-format:
+            slot: 33
+            opens: tag-format
+            below:
+              material: STONE_BUTTON
+            item:
+              material: NAME_TAG
+              name: "&aFormato da tag"
+              lore:
+                - "&7Altere o formato da tag"
+                - "&7para você."
+                - "&7"
+                - "&7Exclusivo para &d&lULTRA&6+"
+                - " "
+                - "&eClique para ver mais."
+      social:
+        slot: 2
+        item:
+          material: COOKIE
+          name: "&aSocial"
+        entries:
+          private-messages:
+            slot: 28
+            preference: private-messages
+            item:
+              material: SIGN
+              name: "Mensagens privadas"
+              lore:
+                - "&7Define quem pode te enviar"
+                - "&7mensagens privadas."
+          party-invites:
+            slot: 30
+            preference: party-invites
+            item:
+              material: BOOK
+              name: "Convite para party"
+              lore:
+                - "&7Permite receber convites"
+                - "&7de party."
+          clan-invites:
+            slot: 32
+            preference: clan-invites
+            item:
+              material: ITEM_FRAME
+              name: "Convite para clan"
+              lore:
+                - "&7Permite receber convites"
+                - "&7de clan."
+          friend-requests:
+            slot: 34
+            preference: friend-requests
+            item:
+              material: COOKIE
+              name: "Pedidos de amizade"
+              lore:
+                - "&7Permite receber pedidos"
+                - "&7de amizade."
+      privacidade:
+        slot: 3
+        item:
+          material: HOPPER
+          name: "&aPrivacidade"
+        entries:
+          stats-visible:
+            slot: 29
+            preference: stats-visible
+            item:
+              material: HOPPER
+              name: "Visibilidade de estatísticas"
+              lore:
+                - "&7Permite outros jogadores"
+                - "&7visualizarem suas estatísticas"
+                - "&7utilizando o /stats"
+          site-discord:
+            slot: 31
+            preference: site-discord
+            item:
+              material: LEASH
+              name: "Site: Mostrar Discord"
+              lore:
+                - "&7Mostra o seu Discord conectado"
+                - "&7em nosso site."
+          site-freeze-stats:
+            slot: 33
+            preference: site-freeze-stats
+            item:
+              material: ICE
+              name: "Site: Congelar estatísticas"
+              lore:
+                - "&7Congele as estatísticas"
+                - "&7na API enquanto estiver"
+                - "&7online."
+  ultra-plus:
+    title: "Menu do Ultra+"
+    prefix: "{color}&lULTRA{plus}+ "
+    tag-name: "Ultra{plus}+"
+    rows: 5
+    example: "{prefix}{color}{player}{emblem}"
+    reward:
+      slot: 12
+      credits: 450
+      time-zone: America/Sao_Paulo
+      item:
+        material: MINECART
+        name: "&aRecompensa mensal"
+        lore:
+          - "&7Resgate a recompensa mensal"
+          - "&7do Ultra+!"
+          - " "
+          - "&7Recompensa:"
+          - "&7- &d{credits} créditos"
+    plus-color:
+      slot: 14
+      item:
+        material: INK_SACK
+        data: 11
+        name: "&aCor do &6+ &a(/cormais)"
+        lore:
+          - "&7Altere a cor do seu +!"
+          - " "
+          - "&eClique para selecionar."
+    levels:
+      "1":
+        slot: 28
+        color: "5"
+        months: 0
+        item:
+          material: INK_SACK
+          data: 5
+          name: "&dTag Nível I"
+      "2":
+        slot: 30
+        color: "b"
+        months: 6
+        item:
+          material: DIAMOND
+          name: "&bTag Nível II"
+      "3":
+        slot: 32
+        color: "6"
+        months: 12
+        item:
+          material: GOLD_INGOT
+          name: "&6Tag Nível III"
+      "4":
+        slot: 34
+        color: "c"
+        months: 24
+        item:
+          material: REDSTONE
+          name: "&cTag Nível IV"
+    progress:
+      material: STAINED_GLASS_PANE
+      data: 4
+      dashes: 10
+    texts:
+      included: "&7Incluso no Ultra+"
+      required: "&7Meses necessários:"
+      progress: "&a{months}/{required} &7({percent}%)"
+      example: "&7Exemplo:"
+      selected: "&aSelecionada."
+      emblem-selected: "&aSelecionado."
+      select: "&eClique para selecionar."
+      locked: "&cBloqueado."
+      exclusive: "&7Exclusivo para &d&lULTRA&6+"
+      resets: "&bReinicia em {time}."
+      claimed: "&cJá resgatado."
+      claim: "&eClique para resgatar."
+    back:
+      slot: 39
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Meu perfil"
+  plus-colors:
+    title: "Cor do +"
+    rows: 4
+    colors:
+      dourado:
+        slot: 10
+        color: "6"
+        months: 0
+        item:
+          material: GOLD_INGOT
+          name: "&6+ &7(Dourado)"
+      amarelo:
+        slot: 11
+        color: "e"
+        months: 2
+        item:
+          material: INK_SACK
+          data: 11
+          name: "&e+ &7(Amarelo)"
+      vermelho:
+        slot: 12
+        color: "c"
+        months: 3
+        item:
+          material: INK_SACK
+          data: 1
+          name: "&c+ &7(Vermelho)"
+      vermelho-escuro:
+        slot: 13
+        color: "4"
+        months: 4
+        item:
+          material: NETHER_STALK
+          name: "&4+ &7(Vermelho Escuro)"
+      azul:
+        slot: 14
+        color: "9"
+        months: 5
+        item:
+          material: INK_SACK
+          data: 6
+          name: "&9+ &7(Azul)"
+      azul-escuro:
+        slot: 15
+        color: "1"
+        months: 6
+        item:
+          material: INK_SACK
+          data: 4
+          name: "&1+ &7(Azul-escuro)"
+      verde:
+        slot: 16
+        color: "a"
+        months: 7
+        item:
+          material: INK_SACK
+          data: 10
+          name: "&a+ &7(Verde)"
+      verde-escuro:
+        slot: 19
+        color: "2"
+        months: 8
+        item:
+          material: INK_SACK
+          data: 2
+          name: "&2+ &7(Verde-escuro)"
+      ciano:
+        slot: 20
+        color: "b"
+        months: 9
+        item:
+          material: DIAMOND
+          name: "&b+ &7(Ciano)"
+      ciano-escuro:
+        slot: 21
+        color: "3"
+        months: 10
+        item:
+          material: PRISMARINE_SHARD
+          name: "&3+ &7(Ciano-escuro)"
+      branco:
+        slot: 22
+        color: "f"
+        months: 11
+        item:
+          material: SUGAR
+          name: "&f+ &7(Branco)"
+      preto:
+        slot: 23
+        color: "0"
+        months: 12
+        item:
+          material: INK_SACK
+          name: "&0+ &7(Preto)"
+    back:
+      slot: 30
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Menu do Ultra+"
+  emblems:
+    title: "Emblemas"
+    rows: 4
+    none:
+      slot: 10
+      item:
+        material: BARRIER
+        name: "&aNenhum "
+    emblems:
+      coracao:
+        slot: 11
+        symbol: "❤"
+        item:
+          material: SUGAR
+          name: "&aCoração ❤"
+      flor:
+        slot: 12
+        symbol: "✿"
+        item:
+          material: SUGAR
+          name: "&aFlor ✿"
+      yin-yang:
+        slot: 13
+        symbol: "☯"
+        item:
+          material: SUGAR
+          name: "&aYin Yang ☯"
+      x:
+        slot: 14
+        symbol: "✖"
+        item:
+          material: SUGAR
+          name: "&aX ✖"
+      estrela:
+        slot: 15
+        symbol: "✦"
+        item:
+          material: SUGAR
+          name: "&aEstrela ✦"
+      sorriso:
+        slot: 16
+        symbol: "ツ"
+        item:
+          material: SUGAR
+          name: "&aSorriso ツ"
+      estrelado:
+        slot: 19
+        symbol: "✩"
+        item:
+          material: SUGAR
+          name: "&aEstrelado ✩"
+      seta:
+        slot: 20
+        symbol: "⬅"
+        item:
+          material: SUGAR
+          name: "&aSeta ⬅"
+      correto:
+        slot: 21
+        symbol: "✔"
+        item:
+          material: SUGAR
+          name: "&aCorreto ✔"
+      mais:
+        slot: 22
+        symbol: "+"
+        color: "6"
+        item:
+          material: SUGAR
+          name: "&aMais +"
+    back:
+      slot: 30
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Meu perfil"
   profile:
     title: "Meu perfil"
     rows: 6
@@ -448,6 +1462,7 @@ menus:
     ranks:
       line: "&7Rank: {rank} &7({time})"
       permanent: "Vitalício"
+      expires: " &7Acaba em: {remaining}"
     head:
       slot: 13
       item:
@@ -519,6 +1534,15 @@ menus:
             - "&7Exclusivo para &d&lULTRA&6+"
             - " "
             - "&eClique para comprar."
+      emblems:
+        slot: 40
+        item:
+          material: SUGAR
+          name: "&aEmblemas"
+          lore:
+            - "&7Veja e selecione emblemas."
+            - " "
+            - "&eClique para ver mais."
       ultra-plus:
         slot: 41
         item:
@@ -1200,7 +2224,974 @@ shop:
           bob-period: 40
           phase: 180
 
+language-menu:
+  title: "Selecionar idioma"
+  rows: 3
+  languages:
+    pt-br:
+      slot: 10
+      item:
+        material: BOOK
+        name: "&aPortuguês"
+        lore:
+          - "&7Alterar seu idioma para"
+          - "&7Português."
+          - ""
+          - "&eClique para alterar seu idioma!"
+    en:
+      slot: 11
+      item:
+        material: BOOK
+        name: "&aEnglish"
+        lore:
+          - "&7Change your language"
+          - "&7to English."
+          - ""
+          - "&eClick to change your language!"
+
+custom-room:
+  selector:
+    title: "Selecionar modo"
+    rows: 4
+    back-slot: 30
+    back-title: "Selecionar jogo"
+    lore:
+      - " "
+      - "&eClique para continuar."
+    games:
+      bedwars:
+        slot: 10
+        material: BED
+        name: "&aBed Wars"
+        menu: bedwars
+      duels:
+        slot: 11
+        material: DIAMOND_SWORD
+        name: "&aDuels"
+        menu: duels
+      skywars:
+        slot: 12
+        material: EYE_OF_ENDER
+        name: "&aSky Wars"
+      ctf:
+        slot: 13
+        material: WOOL
+        data: 14
+        name: "&aCTF"
+      party:
+        slot: 14
+        material: CAKE
+        name: "&aParty"
+      block-party:
+        slot: 15
+        material: JUKEBOX
+        name: "&aBlock Party"
+      murder:
+        slot: 16
+        material: REDSTONE
+        name: "&aMurder"
+      build-battle:
+        slot: 19
+        material: WORKBENCH
+        name: "&aBuild Battle"
+      quick-builders:
+        slot: 20
+        material: DIAMOND_PICKAXE
+        name: "&aQuick Builders"
+      hide-and-seek:
+        slot: 21
+        material: MELON_BLOCK
+        name: "&aHide and Seek"
+      nasco-mandou:
+        slot: 22
+        material: STICK
+        name: "&aNascó Mandou"
+      spleef:
+        slot: 23
+        material: SNOW_BLOCK
+        name: "&aSpleef"
+  mode-menus:
+    bedwars:
+      title: "Selecionar modo (Bed Wars)"
+      rows: 4
+      back-slot: 30
+      game: bedwars
+      modes:
+        solo:
+          slot: 10
+          material: BED
+          name: "&aBed Wars Solo"
+        duplas:
+          slot: 11
+          material: BED
+          amount: 2
+          name: "&aBed Wars Duplas"
+        trios:
+          slot: 12
+          material: BED
+          amount: 3
+          name: "&aBed Wars Trios"
+        quartetos:
+          slot: 13
+          material: BED
+          amount: 4
+          name: "&aBed Wars Quartetos"
+        1v1:
+          slot: 14
+          material: BED
+          name: "&aBed Wars 1v1"
+        2v2:
+          slot: 15
+          material: BED
+          amount: 2
+          name: "&aBed Wars 2v2"
+        3v3:
+          slot: 16
+          material: BED
+          amount: 3
+          name: "&aBed Wars 3v3"
+        4v4:
+          slot: 19
+          material: BED
+          amount: 4
+          name: "&aBed Wars 4v4"
+        4s:
+          slot: 20
+          material: BED
+          amount: 4
+          name: "&aBed Wars 4s"
+        mega:
+          slot: 21
+          material: BED
+          amount: 10
+          name: "&aBed Wars Mega"
+        temporary:
+          slot: 22
+          material: SLIME_BALL
+          name: "&aModos temporários"
+          menu: bedwars-temporary
+    bedwars-temporary:
+      title: "Selecionar modo (Modos temporários)"
+      rows: 4
+      back-slot: 30
+      game: bedwars
+      parent: bedwars
+      modes:
+        boost-solo:
+          slot: 10
+          material: FIREBALL
+          name: "&aBed Wars Boost Solo"
+        boost-duplas:
+          slot: 11
+          material: FIREBALL
+          amount: 2
+          name: "&aBed Wars Boost Duplas"
+        hardcore-solo:
+          slot: 12
+          material: REDSTONE
+          name: "&aBed Wars Hardcore Solo"
+        hardcore-quartetos:
+          slot: 13
+          material: REDSTONE
+          amount: 4
+          name: "&aBed Wars Hardcore Quartetos"
+        infection-solo:
+          slot: 14
+          material: ROTTEN_FLESH
+          name: "&aBed Wars Infection Solo"
+        infection-duplas:
+          slot: 15
+          material: ROTTEN_FLESH
+          amount: 2
+          name: "&aBed Wars Infection Duplas"
+        hook-solo:
+          slot: 16
+          material: LEASH
+          name: "&aBed Wars Hook Solo"
+        hook-duplas:
+          slot: 19
+          material: LEASH
+          amount: 2
+          name: "&aBed Wars Hook Duplas"
+        classico-solo:
+          slot: 20
+          material: WATCH
+          name: "&aBed Wars Clássico Solo"
+        classico-duplas:
+          slot: 21
+          material: WATCH
+          amount: 2
+          name: "&aBed Wars Clássico Duplas"
+        classico-trios:
+          slot: 22
+          material: WATCH
+          amount: 3
+          name: "&aBed Wars Clássico Trios"
+        classico-quartetos:
+          slot: 23
+          material: WATCH
+          amount: 4
+          name: "&aBed Wars Clássico Quartetos"
+        pilares:
+          slot: 24
+          material: BEDROCK
+          name: "&aBed Wars Pilares"
+    duels:
+      title: "Selecionar modo (Duels)"
+      rows: 5
+      back-slot: 39
+      game: duels
+      modes:
+        sopa:
+          slot: 10
+          material: MUSHROOM_SOUP
+          name: "&aSopa"
+        gladiator:
+          slot: 11
+          material: IRON_FENCE
+          name: "&aGladiator"
+        no-debuff:
+          slot: 12
+          material: POTION
+          data: 16421
+          name: "&aNo Debuff"
+        uhc:
+          slot: 13
+          material: FISHING_ROD
+          name: "&aUHC"
+        combo:
+          slot: 14
+          material: DIAMOND_SWORD
+          name: "&aCombo"
+        gapple:
+          slot: 15
+          material: GOLDEN_APPLE
+          data: 1
+          name: "&aGapple"
+        lava:
+          slot: 16
+          material: SKULL_ITEM
+          data: 3
+          name: "&aLava"
+          skull-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWFlOTdkYTM1ZGQzMjNkNGRiODY2YTE2ZTQ3M2IxYTJiNDNkNjIwNmFhMzk4NDMwZTkxYTJjZWYwY2FhNzA2ZCJ9fX0="
+        the-bridge:
+          slot: 19
+          material: STAINED_CLAY
+          data: 11
+          name: "&aThe Bridge"
+        sumo:
+          slot: 20
+          material: STICK
+          name: "&aSumô"
+        boxing:
+          slot: 21
+          material: INK_SACK
+          data: 1
+          name: "&aBoxing"
+        bed-fight:
+          slot: 22
+          material: BED
+          name: "&aBed Fight"
+        fireball-fight:
+          slot: 23
+          material: FIREBALL
+          name: "&aFireball Fight"
+        hg-simulator:
+          slot: 24
+          material: COBBLE_WALL
+          name: "&aHG Simulator"
+        pearl-fight:
+          slot: 25
+          material: ENDER_PEARL
+          name: "&aPearl Fight"
+        bed-rush:
+          slot: 28
+          material: INK_SACK
+          data: 14
+          name: "&aBed Rush"
+        classic:
+          slot: 29
+          material: WOOD_SWORD
+          name: "&aClassic"
+        block-fight:
+          slot: 30
+          material: WOOL
+          data: 14
+          name: "&aBlock Fight"
+        block-sumo:
+          slot: 31
+          material: GOLD_BLOCK
+          name: "&aBlock Sumô"
+  room-menu:
+    create-title: "Criando sala..."
+    room-title: "Sua sala"
+    rows: 5
+    game:
+      slot: 11
+      lore:
+        - " "
+        - "&eClique para trocar de jogo."
+    maps:
+      slot: 13
+      material: PAPER
+      name: "&aMapas"
+      lore:
+        - "&7Escolha os mapas de"
+        - "&7sua sala."
+        - " "
+        - "&7Selecionado: &a{maps}"
+        - " "
+        - "&eClique para editar."
+      room-lore:
+        - "&7Escolha os mapas de"
+        - "&7sua sala."
+        - " "
+        - "&cSerá aplicado na próxima"
+        - "&creinicialização."
+        - " "
+        - "&7Selecionado: &a{maps}"
+        - " "
+        - "&eClique para editar."
+      none: "Nenhum"
+    options:
+      slot: 15
+      material: DIODE
+      name: "&aOpções"
+      lore:
+        - "&7Veja e altere opções"
+        - "&7específicas do modo."
+        - " "
+        - "&eClique para ver mais"
+    create:
+      slot: 31
+      material: SKULL_ITEM
+      data: 3
+      skull-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmU4MzBlM2Y3YmViZmQ5MzA3ZmMxMTFjYjEwMGVmODdhMzZmMDg1NjQ1ZmI3NGMyMmI1NTI1MzZkYjAwMjBjMiJ9fX0="
+      name: "&aCriar sala"
+      lore:
+        - " "
+        - "&eClique para criar a sala."
+    back:
+      slot: 39
+    presets:
+      slot: 44
+      material: BOOK_AND_QUILL
+      name: "&aPredefinições"
+      lore:
+        - "&7Salve, carregue e compartilhe"
+        - "&7as opções da sala."
+        - " "
+        - "&eClique para ver mais."
+    start:
+      slot: 28
+      material: SKULL_ITEM
+      data: 3
+      skull-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmU4MzBlM2Y3YmViZmQ5MzA3ZmMxMTFjYjEwMGVmODdhMzZmMDg1NjQ1ZmI3NGMyMmI1NTI1MzZkYjAwMjBjMiJ9fX0="
+      name: "&aIniciar sala"
+      lore:
+        - " "
+        - "&eClique para iniciar a sala."
+    pause:
+      slot: 30
+      material: SKULL_ITEM
+      data: 3
+      skull-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzUxMDA1MTUyMjljYmU0NWEyNGE0NjNkZGNmOTAyZDY2Y2JkYjIyOTlhNGFmYzM4N2QwZjA0OTI5YjFkZjAxIn19fQ=="
+      name: "&9Pausar contador"
+      lore:
+        - " "
+        - "&eClique para pausar o contador."
+    restart:
+      slot: 32
+      playing-slot: 30
+      material: SKULL_ITEM
+      data: 3
+      skull-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjZjMjUwMGFjYzdmZjc4MDRkNGRjYmM2YjViNDczZmFkNTg4MjBmNTMxMDdmMDBlNzEyYzgxMDI4NTQ2Yzk0NiJ9fX0="
+      name: "&eReiniciar sala"
+      lore:
+        - " "
+        - "&eClique para reiniciar a sala."
+    close:
+      slot: 34
+      playing-slot: 32
+      material: SKULL_ITEM
+      data: 3
+      skull-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMmVmNjMwYmUxNGUwN2RlOWZhOTdhY2NlZjgwNDA5Mzk3MjFlNjgzOTQ2ZDFiZTU2NWRlYjJlOWRlN2U3NmQxNiJ9fX0="
+      name: "&cFechar sala"
+      lore:
+        - " "
+        - "&eClique para fechar a sala."
+    skip-event:
+      slot: 28
+      material: WATCH
+      name: "&aPular evento"
+      lore:
+        - "&7Próximo evento: &f{event}"
+        - " "
+        - "&eClique para pular."
+  maps-menu:
+    title: "Selecione mapas ({page}/{pages})"
+    rows: 6
+    slots:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+    selected-material: MAP
+    other-material: EMPTY_MAP
+    selected-name: "&a{map}"
+    other-name: "&c{map}"
+    lore:
+      - " "
+      - "&bUtilize shift para adicionar"
+      - "&bmais de um mapa."
+      - " "
+      - "&eClique para alterar."
+    back-slot: 48
+    previous-slot: 48
+    next-slot: 50
+    summary:
+      slot: 49
+      material: PAPER
+      name: "&aMapas"
+      lore:
+        - " "
+        - "&eSelecionado: &a{maps}"
+    external:
+      slot: 53
+      material: SLIME_BALL
+      name: "&aCarregar mapa externo"
+      lore:
+        - " "
+        - "&eClique para selecionar."
+  presets-menu:
+    title: "Predefinições"
+    rows: 4
+    slots:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+    empty:
+      slot: 13
+      material: STAINED_GLASS_PANE
+      data: 14
+      name: "&cNenhuma predefinição salva"
+      lore:
+        - "&7Salve as opções atuais"
+        - "&7da sala para usá-las"
+        - "&7depois."
+    preset:
+      material: PAPER
+      name: "&a{name}"
+      lore:
+        - " "
+        - "&7Modo: &f{mode}"
+        - "&7Código: &f{code}"
+        - " "
+        - "&eBotão esquerdo: &fCarregar"
+        - "&eBotão direito: &fCompartilhar"
+        - "&eQ: &fExcluir"
+    save:
+      slot: 29
+      material: EMERALD
+      name: "&aSalvar novo"
+      lore:
+        - "&7Salve as opções atuais"
+        - "&7da sala como uma nova"
+        - "&7predefinição."
+        - " "
+        - "&eClique para selecionar."
+    back-slot: 31
+    code:
+      slot: 33
+      material: NAME_TAG
+      name: "&aUsar código"
+      lore:
+        - "&7Use o código de uma"
+        - "&7predefinição compartilhada"
+        - "&7por outro jogador."
+        - " "
+        - "&eClique para selecionar."
+    name-label: "Nome"
+    code-label: "Código"
+  teams-menu:
+    title: "Selecionar time"
+    rows: 4
+    slots:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+    team:
+      material: WOOL
+      name: "{color}{team}"
+      lore:
+        - " "
+        - "&7Jogadores: &a{players}/{size}"
+        - " "
+        - "&eClique para entrar."
+    spectator:
+      material: COMPASS
+      name: "&7Espectador"
+      lore:
+        - " "
+        - "&7Jogadores: &a{players}"
+        - " "
+        - "&eClique para entrar."
+  hotbar:
+    team:
+      slot: 3
+      material: NAME_TAG
+      name: "&aSelecionar time"
+    room-menu:
+      slot: 7
+      material: BREWING_STAND_ITEM
+      name: "&aMenu da sala &7(/menu)"
+  lobby-group: lobby
+  code-suffix: " (C)"
+  texts:
+    value: "&7Valor: &a{value}"
+    value-plain: "&7Valor: {value}"
+    left-increase: "&eBotão esquerdo: &fAumentar"
+    right-decrease: "&eBotão direito: &fDiminuir"
+    click-change: "&eClique para alterar."
+    click-enable: "&eClique para ativar."
+    click-disable: "&eClique para desativar."
+    click-switch: "&eClique para trocar."
+    enabled: "&aAtivado"
+    disabled: "&cDesativado"
+    choice-selected: "&a- {label}"
+    choice-other: "&7- {label}"
+    time: "&7Tempo: &f{time}"
+    status: "&7Status: {status}"
+    timer-left: "&eBotão esquerdo: &f+30s"
+    timer-right: "&eBotão direito: &f-30s"
+    timer-shift: "&eShift: &f±1min"
+    timer-drop: "&eQ: &fAtivar/desativar"
+    team-name: "Time #{index}"
+    team-original: "&7Nome original: &f{name}"
+    team-toggle: "&eBotão esquerdo: &fAtivar/desativar"
+    team-rename: "&eBotão direito: &fRenomear"
+    team-restore: "&eQ: &fRestaurar nome"
+    price: "&7Preço: {price}"
+    free: "&aGrátis"
+    limit: "&7Limite: &f{limit}"
+    limit-none: "Nenhum"
+    limit-team: "{amount} por time"
+    limit-player: "{amount} por jogador"
+    limit-inventory: "{amount} no inventário"
+    status-name: "&aStatus"
+    price-name: "&aPreço"
+    limit-name: "&aLimite"
+    change-value: "&eBotão esquerdo: &fAlterar valor"
+    change-currency: "&eBotão direito: &fAlterar moeda"
+    change-amount: "&eBotão esquerdo: &fAlterar quantidade"
+    change-type: "&eBotão direito: &fAlterar tipo"
+    level-name: "&aNível {level}"
+    level-line: "&7Nível {level}: {price}"
+    level-label: "&7{label}"
+    free-on-name: "&aTudo grátis"
+    free-off-name: "&cTudo grátis"
+    free-on-click: "&eClique para voltar ao preço padrão."
+    free-off-click: "&eClique para deixar tudo grátis."
+    back-name: "&aVoltar"
+    back-lore: "&7Para {title}"
+    page-name: "&aPágina {page}"
+    anvil-result: "&a{label}: &f{value}"
+    anvil-result-plain: "&f{value}"
+    editing-title: "Editando {name}..."
+
+knockback:
+  click-limiter-ticks:
+    "off": 0
+    low: 2
+    normal: 4
+    high: 6
+  profiles:
+    vanilla:
+      vertical: 0.4
+      horizontal: 0.4
+      vertical-boost: 0.1
+      horizontal-boost: 0.5
+      vertical-limit: 0.4
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.6
+      restore-velocity: true
+      simulate-y: false
+      keep-sprint: false
+      ignore-sprint: false
+      use-rotation: false
+      click-limiter: "off"
+    bedwars:
+      vertical: 0.6
+      horizontal: 0.75
+      vertical-boost: 0.1
+      horizontal-boost: 0.5
+      vertical-limit: 0.4
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.6
+      restore-velocity: false
+      simulate-y: true
+      keep-sprint: false
+      ignore-sprint: true
+      use-rotation: false
+      click-limiter: "normal"
+    skywars:
+      vertical: 0.6
+      horizontal: 0.75
+      vertical-boost: 0.1
+      horizontal-boost: 0.5
+      vertical-limit: 0.4
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.6
+      restore-velocity: false
+      simulate-y: true
+      keep-sprint: false
+      ignore-sprint: true
+      use-rotation: false
+      click-limiter: "normal"
+    duels-bed-fight:
+      vertical: 0.6
+      horizontal: 0.75
+      vertical-boost: 0.1
+      horizontal-boost: 0.5
+      vertical-limit: 0.4
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.6
+      restore-velocity: false
+      simulate-y: true
+      keep-sprint: false
+      ignore-sprint: true
+      use-rotation: false
+      click-limiter: "normal"
+    duels-bed-rush:
+      vertical: 0.6
+      horizontal: 0.75
+      vertical-boost: 0.1
+      horizontal-boost: 0.5
+      vertical-limit: 0.4
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.6
+      restore-velocity: false
+      simulate-y: true
+      keep-sprint: false
+      ignore-sprint: true
+      use-rotation: false
+      click-limiter: "normal"
+    duels-block-fight:
+      vertical: 0.6
+      horizontal: 0.75
+      vertical-boost: 0.1
+      horizontal-boost: 0.5
+      vertical-limit: 0.4
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.6
+      restore-velocity: false
+      simulate-y: true
+      keep-sprint: false
+      ignore-sprint: true
+      use-rotation: false
+      click-limiter: "normal"
+    duels-block-sumo:
+      vertical: 0.6
+      horizontal: 0.75
+      vertical-boost: 0.1
+      horizontal-boost: 0.5
+      vertical-limit: 0.4
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.6
+      restore-velocity: false
+      simulate-y: true
+      keep-sprint: false
+      ignore-sprint: true
+      use-rotation: false
+      click-limiter: "normal"
+    duels-boxing:
+      vertical: 0.355
+      horizontal: 0.75
+      vertical-boost: 0.0
+      horizontal-boost: 0.0
+      vertical-limit: 0.395
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.4
+      restore-velocity: false
+      simulate-y: false
+      keep-sprint: false
+      ignore-sprint: false
+      use-rotation: false
+      click-limiter: "normal"
+    duels-classic:
+      vertical: 0.355
+      horizontal: 0.75
+      vertical-boost: 0.0
+      horizontal-boost: 0.0
+      vertical-limit: 0.395
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.4
+      restore-velocity: false
+      simulate-y: false
+      keep-sprint: false
+      ignore-sprint: false
+      use-rotation: false
+      click-limiter: "normal"
+    duels-combo:
+      vertical: 0.4
+      horizontal: 0.475
+      vertical-boost: 0.0
+      horizontal-boost: 0.38
+      vertical-limit: 0.4
+      vertical-friction: 1.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.6
+      restore-velocity: true
+      simulate-y: true
+      keep-sprint: false
+      ignore-sprint: false
+      use-rotation: false
+      click-limiter: "normal"
+    duels-fireball-fight:
+      vertical: 0.6
+      horizontal: 0.75
+      vertical-boost: 0.1
+      horizontal-boost: 0.5
+      vertical-limit: 0.4
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.6
+      restore-velocity: false
+      simulate-y: true
+      keep-sprint: false
+      ignore-sprint: true
+      use-rotation: false
+      click-limiter: "normal"
+    duels-gapple:
+      vertical: 0.355
+      horizontal: 0.75
+      vertical-boost: 0.0
+      horizontal-boost: 0.0
+      vertical-limit: 0.395
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.4
+      restore-velocity: false
+      simulate-y: false
+      keep-sprint: false
+      ignore-sprint: false
+      use-rotation: false
+      click-limiter: "normal"
+    duels-gladiator:
+      vertical: 0.397
+      horizontal: 0.401
+      vertical-boost: 0.1
+      horizontal-boost: 0.5
+      vertical-limit: 0.397
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.6
+      restore-velocity: false
+      simulate-y: true
+      keep-sprint: false
+      ignore-sprint: false
+      use-rotation: false
+      click-limiter: "low"
+    duels-hg-simulator:
+      vertical: 0.4
+      horizontal: 0.4
+      vertical-boost: 0.1
+      horizontal-boost: 0.5
+      vertical-limit: 0.4
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.6
+      restore-velocity: false
+      simulate-y: true
+      keep-sprint: false
+      ignore-sprint: false
+      use-rotation: false
+      click-limiter: "normal"
+    duels-lava:
+      vertical: 0.4
+      horizontal: 0.4
+      vertical-boost: 0.1
+      horizontal-boost: 0.5
+      vertical-limit: 0.4
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.6
+      restore-velocity: false
+      simulate-y: true
+      keep-sprint: false
+      ignore-sprint: false
+      use-rotation: false
+      click-limiter: "normal"
+    duels-no-debuff:
+      vertical: 0.355
+      horizontal: 0.75
+      vertical-boost: 0.0
+      horizontal-boost: 0.0
+      vertical-limit: 0.395
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.4
+      restore-velocity: false
+      simulate-y: false
+      keep-sprint: false
+      ignore-sprint: false
+      use-rotation: false
+      click-limiter: "normal"
+    duels-pearl-fight:
+      vertical: 0.4
+      horizontal: 0.4
+      vertical-boost: 0.1
+      horizontal-boost: 0.5
+      vertical-limit: 0.4
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.6
+      restore-velocity: false
+      simulate-y: true
+      keep-sprint: false
+      ignore-sprint: false
+      use-rotation: false
+      click-limiter: "normal"
+    duels-sopa:
+      vertical: 0.397
+      horizontal: 0.401
+      vertical-boost: 0.1
+      horizontal-boost: 0.5
+      vertical-limit: 0.397
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.6
+      restore-velocity: false
+      simulate-y: true
+      keep-sprint: false
+      ignore-sprint: false
+      use-rotation: false
+      click-limiter: "low"
+    duels-sumo:
+      vertical: 0.355
+      horizontal: 0.75
+      vertical-boost: 0.0
+      horizontal-boost: 0.0
+      vertical-limit: 0.395
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.4
+      restore-velocity: false
+      simulate-y: false
+      keep-sprint: false
+      ignore-sprint: false
+      use-rotation: false
+      click-limiter: "normal"
+    duels-the-bridge:
+      vertical: 0.4
+      horizontal: 0.4
+      vertical-boost: 0.1
+      horizontal-boost: 0.5
+      vertical-limit: 0.4
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.6
+      restore-velocity: false
+      simulate-y: true
+      keep-sprint: false
+      ignore-sprint: false
+      use-rotation: false
+      click-limiter: "normal"
+    duels-uhc:
+      vertical: 0.4
+      horizontal: 0.4
+      vertical-boost: 0.1
+      horizontal-boost: 0.5
+      vertical-limit: 0.4
+      vertical-friction: 2.0
+      horizontal-friction: 2.0
+      attacker-multiplier: 0.6
+      restore-velocity: false
+      simulate-y: true
+      keep-sprint: false
+      ignore-sprint: false
+      use-rotation: false
+      click-limiter: "normal"
+
+scheduled-games:
+  mega:
+    game: bedwars
+    mode: mega
+    command: megabw
+    lobby-group: bedwars-lobby
+    announcement: mega-announce
+    time-zone: America/Sao_Paulo
+    weekdays:
+      - "19:00"
+    weekends:
+      - "15:00"
+      - "17:00"
+      - "19:00"
+    window-minutes: 15
+    announce-every-seconds: 60
+
 messages:
+  ultra-plus-only: "&cExclusivo para &d&lULTRA&6+&c."
+  ultra-plus-locked: "&cVocê ainda não tem meses de Ultra+ suficientes para isso."
+  ultra-plus-reward-claimed: "&aVocê resgatou &d{credits} créditos&a!"
+  ultra-plus-reward-already: "&cVocê já resgatou a recompensa deste mês."
+  ultra-plus-reward-failed: "&cNão foi possível resgatar agora. Tente novamente."
+  chat-cooldown: "&cAguarde {seconds}s para falar novamente."
   no-permission: "&cVocê não possui permissão para usar este comando."
   unknown-command: "&cComando não encontrado."
   players-only: "&cApenas jogadores podem usar este comando."
@@ -1222,10 +3213,106 @@ messages:
   build-already-off: "&cVocê não está no modo construção."
   build-not-allowed: "&cVocê não pode entrar no modo construção agora."
   build-action-bar: "&aModo construção ativado"
+  language-usage: "&eUso: /idioma <português|inglês>. Idioma atual: &f{language}&e."
+  language-changed: "&aIdioma alterado para &f{language}&a."
+  language-already: "&cVocê já está usando o idioma &f{language}&c."
+  language-failed: "&cNão foi possível alterar o idioma agora. Tente novamente em instantes."
+  language-name-pt-br: "Português"
+  language-name-en: "Inglês"
   connect-failed: "&cNão foi possível enviar você agora. Tente novamente em instantes."
+  nothing-to-return: "&cVocê não tem nenhuma partida para retornar."
+  rescued-to-lobby: "&cOcorreu um erro e você foi enviado de volta ao lobby. Suas estatísticas não foram afetadas."
+  mega-announce: "&b&lMEGA BED WARS &eestá aberto! Use &b/megabw &epara jogar."
+  scheduled-game-hover: "&eClique para jogar!"
+  scheduled-game-none: "&cNenhuma sala foi encontrada."
+  party-usage:
+    - "&6Uso &a/party&6:"
+    - "&e/party <jogadores> - &bConvidar para party"
+    - "&e/party aceitar <jogador> - &bAceitar convite de party"
+    - "&e/party sair - &bSair da party"
+    - "&e/party acabar - &bAcabar com a party"
+    - "&e/party expulsar <jogador> - &bExpulsar da party"
+    - "&e/party transferir <jogador> - &bTransferir líder da party"
+    - "&e/party membros - &bVer os membros da party"
+    - "&e/party teleportar - &bEnviar todos os jogadores da party para sua sala"
+    - "&e/party entrar <nome> - &bEntrar em uma party"
+    - "&e/party removeroffline - &bExpulsa os jogadores offline da party"
+    - "&e/pc - &bFalar no chat da party"
+    - "&e/canal party - &bAltera o seu canal padrão de chat para a party"
+  party-invite-sent: "&d[PARTY] {player} &erecebeu um convite para a party."
+  party-invite:
+    - "{player} &econvidou você para uma party"
+    - "&b&lCLIQUE AQUI &epara aceitar o convite."
+  party-disbanded: "&d[PARTY] {player} &cacabou com a party."
+  party-joined: "&d[PARTY] {player} &aentrou na party."
+  party-kicked: "&d[PARTY] {leader} &cremoveu {player} &cda party."
+  party-new-leader: "&d[PARTY] {player} &eé agora líder da party."
+  party-members: "&eMembros da party &7({count})&e: {members}"
+  party-members-online: "&a{name}"
+  party-members-offline: "&c{name}"
+  party-members-separator: "&7, "
+  party-chat: "&d[PARTY] {chat}"
+  party-chat-usage: "&cUso /pc <mensagem>"
+  party-left: "&d[PARTY] {player} &csaiu da party."
+  party-you-left: "&eVocê saiu da party."
+  party-opened: "&d[PARTY] {player} &aabriu a party."
+  party-closed: "&d[PARTY] {player} &cfechou a party."
+  party-offline-removed: "&d[PARTY] {player} &cremoveu {count} jogadores offline da party."
+  party-offline-kicked: "&d[PARTY] {player} &cfoi removido da party por ficar offline."
+  party-member-disconnected: "&d[PARTY] {player} &cdesconectou-se e tem {minutes} minutos para voltar."
+  party-member-reconnected: "&d[PARTY] {player} &ereconectou."
+  party-summoned: "&d[PARTY] {player} &elevou a party para a sala dele."
+  party-invite-expired-sender: "&eO convite de party para {player} &eexpirou."
+  party-invite-expired: "&eO convite de party de {player} &eexpirou."
+  party-player-not-found: "&cJogadores: {names} não foi encontrado ou está com o convite de party desativado."
+  party-not-in-party: "&cVocê não está em uma party."
+  party-already-in-party: "&cVocê já está em uma party."
+  party-not-leader: "&cApenas o líder da party pode fazer isso."
+  party-target-in-party: "{player} &cjá está em uma party."
+  party-already-member: "{player} &cjá está na sua party."
+  party-already-invited: "&cVocê já convidou {player}&c."
+  party-no-invite: "&cVocê não tem um convite de party de &f{name}&c."
+  party-not-member: "&cO jogador &f{name} &cnão está na sua party."
+  party-member-offline: "&cO jogador &f{name} &cnão está online."
+  party-invite-self: "&cVocê não pode convidar você mesmo."
+  party-kick-self: "&cVocê não pode expulsar você mesmo."
+  party-already-leader: "&cVocê já é o líder da party."
+  party-not-open: "&cEssa party não está aberta."
+  party-open-no-permission: "&cApenas Ultra+ ou superior pode abrir a party."
+  party-no-offline: "&cNão há jogadores offline na party."
+  party-leader-only: "&cApenas o líder da party consegue procurar salas!"
+  party-too-big: "&cSua party tem jogadores demais para este modo."
+  custom-room-creating: "&aCriando sala..."
+  custom-room-sending: "&aEnviando para {code}..."
+  custom-room-unavailable: "&cNão foi possível criar a sala agora. Tente novamente."
+  custom-room-not-leader: "&cApenas o líder da party pode criar uma sala."
+  custom-room-invalid-value: "&cValor inválido."
+  custom-room-only-leader: "&cApenas o líder da sala pode fazer isso."
+  custom-room-not-in-room: "&cVocê não está em uma sala customizada."
+  custom-room-closed: "&cA sala foi fechada."
+  custom-room-restarted: "&eA sala foi reiniciada."
+  custom-room-paused: "&9O contador foi pausado."
+  custom-room-team-full: "&cEste time está cheio."
+  custom-room-team-chosen: "&aVocê entrou no time {team}&a."
+  custom-room-spectator-chosen: "&7Você vai assistir a próxima partida."
+  custom-room-event-skipped: "&aO evento {event} &afoi antecipado."
+  custom-room-mode-changed: "&aO modo da sala agora é {mode}."
+  custom-room-preset-saved: "&aPredefinição &f{name} &asalva. Código: &f{code}"
+  custom-room-preset-loaded: "&aPredefinição &f{name} &acarregada."
+  custom-room-preset-deleted: "&cPredefinição &f{name} &cexcluída."
+  custom-room-preset-share: "&aCódigo da predefinição &f{name}&a: &f{code}"
+  custom-room-preset-not-found: "&cNenhuma predefinição encontrada com esse código."
+  custom-room-preset-other-game: "&cEssa predefinição é de outro jogo."
+  custom-room-preset-failed: "&cNão foi possível salvar a predefinição."
+  party-split: "&4&lAVISO &cEsta partida não conta estatísticas."
+  channel-usage: "&cUso /canal <canal>"
+  channel-changed: "&eSeu canal de chat agora é &b{channel}&e."
+  channel-name-default: "padrão"
+  channel-name-party: "party"
+  channel-no-clan: "&cVocê não está em um clan."
+  no-other-lobby: "&cNão há outro lobby disponível agora."
   placement-failed: "&cNão foi possível salvar agora. Tente novamente em instantes."
   spam-cooldown: "&cAguarde {seconds}s para usar novamente."
-  game-connecting: "&7Procurando uma sala de &b{name}&7..."
   game-unavailable: "&cNenhuma sala de &f{name} &cdisponível no momento."
   visibility-all: "&aVocê agora está vendo todos os jogadores."
   visibility-friends: "&bVocê agora está vendo apenas seus amigos."
@@ -1307,6 +3394,7 @@ messages:
   parkour-returned: "&b&lPARKOUR &aVocê voltou para o checkpoint #{number}."
   parkour-finished: "&b&lPARKOUR &aVocê finalizou o &eparkour &aem &7{time}&a!"
   parkour-new-record: "&b&lPARKOUR &eVocê atingiu um novo &brecorde! &a{previous} &7-> &a{time}"
+  parkour-best-time: "&b&lPARKOUR &eO seu melhor tempo foi de &a{best}&e."
   parkour-stopped: "&b&lPARKOUR &cVocê saiu do parkour."
   parkour-usage:
     - "&eUso do /parkour:"
@@ -1445,6 +3533,20 @@ messages:
   rank-remaining: "{time}"
   rank-invalid-time: "&cTempo inválido: &f{input}&c. Use &f30d&c, &f12h&c, &f1d12h &cou &fpermanente&c."
   rank-player-unknown: "&cO jogador &f{player} &cnunca entrou no servidor."
+  credits-own: "&eVocê tem &d{amount} créditos&e."
+  credits-of: "&f{player} &etem &d{amount} créditos&e."
+  credits-given: "&aVocê deu &d{amount} créditos &apara &f{player}&a. Saldo: &d{balance}&a."
+  credits-taken: "&aVocê removeu &d{amount} créditos &ade &f{player}&a. Saldo: &d{balance}&a."
+  credits-not-enough: "&f{player} &cnão tem créditos suficientes."
+  credits-invalid-amount: "&cA quantia deve ser de 1 a {max}."
+  preferences-soon: "&cEm breve."
+  title-locked: "&cVocê não possui este título."
+  collectibles-soon: "&cEm breve."
+  lobby-confirm: "&eDigite &f/lobby &enovamente para voltar ao lobby."
+  statistics-hidden: "&cO jogador &f{player} &cdeixou as estatísticas privadas."
+  party-invites-off: "&cO jogador &f{player} &cnão aceita convites para party."
+  statistics-soon: "&cEm breve."
+  statistics-not-found: "&cO jogador &f{player} &cnunca entrou no servidor."
   account:
     usage: "&cUso: &f/account <jogador>"
     not-found: "&cO jogador &f{player} &cnunca entrou no servidor."
@@ -1546,10 +3648,49 @@ messages:
     - "&8{url}"
   editor-console: "&aEditor de permissões: &f{url} &7(expira em {minutes} minutos)"
   admin:
-    usage: "&eUso: /muxe <servers|find <jogador>|metrics>"
+    usage: "&eUso: /muxe <servers|find <jogador>|metrics|latencia>"
     servers-header: "&bServidores ativos ({count}):"
     servers-line: "&8- &f{id} &7({group}, {kind}) &a{online}&7/&a{max}"
     find-online: "&a{player} &7está em &b{server}&7."
     find-offline: "&c{player} não está online."
     find-failed: "&cNão foi possível localizar o jogador: {reason}"
     metrics: "&7Pacotes: &a{published} &7enviados, &a{received} &7recebidos, &e{duplicates} &7duplicados, &c{rejected} &7rejeitados, &c{failures} &7falhas. &7TPS: &a{tps}"
+    latency-pings: "&7Ping (ida e volta até o jogo do jogador): {players}"
+    latency-ping: "&f{player} &e{ping} ms"
+    latency-join: "&f{player}&7: o jogo respondeu &e{ready} ms &7depois de entrar; &e{total} &7pacotes e &e{kb} KB &7nos primeiros 10 s, o mais demorado esperou &c{wait} ms &7para sair ({busiest})"
+    latency-probes: "&7Resposta do jogo a um pacote enviado depois de entrar: {probes}"
+    latency-probe: "&f{at} s &e{answer} ms"
+    latency-pools: "&7Banco: &a{db-active} &7conexões em uso, &c{db-pending} &7esperando. Handlers: &a{active} &7rodando, &e{queued} &7na fila."
+    latency-header: "&bOperações mais lentas desde que o servidor ligou (média / máximo):"
+    latency-line: "&8- &f{label} &7x{count}: &e{mean} ms &7/ &c{max} ms"
+    latency-empty: "&7Nenhuma operação medida ainda."
+  config:
+    invalid-path: "&cCaminho inválido: &f{path}&c. Use letras, números, ponto, hífen e sublinhado."
+    protected: "&cO caminho &f{path} &cé protegido e não pode ser visto nem alterado por comando."
+    unknown-path: "&cO caminho &f{path} &cnão existe. Para criá-lo, termine o comando com &f--novo&c."
+    is-section: "&cO caminho &f{path} &cé uma seção, não um valor. Use o subcomando &fver &cpara listar as chaves dela."
+    blocked: "&cNão dá para usar &f{path}&c: &f{blocker} &cjá guarda um valor, não uma seção."
+    type-mismatch: "&cEsse valor não serve para &f{path}&c, que espera um &f{type}&c."
+    not-list: "&cO caminho &f{path} &cnão é uma lista."
+    missing-item: "&cO valor &f{value} &cnão está na lista &f{path}&c."
+    missing-value: "&cInforme o valor."
+    unknown-option: "&cOpção desconhecida: &f{option}&c. Opções: &f{options}&c."
+    view-missing: "&cNão há nenhum valor em &f{path}&c."
+    view-scalar: "&e{path} &7= &f{value} &8({type})"
+    view-list-header: "&e{path} &7(lista com {count} itens):"
+    view-list-line: "&8- &f{item}"
+    view-keys-header: "&e{path} &7(seção com {count} chaves):"
+    view-keys-line: "&8- &f{key}"
+    view-more: "&7... e mais {count}."
+    set: "&aValor de &f{path} &aalterado para &f{value}&a."
+    list-added: "&aItem &f{value} &aadicionado a &f{path}&a."
+    list-removed: "&aItem &f{value} &aremovido de &f{path}&a."
+    location-set: "&aLocal de &f{path} &asalvo: &f{location}&a."
+    live: "&7Aplicado ao vivo: &f{components}&7."
+    live-failed: "&cNão foi possível aplicar ao vivo &f{component}&c: &f{reason}&c."
+    restart: "&eEsta mudança só vale depois de reiniciar o servidor."
+    reload-done: "&aConfiguração relida do arquivo."
+    reload-applied: "&aAplicado ao vivo: &f{components}&a."
+    reload-nothing: "&7Nenhum componente deste servidor recarrega ao vivo."
+    reload-pending: "&eAguardam o reinício do servidor ({count}):"
+    reload-pending-line: "&8- &f{path}"

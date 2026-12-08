@@ -1,0 +1,111 @@
+package br.com.muxe.minigame.duels.bootstrap;
+
+import br.com.muxe.core.bukkit.api.MuxeCore;
+import br.com.muxe.core.bukkit.command.framework.Commands;
+import br.com.muxe.core.bukkit.config.PluginConfig;
+import br.com.muxe.core.bukkit.language.LocalizedConfig;
+import br.com.muxe.core.bukkit.stats.LevelBadges;
+import br.com.muxe.core.bukkit.text.MessageCatalog;
+import br.com.muxe.core.common.language.domain.Localized;
+import br.com.muxe.minigame.api.arena.ArenaSchema;
+import br.com.muxe.minigame.api.bootstrap.MatchServer;
+import br.com.muxe.minigame.api.bootstrap.MinigameBootstrap;
+import br.com.muxe.minigame.api.matchmaking.MatchConnector;
+import br.com.muxe.minigame.api.matchmaking.ScheduledJoins;
+import br.com.muxe.minigame.api.runtime.MatchEvents;
+import br.com.muxe.minigame.api.runtime.MatchService;
+import br.com.muxe.minigame.duels.arena.DuelsArena;
+import br.com.muxe.minigame.duels.arena.DuelsSchema;
+import br.com.muxe.minigame.duels.command.DuelsCommand;
+import br.com.muxe.minigame.duels.kit.Kits;
+import br.com.muxe.minigame.duels.listener.DuelsHandlers;
+import br.com.muxe.minigame.duels.listener.DuelsListener;
+import br.com.muxe.minigame.duels.match.DuelGame;
+import br.com.muxe.minigame.duels.match.DuelMatch;
+import br.com.muxe.minigame.duels.match.DuelServices;
+import br.com.muxe.minigame.duels.mode.DuelModes;
+import br.com.muxe.minigame.duels.preferences.PreferencesModule;
+import br.com.muxe.minigame.duels.profile.PlayerProfiles;
+import br.com.muxe.minigame.duels.settings.DuelSettings;
+import br.com.muxe.minigame.duels.settings.Objectives;
+import br.com.muxe.minigame.duels.stats.StatsModule;
+import br.com.muxe.minigame.engine.MinigameEngine;
+import br.com.muxe.minigame.engine.mode.GameMode;
+import br.com.muxe.minigame.engine.mode.GameModeLoader;
+import br.com.muxe.minigame.engine.setup.session.SetupMessages;
+import java.time.ZoneId;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.plugin.java.JavaPlugin;
+
+public final class DuelsBootstrap {
+
+    public static final String GAME = DuelMatch.GAME;
+    public static final ZoneId STATS_ZONE = ZoneId.of("America/Sao_Paulo");
+
+    private final JavaPlugin plugin;
+    private MinigameBootstrap minigame;
+    private Runnable stopLobby = () -> {
+    };
+
+    public DuelsBootstrap(JavaPlugin plugin) {
+        this.plugin = plugin;
+    }
+
+    public MinigameEngine enable() {
+        FileConfiguration config = PluginConfig.load(plugin);
+        LocalizedConfig texts = LocalizedConfig.load(plugin);
+        MuxeCore core = MuxeCore.get();
+        MessageCatalog messages = SetupMessages.withOverrides(core.messages().merge(MessageCatalog.from(texts, "messages")));
+        List<GameMode> modes = GameModeLoader.modes(texts);
+        DuelModes duels = DuelModes.from(config);
+        Localized<DuelModes> names = texts.map(DuelModes::from);
+        ArenaSchema schema = DuelsSchema.from(modes, section(config, "modes"), duels);
+        Commands commands = Commands.of(plugin, messages);
+        minigame = new MinigameBootstrap(plugin, core, GAME, modes, messages, commands, texts);
+        boolean lobby = minigame.isLobby();
+        plugin.getLogger().info("Schema '" + GAME + "' at version " + core.migrations().migrate(GAME, plugin.getClass().getClassLoader()).schemaVersion());
+        StatsModule.register(core.commands(), core.queries(), core.transactions(), core.clock(), STATS_ZONE);
+        PreferencesModule.register(core.commands(), core.queries(), core.transactions(), core.clock());
+        PlayerProfiles profiles = new PlayerProfiles(core, plugin.getLogger());
+        plugin.getServer().getPluginManager().registerEvents(profiles, plugin);
+        plugin.getServer().getOnlinePlayers().forEach(player -> profiles.load(player.getUniqueId()));
+        if (lobby) {
+            MatchConnector connector = minigame.connector();
+            ScheduledJoins.register(plugin, core, GAME, connector, true);
+            minigame.setup(schema);
+            DuelsLobby lobbyFeatures = DuelsLobby.start(plugin, core, texts, messages, names, connector, profiles);
+            stopLobby = lobbyFeatures::stop;
+            plugin.getLogger().info("Duels ready in lobby mode");
+            return minigame.engine();
+        }
+
+        LevelBadges badges = LevelBadges.from(config.getConfigurationSection("levels"));
+        DuelServices services = new DuelServices(plugin, core, duels, names, Kits.from(config.getConfigurationSection("kits")), messages,
+            texts.map(root -> Objectives.from(root.getConfigurationSection("scoreboard.objectives"))), DuelSettings.from(config), profiles, badges);
+        MatchServer<DuelsArena, DuelMatch> server = minigame.matches(new DuelGame(services), MatchEvents.NONE);
+        MatchService<DuelsArena, DuelMatch> rooms = server.service();
+        MatchConnector again = server.playAgainConnector();
+        ScheduledJoins.register(plugin, core, GAME, again, false);
+        server.listen(new DuelsHandlers(plugin, rooms, messages, (player, mode) -> again.join(player, mode, Optional.empty())));
+        plugin.getServer().getPluginManager().registerEvents(new DuelsListener(plugin, rooms), plugin);
+        commands.register(new DuelsCommand(rooms, messages));
+        plugin.getLogger().info("Duels ready with modes " + minigame.engine().modes().keySet());
+        return minigame.engine();
+    }
+
+    public void disable() {
+        stopLobby.run();
+        if (minigame != null) {
+            minigame.stopSetup();
+            minigame.stopMatches();
+        }
+    }
+
+    private static ConfigurationSection section(ConfigurationSection parent, String path) {
+        return Objects.requireNonNull(parent.getConfigurationSection(path), "Missing configuration section " + path);
+    }
+}

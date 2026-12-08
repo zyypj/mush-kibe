@@ -1,0 +1,85 @@
+package br.com.muxe.minigame.duels.arena;
+
+import br.com.muxe.minigame.api.arena.ArenaView;
+import br.com.muxe.minigame.api.match.MatchArena;
+import br.com.muxe.minigame.engine.arena.LoadedArena;
+import br.com.muxe.minigame.engine.setup.Point;
+import br.com.muxe.minigame.engine.team.TeamColor;
+import br.com.muxe.minigame.engine.world.map.MapTemplate;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.OptionalInt;
+
+public record DuelsArena(
+    String name,
+    String displayName,
+    String mode,
+    MapTemplate map,
+    Point waitingSpawn,
+    List<Point> waitingArea,
+    Point spectator,
+    int voidY,
+    OptionalInt buildLimit,
+    Map<TeamColor, Point> spawns,
+    Map<TeamColor, Region> goals,
+    Map<TeamColor, Point> beds
+) implements MatchArena {
+
+    public DuelsArena {
+        waitingArea = List.copyOf(waitingArea);
+        spawns = Collections.unmodifiableMap(new LinkedHashMap<>(spawns));
+        goals = Collections.unmodifiableMap(new LinkedHashMap<>(goals));
+        beds = Collections.unmodifiableMap(new LinkedHashMap<>(beds));
+    }
+
+    public static DuelsArena from(LoadedArena loaded) {
+        ArenaView arena = new ArenaView(loaded.arena());
+        Map<TeamColor, Region> goals = new LinkedHashMap<>();
+        Map<TeamColor, Point> beds = new LinkedHashMap<>();
+        for (TeamColor team : arena.teams()) {
+            List<Point> goal = arena.points(DuelsSchema.GOAL, team);
+            if (goal.size() == 2) {
+                goals.put(team, Region.of(goal));
+            }
+            arena.points(DuelsSchema.BED, team).stream().findFirst().ifPresent(bed -> beds.put(team, bed));
+        }
+        return new DuelsArena(
+            arena.name(),
+            arena.displayName(),
+            arena.mode(),
+            loaded.map(),
+            arena.point(DuelsSchema.WAITING_SPAWN),
+            arena.points(DuelsSchema.WAITING_AREA),
+            arena.point(DuelsSchema.SPECTATOR),
+            arena.height(DuelsSchema.VOID),
+            arena.optionalHeight(DuelsSchema.BUILD_LIMIT),
+            arena.perTeam(team -> arena.point(DuelsSchema.SPAWN, team)),
+            goals,
+            beds
+        );
+    }
+
+    @Override
+    public List<TeamColor> teamColors() {
+        return List.copyOf(spawns.keySet());
+    }
+
+    @Override
+    public Point spawn(TeamColor team) {
+        return spawns.get(team);
+    }
+
+    public Optional<TeamColor> goalAt(int x, int y, int z) {
+        return goals.entrySet().stream().filter(entry -> entry.getValue().contains(x, y, z)).map(Map.Entry::getKey).findFirst();
+    }
+
+    public Optional<TeamColor> bedAt(int x, int y, int z) {
+        return beds.entrySet().stream().filter(entry -> {
+            Point bed = entry.getValue();
+            return Math.abs(bed.blockX() - x) <= 1 && bed.blockY() == y && Math.abs(bed.blockZ() - z) <= 1;
+        }).map(Map.Entry::getKey).findFirst();
+    }
+}

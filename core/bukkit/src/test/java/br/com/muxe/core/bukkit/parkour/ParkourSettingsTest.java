@@ -2,17 +2,22 @@ package br.com.muxe.core.bukkit.parkour;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.Assertions.within;
 
 import br.com.muxe.core.bukkit.display.DisplayLabel;
 import br.com.muxe.core.bukkit.effect.FireworkBurst;
+import br.com.muxe.core.bukkit.effect.SoundCue;
 import br.com.muxe.core.bukkit.hotbar.HotbarItem;
 import br.com.muxe.core.bukkit.item.ItemBuilder;
+import br.com.muxe.core.bukkit.nms.PacketHologramTransport;
 import br.com.muxe.core.bukkit.shop.ShopFixtures;
 import br.com.muxe.core.common.placement.domain.ParkourPoint;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import org.bukkit.FireworkEffect;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.Test;
 
@@ -31,6 +36,13 @@ class ParkourSettingsTest {
     }
 
     @Test
+    void startRestartAndCheckpointsPlayTheReferencePling() {
+        for (ParkourSound moment : ParkourSound.values()) {
+            assertThat(settings.sound(moment)).contains(new SoundCue(Sound.NOTE_PLING, 1f, 1f));
+        }
+    }
+
+    @Test
     void anItemIsRecognisedByItsSlotAndMaterial() {
         assertThat(settings.itemAt(4, new ItemStack(Material.GOLD_PLATE))).contains(ParkourItem.CHECKPOINT);
         assertThat(settings.itemAt(4, new ItemStack(Material.CHEST))).isEmpty();
@@ -41,16 +53,31 @@ class ParkourSettingsTest {
     @Test
     void hologramsFollowTheExportedLayout() {
         assertThat(settings.labelsFor(ParkourPoint.start())).containsExactly(
-            new DisplayLabel("&b&lPARKOUR", 2.075),
-            new DisplayLabel("&aInício", 1.79375),
-            new DisplayLabel("&eRecorde pessoal: &7{record}", 1.2625)
+            new DisplayLabel("&b&lPARKOUR", 2.56875),
+            new DisplayLabel("&aInício", 2.2875),
+            new DisplayLabel("&eRecorde pessoal: &7{record}", 1.75625)
         );
         assertThat(settings.labelsFor(ParkourPoint.checkpoint(2))).containsExactly(
-            new DisplayLabel("&b&lPARKOUR", 1.54375),
-            new DisplayLabel("&eCheckpoint &a#2", 1.2625)
+            new DisplayLabel("&b&lPARKOUR", 2.0375),
+            new DisplayLabel("&eCheckpoint &a#2", 1.75625)
         );
         assertThat(settings.labelsFor(ParkourPoint.end())).extracting(DisplayLabel::text).containsExactly("&b&lPARKOUR", "&cFim");
         assertThat(settings.noRecord()).isEqualTo("...");
+    }
+
+    @Test
+    void labelsShowWhereTheReferenceFullSizeStandsShowedTheirNames() {
+        assertReference(settings.labelsFor(ParkourPoint.start()), 81, 81.1875, 80.90625, 80.375);
+        assertReference(settings.labelsFor(ParkourPoint.checkpoint(1)), 101, 100.65625, 100.375);
+        assertReference(settings.labelsFor(ParkourPoint.end()), 138, 137.65625, 137.375);
+    }
+
+    private static void assertReference(List<DisplayLabel> labels, int plate, double... stands) {
+        assertThat(labels).hasSize(stands.length);
+        for (int index = 0; index < stands.length; index++) {
+            assertThat(plate + labels.get(index).height()).as(labels.get(index).text())
+                .isCloseTo(stands[index] + PacketHologramTransport.FULL_STAND_LABEL_HEIGHT, within(1e-9));
+        }
     }
 
     @Test
@@ -68,7 +95,7 @@ class ParkourSettingsTest {
         items.put(ParkourItem.CHECKPOINT, new HotbarItem(3, ItemBuilder.of(Material.GOLD_PLATE)));
         items.put(ParkourItem.STOP, new HotbarItem(5, ItemBuilder.of(Material.REDSTONE)));
 
-        assertThatThrownBy(() -> new ParkourSettings(items, settings.labels(), "...", settings.finishFirework()))
+        assertThatThrownBy(() -> new ParkourSettings(items, settings.labels(), "...", settings.finishFirework(), settings.sounds()))
             .isInstanceOf(IllegalArgumentException.class);
     }
 }

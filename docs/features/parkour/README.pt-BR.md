@@ -30,14 +30,14 @@ Um parkour cronometrado no lobby: um início, checkpoints numerados e um fim, ma
 
 ### Uma corrida
 
-- Pisar no início começa a corrida: `&b&lPARKOUR &aIniciado!`. O jogador recebe os itens do parkour e perde o voo (veja abaixo).
+- Pisar no início começa a corrida: `&b&lPARKOUR &aIniciado!`, com o som `note.pling` (que também toca ao reiniciar e em cada checkpoint). O jogador recebe os itens do parkour e perde o voo (veja abaixo).
 - Pisar no início de novo durante a corrida reinicia o temporizador onde o jogador está: `&b&lPARKOUR &aTemporizador reiniciado!`.
 - Pisar no próximo checkpoint mostra o tempo desde o início: `&b&lPARKOUR &aVocê completou o &echeckpoint #2 &aem &71m 22,704s&a!`. Pisar num checkpoint posterior antes do anterior, ou num que já foi alcançado, não faz nada, sem nenhuma mensagem.
 - O fim só conta depois de todos os checkpoints. Pisar nele antes não faz nada.
 - Ao terminar:
   - aparece `&b&lPARKOUR &aVocê finalizou o &eparkour &aem &7{time}&a!`;
   - um fogo de artifício explode bem em cima da placa do fim (verde, ciano e vermelho, bola grande, por padrão);
-  - o tempo é salvo. Quando ele bate um recorde anterior, o jogador também vê `&b&lPARKOUR &eVocê atingiu um novo &brecorde! &a{previous} &7-> &a{time}`. A primeira conclusão de um jogador vira o recorde dele sem essa mensagem;
+  - o tempo é salvo. Quando ele bate um recorde anterior, o jogador também vê `&b&lPARKOUR &eVocê atingiu um novo &brecorde! &a{previous} &7-> &a{time}`. Quando não bate, ele vê `&b&lPARKOUR &eO seu melhor tempo foi de &a{best}&e.` com o recorde que continua valendo. A primeira conclusão de um jogador vira o recorde dele sem nenhuma das duas mensagens;
   - a corrida acaba e o jogador recebe de volta os itens e o voo que tinha.
 - Sair do servidor encerra a corrida. As corridas ficam só na memória: trocar de lobby começa do zero.
 
@@ -160,21 +160,21 @@ parkour:
   holograms:
     start:
       - text: "&b&lPARKOUR"
-        height: 2.075
+        height: 2.56875
       - text: "&aInício"
-        height: 1.79375
+        height: 2.2875
       - text: "&eRecorde pessoal: &7{record}"
-        height: 1.2625
+        height: 1.75625
     checkpoint:
       - text: "&b&lPARKOUR"
-        height: 1.54375
+        height: 2.0375
       - text: "&eCheckpoint &a#{number}"
-        height: 1.2625
+        height: 1.75625
     end:
       - text: "&b&lPARKOUR"
-        height: 1.54375
+        height: 2.0375
       - text: "&cFim"
-        height: 1.2625
+        height: 1.75625
   finish-firework:
     type: BALL_LARGE
     colors:
@@ -189,11 +189,12 @@ parkour:
 |---|---|---|
 | `parkour.no-record` | `...` | Mostrado como `{record}` para um jogador sem recorde. |
 | `parkour.items.restart`, `.checkpoint`, `.stop` | Slots 4, 5 e 6 | `slot` (1 a 9) e `item` (como os [itens configurados](../../development/core-api/README.pt-BR.md#itens)). Os três itens precisam de slots diferentes. |
-| `parkour.holograms.start`, `.checkpoint`, `.end` | Veja acima | Linhas de cada holograma: `text` (com cores `&`) e `height` acima da base do bloco da placa. `{number}` é o número do checkpoint; `{record}` o recorde de quem olha. |
+| `parkour.holograms.start`, `.checkpoint`, `.end` | Veja acima | Linhas de cada holograma: `text` (com cores `&`) e `height` acima da base do bloco da placa; os padrões colocam cada linha onde os suportes em tamanho cheio da referência mostravam o nome (altura do suporte + 2.38125). `{number}` é o número do checkpoint; `{record}` o recorde de quem olha. |
 | `parkour.finish-firework.type` | `BALL_LARGE` | Formato do fogo de artifício: `BALL`, `BALL_LARGE`, `STAR`, `BURST` ou `CREEPER`. |
 | `parkour.finish-firework.colors` | `#55FF55`, `#55FFFF`, `#FF5555` | Cores no formato `#RRGGBB`. Pelo menos uma. |
 | `parkour.finish-firework.fade-colors` | nenhuma | Cores para as quais ele desbota, no formato `#RRGGBB`. |
 | `parkour.finish-firework.flicker`, `.trail` | `false`, `false` | Cintilar e rastro do fogo de artifício. |
+| `parkour.sounds.start`, `.restart`, `.checkpoint` | `NOTE_PLING`, volume 1, tom 1 | Som tocado para o jogador quando a corrida começa, reinicia e passa por um checkpoint: `sound` (nome de `Sound` do 1.8), `volume` e `pitch`. Sem a seção, nenhum som. |
 | `spam.max-clicks`, `spam.window`, `spam.cooldown` | `3`, `1s`, `3s` | Anti-spam compartilhado com a hotbar, os NPCs, as caixas registradoras e as cabeças de redes sociais. |
 
 Sem a seção `parkour`, o parkour fica desligado naquele servidor: o core registra `The parkour is off: config.yml has no 'parkour' section`, não mostra nenhum holograma e ignora as placas. O `/parkour` continua salvando os pontos, que os outros servidores do grupo mostram. Um item ou uma lista de holograma faltando, dois itens no mesmo slot, uma linha de holograma sem `text` ou `height`, ou um fogo de artifício sem cores é um erro ao ligar.
@@ -210,6 +211,7 @@ Todas em `messages` do `plugins/Muxe-Core/config.yml`:
 | `parkour-returned` | `&b&lPARKOUR &aVocê voltou para o checkpoint #{number}.` |
 | `parkour-finished` | `&b&lPARKOUR &aVocê finalizou o &eparkour &aem &7{time}&a!` |
 | `parkour-new-record` | `&b&lPARKOUR &eVocê atingiu um novo &brecorde! &a{previous} &7-> &a{time}` |
+| `parkour-best-time` | `&b&lPARKOUR &eO seu melhor tempo foi de &a{best}&e.` |
 | `parkour-stopped` | `&b&lPARKOUR &cVocê saiu do parkour.` |
 | `parkour-usage` | Lista: `&eUso do /parkour:` e uma linha por subcomando. |
 | `parkour-invalid-point` | `&cUse inicio, fim ou o número do checkpoint (1 ou mais).` |
@@ -237,7 +239,7 @@ As corridas e os recordes não enviam pacote.
 | `core.parkour_placements` | `server_group`, `id` (`start`, `end`, `checkpoint-<n>`), posição (`world`, `x`, `y`, `z`, `yaw`, `pitch`). Chave primária `(server_group, id)`. |
 | `core.parkour_records` | `server_group`, `player_id`, `best_millis`, `achieved_at`. Chave primária `(server_group, player_id)`. |
 
-Criadas pela migração do core `V7__create_parkour.sql`. Os pontos são salvos e removidos pelo `SavePlacementCommand` e pelo `RemovePlacementCommand` (`PlacementKind.PARKOUR`) e lidos com a `FindPlacementsQuery`. Os recordes passam pelo `SubmitParkourTimeCommand(group, playerId, time)` (transação `parkour.submit_time`), que só guarda o tempo quando ele bate o salvo e responde um `ParkourOutcome` (tempo, recorde anterior e se é um novo recorde), e pela `FindParkourRecordQuery(group, playerId)` (transação `parkour.find_record`), os dois registrados pelo `ParkourModule`. As corridas em andamento ficam só na memória.
+Criadas pela migração do core `V7__create_parkour.sql`. Os pontos são salvos e removidos pelo `SavePlacementCommand` e pelo `RemovePlacementCommand` (`PlacementKind.PARKOUR`) e lidos com a `FindPlacementsQuery`. Os recordes passam pelo `SubmitParkourTimeCommand(group, playerId, time)` (transação `parkour.submit_time`), que trava o recorde daquele jogador e mapa até o fim da transação (`pg_advisory_xact_lock`, então duas chegadas ao mesmo tempo são aplicadas uma depois da outra), só guarda o tempo quando ele bate o salvo e responde um `ParkourOutcome` (tempo, recorde anterior e se é um novo recorde), e pela `FindParkourRecordQuery(group, playerId)` (transação `parkour.find_record`), os dois registrados pelo `ParkourModule`. As corridas em andamento ficam só na memória.
 
 ## Métricas
 
@@ -257,6 +259,7 @@ Nenhuma própria. `muxe_db_transaction_seconds{operation="parkour.submit_time"|"
 - [x] O fim só conta depois de todos os checkpoints, e dá o tempo desde o início.
 - [x] Voltar ao checkpoint teleporta para o último alcançado, ou reinicia no início antes do primeiro.
 - [x] Um tempo só é salvo quando bate o recorde guardado, e o resultado informa o recorde anterior.
+- [x] Terminar mostra o novo recorde, ou o melhor tempo quando o recorde continua (`ParkourNoticeTest`).
 - [x] Os pontos podem ser marcados, movidos e removidos, e os pontos e os recordes sobrevivem a ir e voltar do PostgreSQL.
 - [x] Cada grupo de servidores tem os seus próprios recordes.
 - [x] Os tempos são formatados como `1m 22,704s`.

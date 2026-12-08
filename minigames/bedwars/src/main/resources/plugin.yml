@@ -5,3 +5,28 @@ author: Muxe
 description: BedWars for the Muxe network.
 depend:
   - Muxe-Core
+permissions:
+  muxe.bedwars.admin:
+    description: Allows /bedwars iniciar to start a match without the minimum players.
+    default: op
+  muxe.minigame.setup:
+    description: Allows /arena to create and set up arenas.
+    default: op
+  muxe.cosmetics.admin:
+    description: Allows /cosmeticos dar to grant BedWars cosmetics.
+    default: op
+  muxe.bedwars.map-select:
+    description: Lets the player choose the map of a BedWars match.
+    default: op
+  muxe.cosmetic.all:
+    description: Owns every BedWars cosmetic.
+    default: op
+  muxe.cosmetic.ultra:
+    description: Unlocks the BedWars cosmetics included in ULTRA.
+    default: false
+  muxe.cosmetic.vip:
+    description: Unlocks the BedWars cosmetics included in VIP.
+    default: false
+  muxe.cosmetic.ultraplus:
+    description: Unlocks the BedWars cosmetics included in ULTRA+.
+    default: false

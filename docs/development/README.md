@@ -25,6 +25,7 @@ build/servers/
 ├── proxy/plugins/    muxe-core-proxy.jar
 ├── auth/plugins/     muxe-core-bukkit.jar  muxe-auth.jar
 ├── lobby/plugins/    muxe-core-bukkit.jar  muxe-lobby.jar
+├── afk/plugins/      muxe-core-bukkit.jar  muxe-afk.jar
 ├── skywars/plugins/  muxe-core-bukkit.jar  muxe-skywars.jar
 └── bedwars/plugins/  muxe-core-bukkit.jar  muxe-bedwars.jar
 ```
@@ -35,7 +36,7 @@ Each folder holds exactly the jars of that server: copy its contents into the se
 |---|---|
 | `./gradlew build` | Everything: compile, test, check rules and assemble every server. |
 | `./gradlew assembleServers` | Assembles every server folder, without running tests. |
-| `./gradlew assembleLobbyServer` | Assembles a single server. There is one task per server: `assembleProxyServer`, `assembleAuthServer`, `assembleSkywarsServer`, `assembleBedwarsServer`. |
+| `./gradlew assembleLobbyServer` | Assembles a single server. There is one task per server: `assembleProxyServer`, `assembleAuthServer`, `assembleAfkServer`, `assembleSkywarsServer`, `assembleBedwarsServer`. |
 | `./gradlew :servers:auth:test` | Runs the tests of a single module. |
 
 ## Modules
@@ -49,9 +50,11 @@ muxe/
 │   └── proxy/            the Velocity plugin
 ├── servers/
 │   ├── auth/             Muxe-Auth, the authentication server
-│   └── lobby/            Muxe-Lobby, the main lobby
+│   ├── lobby/            Muxe-Lobby, the main lobby
+│   └── afk/              Muxe-AFK, the AFK server
 └── minigames/
-    ├── engine/           matches, arenas and modes, shared by every game
+    ├── engine/           worlds, maps, arena setup and modes, shared by every game
+    ├── api/              the minigame API: the match runtime and the cosmetics every game is built on
     ├── skywars/          Muxe-SkyWars
     └── bedwars/          Muxe-BedWars
 ```
@@ -63,10 +66,12 @@ muxe/
 | `core:proxy` | Velocity plugin | Boots the core on Velocity, routes players and guards authentication. | `muxe-core-proxy.jar` |
 | `servers:auth` | Spigot plugin | Registration and login. | `muxe-auth.jar` |
 | `servers:lobby` | Spigot plugin | The main lobby. | `muxe-lobby.jar` |
+| `servers:afk` | Spigot plugin | The [AFK server](../features/afk/README.md). | `muxe-afk.jar` |
 | `minigames:engine` | Library that uses the Spigot API | The [game engine](../architecture/game-engine/README.md). | Inside each game's jar |
+| `minigames:api` | Library that uses the Spigot API | The [minigame API](../architecture/minigame-api/README.md). | Inside each game's jar |
 | `minigames:skywars`, `minigames:bedwars` | Spigot plugin | One game each. | `muxe-skywars.jar`, `muxe-bedwars.jar` |
 
-Packages follow the module: `br.com.muxe.core.common`, `br.com.muxe.core.bukkit`, `br.com.muxe.core.proxy`, `br.com.muxe.auth`, `br.com.muxe.lobby`, `br.com.muxe.minigame.engine`, `br.com.muxe.minigame.skywars`...
+Packages follow the module: `br.com.muxe.core.common`, `br.com.muxe.core.bukkit`, `br.com.muxe.core.proxy`, `br.com.muxe.auth`, `br.com.muxe.lobby`, `br.com.muxe.afk`, `br.com.muxe.minigame.engine`, `br.com.muxe.minigame.api`, `br.com.muxe.minigame.skywars`...
 
 ## Servers
 
@@ -92,7 +97,8 @@ Each module may only depend on the groups below. The build enforces these rules:
 | `core:bukkit`, `core:proxy` | `core:common` |
 | `servers:*` | `core:common`, `core:bukkit` |
 | `minigames:engine` | `core:common`, `core:bukkit` |
-| `minigames:*` | `core:common`, `core:bukkit`, `minigames:engine` |
+| `minigames:api` | `core:common`, `core:bukkit`, `minigames:engine` |
+| `minigames:*` | `core:common`, `core:bukkit`, `minigames:engine`, `minigames:api` |
 
 What these rules guarantee:
 
@@ -100,7 +106,7 @@ What these rules guarantee:
 - **Games and server plugins never depend on each other.** Removing or changing one never breaks another.
 - **`core:common` knows nothing about Bukkit or Velocity.** It is tested without any server.
 - **The core is never bundled twice.** Server and game plugins use `core:bukkit` with `compileOnly`, since Muxe-Core is already on the server.
-- **The game engine is bundled inside each game.** Two games never run on the same server, so their copies never meet.
+- **The game engine and the minigame API are bundled inside each game.** Two games never run on the same server, so their copies never meet. A game declares `implementation(projects.minigames.api)`, which brings the engine with it.
 
 The rules live in [`build-logic/src/main/kotlin/ModuleRules.kt`](../../build-logic/src/main/kotlin/ModuleRules.kt).
 
@@ -131,7 +137,19 @@ The rules live in [`build-logic/src/main/kotlin/ModuleRules.kt`](../../build-log
 | `muxe.server-plugin` | Applied by the plugin conventions | Shadow jar named after the module, relocations, merged service files, and the `serverPlugin` artifact. |
 | `muxe.bukkit-plugin` | Spigot plugins | The Spigot API, Bukkit-only relocations and `plugin.yml` with `${version}` filled in. |
 | `muxe.velocity-plugin` | Velocity plugins | The Velocity API and `velocity-plugin.json` with `${version}` filled in. |
+| `muxe.server-internals` | Modules that compile against the 1.8.8 server internals (`net.minecraft.server.v1_8_R3`, `org.bukkit.craftbukkit`) | The patched PandaSpigot jar at compile time only. See below. |
 | `muxe.network` | The root project | The `network { }` block and the server assembly tasks. |
+
+### Server internals
+
+`muxe.server-internals` lets a module use the server classes directly, instead of reflection.
+
+- The `patchPandaSpigot` task downloads the PandaSpigot build named in `libs.versions.toml` (`pandaspigot`) from the official PandaSpigot downloads and checks its `pandaspigot-sha256`.
+- It runs it once with `-Dpaperclip.patchonly=true`, which downloads the vanilla 1.8.8 server from Mojang and patches it.
+- The result stays in `~/.gradle/caches/muxe/pandaspigot/<build>/cache/patched_1.8.8.jar`, so later builds and `clean` do not download it again.
+- The jar is `compileOnly`: it is never bundled into a plugin or committed, since it contains the Mojang server.
+- The first build needs internet access.
+- To update PandaSpigot, change `pandaspigot` and `pandaspigot-sha256` together.
 
 ## Running a local network
 
@@ -161,6 +179,7 @@ export MUXE_MESSAGING_SECRET=...
 | `proxy` | Velocity 4.3 | `server.id: proxy-1`, `kind: PROXY` |
 | `auth` | A Spigot 1.8.8 fork on Java 25 | `server.id: auth-1`, `group: auth`, `kind: AUTH` |
 | `lobby` | A Spigot 1.8.8 fork on Java 25 | `server.id: lobby-1`, `group: lobby`, `kind: LOBBY` |
+| `afk` | A Spigot 1.8.8 fork on Java 25 | `server.id: afk-1`, `group: afk`, `kind: AFK` |
 | `skywars` | A Spigot 1.8.8 fork on Java 25 | `server.id: skywars-1`, `group: skywars`, `kind: MINIGAME` |
 
 - The `server.id` must equal the server name in `velocity.toml`.
@@ -168,7 +187,7 @@ export MUXE_MESSAGING_SECRET=...
 - In `velocity.toml`: `player-info-forwarding-mode = "legacy"` (1.8 servers do not support modern forwarding) and `online-mode = false`. Premium players are switched to online mode individually by Muxe, as described in [Authentication](../features/authentication/README.md).
 - In each `spigot.yml`: `settings.bungeecord: true`. On the auth server also set `commands.log: false` so passwords never reach the console.
 - On every Spigot server, turn off the extra dimensions and the spawn protection: `allow-nether=false` and `spawn-protection=0` in `server.properties`, and `settings.allow-end: false` in `bukkit.yml`. Muxe servers only use one world.
-- On the lobby, name the world `lobby` with `level-name=lobby` in `server.properties`, not the default `world`.
+- On the lobby, name the world `lobby` with `level-name=lobby` in `server.properties`, not the default `world`. On the AFK server, name it `afk` (`level-name=afk`).
 - Copy `build/servers/<name>/plugins/*` into each server's `plugins` folder.
 
 ### 4. Start everything

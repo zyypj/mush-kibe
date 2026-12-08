@@ -1,0 +1,32 @@
+name: Muxe-Duels
+version: '${version}'
+main: br.com.muxe.minigame.duels.DuelsPlugin
+author: Muxe
+description: Duels for the Muxe network.
+depend:
+  - Muxe-Core
+permissions:
+  muxe.duels.admin:
+    description: Allows /duels iniciar and /duels finalizar.
+    default: op
+  muxe.minigame.setup:
+    description: Allows /arena to create and set up arenas.
+    default: op
+  muxe.duels.map-select:
+    description: Lets the player choose the map of a Duels match.
+    default: op
+  muxe.cosmetics.admin:
+    description: Allows /cosmeticos dar to grant Duels cosmetics.
+    default: op
+  muxe.cosmetic.all:
+    description: Owns every Duels cosmetic.
+    default: op
+  muxe.cosmetic.ultra:
+    description: Unlocks the Duels cosmetics included in ULTRA.
+    default: false
+  muxe.cosmetic.vip:
+    description: Unlocks the Duels cosmetics included in VIP.
+    default: false
+  muxe.cosmetic.ultraplus:
+    description: Unlocks the Duels cosmetics included in ULTRA+.
+    default: false
