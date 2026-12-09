@@ -2,6 +2,7 @@ package br.com.muxe.minigame.duels.lobby.menu;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import br.com.muxe.core.bukkit.item.ItemBuilder;
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
 import br.com.muxe.core.common.language.domain.Language;
 import br.com.muxe.minigame.duels.DuelsPlugin;
@@ -56,6 +57,18 @@ class DuelsMenuSettingsTest {
         assertThat(preferences.onDye().data()).isEqualTo((short) 10);
         assertThat(preferences.offDye().data()).isEqualTo((short) 8);
         assertThat(preferences.back().slot()).isEqualTo(31);
+    }
+
+    @Test
+    void thePingDyeTakesTheColourOfTheSelectedRange() {
+        DuelsMenuSettings.Ping ping = SETTINGS.preferences().ping();
+
+        assertThat(ping.dye(50)).map(ItemBuilder::data).contains((short) 10);
+        assertThat(ping.dye(100)).map(ItemBuilder::data).contains((short) 2);
+        assertThat(ping.dye(150)).map(ItemBuilder::data).contains((short) 11);
+        assertThat(ping.dye(200)).map(ItemBuilder::data).contains((short) 1);
+        assertThat(ping.dye(0)).map(ItemBuilder::data).contains((short) 8);
+        assertThat(ping.dye(0)).map(ItemBuilder::material).contains(Material.INK_SACK);
     }
 
     @Test

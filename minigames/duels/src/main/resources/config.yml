@@ -2259,6 +2259,22 @@ lobby:
         "0": "&7Desligado"
       line: "&7- {name}"
       selected-line: "&a- {name}&7 (Selecionado)"
+      dyes:
+        "50":
+          material: INK_SACK
+          data: 10
+        "100":
+          material: INK_SACK
+          data: 2
+        "150":
+          material: INK_SACK
+          data: 11
+        "200":
+          material: INK_SACK
+          data: 1
+        "0":
+          material: INK_SACK
+          data: 8
     back:
       slot: 31
       item:

@@ -146,7 +146,7 @@ public final class DuelsMenus {
             Map.of("{next}", ping.name(own.nextPingRange()))));
         UnaryOperator<DuelPreferences> nextPing = preferences -> preferences.withPingRange(preferences.nextPingRange());
         menu.button(ping.slot(), pingIcon, context -> change(context.player(), nextPing));
-        ItemBuilder pingDye = (MenuTexts.pingOn(own) ? current.onDye() : current.offDye()).name(pingIcon.name()).lore(pingIcon.lore());
+        ItemBuilder pingDye = ping.dye(own.pingRange()).orElseGet(() -> MenuTexts.pingOn(own) ? current.onDye() : current.offDye()).name(pingIcon.name()).lore(pingIcon.lore());
         menu.button(ping.dyeSlot(), pingDye, context -> change(context.player(), nextPing));
         menu.button(current.back().slot(), current.back().item(), context -> open(context.player()));
         menu.build().open(player);
