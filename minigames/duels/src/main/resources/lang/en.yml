@@ -566,6 +566,8 @@ lobby:
         name: "Block Fight"
       block_sumo:
         name: "Block Sumo"
+      hg_simulator:
+        name: "HG Simulator"
     back:
       item:
         name: "&aBack"

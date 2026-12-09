@@ -5,8 +5,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
 import br.com.muxe.core.common.language.domain.Language;
 import br.com.muxe.minigame.duels.DuelsPlugin;
+import br.com.muxe.minigame.duels.kit.Kit;
 import java.util.Set;
 import org.bukkit.Material;
+import org.bukkit.configuration.ConfigurationSection;
 import org.junit.jupiter.api.Test;
 
 class KitEditorSettingsTest {
@@ -50,5 +52,19 @@ class KitEditorSettingsTest {
         assertThat(english.title()).isEqualTo("Edit Inventories (1/1)");
         assertThat(english.kitName("block_sumo")).isEqualTo("Block Sumo");
         assertThat(english.editor().save().item().name()).isEqualTo("§aSave Inventory");
+    }
+
+    @Test
+    void theHgSimulatorKitCanBeEditedFromTheDuelsLobby() {
+        ConfigurationSection items = TEXTS.standard().getConfigurationSection("kits.hg_simulator.items");
+
+        assertThat(SETTINGS.kit("hg_simulator").orElseThrow().slot()).isEqualTo(21);
+        assertThat(SETTINGS.kit("hg_simulator").orElseThrow().icon().material()).isEqualTo(Material.COBBLE_WALL);
+        assertThat(items.getKeys(false)).hasSize(22).allSatisfy(slot -> assertThat(Kit.editable(Integer.parseInt(slot))).isTrue());
+        assertThat(items.getString("0.material")).isEqualTo("IRON_HELMET");
+        assertThat(items.getString("36.material")).isEqualTo("DIAMOND_SWORD");
+        assertThat(items.getInt("36.enchantments.DAMAGE_ALL")).isEqualTo(1);
+        assertThat(items.getInt("39.amount")).isEqualTo(2);
+        assertThat(items.getString("44.material")).isEqualTo("WATER_BUCKET");
     }
 }
