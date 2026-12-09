@@ -183,6 +183,11 @@ public final class MatchService<A extends MatchArena, S extends MatchState> impl
         return accepted;
     }
 
+    public void expectWatcher(UUID id, String code) {
+        reservations.take(id, environment.clock().instant());
+        watching.put(id, new Watch(code, environment.clock().instant().plus(RESERVATION)));
+    }
+
     public void watch(UUID id, MatchRuntime<S> runtime) {
         byPlayer.put(id, runtime.match().code());
         runtime.watch(id);

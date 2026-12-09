@@ -157,7 +157,7 @@ Sempre ligado: fogo amigo desligado, quem não está vivo não bate, o void mata
 | `runtime` | `Minigame`, `MatchState`, `MatchRules`, `MatchRuntime`, `MatchService`, `Matches`, `Stage`, `Cells`, `Death`, `MatchEvents`, `TeamPreferences` | Sem chamadas estáticas ao servidor |
 | `settings` | `MatchSettings` e suas partes, lidas do `config.yml` do jogo | Só configuração |
 | `view` | `MatchBoard` (placar), `NameTagStyle`, `EndTitles`, `TitleSweep` | |
-| `spectator` | `Ghosts`, `Spectating`, `TeleporterMenu`, `SpectatorTargets` | |
+| `spectator` | `Ghosts`, `Spectating`, `TeleporterMenu`, `SpectatorTargets`, `NetworkSpectators` | |
 | `listener` | `MatchListener`, `GameHandlers` | Sim |
 | `network`, `matchmaking` | Pacotes de salas, `RoomPublisher`, `MatchConnector`, `Matchmaker`, `RoomChoice`, `RoomDirectory`, `Reservations` | Sim |
 | `bukkit` | `BukkitStage`, `MatchWorldCells`, `MatchTicker` | Sim |
@@ -170,6 +170,7 @@ Sempre ligado: fogo amigo desligado, quem não está vivo não bate, o void mata
 - **`MatchService`** guarda as partidas do servidor: cria numa arena pronta sorteada, escolhe a sala aberta mais cheia, segura reservas por 30 segundos, devolve quem chega à partida para a qual pode voltar, mantém as visões de chat e as name tags, fecha partidas vazias depois de `timings.empty-room-seconds` e fecha uma partida cuja lógica lança exceção. Os jogos leem ele por `Matches<S>` (`of(jogador)`, `at(local)`, `all()`, `playing(jogador)`).
 - **`MatchListener`** trata os eventos que todo jogo compartilha e chama `GameHandlers` só para um jogador vivo numa partida em jogo, então o jogo nunca repete as checagens de fase e de vivo. Também cuida da hotbar da espera (`menu`, `leave`), da hotbar de espectador (teleportador, jogador aleatório, jogador em combate, jogar novamente, sair), do aviso dos comandos de lobby (`left-match`), do void, fome, drops, crafting, camas, slots de armadura e do chat da partida com `/g`.
 - **`MatchEvents`** avisa os cosméticos sobre vitórias e kills finais.
+- **`NetworkSpectators`** responde ao [`/assistir`](../../features/spectate/README.pt-BR.md) do core: o `MatchServer` o entrega ao `MuxeCore.spectating()`, o `MatchService.expectWatcher` guarda o espectador para a partida por 30 segundos, e um jogo limita quem pode ser assistido com `MatchServer.spectators().allowWhen(...)`.
 - **Peças de lobby** são compartilhadas pelos lobbies dos jogos. `LobbyNpcs` mostra os NPCs de modo com a quantidade de jogadores (do `RoomDirectory`), a cor `{blink}` e um `PersonalNpc` opcional, cujas linhas mudam para cada jogador; um clique executa a ação do NPC que o jogo informa. `TopBoards` mostra os hologramas de top que trocam com clique, com períodos e um seletor de modo; o jogo dá uma `TopSource` que carrega um top por categoria, modo, período e limite, e a insígnia de nível de um total de XP. Um quadro pode definir `pages` (1 a 10, padrão 10) e o seu próprio `header`, então um quadro `TOP 10` nunca troca de página. Categorias e períodos são nomes simples (`WINS`, `WEEKLY`...), então cada jogo mantém os seus próprios enums. `LobbyMenuItem` dá o item do menu do jogo na hotbar do lobby (slot e item da config do jogo), devolve o item depois do modo construção e abre o menu do jogo com um clique direito.
 
 ## Salas custom

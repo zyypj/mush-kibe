@@ -2,11 +2,13 @@ package br.com.muxe.minigame.api.runtime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import br.com.muxe.core.common.network.spectate.SpectateStatus;
 import br.com.muxe.core.common.testing.MutableClock;
 import br.com.muxe.minigame.api.match.MatchPhase;
 import br.com.muxe.minigame.api.match.Participant.State;
 import br.com.muxe.minigame.api.match.TestArena;
 import br.com.muxe.minigame.api.network.Reserved;
+import br.com.muxe.minigame.api.spectator.NetworkSpectators;
 import br.com.muxe.minigame.engine.arena.ArenaCatalog;
 import br.com.muxe.minigame.engine.arena.ArenaStore;
 import br.com.muxe.minigame.engine.arena.LoadedArena;
@@ -176,6 +178,33 @@ class MatchServiceTest {
         assertThat(service.of(red)).isEmpty();
         assertThat(service.modes()).containsExactly("1v1");
         assertThat(service.modeName("1v1")).isEqualTo("1v1");
+    }
+
+    @Test
+    void aSpectatorFromAnotherServerArrivesWatchingThePlayerMatch() {
+        arrive(red, "red");
+        arrive(blue, "blue");
+        UUID viewer = UUID.nameUUIDFromBytes("viewer".getBytes());
+        NetworkSpectators<RecordingState> spectators = new NetworkSpectators<>(service, name -> name.equals("red") ? Optional.of(red) : Optional.empty());
+
+        assertThat(spectators.prepare(viewer, "red", false, false)).isEqualTo(SpectateStatus.ACCEPTED);
+        arrive(viewer, "viewer");
+
+        assertThat(service.of(viewer)).isEqualTo(service.of(red));
+        assertThat(service.of(viewer)).hasValueSatisfying(runtime -> assertThat(runtime.isWatching(viewer)).isTrue());
+        assertThat(service.all()).hasSize(1);
+    }
+
+    @Test
+    void aPlayerOutsideAMatchOrWhoTurnedSpectatorsOffCannotBeWatchedExceptByStaff() {
+        arrive(red, "red");
+        UUID viewer = UUID.nameUUIDFromBytes("viewer".getBytes());
+        NetworkSpectators<RecordingState> spectators = new NetworkSpectators<>(service, name -> name.equals("red") ? Optional.of(red) : Optional.empty());
+        spectators.allowWhen(player -> false);
+
+        assertThat(spectators.prepare(viewer, "ninguem", false, false)).isEqualTo(SpectateStatus.NOT_PLAYING);
+        assertThat(spectators.prepare(viewer, "red", false, false)).isEqualTo(SpectateStatus.DISABLED);
+        assertThat(spectators.prepare(viewer, "red", true, false)).isEqualTo(SpectateStatus.ACCEPTED);
     }
 
     private void arrive(UUID id, String name) {

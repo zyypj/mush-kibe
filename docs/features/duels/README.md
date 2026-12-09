@@ -158,5 +158,5 @@ None of its own; the Minigame API metrics cover the matches.
 
 ## Known limitations
 
-- `/duel <nome>` challenges and cosmetics are not done yet; their buttons say coming soon. The spectators, quick play, ping range and projectile trails preferences are saved but not applied yet.
+- `/duel <nome>` challenges and cosmetics are not done yet; their buttons say coming soon. The quick play, ping range and projectile trails preferences are saved but not applied yet. The spectators preference decides who [`/assistir`](../spectate/README.md) may watch.
 - The test arena stands in for the real maps.

@@ -158,5 +158,5 @@ Nenhuma própria; as métricas da Minigame API cobrem as partidas.
 
 ## Limitações conhecidas
 
-- Desafios com `/duel <nome>` e os cosméticos ainda não estão prontos; os seus botões dizem em breve. As preferências de espectadores, jogar novamente rápido, intervalo de ping e rastros de projétil são salvas, mas ainda não são aplicadas.
+- Desafios com `/duel <nome>` e os cosméticos ainda não estão prontos; os seus botões dizem em breve. As preferências de jogar novamente rápido, intervalo de ping e rastros de projétil são salvas, mas ainda não são aplicadas. A preferência de espectadores decide quem o [`/assistir`](../spectate/README.pt-BR.md) pode assistir.
 - A arena de teste substitui os mapas reais.

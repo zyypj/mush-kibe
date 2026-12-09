@@ -13,6 +13,7 @@ import br.com.muxe.core.bukkit.preference.PreferenceService;
 import br.com.muxe.core.bukkit.scheduledgame.ScheduledGames;
 import br.com.muxe.core.bukkit.scheduledgame.ScheduledPlay;
 import br.com.muxe.core.bukkit.scoreboard.SidebarOverrides;
+import br.com.muxe.core.bukkit.spectate.SpectateService;
 import br.com.muxe.core.bukkit.stats.StatsMenus;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.common.cqrs.command.CommandBus;
@@ -99,6 +100,8 @@ public interface MuxeCore {
     ScheduledPlay scheduledPlay();
 
     StatsMenus statistics();
+
+    SpectateService spectating();
 
     PreferenceService preferences();
 }

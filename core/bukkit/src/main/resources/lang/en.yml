@@ -2276,6 +2276,12 @@ messages:
   party-invites-off: "&f{player} &cdoes not accept party invites."
   statistics-soon: "&cComing soon."
   statistics-not-found: "&cThe player &f{player} &chas never joined the server."
+  spectate-self: "&cYou cannot watch yourself."
+  spectate-offline: "&cThe player &f{player} &cis not online."
+  spectate-not-playing: "&cThe player &f{player} &cis not in a match."
+  spectate-disabled: "&cThe player &f{player} &cdoes not allow spectators."
+  spectate-sending: "&aConnecting to watch &f{player}&a..."
+  spectate-failed: "&cCould not watch &f{player} &cright now."
   account:
     usage: "&cUsage: &f/account <player>"
     not-found: "&cThe player &f{player} &chas never joined the server."

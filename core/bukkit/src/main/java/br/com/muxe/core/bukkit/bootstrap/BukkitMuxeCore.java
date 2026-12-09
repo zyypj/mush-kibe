@@ -5,6 +5,7 @@ import br.com.muxe.core.bukkit.buildmode.BuildMode;
 import br.com.muxe.core.bukkit.combat.knockback.KnockbackService;
 import br.com.muxe.core.bukkit.customroom.CustomRoomKit;
 import br.com.muxe.core.bukkit.scheduledgame.ScheduledGames;
+import br.com.muxe.core.bukkit.spectate.SpectateService;
 import br.com.muxe.core.bukkit.stats.StatsMenus;
 import br.com.muxe.core.bukkit.scheduledgame.ScheduledPlay;
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
@@ -47,6 +48,7 @@ final class BukkitMuxeCore implements MuxeCore {
     private CustomRoomKit customRooms;
     private ScheduledGames scheduledGames;
     private StatsMenus statistics;
+    private SpectateService spectating;
     private PreferenceService preferences;
     private ScheduledPlay scheduledPlay;
     private final NameTags nameTags = new NameTags();
@@ -117,6 +119,15 @@ final class BukkitMuxeCore implements MuxeCore {
 
     void preferences(PreferenceService service) {
         this.preferences = service;
+    }
+
+    @Override
+    public SpectateService spectating() {
+        return spectating;
+    }
+
+    void spectating(SpectateService service) {
+        this.spectating = service;
     }
 
     void statistics(StatsMenus menus) {

@@ -3886,6 +3886,12 @@ messages:
   party-invites-off: "&cO jogador &f{player} &cnão aceita convites para party."
   statistics-soon: "&cEm breve."
   statistics-not-found: "&cO jogador &f{player} &cnunca entrou no servidor."
+  spectate-self: "&cVocê não pode assistir a si mesmo."
+  spectate-offline: "&cO jogador &f{player} &cnão está online."
+  spectate-not-playing: "&cO jogador &f{player} &cnão está em uma partida."
+  spectate-disabled: "&cO jogador &f{player} &cnão permite espectadores."
+  spectate-sending: "&aConectando para assistir &f{player}&a..."
+  spectate-failed: "&cNão foi possível assistir &f{player} &cagora."
   account:
     usage: "&cUso: &f/account <jogador>"
     not-found: "&cO jogador &f{player} &cnunca entrou no servidor."

@@ -30,6 +30,7 @@ import br.com.muxe.minigame.duels.mission.MissionModesFilter;
 import br.com.muxe.minigame.duels.mission.MissionTemplates;
 import br.com.muxe.minigame.duels.mode.DuelModes;
 import br.com.muxe.minigame.duels.preferences.PreferencesModule;
+import br.com.muxe.minigame.duels.preferences.domain.DuelPreferences;
 import br.com.muxe.minigame.duels.preferences.infrastructure.postgres.PostgresDuelPreferencesRepository;
 import br.com.muxe.minigame.duels.profile.PlayerProfiles;
 import br.com.muxe.minigame.duels.settings.DuelSettings;
@@ -98,6 +99,7 @@ public final class DuelsBootstrap {
             texts.map(root -> Objectives.from(root.getConfigurationSection("scoreboard.objectives"))), DuelSettings.from(config), profiles, badges, missions);
         MatchServer<DuelsArena, DuelMatch> server = minigame.matches(new DuelGame(services), MatchEvents.NONE);
         MatchService<DuelsArena, DuelMatch> rooms = server.service();
+        server.spectators().allowWhen(player -> profiles.loaded(player).map(DuelPreferences::spectators).orElse(true));
         MatchConnector again = server.playAgainConnector();
         ScheduledJoins.register(plugin, core, GAME, again, false);
         server.listen(new DuelsHandlers(plugin, rooms, messages, (player, mode) -> again.join(player, mode, Optional.empty())));
