@@ -16,6 +16,7 @@ public final class CosmeticCatalog {
 
     private final String category;
     private final Map<Integer, Long> prices;
+    private final Map<String, Long> fixedPrices;
     private final Map<String, Cosmetic> cosmetics;
     private final Optional<String> defaultId;
 
@@ -24,8 +25,13 @@ public final class CosmeticCatalog {
     }
 
     public CosmeticCatalog(String category, Map<Integer, Long> prices, List<Cosmetic> cosmetics, Optional<String> defaultId) {
+        this(category, prices, Map.of(), cosmetics, defaultId);
+    }
+
+    public CosmeticCatalog(String category, Map<Integer, Long> prices, Map<String, Long> fixedPrices, List<Cosmetic> cosmetics, Optional<String> defaultId) {
         this.category = category;
         this.prices = Map.copyOf(prices);
+        this.fixedPrices = Map.copyOf(fixedPrices);
         Map<String, Cosmetic> byId = new LinkedHashMap<>();
         cosmetics.forEach(cosmetic -> byId.put(cosmetic.id(), cosmetic));
         this.cosmetics = byId;
@@ -44,9 +50,13 @@ public final class CosmeticCatalog {
             }
         }
         List<Cosmetic> cosmetics = new ArrayList<>();
+        Map<String, Long> fixedPrices = new HashMap<>();
         ConfigurationSection list = required(section, listKey);
         for (String id : list.getKeys(false)) {
             ConfigurationSection entry = required(list, id);
+            if (entry.isSet("price")) {
+                fixedPrices.put(id, entry.getLong("price"));
+            }
             cosmetics.add(new Cosmetic(
                 id,
                 entry.getString("name", id),
@@ -58,7 +68,7 @@ public final class CosmeticCatalog {
                 animated.test(id)
             ));
         }
-        return new CosmeticCatalog(section.getString("category", defaultCategory), prices, cosmetics, Optional.ofNullable(section.getString("default")));
+        return new CosmeticCatalog(section.getString("category", defaultCategory), prices, fixedPrices, cosmetics, Optional.ofNullable(section.getString("default")));
     }
 
     public String category() {
@@ -82,6 +92,10 @@ public final class CosmeticCatalog {
     }
 
     public long price(Cosmetic cosmetic) {
+        Long fixed = fixedPrices.get(cosmetic.id());
+        if (fixed != null) {
+            return fixed;
+        }
         Long price = prices.get(cosmetic.stars());
         if (price == null) {
             throw new IllegalStateException("No price for " + cosmetic.stars() + " stars");
