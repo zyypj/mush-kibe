@@ -3512,6 +3512,22 @@ cosmetics:
         lore:
           - "&7Seleciona um cosmético"
           - "&7aleatório que você possui"
+  final-kill:
+    cosmetics:
+      explosao:
+        name: "Explosão"
+        icon:
+          material: SULPHUR
+        stars: 0
+        description:
+          - "&7Boom!"
+        availability: DEFAULT
+  victory-effect:
+    cosmetics:
+      caveira:
+        price: 350
+      chuvoso:
+        price: 350
 victory-preview:
   world: "previa_efeito_de_vitoria"
   spawn:

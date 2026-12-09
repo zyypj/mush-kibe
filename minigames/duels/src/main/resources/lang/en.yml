@@ -1165,6 +1165,12 @@ cosmetics:
         lore:
           - "&7Selects a random cosmetic"
           - "&7that you own"
+  final-kill:
+    cosmetics:
+      explosao:
+        name: "Explosion"
+        description:
+          - "&7Boom!"
 victory-preview:
   countdown:
     - "&a3..."
