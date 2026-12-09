@@ -54,10 +54,10 @@ class PostgresDuelPreferencesRepositoryIntegrationTest {
         UUID player = UUID.randomUUID();
 
         assertThat(transactions.readOnly("test.find", () -> repository.find(player))).isEmpty();
-        save(player, new DuelPreferences("the_bridge", false, true, 100));
-        save(player, new DuelPreferences("uhc", false, false, 150));
+        save(player, new DuelPreferences("the_bridge", false, true, 100, true));
+        save(player, new DuelPreferences("uhc", false, false, 150, false));
 
-        assertThat(transactions.readOnly("test.find", () -> repository.find(player))).contains(new DuelPreferences("uhc", false, false, 150));
+        assertThat(transactions.readOnly("test.find", () -> repository.find(player))).contains(new DuelPreferences("uhc", false, false, 150, false));
     }
 
     @Test

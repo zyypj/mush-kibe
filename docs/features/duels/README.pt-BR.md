@@ -56,6 +56,10 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 - **NPCs** (`lobby.npcs`): um por família, mais `TODOS OS MODOS` e `MISSÕES`, com as skins capturadas, os jogadores dos grupos em `players` e um `NOVO!` piscando (`{blink}`, cores `lobby.blink-colors`). Um clique abre o menu da família; `TODOS OS MODOS` abre o menu de todos os modos.
 - **Menu da família** (`lobby.menus.families.<id>`): um botão por modo, com a quantidade de jogadores (como quantidade do item, de 1 a 64), o top 3 de winstreak diária daquele modo e `Clique para entrar.`. Um clique entra no modo. Abaixo de cada modo, o botão de mapa deixa um jogador com `muxe.duels.map-select` escolher a arena (menu de mapas com páginas); os outros recebem `map-vip-only`. A bigorna abre o editor de kit. O menu só tem `Voltar` quando é aberto pelo menu de todos os modos.
 - **Todos os modos** (`lobby.menus.all`): um item por família. A maioria abre o menu da família; Bed Wars envia o jogador ao grupo `bedwars`; Sopa e HG Simulator dizem em breve.
+- **Menu do Duels**: a esmeralda `Menu do Duels` no slot 3 da hotbar (`lobby.menu-item`) abre `lobby.duels-menu` com Missões, Cosméticos, Níveis (com as três famílias mais fortes do jogador), Editar inventários e Preferências.
+- **Níveis** (`lobby.levels-menu`): todas as famílias, a mais forte primeiro, com a insígnia e uma barra de progresso de 12 partes (`[▮▮▮▮▮▮▮▮▮▮▮▮] (1132/1500)`). Um clique faz daquela família a que aparece no chat (`chat-family-selected`); a família em uso brilha e diz `Selecionado como padrão.`. `Resgatar XP` mostra o XP guardado das missões e abre `lobby.redeem-menu`, onde um clique numa família move todo ele para ela (`xp-redeemed`, ou `xp-redeem-empty` sem XP guardado). `Lista de Níveis` mostra todas as insígnias.
+- **Preferências** (`lobby.preferences-menu`): Espectadores, Jogar novamente rápido e Rastros de Projétil ligam e desligam; Intervalo de ping passa por Desligado, ±50, ±100, ±150 e ±200 ms. Cada opção tem o seu item e um corante verde ou cinza embaixo, e um clique em qualquer um muda a opção.
+- O Sky Wars fica fora dos menus de níveis, resgate e missões, como na referência.
 - **Tops** (`lobby.tops`): `VITÓRIAS`, `NÍVEL` (top 100, 10 páginas) e `WINSTREAK` (top 10, uma página) da família selecionada, com Semanal, Mensal e Total (Total primeiro no top de nível). Funcionam como os [tops do BedWars](../bedwars/README.pt-BR.md): um clique nos nomes troca a página, um clique na parte de baixo troca o período. O suporte `SELECIONAR MODO` passa por `lobby.tops.mode-order`, começando no The Bridge.
 - **Parkour e caixa**: recursos do Muxe-Core. `minigames/duels/placements/import.yml` tem o parkour capturado (início, 15 checkpoints e fim) e o caixa `duels`; copie para `plugins/Muxe-Core/import.yml` em um lobby do Duels e use `/npc importar`.
 
@@ -92,6 +96,9 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 | `lobby.npcs.<id>` | a captura | `location`, `skin`, `players` (grupos contados), `lines`, `action`. |
 | `lobby.npc-labels` | 2.35, depois 0.28125 e 0.46875 | Altura das linhas dos NPCs. |
 | `lobby.menus.*` | as transcrições | Botões de modo, mapa, edição e voltar, os menus das famílias, o menu de mapas e o menu de todos os modos. |
+| `lobby.menu-item` | slot 3, esmeralda | O item do menu do Duels na hotbar do lobby. |
+| `lobby.family-order`, `lobby.family-slots`, `lobby.family-icons.<família>` | a referência | Ordem, slots e ícones das famílias nos menus de níveis, resgate e missões. |
+| `lobby.duels-menu.*`, `lobby.levels-menu.*`, `lobby.redeem-menu.*`, `lobby.preferences-menu.*` | a referência | Menus do Duels, de níveis, de resgatar XP e de preferências. `{top}`, `{level}`, `{bar}`, `{into}`, `{needed}`, `{xp}`, `{value}`, `{click}`, `{ranges}`, `{next}`. |
 | `lobby.tops.boards.<id>` | os três tops | `category` (`WINS`, `LEVEL`, `WINSTREAK`), `title`, `location`, `periods`, `pages` (padrão 10), `header` (padrão `lobby.tops.header`). |
 | `lobby.tops.mode-order` | todas as famílias | Ordem do seletor de modo; a primeira é a padrão. |
 | `lobby.tops.*` | como no BedWars | Textos, espaçamentos, recarga e o seletor. |
@@ -108,7 +115,8 @@ Migração `db/migration/duels/V1__create_stats_settings_and_kit_layouts.sql`:
 
 - `player_stats`: contadores e XP por jogador, escopo (família ou modo), alvo e período (`DAILY`, `WEEKLY`, `MONTHLY`, `TOTAL`). Uma partida atualiza todos os períodos da sua família e as linhas diária e total do seu modo.
 - `recorded_matches`: partidas já contadas, para que uma nova tentativa nunca conte duas vezes.
-- `player_settings`: preferências, incluindo a família do chat.
+- `player_settings`: preferências: a família do chat, espectadores, jogar novamente rápido, intervalo de ping e rastros de projétil (V2).
+- `stored_xp`: XP guardado das missões até ser resgatado (V2). `StoreXpCommand` soma nele; `RedeemStoredXpCommand` move todo ele para uma família numa transação, ou falha com `duels.stored-xp.empty`.
 - `kit_layouts`: a hotbar salva de cada kit.
 
 ## Métricas
@@ -138,5 +146,5 @@ Nenhuma própria; as métricas da Minigame API cobrem as partidas.
 
 ## Limitações conhecidas
 
-- Desafios com `/duel <nome>`, o editor de kit, as missões, o menu do Duels na hotbar, as preferências e o menu de níveis ainda não estão prontos; os seus botões dizem em breve.
+- Desafios com `/duel <nome>`, o editor de kit, as missões e os cosméticos ainda não estão prontos; os seus botões dizem em breve. As preferências de espectadores, jogar novamente rápido, intervalo de ping e rastros de projétil são salvas, mas ainda não são aplicadas.
 - A arena de teste substitui os mapas reais.

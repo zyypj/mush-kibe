@@ -8,6 +8,7 @@ import br.com.muxe.core.bukkit.stats.LevelBadges;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.common.language.domain.Language;
 import br.com.muxe.core.common.language.domain.Localized;
+import br.com.muxe.minigame.api.lobby.LobbyMenuItem;
 import br.com.muxe.minigame.api.lobby.npc.LobbyNpc;
 import br.com.muxe.minigame.api.lobby.npc.LobbyNpcs;
 import br.com.muxe.minigame.api.lobby.top.TagColors;
@@ -24,6 +25,8 @@ import br.com.muxe.minigame.duels.lobby.LobbyScoreboardSettings;
 import br.com.muxe.minigame.duels.lobby.LobbySidebar;
 import br.com.muxe.minigame.duels.lobby.TopModes;
 import br.com.muxe.minigame.duels.lobby.menu.DuelsLobbyMenus;
+import br.com.muxe.minigame.duels.lobby.menu.DuelsMenuSettings;
+import br.com.muxe.minigame.duels.lobby.menu.DuelsMenus;
 import br.com.muxe.minigame.duels.lobby.menu.LobbyMenuSettings;
 import br.com.muxe.minigame.duels.mode.DuelModes;
 import br.com.muxe.minigame.duels.mode.FamilyRules;
@@ -67,6 +70,20 @@ public final class DuelsLobby {
         DuelsLobbyMenus menus = new DuelsLobbyMenus(texts.map(root -> LobbyMenuSettings.from(section(root, "lobby.menus"))), modes, ModeNames.from(texts), connector,
             tops, colors, messages, new GameConnector(core.servers(), core.network(), core.mainThread(), messages),
             (player, family) -> player.sendMessage(messages.get(player, "coming-soon")));
+        DuelsMenus duelsMenus = new DuelsMenus(texts.map(root -> DuelsMenuSettings.from(section(root, "lobby"))), modes, badges, stats, profiles, core.commands(),
+            core.mainThread(), messages, plugin.getLogger(), new DuelsMenus.Links(
+                (player, back) -> player.sendMessage(messages.get(player, "coming-soon")),
+                (player, back) -> player.sendMessage(messages.get(player, "coming-soon")),
+                (player, back) -> player.sendMessage(messages.get(player, "coming-soon"))));
+        LobbyMenuItem menuItem = new LobbyMenuItem(plugin, duelsMenus.menuItem(), core.languages(), duelsMenus::open);
+        plugin.getServer().getPluginManager().registerEvents(menuItem, plugin);
+        core.buildMode().addHook(menuItem);
+        plugin.getServer().getOnlinePlayers().forEach(menuItem::give);
+        core.languages().onChange(player -> {
+            if (!core.buildMode().isBuilding(player)) {
+                menuItem.give(player);
+            }
+        });
         LobbyNpcs npcs = new LobbyNpcs(plugin, texts.map(root -> LobbyNpc.from(section(root, "lobby.npcs"))), NpcLabelLayout.from(lobby.getConfigurationSection("npc-labels")),
             lobby.getStringList("blink-colors"), Optional.empty(), core.languages(), connector.directory(),
             (player, action) -> act(player, action, menus, messages));

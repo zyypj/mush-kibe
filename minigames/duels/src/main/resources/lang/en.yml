@@ -280,6 +280,9 @@ messages:
   result-rank-3: "<center>&c3rd {player} &7- {score}"
   result-nobody: "<center>&7Nobody"
   coming-soon: "&cThis item is coming soon."
+  chat-family-selected: "&aYour &e{family} &alevel now shows in the chat."
+  xp-redeemed: "&aYou redeemed &b{xp} XP &afor the &e{family} &amode."
+  xp-redeem-empty: "&cYou have no stored XP to redeem."
   unknown-mode: "&cUnknown mode. Modes: &f{modes}&c."
   forced-start: "&aThe match is starting."
   cannot-force-start: "&cYou are not in a waiting room."
@@ -313,6 +316,169 @@ end-titles:
     word: "DEFEAT"
 
 lobby:
+  menu-item:
+    item:
+      name: "&aDuels Menu"
+  duels-menu:
+    title: "Duels Menu"
+    missions:
+      item:
+        name: "&aMissions"
+        lore:
+          - "&7Complete missions"
+          - "&7and earn rewards."
+          - " "
+          - "&eClick to see more."
+    cosmetics:
+      item:
+        name: "&aCosmetics"
+        lore:
+          - "&7View the available"
+          - "&7cosmetics."
+          - " "
+          - "&eClick to see more."
+    levels:
+      item:
+        name: "&aLevels"
+        lore:
+          - " "
+          - "{top}"
+          - " "
+          - "&eClick to see more."
+    levels-top:
+      - "&a1st {family}: {level}"
+      - "&e2nd {family}: {level}"
+      - "&c3rd {family}: {level}"
+    kits:
+      item:
+        name: "&aEdit Inventories"
+        lore:
+          - "&7Customize the default"
+          - "&7inventories of the modes."
+          - " "
+          - "&eClick to see more."
+    preferences:
+      item:
+        name: "&aPreferences"
+        lore:
+          - "&7Change your Duels"
+          - "&7preferences."
+          - " "
+          - "&eClick to see more."
+  levels-menu:
+    title: "Duels Levels"
+    name: "&a{family}"
+    lore:
+      - "&7Level: {level}"
+      - "&7Progress:"
+      - " &f[{bar}&f] &7({into}/{needed})"
+      - " "
+    selected:
+      - "&aSelected as default."
+    select:
+      - "&eClick to select"
+      - "&eas default."
+    redeem:
+      item:
+        name: "&aRedeem XP"
+        lore:
+          - "&7Use the XP you stored"
+          - "&7from missions to level up"
+          - "&7in any mode."
+          - " "
+          - "&7Stored XP: &b{xp}"
+          - " "
+          - "&eClick to see more."
+    back:
+      item:
+        name: "&aBack"
+        lore:
+          - "&7To Duels Menu"
+    list:
+      item:
+        name: "&aLevel List"
+        lore:
+          - " "
+          - "&7[0&l✫&7] &a[10&l✶&a] &b[20&l✽&b]"
+          - "&d[30&l✿&d] &e[40&l✸&e] &6[50&l✹&6]"
+          - "&5[60&l✣&5] &2[70&l✦&2] &9[80&l✵&9]"
+          - "&c[90&l❊&c] &4[100&l❤&4] &e[&6200✪&e]"
+          - "&b[&3300❂&b] &d[&5400❁&d] &7[&f500❋&7]"
+          - "&1[&9600✟&1] &2[&a700&l۞&2] &6[&e800&l✌&6]"
+          - "&4[&c900&l⚝&4]"
+  redeem-menu:
+    title: "Redeem XP in Duels"
+    click:
+      - "&eClick to redeem {xp}"
+      - "&eXP for this mode."
+    back:
+      item:
+        name: "&aBack"
+        lore:
+          - "&7To Duels Levels"
+  preferences-menu:
+    title: "Duels Preferences"
+    enabled: "&aEnabled"
+    disabled: "&cDisabled"
+    enable-click: "&eClick to enable."
+    disable-click: "&eClick to disable."
+    toggles:
+      spectators:
+        item:
+          name: "&aSpectators"
+          lore:
+            - "&7Allow other players"
+            - "&7to spectate your"
+            - "&7Duels matches"
+            - " "
+            - "&7Value: {value}"
+            - " "
+            - "{click}"
+      quick-play:
+        item:
+          name: "&aQuick Play Again"
+          lore:
+            - "&7Join the next match"
+            - "&7without opening the"
+            - "&7map selector"
+            - " "
+            - "&7Value: {value}"
+            - " "
+            - "{click}"
+      projectile-trails:
+        item:
+          name: "&aProjectile Trails"
+          lore:
+            - "&7Set whether you see"
+            - "&7the projectile trails"
+            - "&7of other players."
+            - " "
+            - "&7Value: {value}"
+            - " "
+            - "{click}"
+    ping:
+      item:
+        name: "&aPing Range"
+        lore:
+          - "&7Set the maximum latency"
+          - "&7range of your enemies."
+          - " "
+          - "{ranges}"
+          - " "
+          - "&eClick to switch to {next}."
+      names:
+        "50": "&a±50 ms"
+        "100": "&2±100 ms"
+        "150": "&e±150 ms"
+        "200": "&c±200 ms"
+        "0": "&7Off"
+      line: "&7- {name}"
+      selected-line: "&a- {name}&7 (Selected)"
+    back:
+      item:
+        name: "&aBack"
+        lore:
+          - "&7To Duels Menu"
   tops:
     boards:
       vitorias:

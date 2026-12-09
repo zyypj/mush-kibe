@@ -16,5 +16,11 @@ public interface DuelsStatsRepository {
 
     DuelStats stats(UUID playerId, StatsPeriod period, LocalDate start);
 
+    long storedXp(UUID playerId);
+
+    void storeXp(UUID playerId, long xp, Instant at);
+
+    long takeStoredXp(UUID playerId);
+
     List<TopEntry> top(TopCategory category, StatsScope scope, String target, StatsPeriod period, LocalDate start, int limit);
 }
