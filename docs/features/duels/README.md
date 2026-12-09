@@ -54,6 +54,7 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 - **Scoreboard** (`lobby.scoreboard`): `DUELS`, the challenge hint `/duel <nome>`, then for the two families (`shown-families`) with the most XP (ties: more wins, then the order of `families`) the family name with its level badge, `Vitórias` and `Winstreak`, the player count and `muxe.com.br`. A player with fewer than two families played gets The Bridge and Bed Fight (`default-families`). Stats reload every 30 s.
 - **Chat**: lobby messages start with the level badge of the family chosen in the player's settings, or of the family with the most XP. A new player shows level 0.
 - **NPCs** (`lobby.npcs`): one per family, plus `TODOS OS MODOS` and `MISSÕES`, with the captured skins, the players of the groups in `players` and a blinking `NOVO!` (`{blink}`, colours `lobby.blink-colors`). A click opens that family's menu; `TODOS OS MODOS` opens the menu of all modes.
+- **Statistics NPC** (`lobby.stats-npc`): beside `MISSÕES`, at 46.5 62 30.5. Each player sees it as themselves (their own skin), with `SUAS ESTATÍSTICAS` / `Clique para ver!` above it. A click opens the core page `Suas estatísticas (Duels)` without `Voltar`, as it is opened directly.
 - **Family menu** (`lobby.menus.families.<id>`): one button per mode, with the number of players (as the item amount, 1 to 64), the top 3 daily winstreak of that mode and `Clique para entrar.`. A click joins the mode. Under each mode, the map button lets a player with `muxe.duels.map-select` choose the arena (paged map menu); others get `map-vip-only`. The anvil opens the kit editor. The menu has `Voltar` only when opened from the menu of all modes.
 - **All modes** (`lobby.menus.all`): one item per family. Most open the family menu; Bed Wars sends the player to the `bedwars` group; Sopa and HG Simulator say coming soon.
 - **Duels menu**: the emerald `Menu do Duels` in hotbar slot 3 (`lobby.menu-item`) opens `lobby.duels-menu` with Missões, Cosméticos, Níveis (with the player's three strongest families), Editar inventários and Preferências.
@@ -102,6 +103,7 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 | `xp-rewards.*` | see above | XP per action. |
 | `lobby.scoreboard.*` | the capture | `title`, `lines` (`{families}`, `{players}`), `family-lines` (`{family}`, `{level}`, `{wins}`, `{winstreak}`), `default-families`, `shown-families`. |
 | `lobby.npcs.<id>` | the capture | `location`, `skin`, `players` (groups counted), `lines`, `action`. |
+| `lobby.stats-npc` | 46.5 62 30.5, yaw -146.25 | `location` and `lines` of the statistics NPC; the lines use `lobby.npc-labels`. |
 | `lobby.npc-labels` | 2.35, then 0.28125 and 0.46875 | Height of the NPC lines. |
 | `messages.duel-*` | Portuguese texts | Answers of `/duel`; `duel-received` is a list. |
 | `custom-room` | one `options` page | Custom room schema of Duels, used by the private duel rooms. |

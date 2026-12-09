@@ -8,6 +8,7 @@ import br.com.muxe.core.bukkit.mission.menu.MissionMenus;
 import br.com.muxe.core.bukkit.network.GameConnector;
 import br.com.muxe.core.bukkit.npc.NpcLabelLayout;
 import br.com.muxe.core.bukkit.stats.LevelBadges;
+import br.com.muxe.core.bukkit.stats.Target;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.common.language.domain.Language;
 import br.com.muxe.core.common.language.domain.Localized;
@@ -15,6 +16,7 @@ import br.com.muxe.core.common.mission.MissionModule;
 import br.com.muxe.minigame.api.lobby.LobbyMenuItem;
 import br.com.muxe.minigame.api.lobby.npc.LobbyNpc;
 import br.com.muxe.minigame.api.lobby.npc.LobbyNpcs;
+import br.com.muxe.minigame.api.lobby.npc.PersonalNpc;
 import br.com.muxe.minigame.api.lobby.top.TagColors;
 import br.com.muxe.minigame.api.lobby.top.TopBoardSettings;
 import br.com.muxe.minigame.api.lobby.top.TopBoards;
@@ -41,6 +43,8 @@ import br.com.muxe.minigame.duels.lobby.menu.DuelsMenus;
 import br.com.muxe.minigame.duels.lobby.menu.LobbyMenuSettings;
 import br.com.muxe.minigame.duels.lobby.mission.DuelsMissionMenus;
 import br.com.muxe.minigame.duels.lobby.mission.MissionFilterSettings;
+import br.com.muxe.minigame.duels.lobby.npc.DuelsNpcAction;
+import br.com.muxe.minigame.duels.lobby.npc.StatsNpcSettings;
 import br.com.muxe.minigame.duels.mission.DuelsGoal;
 import br.com.muxe.minigame.duels.mission.MissionTemplates;
 import br.com.muxe.minigame.duels.mode.DuelModes;
@@ -59,8 +63,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public final class DuelsLobby {
 
-    public static final String ALL_MODES_ACTION = "todos";
-    public static final String MISSIONS_ACTION = "missoes";
     public static final Duration TOP_MAX_AGE = Duration.ofSeconds(60);
 
     private final MuxeCore core;
@@ -112,9 +114,13 @@ public final class DuelsLobby {
                 menuItem.give(player);
             }
         });
-        LobbyNpcs npcs = new LobbyNpcs(plugin, texts.map(root -> LobbyNpc.from(section(root, "lobby.npcs"))), NpcLabelLayout.from(lobby.getConfigurationSection("npc-labels")),
-            lobby.getStringList("blink-colors"), Optional.empty(), core.languages(), connector.directory(),
-            (player, action) -> act(player, action, menus, viewer -> missions.open(viewer, Optional.empty())));
+        NpcLabelLayout labels = NpcLabelLayout.from(lobby.getConfigurationSection("npc-labels"));
+        Localized<StatsNpcSettings> statsNpc = texts.map(root -> StatsNpcSettings.from(root.getConfigurationSection("lobby.stats-npc")));
+        PersonalNpc personal = new PersonalNpc(statsNpc.standard().spot(), labels, (owner, language) -> statsNpc.in(language).lines());
+        LobbyNpcs npcs = new LobbyNpcs(plugin, texts.map(root -> LobbyNpc.from(section(root, "lobby.npcs"))), labels,
+            lobby.getStringList("blink-colors"), Optional.of(personal), core.languages(), connector.directory(),
+            (player, action) -> act(player, action, menus, viewer -> missions.open(viewer, Optional.empty()),
+                viewer -> core.statistics().openDuels(viewer, new Target(viewer.getUniqueId(), viewer.getName(), true), Optional.empty())));
         npcs.start();
         Localized<TopTexts> topTexts = texts.map(root -> TopTexts.from(section(root, "lobby.tops")));
         List<String> topOrder = section(texts.standard(), "lobby.tops").getStringList("mode-order");
@@ -152,13 +158,14 @@ public final class DuelsLobby {
         return modes.in(language).family(family).map(FamilyRules::name).orElse(family);
     }
 
-    static void act(Player player, String action, DuelsLobbyMenus menus, Consumer<Player> missions) {
-        if (ALL_MODES_ACTION.equals(action)) {
-            menus.openAll(player);
-        } else if (MISSIONS_ACTION.equals(action)) {
-            missions.accept(player);
-        } else if (menus.hasFamily(action)) {
-            menus.openFamily(player, action, false);
+    static void act(Player player, String action, DuelsLobbyMenus menus, Consumer<Player> missions, Consumer<Player> statistics) {
+        switch (DuelsNpcAction.of(action, menus::hasFamily)) {
+            case ALL_MODES -> menus.openAll(player);
+            case MISSIONS -> missions.accept(player);
+            case STATISTICS -> statistics.accept(player);
+            case FAMILY -> menus.openFamily(player, action, false);
+            case NONE -> {
+            }
         }
     }
 

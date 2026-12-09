@@ -951,6 +951,10 @@ lobby:
         block_sumo:
           item:
             name: "&aBlock Sumo"
+  stats-npc:
+    lines:
+      - "&b&lYOUR STATISTICS"
+      - "&eClick to view!"
   npcs:
     classic:
       lines:

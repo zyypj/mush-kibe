@@ -54,6 +54,7 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 - **Scoreboard** (`lobby.scoreboard`): `DUELS`, a dica de desafio `/duel <nome>`, depois, para as duas famílias (`shown-families`) com mais XP (empate: mais vitórias, depois a ordem de `families`), o nome da família com a insígnia do nível, `Vitórias` e `Winstreak`, a quantidade de jogadores e `muxe.com.br`. Um jogador com menos de duas famílias jogadas recebe The Bridge e Bed Fight (`default-families`). As estatísticas recarregam a cada 30 s.
 - **Chat**: as mensagens no lobby começam com a insígnia de nível da família escolhida nas configurações do jogador ou, sem escolha, da família com mais XP. Um jogador novo mostra o nível 0.
 - **NPCs** (`lobby.npcs`): um por família, mais `TODOS OS MODOS` e `MISSÕES`, com as skins capturadas, os jogadores dos grupos em `players` e um `NOVO!` piscando (`{blink}`, cores `lobby.blink-colors`). Um clique abre o menu da família; `TODOS OS MODOS` abre o menu de todos os modos.
+- **NPC de estatísticas** (`lobby.stats-npc`): ao lado de `MISSÕES`, em 46.5 62 30.5. Cada jogador o vê como ele mesmo (com a própria skin), com `SUAS ESTATÍSTICAS` / `Clique para ver!` em cima. Um clique abre a página do core `Suas estatísticas (Duels)` sem `Voltar`, porque ela é aberta direto.
 - **Menu da família** (`lobby.menus.families.<id>`): um botão por modo, com a quantidade de jogadores (como quantidade do item, de 1 a 64), o top 3 de winstreak diária daquele modo e `Clique para entrar.`. Um clique entra no modo. Abaixo de cada modo, o botão de mapa deixa um jogador com `muxe.duels.map-select` escolher a arena (menu de mapas com páginas); os outros recebem `map-vip-only`. A bigorna abre o editor de kit. O menu só tem `Voltar` quando é aberto pelo menu de todos os modos.
 - **Todos os modos** (`lobby.menus.all`): um item por família. A maioria abre o menu da família; Bed Wars envia o jogador ao grupo `bedwars`; Sopa e HG Simulator dizem em breve.
 - **Menu do Duels**: a esmeralda `Menu do Duels` no slot 3 da hotbar (`lobby.menu-item`) abre `lobby.duels-menu` com Missões, Cosméticos, Níveis (com as três famílias mais fortes do jogador), Editar inventários e Preferências.
@@ -102,6 +103,7 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 | `xp-rewards.*` | veja acima | XP por ação. |
 | `lobby.scoreboard.*` | a captura | `title`, `lines` (`{families}`, `{players}`), `family-lines` (`{family}`, `{level}`, `{wins}`, `{winstreak}`), `default-families`, `shown-families`. |
 | `lobby.npcs.<id>` | a captura | `location`, `skin`, `players` (grupos contados), `lines`, `action`. |
+| `lobby.stats-npc` | 46.5 62 30.5, yaw -146.25 | `location` e `lines` do NPC de estatísticas; as linhas usam `lobby.npc-labels`. |
 | `lobby.npc-labels` | 2.35, depois 0.28125 e 0.46875 | Altura das linhas dos NPCs. |
 | `messages.duel-*` | textos em português | Respostas do `/duel`; `duel-received` é uma lista. |
 | `custom-room` | uma página `options` | Schema de sala custom do Duels, usado pelas salas privadas de duelo. |
