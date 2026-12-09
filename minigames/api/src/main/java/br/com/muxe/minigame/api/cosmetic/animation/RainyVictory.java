@@ -33,7 +33,7 @@ public final class RainyVictory implements SceneAnimation {
     public void script(Scene scene, Stage stage, Timeline timeline, RandomGenerator random) {
         timeline.repeat(0, LENGTH - 1, 1, tick -> stage.rain(strength(tick)));
         for (int bolt : BOLTS) {
-            timeline.at(bolt, () -> strike(stage, feet(scene, stage), random));
+            timeline.at(bolt, () -> strike(stage, Winner.feet(scene, stage), random));
         }
         timeline.lasts(LENGTH);
     }
@@ -48,9 +48,5 @@ public final class RainyVictory implements SceneAnimation {
         stage.sound("ambient.weather.thunder", winner, NEAR_VOLUME, (float) Kit.between(random, MIN_NEAR_PITCH, MAX_NEAR_PITCH));
         stage.sound("ambient.weather.thunder", spot, FAR_VOLUME, (float) Kit.between(random, MIN_FAR_PITCH, MAX_FAR_PITCH));
         stage.sound("random.explode", spot, BLAST_VOLUME, (float) Kit.between(random, MIN_BLAST_PITCH, MAX_BLAST_PITCH));
-    }
-
-    private static Vec feet(Scene scene, Stage stage) {
-        return scene.riders().stream().findFirst().flatMap(stage::eyes).map(eyes -> eyes.add(0, -Riders.EYE_HEIGHT, 0)).orElse(scene.origin());
     }
 }

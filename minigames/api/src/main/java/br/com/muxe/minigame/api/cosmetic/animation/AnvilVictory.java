@@ -33,7 +33,7 @@ public final class AnvilVictory implements SceneAnimation {
         int copies = scene.area().copies();
         timeline.at(0, () -> stage.sound("random.anvil_land", origin, 1, 37 / 63f));
         timeline.repeat(FIRST_DROP, LAST_DROP, DROP_EVERY, offset -> {
-            Vec winner = LiveWinner.feet(scene, stage);
+            Vec winner = Winner.feet(scene, stage);
             for (int copy = 0; copy < copies; copy++) {
                 Vec spot = Kit.drop(scene.area(), winner, MIN_AWAY, random);
                 landing(quarry, spot, winner.y()).ifPresent(floor -> anvils.add(new FallingAnvil(stage, quarry, random, column(spot, floor))));

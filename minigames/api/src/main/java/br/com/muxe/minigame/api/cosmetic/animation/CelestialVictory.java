@@ -24,7 +24,6 @@ public final class CelestialVictory implements SceneAnimation {
     static final int FIRST_SPARKLE = 2;
     static final int SPARKLE_EVERY = 10;
     static final double FIRST_SPARKLE_HEIGHT = 2;
-    static final double EYES = 1.62;
 
     @Override
     public String id() {
@@ -36,17 +35,10 @@ public final class CelestialVictory implements SceneAnimation {
         List<FallingSword> swords = new ArrayList<>();
         for (int call = FIRST_CALL; call <= LAST_CALL; call += CALL_EVERY) {
             int beam = call;
-            timeline.at(beam, () -> swords.add(call(stage, timeline, random, winner(scene, stage), beam)));
+            timeline.at(beam, () -> swords.add(call(stage, timeline, random, Winner.feet(scene, stage), beam)));
         }
         timeline.at(LENGTH, () -> swords.forEach(FallingSword::remove));
         timeline.lasts(LENGTH);
-    }
-
-    static Vec winner(Scene scene, Stage stage) {
-        if (scene.riders().isEmpty()) {
-            return scene.origin();
-        }
-        return stage.eyes(scene.riders().getFirst()).map(eyes -> eyes.add(0, -EYES, 0)).orElse(scene.origin());
     }
 
     private static FallingSword call(Stage stage, Timeline timeline, RandomGenerator random, Vec winner, int beam) {

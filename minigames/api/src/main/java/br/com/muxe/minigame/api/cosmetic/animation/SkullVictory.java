@@ -43,7 +43,7 @@ public final class SkullVictory implements SceneAnimation {
             timeline.at(flare, () -> flare(scene, stage, timeline, random, flare));
         }
         timeline.repeat(0, LENGTH - 1, 1, tick -> {
-            Vec winner = LiveWinner.feet(scene, stage);
+            Vec winner = Winner.feet(scene, stage);
             drops.removeIf(drop -> {
                 if (drop.expires() > tick) {
                     return false;
@@ -83,7 +83,7 @@ public final class SkullVictory implements SceneAnimation {
     }
 
     private static void flare(Scene scene, Stage stage, Timeline timeline, RandomGenerator random, int tick) {
-        Vec winner = LiveWinner.feet(scene, stage);
+        Vec winner = Winner.feet(scene, stage);
         Vec away = Kit.horizontal(random.nextDouble() * 360, Kit.between(random, FLARE_NEAREST, FLARE_FARTHEST));
         Vec spot = winner.add(away.x(), Kit.between(random, FLARE_LOWEST, FLARE_HIGHEST), away.z());
         stage.sound("mob.blaze.death", spot, 0.6f, 31 / 63f);
