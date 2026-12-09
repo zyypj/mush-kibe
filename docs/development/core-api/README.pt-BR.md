@@ -76,7 +76,7 @@ O cliente 1.8 desenha a action bar a partir do texto puro da mensagem e descarta
 FileConfiguration config = PluginConfig.load(plugin);
 ```
 
-`load` salva o `config.yml` padrão quando não há nenhum, depois escreve no arquivo do servidor todas as chaves do `config.yml` do jar que faltam nele, sem mudar os valores que já estão lá, e lê o arquivo de novo. Um plugin atualizado com seções ou mensagens novas continua funcionando num servidor cujo arquivo foi criado por uma versão antiga. O BedWars carrega a configuração assim.
+`load` salva o `config.yml` padrão quando não há nenhum, depois escreve no arquivo do servidor todas as chaves do `config.yml` do jar que faltam nele, sem mudar os valores que já estão lá, e lê o arquivo de novo. Um plugin atualizado com seções ou mensagens novas continua funcionando num servidor cujo arquivo foi criado por uma versão antiga. O BedWars e o Muxe-Core carregam a configuração assim. Sem isso, uma seção que só o jar tem é lida como uma seção vazia, e uma leitura com valor padrão explícito (como `getString("material", "")`) devolve esse padrão.
 
 ### Editor de configuração
 
