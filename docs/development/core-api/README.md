@@ -76,7 +76,7 @@ The 1.8 client draws the action bar from the plain text of the message and drops
 FileConfiguration config = PluginConfig.load(plugin);
 ```
 
-`load` saves the default `config.yml` when there is none, then writes into the server's file every key of the jar's `config.yml` that it lacks, without changing the values already there, and reads it again. A plugin updated with new sections or messages keeps working on a server whose file was created by an older version. BedWars loads its configuration this way.
+`load` saves the default `config.yml` when there is none, then writes into the server's file every key of the jar's `config.yml` that it lacks, without changing the values already there, and reads it again. A plugin updated with new sections or messages keeps working on a server whose file was created by an older version. BedWars and Muxe-Core load their configuration this way. Without it, a section that only the jar has is read as an empty section, and a read with an explicit fallback (such as `getString("material", "")`) returns the fallback.
 
 ### Configuration editor
 
