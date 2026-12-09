@@ -72,6 +72,7 @@ import br.com.muxe.core.common.ultraplus.infrastructure.postgres.PostgresUltraPl
 import br.com.muxe.core.common.shop.ShopModule;
 import br.com.muxe.core.common.stats.StatsModule;
 import br.com.muxe.core.common.stats.infrastructure.postgres.PostgresBedWarsTotalsRepository;
+import br.com.muxe.core.common.stats.infrastructure.postgres.PostgresDuelsTotalsRepository;
 import br.com.muxe.core.common.shop.infrastructure.postgres.PostgresPromotionRepository;
 import br.com.muxe.core.common.store.ExpiringStore;
 import br.com.muxe.core.common.store.redis.RedisExpiringStore;
@@ -280,7 +281,7 @@ public final class CoreRuntime implements AutoCloseable {
             MissionModule.register(commands, queries, missions, new PostgresMissionRepository(), credits, transactions, clock, MissionModule.ZONE);
             ArenaModule.register(commands, queries, new PostgresArenaRepository(), transactions, clock);
             CustomRoomModule.register(commands, queries, new PostgresPresetRepository(), transactions, clock);
-            StatsModule.register(queries, new PostgresBedWarsTotalsRepository(), transactions);
+            StatsModule.register(queries, new PostgresBedWarsTotalsRepository(), new PostgresDuelsTotalsRepository(), transactions);
             PreferenceModule.register(commands, queries, new PostgresPreferenceRepository(), transactions, clock);
             UltraPlusModule.register(commands, queries, ultraPlus, credits, transactions, clock);
             PlaytimeModule.register(commands, queries, new PostgresPlaytimeRepository(), transactions, clock);

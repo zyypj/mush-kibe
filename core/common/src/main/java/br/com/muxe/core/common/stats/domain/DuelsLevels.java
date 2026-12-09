@@ -1,11 +1,11 @@
-package br.com.muxe.minigame.duels.level;
+package br.com.muxe.core.common.stats.domain;
 
-public final class LevelCurve {
+public final class DuelsLevels {
 
     public static final long BASE_COST = 500;
     public static final int TIER = 10;
 
-    private LevelCurve() {
+    private DuelsLevels() {
     }
 
     public static long cost(int level) {

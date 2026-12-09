@@ -125,6 +125,7 @@ Migração `db/migration/duels/V1__create_stats_settings_and_kit_layouts.sql`:
 
 - `player_stats`: contadores e XP por jogador, escopo (família ou modo), alvo e período (`DAILY`, `WEEKLY`, `MONTHLY`, `TOTAL`). Uma partida atualiza todos os períodos da sua família e as linhas diária e total do seu modo.
 - `recorded_matches`: partidas já contadas, para que uma nova tentativa nunca conte duas vezes.
+- `player_stats.goals` guarda o objetivo da família: pontos no The Bridge, camas quebradas nos modos de cama e kills finais nos modos com vidas. O [menu de estatísticas](../statistics/README.pt-BR.md) do core lê as linhas da vida toda.
 - `player_settings`: preferências: a família do chat, espectadores, jogar novamente rápido, intervalo de ping e rastros de projétil (V2), e os modos das missões (`mission_modes`, separados por vírgula, V3).
 - `stored_xp`: XP guardado das missões até ser resgatado (V2). `StoreXpCommand` soma nele; `RedeemStoredXpCommand` move todo ele para uma família numa transação, ou falha com `duels.stored-xp.empty`.
 - `kit_layouts`: a hotbar salva de cada kit.

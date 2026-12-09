@@ -4,8 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
 import br.com.muxe.core.bukkit.stats.LevelBadges;
+import br.com.muxe.core.common.stats.domain.DuelsLevels;
 import br.com.muxe.minigame.duels.DuelsPlugin;
-import br.com.muxe.minigame.duels.level.LevelCurve;
 import br.com.muxe.minigame.duels.stats.domain.DuelCounters;
 import br.com.muxe.minigame.duels.stats.domain.DuelStats;
 import java.util.List;
@@ -21,11 +21,11 @@ class MenuTextsTest {
 
     @Test
     void theProgressBarFillsTwelvePiecesRoundingDownAsInTheReference() {
-        assertThat(MenuTexts.bar(new LevelCurve.Progress(20, 1132, 1500))).isEqualTo("&a▮▮▮▮▮▮▮▮▮&7▮▮▮");
-        assertThat(MenuTexts.bar(new LevelCurve.Progress(13, 189, 1000))).isEqualTo("&a▮▮&7▮▮▮▮▮▮▮▮▮▮");
-        assertThat(MenuTexts.bar(new LevelCurve.Progress(4, 333, 500))).isEqualTo("&a▮▮▮▮▮▮▮&7▮▮▮▮▮");
-        assertThat(MenuTexts.bar(new LevelCurve.Progress(1, 36, 500))).isEqualTo("&7▮▮▮▮▮▮▮▮▮▮▮▮");
-        assertThat(MenuTexts.bar(new LevelCurve.Progress(1, 500, 500))).isEqualTo("&a▮▮▮▮▮▮▮▮▮▮▮▮");
+        assertThat(MenuTexts.bar(new DuelsLevels.Progress(20, 1132, 1500))).isEqualTo("&a▮▮▮▮▮▮▮▮▮&7▮▮▮");
+        assertThat(MenuTexts.bar(new DuelsLevels.Progress(13, 189, 1000))).isEqualTo("&a▮▮&7▮▮▮▮▮▮▮▮▮▮");
+        assertThat(MenuTexts.bar(new DuelsLevels.Progress(4, 333, 500))).isEqualTo("&a▮▮▮▮▮▮▮&7▮▮▮▮▮");
+        assertThat(MenuTexts.bar(new DuelsLevels.Progress(1, 36, 500))).isEqualTo("&7▮▮▮▮▮▮▮▮▮▮▮▮");
+        assertThat(MenuTexts.bar(new DuelsLevels.Progress(1, 500, 500))).isEqualTo("&a▮▮▮▮▮▮▮▮▮▮▮▮");
     }
 
     @Test

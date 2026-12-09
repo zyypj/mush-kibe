@@ -1,6 +1,6 @@
 package br.com.muxe.minigame.duels.lobby.menu;
 
-import br.com.muxe.minigame.duels.level.LevelCurve;
+import br.com.muxe.core.common.stats.domain.DuelsLevels;
 import br.com.muxe.minigame.duels.preferences.domain.DuelPreferences;
 import br.com.muxe.minigame.duels.stats.domain.DuelStats;
 import java.util.ArrayList;
@@ -18,7 +18,7 @@ public final class MenuTexts {
     private MenuTexts() {
     }
 
-    public static String bar(LevelCurve.Progress progress) {
+    public static String bar(DuelsLevels.Progress progress) {
         int filled = (int) Math.min(BAR_SIZE, Math.floor(progress.fraction() * BAR_SIZE));
         StringBuilder bar = new StringBuilder();
         if (filled > 0) {
@@ -42,13 +42,13 @@ public final class MenuTexts {
         for (int index = 0; index < lines.size() && index < ranked.size(); index++) {
             String family = ranked.get(index);
             top.add(lines.get(index).replace("{family}", names.apply(family))
-                .replace("{level}", badges.apply(LevelCurve.of(stats.family(family).xp()).level())));
+                .replace("{level}", badges.apply(DuelsLevels.of(stats.family(family).xp()).level())));
         }
         return top;
     }
 
     public static List<String> levelLore(List<String> lore, long xp, IntFunction<String> badges) {
-        LevelCurve.Progress progress = LevelCurve.of(xp);
+        DuelsLevels.Progress progress = DuelsLevels.of(xp);
         return lore.stream().map(line -> line.replace("{level}", badges.apply(progress.level()))
             .replace("{bar}", bar(progress))
             .replace("{into}", Long.toString(progress.into()))

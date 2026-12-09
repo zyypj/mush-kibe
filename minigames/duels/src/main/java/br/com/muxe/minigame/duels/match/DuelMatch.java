@@ -5,6 +5,7 @@ import br.com.muxe.core.bukkit.text.Colors;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.bukkit.text.Title;
 import br.com.muxe.core.common.language.domain.Language;
+import br.com.muxe.core.common.stats.domain.DuelsLevels;
 import br.com.muxe.minigame.api.match.Match;
 import br.com.muxe.minigame.api.match.MatchPhase;
 import br.com.muxe.minigame.api.match.Participant;
@@ -16,7 +17,6 @@ import br.com.muxe.minigame.duels.game.Lives;
 import br.com.muxe.minigame.duels.game.TeamTally;
 import br.com.muxe.minigame.duels.game.TimeLimit;
 import br.com.muxe.minigame.duels.kit.Kit;
-import br.com.muxe.minigame.duels.level.LevelCurve;
 import br.com.muxe.minigame.duels.mission.MissionTotals;
 import br.com.muxe.minigame.duels.mode.DuelModes.DuelMode;
 import br.com.muxe.minigame.duels.mode.DuelStyle;
@@ -65,6 +65,7 @@ public final class DuelMatch implements MatchState {
     private final Map<UUID, Integer> goalsBy = new HashMap<>();
     private final Map<UUID, Integer> hits = new HashMap<>();
     private final Map<UUID, Integer> bedsBroken = new HashMap<>();
+    private final Map<UUID, Integer> finalKills = new HashMap<>();
     private final Map<TeamColor, Location> beds = new EnumMap<>(TeamColor.class);
     private final Map<UUID, Long> storedXp = new ConcurrentHashMap<>();
     private final Map<UUID, Long> streaks = new ConcurrentHashMap<>();
@@ -192,6 +193,9 @@ public final class DuelMatch implements MatchState {
         Participant victim = death.victim();
         if (rules.style() == DuelStyle.LIVES) {
             int left = lives.lose(victim.id());
+            if (left == 0) {
+                death.killer().ifPresent(killer -> finalKills.merge(killer.id(), 1, Integer::sum));
+            }
             if (left == 1) {
                 runtime.announce("last-life", "player", runtime.coloredName(victim));
             } else if (left > 1) {
@@ -211,8 +215,10 @@ public final class DuelMatch implements MatchState {
             boolean won = winner.filter(participant.team()::equals).isPresent();
             DuelResult result = winner.isEmpty() ? DuelResult.DRAW : won ? DuelResult.WIN : DuelResult.LOSS;
             long scored = goalsBy.getOrDefault(participant.id(), 0);
-            long xp = services.settings().xp().of(won, participant.kills(), scored, bedsBroken.getOrDefault(participant.id(), 0));
-            outcomes.add(new DuelOutcome(participant.id(), mode.id(), rules.id(), participant.kills(), participant.deaths(), scored, result, xp));
+            long beds = bedsBroken.getOrDefault(participant.id(), 0);
+            long xp = services.settings().xp().of(won, participant.kills(), scored, beds);
+            long objective = scored + beds + finalKills.getOrDefault(participant.id(), 0);
+            outcomes.add(new DuelOutcome(participant.id(), mode.id(), rules.id(), participant.kills(), participant.deaths(), objective, result, xp));
             reward(participant.id(), xp);
         }
         if (missions != null) {
@@ -253,7 +259,7 @@ public final class DuelMatch implements MatchState {
     @Override
     public String chatBadge(UUID player) {
         Long xp = storedXp.get(player);
-        return xp == null ? "" : services.badges().of(LevelCurve.of(xp).level()) + " ";
+        return xp == null ? "" : services.badges().of(DuelsLevels.of(xp).level()) + " ";
     }
 
     public void moved(Player player, Location to) {
@@ -447,8 +453,8 @@ public final class DuelMatch implements MatchState {
         }
         long after = before + xp;
         storedXp.put(id, after);
-        int level = LevelCurve.of(after).level();
-        if (level > LevelCurve.of(before).level()) {
+        int level = DuelsLevels.of(after).level();
+        if (level > DuelsLevels.of(before).level()) {
             runtime.player(id).ifPresent(player -> player.sendMessage(messages.get(player, "level-up", "level", services.badges().of(level), "family",
                 familyName(player))));
         }

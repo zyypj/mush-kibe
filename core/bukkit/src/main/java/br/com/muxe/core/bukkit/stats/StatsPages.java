@@ -5,6 +5,9 @@ import br.com.muxe.core.bukkit.item.ItemBuilder;
 import br.com.muxe.core.bukkit.menu.button.ConfiguredButton;
 import br.com.muxe.core.common.stats.domain.BedWarsLevels;
 import br.com.muxe.core.common.stats.domain.BedWarsTotals;
+import br.com.muxe.core.common.stats.domain.DuelsCounters;
+import br.com.muxe.core.common.stats.domain.DuelsLevels;
+import br.com.muxe.core.common.stats.domain.DuelsTotals;
 import br.com.muxe.core.common.stats.domain.ModeTotals;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +24,7 @@ public final class StatsPages {
                 case NOTHING -> Click.NOTHING;
                 case SOON -> Click.SOON;
                 case BEDWARS -> Click.BEDWARS;
+                case DUELS -> Click.DUELS;
             };
             shown.add(new Shown(game.button().slot(), game.button().item(), click));
         }
@@ -46,6 +50,60 @@ public final class StatsPages {
             shown.add(new Shown(page.back().slot(), withLines(back, back.lore().stream().map(line -> line.replace("{parent}", parentTitle)).toList()), Click.BACK));
         }
         return shown;
+    }
+
+    public static List<Shown> duels(StatsSettings.Duels page, DuelsTotals totals, boolean withBack, String parentTitle) {
+        List<Shown> shown = new ArrayList<>();
+        for (StatsSettings.Family family : page.families()) {
+            DuelsCounters counters = totals.family(family.button().id());
+            String level = page.badges().of(DuelsLevels.of(counters.xp()).level());
+            List<String> lore = new ArrayList<>(page.lore().stream().map(line -> duelsLine(line, counters).replace("{level}", level)).toList());
+            addObjective(lore, page.objective(), family.objective(), counters);
+            if (family.opens()) {
+                lore.addAll(page.more());
+            }
+            ItemBuilder item = family.button().item();
+            shown.add(new Shown(family.button().slot(), item.lore(lore), family.opens() ? Click.DUELS_FAMILY : Click.NOTHING, family.button().id()));
+        }
+        if (withBack) {
+            ItemBuilder back = page.back().item();
+            shown.add(new Shown(page.back().slot(), back.lore(back.lore().stream().map(line -> line.replace("{parent}", parentTitle)).toList()), Click.BACK));
+        }
+        return shown;
+    }
+
+    public static List<Shown> duelsModes(StatsSettings.Duels page, StatsSettings.Family family, DuelsTotals totals, String parentTitle) {
+        List<Shown> shown = new ArrayList<>();
+        StatsSettings.ModesPage modes = page.modes();
+        for (ConfiguredButton mode : family.modes()) {
+            DuelsCounters counters = totals.mode(mode.id());
+            List<String> lore = new ArrayList<>(modes.lore().stream().map(line -> duelsLine(line, counters)).toList());
+            addObjective(lore, page.objective(), family.objective(), counters);
+            shown.add(new Shown(mode.slot(), mode.item().lore(lore), Click.NOTHING));
+        }
+        ItemBuilder back = modes.back().item();
+        shown.add(new Shown(modes.back().slot(), back.lore(back.lore().stream().map(line -> line.replace("{parent}", parentTitle)).toList()), Click.BACK));
+        return shown;
+    }
+
+    public static String duelsLine(String line, DuelsCounters counters) {
+        return line
+            .replace("{games}", CreditFormat.format(counters.games()))
+            .replace("{wins}", CreditFormat.format(counters.wins()))
+            .replace("{losses}", CreditFormat.format(counters.losses()))
+            .replace("{kills}", CreditFormat.format(counters.kills()))
+            .replace("{deaths}", CreditFormat.format(counters.deaths()))
+            .replace("{best-winstreak}", CreditFormat.format(counters.bestWinstreak()))
+            .replace("{winstreak}", CreditFormat.format(counters.winstreak()))
+            .replace("{xp}", CreditFormat.format(counters.xp()));
+    }
+
+    private static void addObjective(List<String> lore, String pattern, String label, DuelsCounters counters) {
+        if (label.isEmpty()) {
+            return;
+        }
+        lore.add(" ");
+        lore.add(pattern.replace("{label}", label).replace("{value}", CreditFormat.format(counters.objective())));
     }
 
     public static String line(String line, ModeTotals totals) {
@@ -74,9 +132,15 @@ public final class StatsPages {
         NOTHING,
         SOON,
         BEDWARS,
+        DUELS,
+        DUELS_FAMILY,
         BACK
     }
 
-    public record Shown(int slot, ItemBuilder icon, Click click) {
+    public record Shown(int slot, ItemBuilder icon, Click click, String target) {
+
+        public Shown(int slot, ItemBuilder icon, Click click) {
+            this(slot, icon, click, "");
+        }
     }
 }
