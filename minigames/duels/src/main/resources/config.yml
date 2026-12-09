@@ -2917,6 +2917,16 @@ lobby:
   blink-colors:
     - "&f"
     - "&d"
+  stats-npc:
+    location:
+      world: lobby
+      x: 46.5
+      y: 62.0
+      z: 30.5
+      yaw: -146.25
+    lines:
+      - "&b&lSUAS ESTATÍSTICAS"
+      - "&eClique para ver!"
   npcs:
     classic:
       action: classic
