@@ -264,11 +264,13 @@ Each game has its own three packets, named after the game id (`MatchPackets`):
 
 | Packet | Delivery | What it carries |
 |---|---|---|
-| `<game>.rooms` | volatile, 10 s | Every 2 s, from each game server to `lobby-group` and the game group: the rooms (code, mode, arena, open, players, max) and the ready arenas. |
+| `<game>.rooms` | volatile, 10 s | Every 2 s, from each game server to `lobby-group` and the game group: the rooms (code, mode, arena, open, players, max, average ping of the players or unknown) and the ready arenas. Version 2 (the ping was added). |
 | `<game>.join_request` | 5 s | From a lobby to a game server: reserve a seat in a mode, arena or room, plus one for each party companion. Version 2 (the companions were added). |
 | `<game>.join_reply` | 5 s | Whether the seat was reserved, the room code and whether the room was created. |
 
 BedWars keeps `bedwars.rooms`, `bedwars.join_request` and `bedwars.join_reply`.
+
+**Ping range.** `MatchServer` measures the ping of each player (`MatchService.measurePingsWith`) so every room carries the average ping of its players. A game can give `MatchConnector.matchPingsWith` a `PingWindow` (the player ping and a range) per player: the matchmaker then skips rooms with players whose average ping is outside the range, and asks for a new room when none fits. Empty rooms and rooms with unknown ping always fit.
 
 ## How BedWars uses it
 

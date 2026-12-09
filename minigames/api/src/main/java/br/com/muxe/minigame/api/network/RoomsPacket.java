@@ -6,6 +6,8 @@ import java.util.List;
 
 public record RoomsPacket(String serverId, List<RoomInfo> rooms, List<ArenaInfo> arenas) implements Packet {
 
+    public static final int VERSION = 2;
+
     public static final PacketCodec<RoomsPacket> CODEC = PacketCodec.of(
         (packet, out) -> out
             .writeString(packet.serverId())

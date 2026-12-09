@@ -29,6 +29,7 @@ public final class MatchConnector {
     private final Set<UUID> pending = ConcurrentHashMap.newKeySet();
     private final LocalJoin local;
     private final MatchPackets packets;
+    private volatile Function<Player, Optional<PingWindow>> windows = player -> Optional.empty();
 
     public MatchConnector(MuxeCore core, MatchPackets packets, MessageCatalog messages, Function<String, String> modeNames,
                           Function<String, Optional<GameMode>> modes) {
@@ -60,6 +61,10 @@ public final class MatchConnector {
         core.packets().subscribe(packets.rooms(), context -> directory.update(context.packet()));
     }
 
+    public void matchPingsWith(Function<Player, Optional<PingWindow>> source) {
+        this.windows = source;
+    }
+
     public RoomDirectory directory() {
         return directory;
     }
@@ -72,7 +77,7 @@ public final class MatchConnector {
             return;
         }
         List<UUID> companions = check.companions();
-        Optional<Matchmaker.Target> target = Matchmaker.plan(directory.alive(), mode, arena, 1 + companions.size());
+        Optional<Matchmaker.Target> target = Matchmaker.plan(directory.alive(), mode, arena, 1 + companions.size(), windows.apply(player));
         if (target.isEmpty()) {
             player.sendMessage(messages.get(player, "room-unavailable", "mode", modeNames.of(mode)));
             return;

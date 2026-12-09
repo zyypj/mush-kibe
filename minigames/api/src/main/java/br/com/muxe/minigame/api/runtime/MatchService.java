@@ -23,11 +23,14 @@ import br.com.muxe.minigame.engine.world.cell.Cell;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalDouble;
+import java.util.OptionalInt;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -62,6 +65,7 @@ public final class MatchService<A extends MatchArena, S extends MatchState> impl
     private volatile Map<UUID, ChatView> chat = Map.of();
     private volatile int activeMatches;
     private volatile Predicate<String> opensRooms = mode -> true;
+    private volatile Function<UUID, OptionalInt> pings = player -> OptionalInt.empty();
 
     public MatchService(Minigame<A, S> minigame, List<GameMode> modes, ArenaCatalog catalog, Cells cells, Function<Match, Stage> stages,
                         MatchEnvironment environment, BiConsumer<UUID, String> tell, Logger logger) {
@@ -74,6 +78,10 @@ public final class MatchService<A extends MatchArena, S extends MatchState> impl
         this.tell = tell;
         this.logger = logger;
         this.codes = new RoomCodes(environment.random());
+    }
+
+    public void measurePingsWith(Function<UUID, OptionalInt> source) {
+        this.pings = source;
     }
 
     public void openRoomsOnlyWhen(Predicate<String> rule) {
@@ -203,8 +211,14 @@ public final class MatchService<A extends MatchArena, S extends MatchState> impl
             runtime.match().arena().name(),
             runtime.match().acceptsPlayers() && !hidden.contains(runtime.match().code()),
             runtime.match().players().size() + reservations.pending(runtime.match().code(), now),
-            runtime.match().mode().maxPlayers()
+            runtime.match().mode().maxPlayers(),
+            averagePing(runtime.online())
         )).toList();
+    }
+
+    private int averagePing(Collection<UUID> players) {
+        OptionalDouble average = players.stream().map(pings).filter(OptionalInt::isPresent).mapToInt(OptionalInt::getAsInt).average();
+        return average.isPresent() ? (int) Math.round(average.getAsDouble()) : RoomInfo.UNKNOWN_PING;
     }
 
     @Override

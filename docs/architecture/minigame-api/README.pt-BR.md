@@ -264,11 +264,13 @@ Cada jogo tem seus três pacotes, com o nome do id do jogo (`MatchPackets`):
 
 | Pacote | Entrega | O que leva |
 |---|---|---|
-| `<jogo>.rooms` | volátil, 10 s | A cada 2 s, de cada servidor do jogo para o `lobby-group` e o grupo do jogo: as salas (código, modo, arena, aberta, jogadores, máximo) e as arenas prontas. |
+| `<jogo>.rooms` | volátil, 10 s | A cada 2 s, de cada servidor do jogo para o `lobby-group` e o grupo do jogo: as salas (código, modo, arena, aberta, jogadores, máximo, ping médio dos jogadores ou desconhecido) e as arenas prontas. Versão 2 (o ping foi adicionado). |
 | `<jogo>.join_request` | 5 s | De um lobby para um servidor do jogo: reservar uma vaga num modo, arena ou sala, mais uma para cada acompanhante da party. Versão 2 (os acompanhantes foram adicionados). |
 | `<jogo>.join_reply` | 5 s | Se a vaga foi reservada, o código da sala e se a sala foi criada. |
 
 O BedWars mantém `bedwars.rooms`, `bedwars.join_request` e `bedwars.join_reply`.
+
+**Intervalo de ping.** O `MatchServer` mede o ping de cada jogador (`MatchService.measurePingsWith`), então cada sala leva o ping médio dos seus jogadores. Um jogo pode dar ao `MatchConnector.matchPingsWith` uma `PingWindow` (o ping do jogador e um intervalo) por jogador: o matchmaker então pula as salas cujos jogadores têm ping médio fora do intervalo, e pede uma sala nova quando nenhuma serve. Salas vazias e salas com ping desconhecido sempre servem.
 
 ## Como o BedWars usa
 

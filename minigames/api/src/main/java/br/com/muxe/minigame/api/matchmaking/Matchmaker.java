@@ -16,8 +16,13 @@ public final class Matchmaker {
     }
 
     public static Optional<Target> plan(List<RoomsPacket> servers, String mode, Optional<String> arena, int seats) {
+        return plan(servers, mode, arena, seats, Optional.empty());
+    }
+
+    public static Optional<Target> plan(List<RoomsPacket> servers, String mode, Optional<String> arena, int seats, Optional<PingWindow> window) {
         Optional<Target> open = servers.stream()
-            .flatMap(server -> RoomChoice.pick(server.rooms(), mode, arena, Optional.empty(), seats).map(room -> new Candidate(server.serverId(), room)).stream())
+            .flatMap(server -> RoomChoice.pick(server.rooms().stream().filter(room -> window.map(found -> found.accepts(room)).orElse(true)).toList(),
+                    mode, arena, Optional.empty(), seats).map(room -> new Candidate(server.serverId(), room)).stream())
             .max(Comparator.comparingInt((Candidate candidate) -> candidate.room().players()).thenComparing(Candidate::serverId, Comparator.reverseOrder()))
             .map(candidate -> new Target(candidate.serverId(), candidate.room().code()));
         if (open.isPresent()) {

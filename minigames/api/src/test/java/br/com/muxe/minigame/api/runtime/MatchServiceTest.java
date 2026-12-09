@@ -24,6 +24,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.UUID;
 import java.util.logging.Logger;
 import org.bukkit.Location;
@@ -178,6 +179,16 @@ class MatchServiceTest {
         assertThat(service.of(red)).isEmpty();
         assertThat(service.modes()).containsExactly("1v1");
         assertThat(service.modeName("1v1")).isEqualTo("1v1");
+    }
+
+    @Test
+    void eachRoomSummaryCarriesTheAveragePingOfThePlayersInIt() {
+        assertThat(service.summaries()).isEmpty();
+        service.measurePingsWith(player -> player.equals(red) ? OptionalInt.of(40) : player.equals(blue) ? OptionalInt.of(61) : OptionalInt.empty());
+        arrive(red, "red");
+        arrive(blue, "blue");
+
+        assertThat(service.summaries()).singleElement().satisfies(room -> assertThat(room.ping()).isEqualTo(51));
     }
 
     @Test

@@ -2,6 +2,7 @@ package br.com.muxe.minigame.api.bootstrap;
 
 import br.com.muxe.core.bukkit.api.MuxeCore;
 import br.com.muxe.core.bukkit.command.framework.Commands;
+import br.com.muxe.core.bukkit.nms.PlayerPing;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.common.language.domain.Localized;
 import br.com.muxe.core.common.match.MatchReturns;
@@ -38,6 +39,7 @@ import br.com.muxe.minigame.engine.world.server.MuxeWorlds;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ThreadLocalRandom;
@@ -117,6 +119,7 @@ public final class MatchServer<A extends MatchArena, S extends MatchState> {
             return accepted;
         });
         service.openRoomsOnlyWhen(mode -> core.scheduledGames().allowsNewRoom(game, mode));
+        PlayerPing.resolve().ifPresent(pings -> service.measurePingsWith(id -> Optional.ofNullable(Bukkit.getPlayer(id)).map(pings::of).orElse(OptionalInt.empty())));
         MatchTicker ticker = MatchTicker.start(plugin, service);
         StrandedRescue rescue = StrandedRescue.start(plugin, core, service, settings.lobbyGroup());
         engine.track(service::activeMatches, () -> catalog.all().size());
