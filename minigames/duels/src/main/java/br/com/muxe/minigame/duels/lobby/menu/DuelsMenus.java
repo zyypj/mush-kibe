@@ -165,6 +165,7 @@ public final class DuelsMenus {
 
     private void change(Player player, UnaryOperator<DuelPreferences> change) {
         profiles.updatePreferences(player.getUniqueId(), change);
+        settings.in(messages.language(player)).preferences().changeSound().ifPresent(sound -> sound.play(player));
         openPreferences(player);
     }
 

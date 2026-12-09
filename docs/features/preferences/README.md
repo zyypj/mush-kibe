@@ -51,11 +51,13 @@ Core `config.yml`, with English in `lang/en.yml`:
 | `menus.preferences.name-on`, `name-off`, `value`, `enabled`, `disabled`, `click-enable`, `click-disable` | the reference | Name colour and lore of a toggle. |
 | `menus.preferences.option-selected`, `option-other`, `click-cycle`, `options.<public\|limited\|friends\|"off">` | the reference | Lines of `Mensagens privadas`, and the name and dye of each option (quote `"off"`). |
 | `menus.preferences.back` | slot 49 | `Voltar`. |
+| `menus.preferences.change-sound` | `CLICK`, `1.0`, `1.0` | `sound`, `volume` and `pitch` played when a click changes a preference. Without the section, no sound. |
 | `menus.preferences.tabs.<tab>` | `geral`, `social`, `privacidade` | `slot`, `item` and `entries.<id>` with `slot`, `preference` (or none for an entry that answers "em breve"), `opens` (a menu the entry opens: `tag-format`), `below.material` and `item`. |
 | `menus.tag-format.title`, `rows`, `example` | `Formato da tag`, `3`, `{prefix}{color}{player}` | Title, height and example line of the `Formato da tag` menu. |
 | `menus.tag-format.texts` | the reference | `example`, `exclusive`, `selected`, `select` and `locked` lines. |
 | `menus.tag-format.formats.<default\|color\|brackets-upper\|brackets\|default-white\|default-gray>` | slots 10 to 15 | `slot`, `exclusive` (only Ultra+) and `item` of each format. |
 | `menus.tag-format.back` | slot 21 | `Voltar`. |
+| `menus.tag-format.change-sound` | `CLICK`, `1.0`, `1.0` | Sound played when a format is chosen. Without the section, no sound. |
 | `messages.preferences-soon`, `lobby-confirm`, `statistics-hidden`, `party-invites-off` | see the file | Answers of the menu, `/lobby`, `/stats` and party invites. |
 
 ## Packets

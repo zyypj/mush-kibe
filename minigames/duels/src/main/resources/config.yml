@@ -2185,6 +2185,10 @@ lobby:
   preferences-menu:
     title: "Preferências do Duels"
     rows: 4
+    change-sound:
+      sound: CLICK
+      volume: 1.0
+      pitch: 1.0
     enabled: "&aAtivado"
     disabled: "&cDesativado"
     enable-click: "&eClique para ativar."

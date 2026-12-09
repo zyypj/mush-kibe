@@ -51,11 +51,13 @@ Não se aplica.
 | `menus.preferences.name-on`, `name-off`, `value`, `enabled`, `disabled`, `click-enable`, `click-disable` | a referência | Cor do nome e lore de uma opção liga/desliga. |
 | `menus.preferences.option-selected`, `option-other`, `click-cycle`, `options.<public\|limited\|friends\|"off">` | a referência | Linhas de `Mensagens privadas`, e o nome e o corante de cada opção (use aspas em `"off"`). |
 | `menus.preferences.back` | slot 49 | `Voltar`. |
+| `menus.preferences.change-sound` | `CLICK`, `1.0`, `1.0` | `sound`, `volume` e `pitch` tocados quando um clique muda uma preferência. Sem a seção, sem som. |
 | `menus.preferences.tabs.<aba>` | `geral`, `social`, `privacidade` | `slot`, `item` e `entries.<id>` com `slot`, `preference` (ou nenhuma, para uma entrada que responde "em breve"), `opens` (um menu que a entrada abre: `tag-format`), `below.material` e `item`. |
 | `menus.tag-format.title`, `rows`, `example` | `Formato da tag`, `3`, `{prefix}{color}{player}` | Título, altura e linha de exemplo do menu `Formato da tag`. |
 | `menus.tag-format.texts` | a referência | Linhas `example`, `exclusive`, `selected`, `select` e `locked`. |
 | `menus.tag-format.formats.<default\|color\|brackets-upper\|brackets\|default-white\|default-gray>` | slots 10 a 15 | `slot`, `exclusive` (só Ultra+) e `item` de cada formato. |
 | `menus.tag-format.back` | slot 21 | `Voltar`. |
+| `menus.tag-format.change-sound` | `CLICK`, `1.0`, `1.0` | Som tocado quando um formato é escolhido. Sem a seção, sem som. |
 | `messages.preferences-soon`, `lobby-confirm`, `statistics-hidden`, `party-invites-off` | veja o arquivo | Respostas do menu, do `/lobby`, do `/stats` e dos convites de party. |
 
 ## Pacotes

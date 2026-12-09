@@ -2,6 +2,7 @@ package br.com.muxe.minigame.duels.lobby.menu;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import br.com.muxe.core.bukkit.effect.SoundCue;
 import br.com.muxe.core.bukkit.item.ItemBuilder;
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
 import br.com.muxe.core.common.language.domain.Language;
@@ -9,6 +10,7 @@ import br.com.muxe.minigame.duels.DuelsPlugin;
 import br.com.muxe.minigame.duels.mode.DuelModes;
 import br.com.muxe.minigame.duels.mode.FamilyRules;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.junit.jupiter.api.Test;
 
 class DuelsMenuSettingsTest {
@@ -79,5 +81,10 @@ class DuelsMenuSettingsTest {
         assertThat(english.levels().title()).isEqualTo("Duels Levels");
         assertThat(english.preferences().ping().name(0)).isEqualTo("&7Off");
         assertThat(english.preferences().ping().name(50)).isEqualTo("&a±50 ms");
+    }
+
+    @Test
+    void changingAPreferenceClicks() {
+        assertThat(SETTINGS.preferences().changeSound()).contains(new SoundCue(Sound.CLICK, 1f, 1f));
     }
 }
