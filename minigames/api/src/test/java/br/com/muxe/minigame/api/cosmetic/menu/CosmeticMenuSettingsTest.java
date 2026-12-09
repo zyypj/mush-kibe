@@ -84,4 +84,15 @@ class CosmeticMenuSettingsTest {
         assertThat(settings.soon()).containsOnlyKeys(13);
         assertThat(settings.categoriesBack().slot()).isEqualTo(31);
     }
+
+    @Test
+    void aMenuWithoutComingSoonItemsHasNone() throws InvalidConfigurationException {
+        YamlConfiguration yaml = new YamlConfiguration();
+        yaml.loadFromString(MENUS);
+        yaml.set("categories.soon", null);
+
+        CosmeticMenuSettings settings = CosmeticMenuSettings.from(yaml, "victory-effect", List.of("victory-effect"));
+
+        assertThat(settings.soon()).isEmpty();
+    }
 }
