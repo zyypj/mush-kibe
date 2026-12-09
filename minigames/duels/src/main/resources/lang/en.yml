@@ -280,6 +280,10 @@ messages:
   result-rank-3: "<center>&c3rd {player} &7- {score}"
   result-nobody: "<center>&7Nobody"
   coming-soon: "&cThis item is coming soon."
+  kit-saved: "&aInventory saved."
+  kit-reset: "&aInventory reset to the default."
+  kit-invalid: "&cPut every item of the kit in the inventory before saving."
+  kit-none: "&cThis mode has no inventory to edit."
   chat-family-selected: "&aYour &e{family} &alevel now shows in the chat."
   xp-redeemed: "&aYou redeemed &b{xp} XP &afor the &e{family} &amode."
   xp-redeem-empty: "&cYou have no stored XP to redeem."
@@ -316,6 +320,66 @@ end-titles:
     word: "DEFEAT"
 
 lobby:
+  kit-editor:
+    title: "Edit Inventories (1/1)"
+    name: "&a{kit}"
+    lore:
+      - " "
+      - "&eClick to edit."
+    kits:
+      gladiator:
+        name: "Gladiator"
+      gladiator_hg:
+        name: "Gladiator HG"
+      no_debuff:
+        name: "No Debuff"
+      uhc:
+        name: "UHC"
+      combo:
+        name: "Combo"
+      gapple:
+        name: "Gapple"
+      the_bridge:
+        name: "The Bridge"
+      bed_fight:
+        name: "Bed Fight"
+      fireball_fight:
+        name: "Fireball Fight"
+      pearl_fight:
+        name: "Pearl Fight"
+      bed_rush:
+        name: "Bed Rush"
+      classic:
+        name: "Classic"
+      block_fight:
+        name: "Block Fight"
+      block_sumo:
+        name: "Block Sumo"
+    back:
+      item:
+        name: "&aBack"
+        lore:
+          - "&7To Duels Menu"
+    editor:
+      title: "Edit: {kit}"
+      reset:
+        item:
+          name: "&cReset Inventory"
+          lore:
+            - "&7Reset the layout"
+            - "&7of your inventory to"
+            - "&7the default."
+      back:
+        item:
+          name: "&aBack"
+          lore:
+            - "&7To {menu}"
+      save:
+        item:
+          name: "&aSave Inventory"
+          lore:
+            - "&7Save the changes"
+            - "&7made to your inventory."
   menu-item:
     item:
       name: "&aDuels Menu"

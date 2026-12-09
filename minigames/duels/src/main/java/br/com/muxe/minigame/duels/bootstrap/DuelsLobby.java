@@ -18,12 +18,16 @@ import br.com.muxe.minigame.api.lobby.top.TopData;
 import br.com.muxe.minigame.api.lobby.top.TopSelectorSettings;
 import br.com.muxe.minigame.api.lobby.top.TopTexts;
 import br.com.muxe.minigame.api.matchmaking.MatchConnector;
+import br.com.muxe.minigame.duels.kit.Kit;
+import br.com.muxe.minigame.duels.kit.Kits;
 import br.com.muxe.minigame.duels.lobby.DuelStatsCache;
 import br.com.muxe.minigame.duels.lobby.DuelsTops;
 import br.com.muxe.minigame.duels.lobby.LevelChat;
 import br.com.muxe.minigame.duels.lobby.LobbyScoreboardSettings;
 import br.com.muxe.minigame.duels.lobby.LobbySidebar;
 import br.com.muxe.minigame.duels.lobby.TopModes;
+import br.com.muxe.minigame.duels.lobby.kit.KitEditor;
+import br.com.muxe.minigame.duels.lobby.kit.KitEditorSettings;
 import br.com.muxe.minigame.duels.lobby.menu.DuelsLobbyMenus;
 import br.com.muxe.minigame.duels.lobby.menu.DuelsMenuSettings;
 import br.com.muxe.minigame.duels.lobby.menu.DuelsMenus;
@@ -67,14 +71,17 @@ public final class DuelsLobby {
         plugin.getServer().getPluginManager().registerEvents(new LevelChat(stats, profiles, badges, families), plugin);
         TopData tops = new TopData(plugin, core, DuelsTops.source(core), TOP_MAX_AGE);
         TagColors colors = new TagColors(core);
+        Kits kits = Kits.from(texts.standard().getConfigurationSection("kits"));
+        KitEditor kitEditor = new KitEditor(texts.map(root -> KitEditorSettings.from(section(root, "lobby.kit-editor"))), kits, profiles, messages);
+        plugin.getServer().getPluginManager().registerEvents(kitEditor, plugin);
         DuelsLobbyMenus menus = new DuelsLobbyMenus(texts.map(root -> LobbyMenuSettings.from(section(root, "lobby.menus"))), modes, ModeNames.from(texts), connector,
             tops, colors, messages, new GameConnector(core.servers(), core.network(), core.mainThread(), messages),
-            (player, family) -> player.sendMessage(messages.get(player, "coming-soon")));
+            (player, family, backTitle, back) -> kitEditor.edit(player, kitOf(modes.standard(), kits, family), backTitle, back));
         DuelsMenus duelsMenus = new DuelsMenus(texts.map(root -> DuelsMenuSettings.from(section(root, "lobby"))), modes, badges, stats, profiles, core.commands(),
             core.mainThread(), messages, plugin.getLogger(), new DuelsMenus.Links(
                 (player, back) -> player.sendMessage(messages.get(player, "coming-soon")),
                 (player, back) -> player.sendMessage(messages.get(player, "coming-soon")),
-                (player, back) -> player.sendMessage(messages.get(player, "coming-soon"))));
+                kitEditor::openList));
         LobbyMenuItem menuItem = new LobbyMenuItem(plugin, duelsMenus.menuItem(), core.languages(), duelsMenus::open);
         plugin.getServer().getPluginManager().registerEvents(menuItem, plugin);
         core.buildMode().addHook(menuItem);
@@ -110,6 +117,14 @@ public final class DuelsLobby {
         core.sidebars().clear();
         npcs.stop();
         boards.stop();
+    }
+
+    static String kitOf(DuelModes modes, Kits kits, String family) {
+        if (kits.kit(family).filter(Kit::editable).isPresent()) {
+            return family;
+        }
+        return modes.modesOf(family).stream().map(DuelModes.DuelMode::kit).filter(kit -> kits.kit(kit).filter(Kit::editable).isPresent())
+            .findFirst().orElse(family);
     }
 
     private static String familyName(Localized<DuelModes> modes, Language language, String family) {

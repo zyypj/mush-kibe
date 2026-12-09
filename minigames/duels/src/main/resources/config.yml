@@ -1237,6 +1237,10 @@ messages:
   result-rank-3: "<center>&c3º {player} &7- {score}"
   result-nobody: "<center>&7Ninguém"
   coming-soon: "&cEste item chega em breve."
+  kit-saved: "&aInventário salvo."
+  kit-reset: "&aInventário redefinido para o padrão."
+  kit-invalid: "&cColoque todos os itens do kit no inventário antes de salvar."
+  kit-none: "&cEste modo não tem inventário para editar."
   chat-family-selected: "&aAgora o seu nível de &e{family} &aaparece no chat."
   xp-redeemed: "&aVocê resgatou &b{xp} de XP &apara o modo &e{family}&a."
   xp-redeem-empty: "&cVocê não tem XP guardado para resgatar."
@@ -1369,6 +1373,129 @@ sky-wars-loot:
       weight: 2
 
 lobby:
+  kit-editor:
+    title: "Editar inventários (1/1)"
+    rows: 6
+    name: "&a{kit}"
+    lore:
+      - " "
+      - "&eClique para editar."
+    kits:
+      gladiator:
+        slot: 10
+        name: "Gladiator"
+        icon:
+          material: IRON_FENCE
+      gladiator_hg:
+        slot: 11
+        name: "Gladiator HG"
+        icon:
+          material: IRON_FENCE
+      no_debuff:
+        slot: 12
+        name: "No Debuff"
+        icon:
+          material: POTION
+          data: 16421
+          glow: true
+      uhc:
+        slot: 13
+        name: "UHC"
+        icon:
+          material: FISHING_ROD
+      combo:
+        slot: 14
+        name: "Combo"
+        icon:
+          material: DIAMOND_SWORD
+      gapple:
+        slot: 15
+        name: "Gapple"
+        icon:
+          material: GOLDEN_APPLE
+          data: 1
+          glow: true
+      the_bridge:
+        slot: 16
+        name: "The Bridge"
+        icon:
+          material: STAINED_CLAY
+          data: 11
+      bed_fight:
+        slot: 19
+        name: "Bed Fight"
+        icon:
+          material: BED
+      fireball_fight:
+        slot: 20
+        name: "Fireball Fight"
+        icon:
+          material: FIREBALL
+      pearl_fight:
+        slot: 22
+        name: "Pearl Fight"
+        icon:
+          material: ENDER_PEARL
+      bed_rush:
+        slot: 23
+        name: "Bed Rush"
+        icon:
+          material: INK_SACK
+          data: 14
+      classic:
+        slot: 24
+        name: "Classic"
+        icon:
+          material: WOOD_SWORD
+      block_fight:
+        slot: 25
+        name: "Block Fight"
+        icon:
+          material: WOOL
+          data: 14
+      block_sumo:
+        slot: 28
+        name: "Block Sumô"
+        icon:
+          material: GOLD_BLOCK
+    back:
+      slot: 48
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Menu do Duels"
+    editor:
+      title: "Editar: {kit}"
+      separator:
+        material: STAINED_GLASS_PANE
+        name: " "
+      reset:
+        slot: 48
+        item:
+          material: STAINED_CLAY
+          data: 14
+          name: "&cRedefinir inventário"
+          lore:
+            - "&7Redefina a configuração"
+            - "&7de seu inventário para"
+            - "&7o padrão."
+      back:
+        slot: 49
+        item:
+          material: ARROW
+          name: "&aVoltar"
+          lore:
+            - "&7Para {menu}"
+      save:
+        slot: 50
+        item:
+          material: STAINED_CLAY
+          data: 5
+          name: "&aSalvar inventário"
+          lore:
+            - "&7Salve as alterações"
+            - "&7feitas em seu inventário."
   menu-item:
     slot: 3
     item:

@@ -34,6 +34,44 @@ public record KitLayout(Map<Integer, Integer> sources) {
         return new KitLayout(sources);
     }
 
+    public static <T> Optional<KitLayout> of(Map<Integer, T> kitItems, Map<Integer, T> placed) {
+        if (kitItems.size() != placed.size()) {
+            return Optional.empty();
+        }
+        Map<Integer, Integer> sources = new LinkedHashMap<>();
+        Set<Integer> used = new HashSet<>();
+        for (Map.Entry<Integer, T> entry : new TreeMap<>(placed).entrySet()) {
+            if (!Kit.editable(entry.getKey())) {
+                return Optional.empty();
+            }
+            Integer source = kitItems.containsKey(entry.getKey()) && !used.contains(entry.getKey()) && kitItems.get(entry.getKey()).equals(entry.getValue())
+                ? entry.getKey() : null;
+            if (source == null) {
+                source = new TreeMap<>(kitItems).entrySet().stream()
+                    .filter(candidate -> !used.contains(candidate.getKey()) && candidate.getValue().equals(entry.getValue()))
+                    .map(Map.Entry::getKey)
+                    .findFirst()
+                    .orElse(null);
+            }
+            if (source == null) {
+                return Optional.empty();
+            }
+            used.add(source);
+            sources.put(entry.getKey(), source);
+        }
+        boolean unchanged = sources.entrySet().stream().allMatch(entry -> entry.getKey().equals(entry.getValue()));
+        return Optional.of(unchanged ? DEFAULT : new KitLayout(sources));
+    }
+
+    public Map<Integer, Integer> editorSources(Set<Integer> kitSlots) {
+        if (isDefault() || !fits(kitSlots)) {
+            Map<Integer, Integer> identity = new TreeMap<>();
+            kitSlots.forEach(slot -> identity.put(slot, slot));
+            return identity;
+        }
+        return new TreeMap<>(sources);
+    }
+
     public String text() {
         StringBuilder text = new StringBuilder();
         new TreeMap<>(sources).forEach((slot, source) -> {

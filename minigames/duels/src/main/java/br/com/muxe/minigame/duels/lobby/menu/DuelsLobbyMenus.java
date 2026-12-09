@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import org.bukkit.entity.Player;
 
@@ -37,10 +37,10 @@ public final class DuelsLobbyMenus {
     private final TagColors colors;
     private final MessageCatalog messages;
     private final GameConnector games;
-    private final BiConsumer<Player, String> editKit;
+    private final KitEditing editKit;
 
     public DuelsLobbyMenus(Localized<LobbyMenuSettings> settings, Localized<DuelModes> modes, ModeNames modeNames, MatchConnector connector, TopData tops,
-                           TagColors colors, MessageCatalog messages, GameConnector games, BiConsumer<Player, String> editKit) {
+                           TagColors colors, MessageCatalog messages, GameConnector games, KitEditing editKit) {
         this.settings = settings;
         this.modes = modes;
         this.modeNames = modeNames;
@@ -50,6 +50,12 @@ public final class DuelsLobbyMenus {
         this.messages = messages;
         this.games = games;
         this.editKit = editKit;
+    }
+
+    @FunctionalInterface
+    public interface KitEditing {
+
+        void edit(Player player, String family, String backTitle, Consumer<Player> back);
     }
 
     public boolean hasFamily(String family) {
@@ -82,7 +88,8 @@ public final class DuelsLobbyMenus {
             entry.getValue().mapSlot().ifPresent(slot -> builder.button(slot, menus.mapButton().replacing("variant", variant),
                 context -> chooseMap(context.player(), family, mode, fromAll)));
         }
-        menu.editSlot().ifPresent(slot -> builder.button(slot, menus.editButton(), context -> editKit.accept(context.player(), family)));
+        menu.editSlot().ifPresent(slot -> builder.button(slot, menus.editButton(), context -> editKit.edit(context.player(), family, menu.title(),
+            back -> openFamily(back, family, fromAll))));
         if (fromAll) {
             builder.button(menu.backSlot(), menus.backButton(), context -> openAll(context.player()));
         }
