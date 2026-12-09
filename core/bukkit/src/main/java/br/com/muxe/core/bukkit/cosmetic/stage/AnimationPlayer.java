@@ -34,9 +34,9 @@ public final class AnimationPlayer {
             (stage, timeline) -> animation.script(scene, stage, timeline, ThreadLocalRandom.current()));
     }
 
-    public Playback playUntilLeft(SceneAnimation animation, World world, Scene scene, Supplier<Collection<Player>> viewers) {
+    public Playback playUntilLeft(SceneAnimation animation, World world, Supplier<Scene> scene, Supplier<Collection<Player>> viewers) {
         return run(animation.id(), world, viewers, () -> {
-        }, true, (stage, timeline) -> animation.script(scene, stage, timeline, ThreadLocalRandom.current()));
+        }, true, (stage, timeline) -> animation.script(scene.get(), stage, timeline, ThreadLocalRandom.current()));
     }
 
     private Playback run(String id, World world, Supplier<Collection<Player>> viewers, Runnable onFinish, boolean encore,

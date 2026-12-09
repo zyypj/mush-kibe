@@ -6,8 +6,13 @@ import br.com.muxe.core.bukkit.cosmetic.animation.Scene;
 import br.com.muxe.core.bukkit.cosmetic.animation.SignedSkin;
 import br.com.muxe.core.bukkit.cosmetic.animation.Vec;
 import br.com.muxe.minigame.engine.team.TeamColor;
+import java.lang.reflect.Proxy;
 import java.util.Optional;
 import java.util.OptionalInt;
+import java.util.function.BiFunction;
+import org.bukkit.Location;
+import org.bukkit.World;
+import org.bukkit.entity.Player;
 import org.junit.jupiter.api.Test;
 
 class SceneCosmeticsTest {
@@ -37,5 +42,45 @@ class SceneCosmeticsTest {
     @Test
     void aFinalKillSceneWithoutATeamHasNoDye() {
         assertThat(SceneCosmetics.victimScene(origin, new Vec(0, 0, 1), Optional.empty(), OptionalInt.empty()).dye()).isEmpty();
+    }
+
+    @Test
+    void aReplayedVictoryIsStagedWhereTheWinnerStandsNow() {
+        World arena = world();
+        Location now = new Location(arena, 10, 64, 3, 90, 0);
+
+        assertThat(SceneCosmetics.standing(player(true, now), arena)).contains(now);
+    }
+
+    @Test
+    void aWinnerWhoLeftTheArenaKeepsTheFirstStaging() {
+        World arena = world();
+
+        assertThat(SceneCosmetics.standing(player(false, new Location(arena, 0, 64, 0)), arena)).isEmpty();
+        assertThat(SceneCosmetics.standing(player(true, new Location(world(), 0, 64, 0)), arena)).isEmpty();
+    }
+
+    private static World world() {
+        return proxy(World.class, (method, args) -> null);
+    }
+
+    private static Player player(boolean online, Location at) {
+        return proxy(Player.class, (method, args) -> switch (method) {
+            case "isOnline" -> online;
+            case "getWorld" -> at.getWorld();
+            case "getLocation" -> at.clone();
+            default -> null;
+        });
+    }
+
+    private static <T> T proxy(Class<T> type, BiFunction<String, Object[], Object> answers) {
+        Object[] self = new Object[1];
+        self[0] = Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[] {type}, (instance, method, args) -> switch (method.getName()) {
+            case "equals" -> instance == args[0];
+            case "hashCode" -> System.identityHashCode(instance);
+            case "toString" -> type.getSimpleName();
+            default -> answers.apply(method.getName(), args);
+        });
+        return type.cast(self[0]);
     }
 }

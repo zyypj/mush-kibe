@@ -68,8 +68,8 @@ public final class SceneCosmetics {
         play(owner, at, origin -> new Scene(origin, facing, skin, riders, area.orElseGet(() -> Area.around(origin, Scene.REACH))), viewers, false);
     }
 
-    public void playUntilLeft(Player owner, Location at, Vec facing, Optional<String> skin, List<UUID> riders, List<Player> viewers, Optional<Area> area) {
-        play(owner, at, origin -> new Scene(origin, facing, skin, riders, area.orElseGet(() -> Area.around(origin, Scene.REACH))), viewers, true);
+    public void playUntilLeft(Player owner, List<UUID> riders, List<Player> viewers, Area area) {
+        play(owner, owner.getLocation(), origin -> new Scene(origin, facing(owner.getLocation()), Optional.empty(), riders, area), viewers, true);
     }
 
     public void playOnVictim(Player owner, Location at, Vec facing, Optional<SignedSkin> victim, OptionalInt dye, List<Player> viewers) {
@@ -82,14 +82,21 @@ public final class SceneCosmetics {
             .flatMap(animations::find)
             .ifPresent(animation -> {
                 List<Player> audience = List.copyOf(viewers);
-                Vec origin = onGround(at.getWorld(), at);
-                Scene scene = staging.apply(origin);
+                Scene scene = staging.apply(onGround(at.getWorld(), at));
                 if (untilLeft) {
-                    animator.playUntilLeft(animation, at.getWorld(), scene, () -> audience);
+                    animator.playUntilLeft(animation, at.getWorld(), () -> standing(owner, at.getWorld())
+                        .map(now -> staging.apply(onGround(at.getWorld(), now))).orElse(scene), () -> audience);
                 } else {
                     animator.play(animation, at.getWorld(), scene, () -> audience, () -> {
                     });
                 }
             });
+    }
+
+    static Optional<Location> standing(Player owner, World world) {
+        if (!owner.isOnline() || !world.equals(owner.getWorld())) {
+            return Optional.empty();
+        }
+        return Optional.of(owner.getLocation());
     }
 }
