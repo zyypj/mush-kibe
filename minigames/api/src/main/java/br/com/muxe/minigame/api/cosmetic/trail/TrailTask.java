@@ -13,6 +13,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.Predicate;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
@@ -31,18 +32,24 @@ public final class TrailTask implements Listener {
     private final Matches<?> rooms;
     private final TrailCosmetics trails;
     private final TrailDriver driver;
+    private final Predicate<Player> seesOthers;
     private final Map<String, List<Player>> viewers = new HashMap<>();
     private final Set<UUID> inMatch = new HashSet<>();
     private BukkitTask task;
 
-    private TrailTask(Matches<?> rooms, TrailCosmetics trails, TrailDriver driver) {
+    private TrailTask(Matches<?> rooms, TrailCosmetics trails, TrailDriver driver, Predicate<Player> seesOthers) {
         this.rooms = rooms;
         this.trails = trails;
         this.driver = driver;
+        this.seesOthers = seesOthers;
     }
 
     public static TrailTask start(Plugin plugin, Matches<?> rooms, TrailCosmetics trails) {
-        TrailTask started = new TrailTask(rooms, trails, new TrailDriver(plugin));
+        return start(plugin, rooms, trails, viewer -> true);
+    }
+
+    public static TrailTask start(Plugin plugin, Matches<?> rooms, TrailCosmetics trails, Predicate<Player> seesOthers) {
+        TrailTask started = new TrailTask(rooms, trails, new TrailDriver(plugin), seesOthers);
         plugin.getServer().getPluginManager().registerEvents(started, plugin);
         started.task = plugin.getServer().getScheduler().runTaskTimer(plugin, started::tick, PERIOD_TICKS, PERIOD_TICKS);
         return started;
@@ -79,7 +86,7 @@ public final class TrailTask implements Listener {
         }
         String code = room.code();
         viewers.computeIfAbsent(code, ignored -> runtime.onlinePlayers());
-        driver.launch(projectile, trail.get(), id, code, () -> viewers.getOrDefault(code, List.of()));
+        driver.launch(projectile, trail.get(), id, code, () -> TrailViewers.visible(viewers.getOrDefault(code, List.of()), Player::getUniqueId, id, seesOthers));
     }
 
     @EventHandler
