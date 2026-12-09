@@ -22,10 +22,10 @@ class CosmeticDefaultsTest {
         SceneAnimations finalKills = SceneAnimations.finalKills();
         MessageSets sets = MessageSets.from(defaults.killMessages(null));
 
-        assertThat(catalog(CosmeticKind.VICTORY_EFFECT, null, id -> victories.find(id).isPresent()).all()).hasSize(22).allMatch(Cosmetic::animated);
-        assertThat(catalog(CosmeticKind.FINAL_KILL, null, id -> finalKills.find(id).isPresent()).all()).hasSize(43).allMatch(Cosmetic::animated);
+        assertThat(catalog(CosmeticKind.VICTORY_EFFECT, null, id -> victories.find(id).isPresent()).all()).hasSize(26).allMatch(Cosmetic::animated);
+        assertThat(catalog(CosmeticKind.FINAL_KILL, null, id -> finalKills.find(id).isPresent()).all()).hasSize(47).allMatch(Cosmetic::animated);
         assertThat(catalog(CosmeticKind.AURA, null, id -> Auras.find(id).isPresent()).all()).hasSize(2).allMatch(Cosmetic::animated);
-        assertThat(catalog(CosmeticKind.PROJECTILE_TRAIL, null, id -> ProjectileTrails.find(id).isPresent()).all()).hasSize(23).allMatch(Cosmetic::animated);
+        assertThat(catalog(CosmeticKind.PROJECTILE_TRAIL, null, id -> ProjectileTrails.find(id).isPresent()).all()).hasSize(24).allMatch(Cosmetic::animated);
         assertThat(catalog(CosmeticKind.KILL_MESSAGE, null, id -> sets.find(id).isPresent()).all()).hasSize(2).allMatch(Cosmetic::animated);
     }
 

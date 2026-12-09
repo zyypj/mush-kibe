@@ -2810,6 +2810,30 @@ cosmetics:
           data: 1
         stars: 0
         availability: EVENT
+  final-kill:
+    cosmetics:
+      bigorna:
+        hidden: true
+      celestial:
+        hidden: true
+      caveira:
+        hidden: true
+      chuvoso:
+        hidden: true
+  victory-effect:
+    cosmetics:
+      bigorna:
+        hidden: true
+      celestial:
+        hidden: true
+      caveira:
+        hidden: true
+      chuvoso:
+        hidden: true
+  projectile-trail:
+    cosmetics:
+      passarinhos:
+        hidden: true
   menus:
     bedwars:
       title: "Menu do Bed Wars"

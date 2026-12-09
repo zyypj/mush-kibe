@@ -120,6 +120,21 @@ class TrailCosmeticsTest {
         CosmeticCatalog catalog = RoomFixtures.COSMETICS.catalog("bedwars", CosmeticKind.PROJECTILE_TRAIL, RoomFixtures.CONFIG.getConfigurationSection("cosmetics"),
             id -> true);
 
-        ProjectileTrails.all().forEach(trail -> assertThat(catalog.find(trail.id())).as(trail.id()).isPresent());
+        ProjectileTrails.all().stream().filter(trail -> !hiddenInBedWars(trail.id()))
+            .forEach(trail -> assertThat(catalog.find(trail.id())).as(trail.id()).isPresent());
+    }
+
+    @Test
+    void theDuelsOnlyBirdsTrailIsHiddenFromTheBedWarsCatalog() {
+        CosmeticCatalog catalog = RoomFixtures.COSMETICS.catalog("bedwars", CosmeticKind.PROJECTILE_TRAIL, RoomFixtures.CONFIG.getConfigurationSection("cosmetics"),
+            id -> true);
+
+        assertThat(ProjectileTrails.find("passarinhos")).isPresent();
+        assertThat(hiddenInBedWars("passarinhos")).isTrue();
+        assertThat(catalog.find("passarinhos")).isEmpty();
+    }
+
+    private static boolean hiddenInBedWars(String id) {
+        return RoomFixtures.CONFIG.getBoolean("cosmetics.projectile-trail.cosmetics." + id + ".hidden", false);
     }
 }

@@ -353,6 +353,31 @@ final-kill:
         - "&7Deixe seus inimigos"
         - "&7chocados!"
       availability: EVENT
+    bigorna:
+      name: "Bigorna"
+      icon:
+        material: ANVIL
+      stars: 3
+      availability: SALE
+    celestial:
+      name: "Celestial"
+      icon:
+        material: GOLD_SWORD
+      stars: 3
+      availability: SALE
+    caveira:
+      name: "Caveira"
+      icon:
+        material: SKULL_ITEM
+        data: 0
+      stars: 4
+      availability: SALE
+    chuvoso:
+      name: "Chuvoso"
+      icon:
+        material: WATER_BUCKET
+      stars: 1
+      availability: SALE
 
 victory-effect:
   prices:
@@ -560,6 +585,31 @@ victory-effect:
         material: PACKED_ICE
       stars: 3
       availability: SALE
+    bigorna:
+      name: "Bigorna"
+      icon:
+        material: ANVIL
+      stars: 3
+      availability: SALE
+    celestial:
+      name: "Celestial"
+      icon:
+        material: GOLD_SWORD
+      stars: 3
+      availability: SALE
+    caveira:
+      name: "Caveira"
+      icon:
+        material: SKULL_ITEM
+        data: 0
+      stars: 2
+      availability: SALE
+    chuvoso:
+      name: "Chuvoso"
+      icon:
+        material: WATER_BUCKET
+      stars: 2
+      availability: SALE
 
 aura:
   prices:
@@ -747,6 +797,15 @@ projectile-trail:
         skull-texture: 9060d1220b268d74b181b3d6a6d1a7a9d40452759507b0f82a578ae2b0e545e1
       stars: 4
       availability: SALE
+    passarinhos:
+      name: "Passarinhos"
+      icon:
+        material: SKULL_ITEM
+        data: 3
+        skull-texture: f17b1bd369110c5bd651ba8361d926b8543d3e34b1807ee3149faaf396426850
+      stars: 5
+      tag: "&dCarnaval 2024"
+      availability: EVENT
 
 kill-message:
   default: padrao

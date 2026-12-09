@@ -134,6 +134,14 @@ final-kill:
       description:
         - "&7Leave your enemies"
         - "&7shocked!"
+    bigorna:
+      name: "Anvil"
+    celestial:
+      name: "Celestial"
+    caveira:
+      name: "Skull"
+    chuvoso:
+      name: "Rainy"
 
 victory-effect:
   cosmetics:
@@ -228,6 +236,14 @@ victory-effect:
       name: "The End"
     congelado:
       name: "Frozen"
+    bigorna:
+      name: "Anvil"
+    celestial:
+      name: "Celestial"
+    caveira:
+      name: "Skull"
+    chuvoso:
+      name: "Rainy"
 
 aura:
   cosmetics:
@@ -292,6 +308,9 @@ projectile-trail:
       name: "Mega Madness"
     arco-iris:
       name: "Rainbow"
+    passarinhos:
+      name: "Birds"
+      tag: "&dCarnival 2024"
 
 kill-message:
   cosmetics:
