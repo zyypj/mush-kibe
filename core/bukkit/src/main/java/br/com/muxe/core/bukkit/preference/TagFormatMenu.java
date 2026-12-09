@@ -41,6 +41,7 @@ public final class TagFormatMenu {
                 switch (shown.click()) {
                     case SELECT -> {
                         preferences.change(id, Preference.TAG_FORMAT, shown.format().orElseThrow().name());
+                        current.changeSound().ifPresent(sound -> sound.play(context.player()));
                         open(context.player(), back);
                     }
                     case LOCKED -> context.player().sendMessage(messages.get(context.player(), ONLY));

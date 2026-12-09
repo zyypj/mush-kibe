@@ -1,5 +1,6 @@
 package br.com.muxe.minigame.bedwars.preferences.menu;
 
+import br.com.muxe.core.bukkit.effect.SoundCue;
 import br.com.muxe.core.bukkit.item.ItemBuilder;
 import br.com.muxe.core.bukkit.menu.Menu;
 import br.com.muxe.core.common.language.domain.LanguageLookup;
@@ -14,6 +15,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
@@ -60,6 +62,7 @@ public final class PreferencesMenu {
     private void change(Player player, Consumer<Player> back, UnaryOperator<Preferences> change) {
         UUID id = player.getUniqueId();
         preferences.change(id, change.apply(preferences.of(id)));
+        settings.in(languages.of(id)).changeSound().ifPresent(sound -> sound.play(player));
         open(player, back);
     }
 
@@ -102,7 +105,7 @@ public final class PreferencesMenu {
 
     public record Settings(String title, int rows, String valueOn, String valueOff, String clickOff, String clickOn, ItemBuilder on, ItemBuilder off,
                            Option showLevel, Option tntTimer, Option chestDeposit, String option, String selected, String switchTo,
-                           Map<ChestDeposit, DepositOption> depositOptions, MenuSlot back) {
+                           Map<ChestDeposit, DepositOption> depositOptions, MenuSlot back, Optional<SoundCue> changeSound) {
 
         public Settings {
             depositOptions = Map.copyOf(depositOptions);
@@ -132,7 +135,8 @@ public final class PreferencesMenu {
                 chest.getString("selected"),
                 chest.getString("click"),
                 depositOptions,
-                MenuSlot.from(section(section, "back"))
+                MenuSlot.from(section(section, "back")),
+                SoundCue.from(section.getConfigurationSection("change-sound"))
             );
         }
 

@@ -2,11 +2,13 @@ package br.com.muxe.minigame.bedwars.preferences;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import br.com.muxe.core.bukkit.effect.SoundCue;
 import br.com.muxe.minigame.bedwars.preferences.domain.Preferences.ChestDeposit;
-import br.com.muxe.minigame.bedwars.preferences.menu.PreferencesMenu;
 import br.com.muxe.minigame.bedwars.preferences.menu.PreferencesMenu.Settings;
+import br.com.muxe.minigame.bedwars.preferences.menu.PreferencesMenu;
 import br.com.muxe.minigame.bedwars.room.RoomFixtures;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.junit.jupiter.api.Test;
 
 class PreferencesMenuTest {
@@ -48,5 +50,10 @@ class PreferencesMenuTest {
             " ",
             "&eClique para trocar para &cDesativado."
         );
+    }
+
+    @Test
+    void changingAPreferenceClicks() {
+        assertThat(settings.changeSound()).contains(new SoundCue(Sound.CLICK, 1f, 1f));
     }
 }

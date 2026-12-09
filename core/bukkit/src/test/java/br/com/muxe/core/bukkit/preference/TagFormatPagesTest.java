@@ -2,6 +2,7 @@ package br.com.muxe.core.bukkit.preference;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import br.com.muxe.core.bukkit.effect.SoundCue;
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
 import br.com.muxe.core.bukkit.permission.display.RankDisplay;
 import br.com.muxe.core.bukkit.preference.TagFormatPages.Click;
@@ -13,6 +14,7 @@ import br.com.muxe.core.common.preference.domain.TagFormat;
 import java.util.List;
 import java.util.Optional;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.junit.jupiter.api.Test;
 
 class TagFormatPagesTest {
@@ -73,5 +75,13 @@ class TagFormatPagesTest {
 
     private static Shown at(List<Shown> page, int slot) {
         return page.stream().filter(shown -> shown.slot() == slot).findFirst().orElseThrow(() -> new AssertionError("Nothing at slot " + slot));
+    }
+
+    @Test
+    void choosingATagFormatClicksInBothLanguages() {
+        SoundCue click = new SoundCue(Sound.CLICK, 1f, 1f);
+
+        assertThat(PORTUGUESE.changeSound()).contains(click);
+        assertThat(ENGLISH.changeSound()).contains(click);
     }
 }

@@ -1319,6 +1319,10 @@ menus:
   tag-format:
     title: "Formato da tag"
     rows: 3
+    change-sound:
+      sound: CLICK
+      volume: 1.0
+      pitch: 1.0
     example: "{prefix}{color}{player}"
     back:
       slot: 21
@@ -1379,6 +1383,10 @@ menus:
   preferences:
     title: "Preferências"
     rows: 6
+    change-sound:
+      sound: CLICK
+      volume: 1.0
+      pitch: 1.0
     first-pane: 9
     tab-selected:
       - " "

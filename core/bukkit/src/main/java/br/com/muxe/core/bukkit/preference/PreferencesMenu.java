@@ -44,6 +44,7 @@ public final class PreferencesMenu {
                     case CHANGE -> {
                         Preference preference = shown.preference().orElseThrow();
                         preferences.change(id, preference, preferences.of(id).next(preference));
+                        current.changeSound().ifPresent(sound -> sound.play(context.player()));
                         open(context.player(), tab, back);
                     }
                     case OPEN -> {

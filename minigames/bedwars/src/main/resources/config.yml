@@ -1310,6 +1310,10 @@ messages:
 preferences:
   title: "Preferências do Bed Wars"
   rows: 4
+  change-sound:
+    sound: CLICK
+    volume: 1.0
+    pitch: 1.0
   value-on: "&7Valor: &aAtivado"
   value-off: "&7Valor: &cDesativado"
   click-off: "&eClique para desativar."

@@ -221,8 +221,8 @@ Read by `MatchSettings.from(config)` from the game's `config.yml`:
 | `timings.empty-room-seconds` | `60` | An empty waiting match closes after this. |
 | `countdown.titles` | | Title of each second of the countdown. |
 | `scoreboard.*` | | Title and lines of each phase (`waiting`, `starting`, `playing`, `playing-eight-teams`) and the team line. Placeholders: `{code}`, `{map}`, `{players}`, `{max}`, `{seconds}`, `{mode}`, `{winstreak}`, `{kills}`, `{final-kills}`, `{teams}`, `{event}` and the game's own (`MatchState.placeholders`). |
-| `hotbar.waiting.menu`, `hotbar.waiting.leave` | | Waiting hotbar items. |
-| `hotbar.spectator.*` | | Spectator items: `teleporter`, `random-player`, `player-in-combat`, `play-again`, `leave`. |
+| `hotbar.waiting.menu`, `hotbar.waiting.leave` | | Waiting hotbar items. `menu` is optional (Duels has none). |
+| `hotbar.spectator.*` | | Spectator items: `teleporter`, `random-player`, `player-in-combat`, `play-again`, `leave`. Each one is optional: spectators get only the items the game configures. |
 | `hotbar.teleporter.title`, `hotbar.teleporter.entry-lore` | | Teleporter menu. |
 | `sounds.countdown`, `sounds.match-start`, `sounds.died`, `sounds.eliminated`, `sounds.team-eliminated`, `sounds.match-end`, `sounds.match-end-firework` | | Match sounds. |
 | `end-titles.victory`, `end-titles.defeat` | `VITÓRIA`, `DERROTA` | Word, colours and sound of the end titles. |

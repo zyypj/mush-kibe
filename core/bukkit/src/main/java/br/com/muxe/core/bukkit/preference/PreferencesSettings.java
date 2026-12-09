@@ -1,5 +1,6 @@
 package br.com.muxe.core.bukkit.preference;
 
+import br.com.muxe.core.bukkit.effect.SoundCue;
 import br.com.muxe.core.bukkit.item.ItemBuilder;
 import br.com.muxe.core.bukkit.menu.button.ConfiguredButton;
 import br.com.muxe.core.common.preference.domain.Preference;
@@ -15,7 +16,7 @@ import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 
 public record PreferencesSettings(String title, int rows, int firstPane, ConfiguredButton back, List<String> tabSelected, List<String> tabUnselected,
-                                  Texts texts, List<Tab> tabs) {
+                                  Texts texts, List<Tab> tabs, Optional<SoundCue> changeSound) {
 
     public PreferencesSettings {
         tabSelected = List.copyOf(tabSelected);
@@ -43,7 +44,7 @@ public record PreferencesSettings(String title, int rows, int firstPane, Configu
         }
         return new PreferencesSettings(section.getString("title", ""), section.getInt("rows", 6), section.getInt("first-pane", 9),
             ConfiguredButton.from(section(section, "back")), section.getStringList("tab-selected"), section.getStringList("tab-unselected"),
-            Texts.from(section), tabs);
+            Texts.from(section), tabs, SoundCue.from(section.getConfigurationSection("change-sound")));
     }
 
     public Tab tab(String id) {
