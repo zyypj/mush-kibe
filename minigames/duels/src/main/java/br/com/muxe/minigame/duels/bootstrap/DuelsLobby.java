@@ -1,6 +1,7 @@
 package br.com.muxe.minigame.duels.bootstrap;
 
 import br.com.muxe.core.bukkit.api.MuxeCore;
+import br.com.muxe.core.bukkit.command.framework.Commands;
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
 import br.com.muxe.core.bukkit.mission.config.MissionConfig;
 import br.com.muxe.core.bukkit.mission.menu.MissionMenus;
@@ -37,6 +38,8 @@ import br.com.muxe.minigame.duels.lobby.menu.DuelsMenus;
 import br.com.muxe.minigame.duels.lobby.menu.LobbyMenuSettings;
 import br.com.muxe.minigame.duels.lobby.mission.DuelsMissionMenus;
 import br.com.muxe.minigame.duels.lobby.mission.MissionFilterSettings;
+import br.com.muxe.minigame.duels.command.DuelCommand;
+import br.com.muxe.minigame.duels.lobby.challenge.DuelChallenger;
 import br.com.muxe.minigame.duels.mission.DuelsGoal;
 import br.com.muxe.minigame.duels.mission.MissionTemplates;
 import br.com.muxe.minigame.duels.mode.DuelModes;
@@ -70,7 +73,7 @@ public final class DuelsLobby {
     }
 
     public static DuelsLobby start(JavaPlugin plugin, MuxeCore core, LocalizedConfig texts, MessageCatalog messages, Localized<DuelModes> modes,
-                                   MatchConnector connector, PlayerProfiles profiles) {
+                                   MatchConnector connector, PlayerProfiles profiles, Commands commands) {
         DuelStatsCache stats = new DuelStatsCache(plugin, core);
         stats.start();
         List<String> families = modes.standard().families().stream().map(FamilyRules::id).toList();
@@ -85,6 +88,10 @@ public final class DuelsLobby {
         DuelsLobbyMenus menus = new DuelsLobbyMenus(texts.map(root -> LobbyMenuSettings.from(section(root, "lobby.menus"))), modes, ModeNames.from(texts), connector,
             tops, colors, messages, new GameConnector(core.servers(), core.network(), core.mainThread(), messages),
             (player, family, backTitle, back) -> kitEditor.edit(player, kitOf(modes.standard(), kits, family), backTitle, back));
+        DuelChallenger challenger = new DuelChallenger(core, messages, connector, menus, ModeNames.from(texts), plugin.getLogger());
+        challenger.start();
+        plugin.getServer().getPluginManager().registerEvents(challenger, plugin);
+        commands.register(new DuelCommand(challenger));
         Localized<DuelsMenuSettings> menuSettings = texts.map(root -> DuelsMenuSettings.from(section(root, "lobby")));
         Localized<MissionConfig> missionConfigs = texts.map(root -> MissionConfig.from(MissionTemplates.expand(root), DuelsGoal::find));
         DuelsMissionMenus missions = new DuelsMissionMenus(new MissionMenus(DuelsBootstrap.GAME, missionConfigs, core.languages(), core.queries(),

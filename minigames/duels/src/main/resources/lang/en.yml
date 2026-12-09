@@ -280,6 +280,20 @@ messages:
   result-rank-3: "<center>&c3rd {player} &7- {score}"
   result-nobody: "<center>&7Nobody"
   coming-soon: "&cThis item is coming soon."
+  duel-self: "&cYou cannot challenge yourself."
+  duel-offline: "&cThe player &f{player} &cis not online."
+  duel-not-in-lobby: "&cThe player &f{player} &cmust be in the Duels lobby."
+  duel-mode-unavailable: "&cThis mode cannot be used in challenges."
+  duel-sent: "&aYou challenged &f{player} &ato a duel of &f{mode}&a. The challenge expires in 60 seconds."
+  duel-received:
+    - ""
+    - "&f{player} &echallenged you to a duel of &f{mode}&e!"
+    - "&7The challenge expires in 60 seconds."
+  duel-accept-button: "&a&lCLICK HERE TO ACCEPT"
+  duel-accept-hover: "&7Accept the challenge of &f{player}"
+  duel-no-challenge: "&cYou have no challenge from &f{player}&c."
+  duel-accepted: "&aYou accepted the challenge of &f{player}&a. Going to the room..."
+  duel-unavailable: "&cNo duel room is available right now."
   kit-saved: "&aInventory saved."
   kit-reset: "&aInventory reset to the default."
   kit-invalid: "&cPut every item of the kit in the inventory before saving."
@@ -512,6 +526,10 @@ missions:
         name: "&aBack"
         lore:
           - "&7To Duels Missions"
+custom-room:
+  pages:
+    options:
+      title: "Room options"
 lobby:
   kit-editor:
     title: "Edit Inventories (1/1)"

@@ -65,6 +65,7 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 - **Mode filter**: `Filtrar modos` (`missions.filter`, slot 36) shows the chosen modes, or `Todos`, and opens `Missões: Filtrar modos`, where a click adds or removes a family (the chosen ones glow). Daily and weekly missions are drawn only from the chosen families, plus the general missions; with nothing chosen every family counts. The choice is saved with the preferences (`mission_modes`).
 - Sky Wars is left out of the levels, redeem and missions menus, as in the reference.
 - **Tops** (`lobby.tops`): `VITÓRIAS`, `NÍVEL` (top 100, 10 pages) and `WINSTREAK` (top 10, one page) of the selected family, with Semanal, Mensal and Total (Total first on the level top). They work like the [BedWars tops](../bedwars/README.md): a click on the names turns the page, a click on the bottom changes the period. The `SELECIONAR MODO` stand cycles through `lobby.tops.mode-order`, starting at The Bridge.
+- **Challenges** (`/duel <nome>`, alias `/duelo`): the challenger picks the mode in the menu of all modes (and the map, with `muxe.duels.map-select`). Modes of other servers answer `duel-mode-unavailable`. The target must be on a Duels lobby (`duel-not-in-lobby`). The target gets `duel-received` and a clickable `/duel aceitar <nome>` line, and the challenger gets `duel-sent`. A challenge lasts 60 seconds and is dropped when the target leaves. Accepting it creates a private room for the challenger and the target on the least busy Duels server that has the mode: it is a [custom room](../custom-room/README.md) (`custom-room` holds its single options page), unranked, that starts once both arrive. Both players are then sent there.
 - **Parkour and cash register**: Muxe-Core features. `minigames/duels/placements/import.yml` holds the captured parkour (start, 15 checkpoints, end) and the `duels` cash register; copy it to `plugins/Muxe-Core/import.yml` on one Duels lobby and run `/npc importar`.
 
 ## Commands
@@ -72,6 +73,8 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 | Command | Description | Permission |
 |---|---|---|
 | `/duels entrar <modo>` | Joins a match of that mode. | |
+| `/duel <jogador>`, `/duelo <jogador>` | Challenges a player of a Duels lobby to a private duel. | |
+| `/duel aceitar <jogador>` | Accepts the challenge of that player. | |
 | `/duels iniciar` | Starts the match you are in now. | `muxe.duels.admin` |
 | `/duels finalizar` | Ends the match you are in. | `muxe.duels.admin` |
 | `/arena ...` | Creates and sets up arenas (Minigame API). | `muxe.minigame.setup` |
@@ -99,6 +102,8 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 | `lobby.scoreboard.*` | the capture | `title`, `lines` (`{families}`, `{players}`), `family-lines` (`{family}`, `{level}`, `{wins}`, `{winstreak}`), `default-families`, `shown-families`. |
 | `lobby.npcs.<id>` | the capture | `location`, `skin`, `players` (groups counted), `lines`, `action`. |
 | `lobby.npc-labels` | 2.35, then 0.28125 and 0.46875 | Height of the NPC lines. |
+| `messages.duel-*` | Portuguese texts | Answers of `/duel`; `duel-received` is a list. |
+| `custom-room` | one `options` page | Custom room schema of Duels, used by the private duel rooms. |
 | `lobby.menus.*` | the transcriptions | Mode, map, edit and back buttons, the family menus, the map menu and the menu of all modes. |
 | `lobby.menu-item` | slot 3, emerald | The Duels menu item of the lobby hotbar. |
 | `lobby.family-order`, `lobby.family-slots`, `lobby.family-icons.<family>` | the reference | Order, slots and icons of the families in the levels, redeem and missions menus. |
@@ -117,7 +122,12 @@ Every readable text has its English version at the same path in `lang/en.yml`.
 
 ## Packets
 
-Duels uses the room packets of the Minigame API to list its matches and send players to them. It adds no packet of its own.
+Duels uses the room packets of the Minigame API to list its matches and send players to them, and `custom_room.create_request` to open the private duel rooms. It adds two packets of its own:
+
+| Id | Target | Policy | Purpose |
+|---|---|---|---|
+| `duels.challenge` | the Duels lobby of the target | standard, 5 s | Challenger id and name, target name, mode and map (empty for any). |
+| `duels.challenge_reply` | the challenger's lobby | standard, 5 s | `DELIVERED` or `NOT_FOUND`. |
 
 ## Data
 
@@ -150,6 +160,7 @@ None of its own; the Minigame API metrics cover the matches.
 - [x] Map choice is limited to `muxe.duels.map-select`.
 - [x] The lobby tops show wins, level and winstreak per family, with the mode selector.
 - [x] The lobby chat shows the chosen or strongest level badge.
+- [x] A challenge is accepted once, by name, within 60 seconds (`ChallengesTest`), in a room on the least busy server with the mode (`ChallengeRoomsTest`).
 
 ## Failures and recovery
 
@@ -158,5 +169,5 @@ None of its own; the Minigame API metrics cover the matches.
 
 ## Known limitations
 
-- `/duel <nome>` challenges and cosmetics are not done yet; their buttons say coming soon. The quick play, ping range and projectile trails preferences are saved but not applied yet. The spectators preference decides who [`/assistir`](../spectate/README.md) may watch.
+- Cosmetics are not done yet; their button says coming soon. `/duel` works only between players on Duels lobbies. The quick play, ping range and projectile trails preferences are saved but not applied yet. The spectators preference decides who [`/assistir`](../spectate/README.md) may watch.
 - The test arena stands in for the real maps.

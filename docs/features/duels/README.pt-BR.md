@@ -65,6 +65,7 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 - **Filtro de modos**: `Filtrar modos` (`missions.filter`, slot 36) mostra os modos escolhidos, ou `Todos`, e abre `Missões: Filtrar modos`, onde um clique adiciona ou remove uma família (as escolhidas brilham). As missões diárias e semanais são sorteadas só das famílias escolhidas, mais as missões gerais; sem nenhuma escolhida, todas contam. A escolha é salva com as preferências (`mission_modes`).
 - O Sky Wars fica fora dos menus de níveis, resgate e missões, como na referência.
 - **Tops** (`lobby.tops`): `VITÓRIAS`, `NÍVEL` (top 100, 10 páginas) e `WINSTREAK` (top 10, uma página) da família selecionada, com Semanal, Mensal e Total (Total primeiro no top de nível). Funcionam como os [tops do BedWars](../bedwars/README.pt-BR.md): um clique nos nomes troca a página, um clique na parte de baixo troca o período. O suporte `SELECIONAR MODO` passa por `lobby.tops.mode-order`, começando no The Bridge.
+- **Desafios** (`/duel <nome>`, alias `/duelo`): quem desafia escolhe o modo no menu de todos os modos (e o mapa, com `muxe.duels.map-select`). Modos de outros servidores respondem `duel-mode-unavailable`. O alvo precisa estar em um lobby do Duels (`duel-not-in-lobby`). O alvo recebe `duel-received` e uma linha clicável `/duel aceitar <nome>`, e quem desafiou recebe `duel-sent`. O desafio dura 60 segundos e some quando o alvo sai. Aceitar cria uma sala privada para os dois no servidor do Duels menos cheio que tem o modo: é uma [sala custom](../custom-room/README.pt-BR.md) (`custom-room` tem a sua única página de opções), sem rank, que começa quando os dois chegam. Os dois jogadores são então enviados para lá.
 - **Parkour e caixa**: recursos do Muxe-Core. `minigames/duels/placements/import.yml` tem o parkour capturado (início, 15 checkpoints e fim) e o caixa `duels`; copie para `plugins/Muxe-Core/import.yml` em um lobby do Duels e use `/npc importar`.
 
 ## Comandos
@@ -73,6 +74,8 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 |---|---|---|
 | `/duels entrar <modo>` | Entra em uma partida desse modo. | |
 | `/duels iniciar` | Inicia agora a partida em que você está. | `muxe.duels.admin` |
+| `/duel <jogador>`, `/duelo <jogador>` | Desafia um jogador de um lobby do Duels para um duelo privado. | |
+| `/duel aceitar <jogador>` | Aceita o desafio desse jogador. | |
 | `/duels finalizar` | Encerra a partida em que você está. | `muxe.duels.admin` |
 | `/arena ...` | Cria e configura arenas (Minigame API). | `muxe.minigame.setup` |
 
@@ -99,6 +102,8 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 | `lobby.scoreboard.*` | a captura | `title`, `lines` (`{families}`, `{players}`), `family-lines` (`{family}`, `{level}`, `{wins}`, `{winstreak}`), `default-families`, `shown-families`. |
 | `lobby.npcs.<id>` | a captura | `location`, `skin`, `players` (grupos contados), `lines`, `action`. |
 | `lobby.npc-labels` | 2.35, depois 0.28125 e 0.46875 | Altura das linhas dos NPCs. |
+| `messages.duel-*` | textos em português | Respostas do `/duel`; `duel-received` é uma lista. |
+| `custom-room` | uma página `options` | Schema de sala custom do Duels, usado pelas salas privadas de duelo. |
 | `lobby.menus.*` | as transcrições | Botões de modo, mapa, edição e voltar, os menus das famílias, o menu de mapas e o menu de todos os modos. |
 | `lobby.menu-item` | slot 3, esmeralda | O item do menu do Duels na hotbar do lobby. |
 | `lobby.family-order`, `lobby.family-slots`, `lobby.family-icons.<família>` | a referência | Ordem, slots e ícones das famílias nos menus de níveis, resgate e missões. |
@@ -117,7 +122,12 @@ Todo texto legível tem a sua versão em inglês no mesmo caminho em `lang/en.ym
 
 ## Pacotes
 
-O Duels usa os pacotes de sala da Minigame API para listar as partidas e enviar jogadores a elas. Não tem pacote próprio.
+O Duels usa os pacotes de sala da Minigame API para listar as partidas e enviar jogadores a elas, e o `custom_room.create_request` para abrir as salas privadas de duelo. Tem dois pacotes próprios:
+
+| Id | Destino | Política | Para quê |
+|---|---|---|---|
+| `duels.challenge` | o lobby do Duels do alvo | standard, 5 s | Id e nome de quem desafia, nome do alvo, modo e mapa (vazio para qualquer um). |
+| `duels.challenge_reply` | o lobby de quem desafia | standard, 5 s | `DELIVERED` ou `NOT_FOUND`. |
 
 ## Dados
 
@@ -150,6 +160,7 @@ Nenhuma própria; as métricas da Minigame API cobrem as partidas.
 - [x] A escolha de mapa é limitada a `muxe.duels.map-select`.
 - [x] Os tops do lobby mostram vitórias, nível e winstreak por família, com o seletor de modo.
 - [x] O chat do lobby mostra a insígnia de nível escolhida ou a mais forte.
+- [x] Um desafio é aceito uma vez, pelo nome, em até 60 segundos (`ChallengesTest`), em uma sala do servidor menos cheio que tem o modo (`ChallengeRoomsTest`).
 
 ## Falhas e recuperação
 
@@ -158,5 +169,5 @@ Nenhuma própria; as métricas da Minigame API cobrem as partidas.
 
 ## Limitações conhecidas
 
-- Desafios com `/duel <nome>` e os cosméticos ainda não estão prontos; os seus botões dizem em breve. As preferências de jogar novamente rápido, intervalo de ping e rastros de projétil são salvas, mas ainda não são aplicadas. A preferência de espectadores decide quem o [`/assistir`](../spectate/README.pt-BR.md) pode assistir.
+- Os cosméticos ainda não estão prontos; o seu botão diz em breve. O `/duel` só funciona entre jogadores em lobbies do Duels. As preferências de jogar novamente rápido, intervalo de ping e rastros de projétil são salvas, mas ainda não são aplicadas. A preferência de espectadores decide quem o [`/assistir`](../spectate/README.pt-BR.md) pode assistir.
 - A arena de teste substitui os mapas reais.

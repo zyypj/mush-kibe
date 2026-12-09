@@ -24,6 +24,7 @@ import br.com.muxe.minigame.duels.listener.DuelsListener;
 import br.com.muxe.minigame.duels.match.DuelGame;
 import br.com.muxe.minigame.duels.match.DuelMatch;
 import br.com.muxe.minigame.duels.match.DuelServices;
+import br.com.muxe.minigame.duels.match.DuelsRoomSchema;
 import br.com.muxe.minigame.duels.mission.DuelsGoal;
 import br.com.muxe.minigame.duels.mission.DuelsMissionRewards;
 import br.com.muxe.minigame.duels.mission.MissionModesFilter;
@@ -88,7 +89,7 @@ public final class DuelsBootstrap {
             MatchConnector connector = minigame.connector();
             ScheduledJoins.register(plugin, core, GAME, connector, true);
             minigame.setup(schema);
-            DuelsLobby lobbyFeatures = DuelsLobby.start(plugin, core, texts, messages, names, connector, profiles);
+            DuelsLobby lobbyFeatures = DuelsLobby.start(plugin, core, texts, messages, names, connector, profiles, commands);
             stopLobby = lobbyFeatures::stop;
             plugin.getLogger().info("Duels ready in lobby mode");
             return minigame.engine();
@@ -99,6 +100,8 @@ public final class DuelsBootstrap {
             texts.map(root -> Objectives.from(root.getConfigurationSection("scoreboard.objectives"))), DuelSettings.from(config), profiles, badges, missions);
         MatchServer<DuelsArena, DuelMatch> server = minigame.matches(new DuelGame(services), MatchEvents.NONE);
         MatchService<DuelsArena, DuelMatch> rooms = server.service();
+        String roomSchema = DuelsRoomSchema.build(texts);
+        server.customRooms(() -> roomSchema);
         server.spectators().allowWhen(player -> profiles.loaded(player).map(DuelPreferences::spectators).orElse(true));
         MatchConnector again = server.playAgainConnector();
         ScheduledJoins.register(plugin, core, GAME, again, false);

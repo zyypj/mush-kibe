@@ -1237,6 +1237,20 @@ messages:
   result-rank-3: "<center>&c3º {player} &7- {score}"
   result-nobody: "<center>&7Ninguém"
   coming-soon: "&cEste item chega em breve."
+  duel-self: "&cVocê não pode desafiar a si mesmo."
+  duel-offline: "&cO jogador &f{player} &cnão está online."
+  duel-not-in-lobby: "&cO jogador &f{player} &cprecisa estar no lobby do Duels."
+  duel-mode-unavailable: "&cEste modo não pode ser usado em desafios."
+  duel-sent: "&aVocê desafiou &f{player} &apara um duelo de &f{mode}&a. O desafio expira em 60 segundos."
+  duel-received:
+    - ""
+    - "&f{player} &ete desafiou para um duelo de &f{mode}&e!"
+    - "&7O desafio expira em 60 segundos."
+  duel-accept-button: "&a&lCLIQUE AQUI PARA ACEITAR"
+  duel-accept-hover: "&7Aceitar o desafio de &f{player}"
+  duel-no-challenge: "&cVocê não tem um desafio de &f{player}&c."
+  duel-accepted: "&aVocê aceitou o desafio de &f{player}&a. Indo para a sala..."
+  duel-unavailable: "&cNenhuma sala de duelo está disponível agora."
   kit-saved: "&aInventário salvo."
   kit-reset: "&aInventário redefinido para o padrão."
   kit-invalid: "&cColoque todos os itens do kit no inventário antes de salvar."
@@ -1831,6 +1845,12 @@ missions:
         name: "&aVoltar"
         lore:
           - "&7Para Missões do Duels"
+custom-room:
+  root: options
+  pages:
+    options:
+      title: "Opções da sala"
+      rows: 3
 lobby:
   kit-editor:
     title: "Editar inventários (1/1)"
