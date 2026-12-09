@@ -1039,3 +1039,171 @@ lobby:
       - "&e{family}: {level}"
       - "&f Wins: &b{wins}"
       - "&f Winstreak: &b{winstreak}"
+
+cosmetics:
+  menus:
+    categories:
+      title: "Duels Cosmetics"
+      final-kill:
+        item:
+          name: "&aKill Effect"
+          lore:
+            - "&8{owned}/{total} ({percent}%)"
+            - " "
+            - "&7Customize your kill"
+            - "&7effect."
+            - " "
+            - "&7Selected: &a{selected}"
+            - " "
+            - "&eClick to see more."
+      victory-effect:
+        item:
+          name: "&aVictory Effect"
+          lore:
+            - "&8{owned}/{total} ({percent}%)"
+            - " "
+            - "&7Customize your victory"
+            - "&7effect!"
+            - " "
+            - "&7Selected: &a{selected}"
+            - " "
+            - "&eClick to see more."
+      projectile-trail:
+        item:
+          name: "&aProjectile Trails"
+          lore:
+            - "&8{owned}/{total} ({percent}%)"
+            - " "
+            - "&7Customize the trail of"
+            - "&7your projectiles."
+            - " "
+            - "&7Selected: &a{selected}"
+            - " "
+            - "&eClick to see more."
+      back:
+        item:
+          name: "&aGo Back"
+          lore:
+            - "&7To Duels Menu"
+    final-kill:
+      title: "Kill Effect ({page}/{pages})"
+      none:
+        name: "&aNone"
+      random:
+        name: "&aRandom"
+        lore:
+          - "&7Selects a random cosmetic"
+          - "&7that you own"
+      back:
+        item:
+          name: "&aGo Back"
+          lore:
+            - "&7To Duels Cosmetics"
+      previous:
+        item:
+          name: "&aPage {page}"
+      next:
+        item:
+          name: "&aPage {page}"
+      selected:
+        item:
+          name: "&eSelected: &7{name}"
+      shop:
+        item:
+          name: "&aShop"
+          lore:
+            - " "
+            - "&7Check out the cosmetics"
+            - "&7on sale."
+            - " "
+            - "&eClick to see more."
+      lore:
+        owned-name: "&a{name}"
+        locked-name: "&c{name}"
+        ultra-tag: "&7Included in &d&lULTRA"
+        select-only:
+          - "&eLeft click: &fSelect"
+        select:
+          - "&eLeft click: &fSelect"
+          - "&eRight click: &fPreview"
+        selected:
+          - "&aAlready selected."
+        selected-with-preview:
+          - "&aAlready selected."
+          - "&eRight click: &fPreview"
+        buy:
+          - "&7Cost: &d{price} credits"
+          - "&cYou need {missing} more credits!"
+          - " "
+          - "&eLeft click: &fPurchase"
+          - "&eRight click: &fPreview"
+        buy-affordable:
+          - "&7Cost: &d{price} credits"
+          - " "
+          - "&eLeft click: &fPurchase"
+          - "&eRight click: &fPreview"
+        unavailable:
+          - "&cUnavailable."
+          - "&eRight click: &fPreview"
+    victory-effect:
+      title: "Victory Effect ({page}/{pages})"
+      random:
+        name: "&aRandom"
+        lore:
+          - "&7Selects a random cosmetic"
+          - "&7that you own"
+    projectile-trail:
+      title: "Projectile Trails ({page}/{pages})"
+      random:
+        name: "&aRandom"
+        lore:
+          - "&7Selects a random cosmetic"
+          - "&7that you own"
+victory-preview:
+  countdown:
+    - "&a3..."
+    - "&a2..."
+    - "&a1..."
+  back-item:
+    name: "&aBack to Lobby"
+  scoreboard:
+    title: "&b&lMUXE"
+    lines:
+      - ""
+      - "&fPreviewing:"
+      - "&e{name}"
+      - ""
+      - "&amuxe.com.br"
+final-kill-preview:
+  target:
+    action-bar: "&eHit the player!"
+    names:
+      - "&7Lucas"
+      - "&7Pedro"
+      - "&7Gabriel"
+      - "&7Noah"
+      - "&7Theo"
+      - "&7Davi"
+      - "&7Enzo"
+      - "&7Arthur"
+  back-item:
+    name: "&aBack to Lobby"
+  scoreboard:
+    title: "&b&lMUXE"
+    lines:
+      - ""
+      - "&fPreviewing:"
+      - "&e{name}"
+      - ""
+      - "&amuxe.com.br"
+projectile-trail-preview:
+  back-item:
+    name: "&aBack to Lobby"
+  scoreboard:
+    title: "&b&lMUXE"
+    lines:
+      - ""
+      - "&fPreviewing:"
+      - "&e{name}"
+      - ""
+      - "&amuxe.com.br"

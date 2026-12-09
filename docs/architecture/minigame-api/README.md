@@ -187,7 +187,7 @@ Package `customroom`. See [Custom room](../../features/custom-room/README.md) fo
 
 ## Cosmetics
 
-Victory effects, final kill effects, auras, projectile trails and kill messages are shared by every game (`CosmeticKind`), together with the catalog, the ownership profiles, the cosmetic menus and the lobby previews. A game adds its own on top (BedWars: bed destruction and wood types).
+Victory effects, final kill effects, auras, projectile trails and kill messages are shared by every game (`CosmeticKind`), together with the catalog, the ownership profiles, the cosmetic menus and the lobby previews. A game adds its own on top (BedWars: bed destruction and wood types). Duels uses the kill effect, the victory effect and the projectile trails.
 
 | Kind | Key | Ownership category | Lobby preview section |
 |---|---|---|---|
@@ -201,7 +201,8 @@ Victory effects, final kill effects, auras, projectile trails and kill messages 
 - **Ownership by game.** A cosmetic bought in one game is not owned in another: each game keeps its cosmetics in `<game>-<kind>`, generated from the game id. BedWars keeps `bedwars-vitoria` and the others it had; a new game gets its own categories without any setup.
 - **Overrides.** A game may override the catalog in its own `config.yml`, under `cosmetics.<key>`: `prices`, any field of a cosmetic, `hidden: true` to leave one out, or a cosmetic only that game has. `kill-messages` overrides the message sets. `CosmeticDefaults` merges both.
 - **One call.** `GameCosmetics.start(setup)` takes the game id and the kinds it uses, and builds the catalogs, the profiles, the effects played in the match, the auras, the trails, the kill messages and, on the game's lobby, the previews (read from the preview sections above). It gives the game the menu category of each kind (`category(kind, menus)`) and is the game's `MatchEvents`.
-- **Menus.** `CosmeticMenuSettings.from(menus, baseList, keys)` reads the categories menu of the game, and `CosmeticMenus` shows it and the lists: buying, selecting, previews and a way back to the game's own menu.
+- **Menus.** `CosmeticMenuSettings.from(menus, baseList, keys)` reads the categories menu of the game (`categories.soon`, items that only say coming soon, is optional), and `CosmeticMenus` shows it and the lists: buying, selecting, previews and a way back to the game's own menu.
+- **Trails.** `TrailTask.start(plugin, rooms, trails, seesOthers)` plays the trails in the match; `seesOthers` decides who sees the trails of other players' projectiles (the shooter always sees their own).
 - **Messages.** `cosmetic-selected`, `cosmetic-bought`, `cosmetic-not-enough`, `cosmetic-already-owned`, `cosmetic-unavailable`, `cosmetic-no-preview`, `cosmetic-failed`, `preview-only-lobby`, `preview-busy`.
 - **A game's own cosmetics.** Their animations can use the api helpers (`Kit`, `Body`, `Flight`, `HeadLantern`...). The stage test helpers (`RecordingStage`, `TracedStage`, `FakeTrail`) are test fixtures of the api: `testImplementation(testFixtures(projects.minigames.api))`.
 

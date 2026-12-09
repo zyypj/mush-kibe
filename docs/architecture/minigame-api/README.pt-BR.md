@@ -187,7 +187,7 @@ Pacote `customroom`. Veja [Sala custom](../../features/custom-room/README.pt-BR.
 
 ## Cosméticos
 
-Efeitos de vitória, efeitos de kill final, auras, rastros de projétil e mensagens de kill são compartilhados por todos os jogos (`CosmeticKind`), junto com o catálogo, os perfis de posse, os menus de cosméticos e as prévias do lobby. Um jogo acrescenta os próprios por cima (BedWars: destruição de cama e tipos de madeira).
+Efeitos de vitória, efeitos de kill final, auras, rastros de projétil e mensagens de kill são compartilhados por todos os jogos (`CosmeticKind`), junto com o catálogo, os perfis de posse, os menus de cosméticos e as prévias do lobby. Um jogo acrescenta os próprios por cima (BedWars: destruição de cama e tipos de madeira). O Duels usa o efeito de kill, o efeito de vitória e os rastros de projétil.
 
 | Tipo | Chave | Categoria de posse | Seção da prévia no lobby |
 |---|---|---|---|
@@ -201,7 +201,8 @@ Efeitos de vitória, efeitos de kill final, auras, rastros de projétil e mensag
 - **Posse por jogo.** Um cosmético comprado num jogo não vale em outro: cada jogo guarda os cosméticos em `<jogo>-<tipo>`, gerado a partir do id do jogo. O BedWars mantém `bedwars-vitoria` e as outras que já tinha; um jogo novo ganha as próprias categorias sem nenhuma configuração.
 - **Sobrescrever.** Um jogo pode sobrescrever o catálogo no próprio `config.yml`, em `cosmetics.<chave>`: `prices`, qualquer campo de um cosmético, `hidden: true` para tirar um, ou um cosmético que só esse jogo tem. `kill-messages` sobrescreve os conjuntos de mensagens. O `CosmeticDefaults` junta os dois.
 - **Uma chamada.** `GameCosmetics.start(setup)` recebe o id do jogo e os tipos que ele usa, e monta os catálogos, os perfis, os efeitos tocados na partida, as auras, os rastros, as mensagens de kill e, no lobby do jogo, as prévias (lidas das seções de prévia acima). Ele entrega ao jogo a categoria de menu de cada tipo (`category(tipo, menus)`) e é o `MatchEvents` do jogo.
-- **Menus.** `CosmeticMenuSettings.from(menus, listaBase, chaves)` lê o menu de categorias do jogo, e o `CosmeticMenus` mostra ele e as listas: compra, seleção, prévias e um caminho de volta para o menu do próprio jogo.
+- **Menus.** `CosmeticMenuSettings.from(menus, listaBase, chaves)` lê o menu de categorias do jogo (`categories.soon`, itens que só dizem em breve, é opcional), e o `CosmeticMenus` mostra ele e as listas: compra, seleção, prévias e um caminho de volta para o menu do próprio jogo.
+- **Rastros.** `TrailTask.start(plugin, rooms, rastros, vêOutros)` toca os rastros na partida; `vêOutros` decide quem vê os rastros dos projéteis dos outros jogadores (quem atirou sempre vê o seu).
 - **Mensagens.** `cosmetic-selected`, `cosmetic-bought`, `cosmetic-not-enough`, `cosmetic-already-owned`, `cosmetic-unavailable`, `cosmetic-no-preview`, `cosmetic-failed`, `preview-only-lobby`, `preview-busy`.
 - **Cosméticos do próprio jogo.** As animações deles podem usar os auxiliares do api (`Kit`, `Body`, `Flight`, `HeadLantern`...). Os auxiliares de teste de palco (`RecordingStage`, `TracedStage`, `FakeTrail`) são test fixtures do api: `testImplementation(testFixtures(projects.minigames.api))`.
 

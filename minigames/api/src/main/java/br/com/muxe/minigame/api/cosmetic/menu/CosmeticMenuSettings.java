@@ -42,7 +42,7 @@ public record CosmeticMenuSettings(
             categories.getInt("rows", 6),
             byKey,
             Optional.ofNullable(categories.getConfigurationSection("team-color")).map(MenuSlot::from),
-            itemsBySlot(section(categories, "soon")),
+            Optional.ofNullable(categories.getConfigurationSection("soon")).map(CosmeticMenuSettings::itemsBySlot).orElse(Map.of()),
             MenuSlot.from(section(categories, "back"))
         );
     }
