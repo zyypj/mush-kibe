@@ -1691,11 +1691,9 @@ custom-room:
     duels:
       title: "Select mode (Duels)"
       modes:
-        sopa:
-          name: "&aSoup"
         gladiator:
           name: "&aGladiator"
-        no-debuff:
+        no_debuff:
           name: "&aNo Debuff"
         uhc:
           name: "&aUHC"
@@ -1705,27 +1703,25 @@ custom-room:
           name: "&aGapple"
         lava:
           name: "&aLava"
-        the-bridge:
+        the_bridge:
           name: "&aThe Bridge"
         sumo:
           name: "&aSumo"
         boxing:
           name: "&aBoxing"
-        bed-fight:
+        bed_fight:
           name: "&aBed Fight"
-        fireball-fight:
+        fireball_fight:
           name: "&aFireball Fight"
-        hg-simulator:
-          name: "&aHG Simulator"
-        pearl-fight:
+        pearl_fight:
           name: "&aPearl Fight"
-        bed-rush:
+        bed_rush:
           name: "&aBed Rush"
         classic:
           name: "&aClassic"
-        block-fight:
+        block_fight:
           name: "&aBlock Fight"
-        block-sumo:
+        block_sumo:
           name: "&aBlock Sumo"
   room-menu:
     create-title: "Creating room..."
