@@ -1,9 +1,10 @@
-package br.com.muxe.minigame.bedwars.cosmetic.menu;
+package br.com.muxe.minigame.api.lobby;
 
 import br.com.muxe.core.bukkit.buildmode.BuildModeHook;
 import br.com.muxe.core.common.language.domain.LanguageLookup;
 import br.com.muxe.core.common.language.domain.Localized;
 import br.com.muxe.minigame.api.cosmetic.menu.MenuSlot;
+import java.util.function.Consumer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -14,18 +15,18 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 
-public final class BedWarsMenuItem implements Listener, BuildModeHook {
+public final class LobbyMenuItem implements Listener, BuildModeHook {
 
     private final Plugin plugin;
     private final Localized<MenuSlot> items;
     private final LanguageLookup languages;
-    private final BedWarsMenu menu;
+    private final Consumer<Player> open;
 
-    public BedWarsMenuItem(Plugin plugin, Localized<MenuSlot> items, LanguageLookup languages, BedWarsMenu menu) {
+    public LobbyMenuItem(Plugin plugin, Localized<MenuSlot> items, LanguageLookup languages, Consumer<Player> open) {
         this.plugin = plugin;
         this.items = items;
         this.languages = languages;
-        this.menu = menu;
+        this.open = open;
     }
 
     public int index() {
@@ -60,6 +61,6 @@ public final class BedWarsMenuItem implements Listener, BuildModeHook {
             return;
         }
         event.setCancelled(true);
-        menu.open(player);
+        open.accept(player);
     }
 }
