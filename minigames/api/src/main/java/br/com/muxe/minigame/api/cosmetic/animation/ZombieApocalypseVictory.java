@@ -51,7 +51,6 @@ public final class ZombieApocalypseVictory implements SceneAnimation {
     static final double SWIRL_TURN = 11.5;
     static final int SWIRLING = 3;
     static final int SMOKE_EVERY = 4;
-    static final double WINNER_EYES = 1.62;
     static final int GROUND_BLOCK = Kit.blockId(Material.STONE, 0);
 
     @Override
@@ -144,7 +143,7 @@ public final class ZombieApocalypseVictory implements SceneAnimation {
                 zombies.clear();
                 return;
             }
-            Vec winner = winner();
+            Vec winner = Winner.feet(scene, stage);
             if (tick == 0) {
                 stage.sound("ambient.weather.thunder", winner, 0.6f, 1);
             }
@@ -164,13 +163,6 @@ public final class ZombieApocalypseVictory implements SceneAnimation {
                     zombies.remove(zombie);
                 }
             }
-        }
-
-        private Vec winner() {
-            if (scene.riders().isEmpty()) {
-                return origin;
-            }
-            return stage.eyes(scene.riders().getFirst()).map(eyes -> eyes.add(0, -WINNER_EYES, 0)).orElse(origin);
         }
 
         private void around(Vec winner, int tick) {

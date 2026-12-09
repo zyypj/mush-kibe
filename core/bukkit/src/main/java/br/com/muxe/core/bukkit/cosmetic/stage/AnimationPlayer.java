@@ -25,33 +25,46 @@ public final class AnimationPlayer {
     }
 
     public Playback play(BedAnimation animation, World world, BedFrame bed, Vec breaker, Supplier<Collection<Player>> viewers, Runnable onFinish) {
-        return run(animation.id(), world, viewers, onFinish,
+        return run(animation.id(), world, viewers, onFinish, false,
             (stage, timeline) -> animation.script(bed, breaker, stage, timeline, ThreadLocalRandom.current()));
     }
 
     public Playback play(SceneAnimation animation, World world, Scene scene, Supplier<Collection<Player>> viewers, Runnable onFinish) {
-        return run(animation.id(), world, viewers, onFinish,
+        return run(animation.id(), world, viewers, onFinish, false,
             (stage, timeline) -> animation.script(scene, stage, timeline, ThreadLocalRandom.current()));
     }
 
-    private Playback run(String id, World world, Supplier<Collection<Player>> viewers, Runnable onFinish, BiConsumer<PacketStage, Timeline> script) {
-        PacketStage stage = new PacketStage(world, viewers, MountGuard.of(plugin));
-        Timeline timeline = new Timeline();
-        script.accept(stage, timeline);
-        Playback playback = new Playback(stage, new PlaybackLifecycle(timeline.length()));
+    public Playback playUntilLeft(SceneAnimation animation, World world, Supplier<Scene> scene, Supplier<Collection<Player>> viewers) {
+        return run(animation.id(), world, viewers, () -> {
+        }, true, (stage, timeline) -> animation.script(scene.get(), stage, timeline, ThreadLocalRandom.current()));
+    }
+
+    private Playback run(String id, World world, Supplier<Collection<Player>> viewers, Runnable onFinish, boolean encore,
+                         BiConsumer<PacketStage, Timeline> script) {
+        PacketStage first = new PacketStage(world, viewers, MountGuard.of(plugin));
+        Timeline firstTimeline = new Timeline();
+        script.accept(first, firstTimeline);
+        Playback playback = new Playback(first, firstTimeline, new PlaybackLifecycle(firstTimeline.length(), encore));
         playback.task = plugin.getServer().getScheduler().runTaskTimer(plugin, () -> {
             try {
                 int tick = playback.lifecycle.tick();
-                switch (playback.lifecycle.next(stage.watched())) {
+                switch (playback.lifecycle.next(playback.stage.watched())) {
                     case PLAY -> {
-                        stage.tick();
-                        timeline.run(tick);
+                        playback.stage.tick();
+                        playback.timeline.run(tick);
+                    }
+                    case RESTART -> {
+                        playback.stage.close();
+                        playback.stage = new PacketStage(world, viewers, MountGuard.of(plugin));
+                        playback.timeline = new Timeline();
+                        script.accept(playback.stage, playback.timeline);
+                        playback.lifecycle.restarted(playback.timeline.length());
                     }
                     case FINISH -> {
-                        stage.tick();
+                        playback.stage.tick();
                         onFinish.run();
                     }
-                    case HOLD -> stage.tick();
+                    case HOLD -> playback.stage.tick();
                     case CLOSE, DONE -> playback.close();
                 }
             } catch (RuntimeException exception) {
@@ -69,12 +82,14 @@ public final class AnimationPlayer {
 
     public static final class Playback {
 
-        private final PacketStage stage;
         private final PlaybackLifecycle lifecycle;
+        private PacketStage stage;
+        private Timeline timeline;
         private BukkitTask task;
 
-        private Playback(PacketStage stage, PlaybackLifecycle lifecycle) {
+        private Playback(PacketStage stage, Timeline timeline, PlaybackLifecycle lifecycle) {
             this.stage = stage;
+            this.timeline = timeline;
             this.lifecycle = lifecycle;
         }
 

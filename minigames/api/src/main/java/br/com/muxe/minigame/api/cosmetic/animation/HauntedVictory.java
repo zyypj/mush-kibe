@@ -156,7 +156,6 @@ public final class HauntedVictory implements SceneAnimation {
         private final Scene scene;
         private final Stage stage;
         private final RandomGenerator random;
-        private final Vec origin;
         private final Actor[] ghasts = new Actor[2];
         private final List<Piece> pieces = new ArrayList<>();
 
@@ -164,7 +163,6 @@ public final class HauntedVictory implements SceneAnimation {
             this.scene = scene;
             this.stage = stage;
             this.random = random;
-            this.origin = scene.origin();
         }
 
         void tick(int tick) {
@@ -172,9 +170,9 @@ public final class HauntedVictory implements SceneAnimation {
                 clear();
                 return;
             }
-            Vec winner = winner();
+            Vec winner = Winner.feet(scene, stage);
             if (tick >= GHASTS_AT) {
-                ghasts(tick - GHASTS_AT);
+                ghasts(winner, tick - GHASTS_AT);
                 if ((tick - GHASTS_AT) % ANNOUNCE_EVERY == 0) {
                     stage.sound("fireworks.launch", winner, 3, 1);
                 }
@@ -189,16 +187,9 @@ public final class HauntedVictory implements SceneAnimation {
             }
         }
 
-        private Vec winner() {
-            if (scene.riders().isEmpty()) {
-                return origin;
-            }
-            return stage.eyes(scene.riders().getFirst()).map(eyes -> eyes.add(0, -1.62, 0)).orElse(origin);
-        }
-
-        private void ghasts(int age) {
+        private void ghasts(Vec winner, int age) {
             for (int index = 0; index < ghasts.length; index++) {
-                Vec at = ghastPosition(origin, age, index);
+                Vec at = ghastPosition(winner, age, index);
                 if (ghasts[index] == null) {
                     ghasts[index] = stage.mob("Ghast", at, ghastYaw(age, index));
                 } else {
@@ -209,7 +200,7 @@ public final class HauntedVictory implements SceneAnimation {
                 }
             }
             if (age == SCREAM_AT) {
-                stage.sound("mob.ghast.scream", ghastPosition(origin, age, 0), 0.6f, 0.92f);
+                stage.sound("mob.ghast.scream", ghastPosition(winner, age, 0), 0.6f, 0.92f);
             }
         }
 

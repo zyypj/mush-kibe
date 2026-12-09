@@ -1,5 +1,6 @@
 package br.com.muxe.minigame.api.cosmetic.trail;
 
+import br.com.muxe.minigame.api.cosmetic.trail.effect.BirdsTrail;
 import br.com.muxe.minigame.api.cosmetic.trail.effect.ColorCycleTrail;
 import br.com.muxe.minigame.api.cosmetic.trail.effect.FortuneSpiralTrail;
 import br.com.muxe.minigame.api.cosmetic.trail.effect.ItemDropTrail;
@@ -34,7 +35,8 @@ public final class ProjectileTrails {
         ParticleTrail.SANGRENTO,
         ParticleTrail.CRITICO_ENCANTADO,
         RandomParticleTrail.MEGA_LOUCURA,
-        ColorCycleTrail.ARCO_IRIS);
+        ColorCycleTrail.ARCO_IRIS,
+        BirdsTrail.PASSARINHOS);
 
     private ProjectileTrails() {
     }

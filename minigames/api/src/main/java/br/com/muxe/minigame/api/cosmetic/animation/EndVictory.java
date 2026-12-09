@@ -37,7 +37,6 @@ public final class EndVictory implements SceneAnimation {
     static final float STEP_VOLUME = 0.15f;
     static final int LAUNCH_FIRST = 1;
     static final int LAUNCH_EVERY = 10;
-    static final double EYE_HEIGHT = 1.62;
 
     @Override
     public String id() {
@@ -77,6 +76,7 @@ public final class EndVictory implements SceneAnimation {
         private final EndPillars pillars;
         private final List<Enderman> endermen = new ArrayList<>();
         private Enderman visitor;
+        private Optional<UUID> host = Optional.empty();
 
         Show(Scene scene, Stage stage, RandomGenerator random) {
             this.scene = scene;
@@ -100,7 +100,7 @@ public final class EndVictory implements SceneAnimation {
                 pillars.raiseReached(stage, wave);
             }
             if (tick >= LAUNCH_FIRST && (tick - LAUNCH_FIRST) % LAUNCH_EVERY == 0) {
-                stage.sound("fireworks.launch", feet(winner()), 3, 1);
+                stage.sound("fireworks.launch", Winner.feet(scene, stage), 3, 1);
             }
             for (int spawn : ENDERMEN_TICKS) {
                 if (tick == spawn) {
@@ -110,20 +110,15 @@ public final class EndVictory implements SceneAnimation {
             if (tick == TELEPORT_TICK && !endermen.isEmpty()) {
                 visit();
             }
+            if (tick > TELEPORT_TICK && tick < WALK_FROM && visitor != null) {
+                visitor.face(Winner.feet(host, scene, stage));
+            }
             if (tick == IDLE_TICK && visitor != null) {
                 stage.sound("mob.endermen.idle", visitor.position, 1, 1);
             }
             if (tick >= WALK_FROM && visitor != null) {
                 visitor.walk(tick - WALK_FROM);
             }
-        }
-
-        private Optional<UUID> winner() {
-            return scene.riders().isEmpty() ? Optional.empty() : Optional.of(scene.riders().getFirst());
-        }
-
-        private Vec feet(Optional<UUID> rider) {
-            return rider.flatMap(stage::eyes).map(eyes -> eyes.add(0, -EYE_HEIGHT, 0)).orElse(scene.origin());
         }
 
         private void summon() {
@@ -137,8 +132,8 @@ public final class EndVictory implements SceneAnimation {
 
         private void visit() {
             List<UUID> riders = scene.riders().stream().filter(rider -> stage.eyes(rider).isPresent()).toList();
-            Optional<UUID> host = riders.isEmpty() ? Optional.empty() : Optional.of(riders.get(random.nextInt(riders.size())));
-            Vec target = feet(host);
+            host = riders.isEmpty() ? Optional.empty() : Optional.of(riders.get(random.nextInt(riders.size())));
+            Vec target = Winner.feet(host, scene, stage);
             Vec beside = spot(stage::solid, target, BESIDE_MIN, BESIDE_MAX, random)
                 .orElseGet(() -> target.add(Kit.horizontal(random.nextDouble() * 360, BESIDE_MAX)));
             visitor = endermen.getFirst();
@@ -159,6 +154,11 @@ public final class EndVictory implements SceneAnimation {
                 this.actor = actor;
                 this.position = position;
                 this.yaw = yaw;
+            }
+
+            void face(Vec target) {
+                yaw = position.yawTowards(target);
+                actor.teleport(position, yaw, 0);
             }
 
             void walk(int step) {

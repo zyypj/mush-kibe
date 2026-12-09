@@ -78,6 +78,8 @@ FileConfiguration config = PluginConfig.load(plugin);
 
 `load` salva o `config.yml` padrão quando não há nenhum, depois escreve no arquivo do servidor todas as chaves do `config.yml` do jar que faltam nele, sem mudar os valores que já estão lá, e lê o arquivo de novo. Um plugin atualizado com seções ou mensagens novas continua funcionando num servidor cujo arquivo foi criado por uma versão antiga. O BedWars e o Muxe-Core carregam a configuração assim. Sem isso, uma seção que só o jar tem é lida como uma seção vazia, e uma leitura com valor padrão explícito (como `getString("material", "")`) devolve esse padrão.
 
+`PluginConfig.load(plugin, migrations)` também troca valores que uma versão antiga escreveu e que agora estão errados: cada `ConfigMigration(path, from, to)` muda o valor em `path` para `to` só quando o arquivo do servidor ainda tem exatamente `from`, então um valor que o operador mudou de propósito é mantido. O Muxe-Core lista suas migrações em `CoreConfigMigrations` (hoje `menus.statistics.games.duels.opens`, de `soon` para `duels`).
+
 ### Editor de configuração
 
 A equipe vê e altera o `config.yml` de um plugin dentro do jogo, sem editar arquivos. As peças ficam em `br.com.muxe.core.bukkit.config.edit`, e o comando em `br.com.muxe.core.bukkit.command.config`.

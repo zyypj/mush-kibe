@@ -136,25 +136,18 @@ public final class InfernoVictory implements SceneAnimation {
                 stage.time(dayTime(tick));
             }
             if (tick >= LAUNCH_FIRST && (tick - LAUNCH_FIRST) % LAUNCH_EVERY == 0) {
-                stage.sound("fireworks.launch", winner(), 3, 1);
+                stage.sound("fireworks.launch", Winner.feet(scene, stage), 3, 1);
             }
             if (tick >= 1) {
                 flame();
             }
-            blazes.forEach(Blaze::fall);
+            blazes.forEach(Blaze::step);
             breathe();
             if (tick >= FIRST_SHOT && (tick - FIRST_SHOT) % SHOT_EVERY == 0) {
                 shoot();
             }
             fly();
             settleDebris();
-        }
-
-        private Vec winner() {
-            if (scene.riders().isEmpty()) {
-                return scene.origin();
-            }
-            return stage.eyes(scene.riders().getFirst()).map(eyes -> eyes.add(0, -EYE_HEIGHT, 0)).orElse(scene.origin());
         }
 
         private Map<UUID, Vec> feet() {
@@ -173,11 +166,12 @@ public final class InfernoVictory implements SceneAnimation {
 
         private void shoot() {
             Blaze shooter = blazes.get(random.nextInt(blazes.size()));
-            List<Vec> targets = new ArrayList<>(feet().values());
-            Vec target = targets.isEmpty() ? scene.origin() : targets.get(random.nextInt(targets.size()));
+            List<UUID> targets = new ArrayList<>(feet().keySet());
+            Optional<UUID> aimed = targets.isEmpty() ? Optional.empty() : Optional.of(targets.get(random.nextInt(targets.size())));
+            Vec target = Winner.feet(aimed, scene, stage);
             Vec eyes = target.add(0, EYE_HEIGHT, 0);
             Vec start = shooter.position.add(0, BLAZE_EYES, 0);
-            shooter.face(target);
+            shooter.aim(aimed, target);
             Fireball fireball = new Fireball(start, eyes, heading);
             Actor actor = stage.fireball(start, heading);
             actor.velocity(fireball.motion());
@@ -289,6 +283,7 @@ public final class InfernoVictory implements SceneAnimation {
             private Vec position;
             private float facing;
             private boolean landed;
+            private Optional<UUID> target = Winner.of(scene);
 
             Blaze(Actor actor, Vec position) {
                 this.actor = actor;
@@ -296,10 +291,21 @@ public final class InfernoVictory implements SceneAnimation {
                 this.facing = yaw;
             }
 
-            void fall() {
-                if (landed) {
-                    return;
+            void step() {
+                if (!landed) {
+                    fall();
                 }
+                facing = position.yawTowards(Winner.feet(target, scene, stage));
+                actor.teleport(position, facing, 0);
+            }
+
+            void aim(Optional<UUID> who, Vec at) {
+                target = who;
+                facing = position.yawTowards(at);
+                actor.teleport(position, facing, 0);
+            }
+
+            private void fall() {
                 Vec next = position.add(0, -BLAZE_FALL, 0);
                 int blockY = (int) Math.floor(next.y());
                 if (stage.solid((int) Math.floor(next.x()), blockY, (int) Math.floor(next.z()))) {
@@ -307,12 +313,6 @@ public final class InfernoVictory implements SceneAnimation {
                     landed = true;
                 }
                 position = next;
-                actor.teleport(position, facing, 0);
-            }
-
-            void face(Vec target) {
-                facing = position.yawTowards(target);
-                actor.teleport(position, facing, 0);
             }
         }
 

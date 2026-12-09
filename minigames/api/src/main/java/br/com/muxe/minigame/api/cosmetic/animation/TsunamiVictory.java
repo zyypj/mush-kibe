@@ -4,7 +4,6 @@ import br.com.muxe.core.bukkit.cosmetic.animation.Scene;
 import br.com.muxe.core.bukkit.cosmetic.animation.SceneAnimation;
 import br.com.muxe.core.bukkit.cosmetic.animation.Stage;
 import br.com.muxe.core.bukkit.cosmetic.animation.Timeline;
-import br.com.muxe.core.bukkit.cosmetic.animation.Vec;
 import java.util.random.RandomGenerator;
 
 public final class TsunamiVictory implements SceneAnimation {
@@ -29,7 +28,7 @@ public final class TsunamiVictory implements SceneAnimation {
         SeaLife life = new SeaLife(stage, flood, scene.area(), scene.origin().y(), random);
         timeline.at(0, () -> {
             scene.riders().forEach(stage::letFly);
-            stage.sound("mob.enderdragon.growl", feet(scene, stage), 3, 1);
+            stage.sound("mob.enderdragon.growl", Winner.feet(scene, stage), 3, 1);
         });
         timeline.repeat(0, RAIN_TICKS, 1, tick -> stage.rain(rain(tick)));
         timeline.repeat(0, LENGTH - 1, 1, tick -> {
@@ -38,19 +37,15 @@ public final class TsunamiVictory implements SceneAnimation {
             }
             life.live();
         });
-        timeline.repeat(LAUNCH_FIRST, LENGTH - 1, LAUNCH_EVERY, tick -> stage.sound("fireworks.launch", feet(scene, stage), 3, 1));
+        timeline.repeat(LAUNCH_FIRST, LENGTH - 1, LAUNCH_EVERY, tick -> stage.sound("fireworks.launch", Winner.feet(scene, stage), 3, 1));
         for (int splash = 0; splash < SPLASH_PITCHES.length; splash++) {
             float pitch = SoundPitch.of(SPLASH_PITCHES[splash]);
-            timeline.at(SPLASH_FIRST + splash * SPLASH_EVERY, () -> stage.sound("random.splash", feet(scene, stage), 3, pitch));
+            timeline.at(SPLASH_FIRST + splash * SPLASH_EVERY, () -> stage.sound("random.splash", Winner.feet(scene, stage), 3, pitch));
         }
         timeline.lasts(LENGTH);
     }
 
     static float rain(int tick) {
         return Math.min(1, (tick + 1) * RAIN_STEP);
-    }
-
-    private static Vec feet(Scene scene, Stage stage) {
-        return scene.riders().stream().findFirst().flatMap(stage::eyes).map(eyes -> eyes.add(0, -Riders.EYE_HEIGHT, 0)).orElse(scene.origin());
     }
 }

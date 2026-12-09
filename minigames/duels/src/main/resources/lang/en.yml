@@ -566,6 +566,8 @@ lobby:
         name: "Block Fight"
       block_sumo:
         name: "Block Sumo"
+      hg_simulator:
+        name: "HG Simulator"
     back:
       item:
         name: "&aBack"
@@ -1163,6 +1165,12 @@ cosmetics:
         lore:
           - "&7Selects a random cosmetic"
           - "&7that you own"
+  final-kill:
+    cosmetics:
+      explosao:
+        name: "Explosion"
+        description:
+          - "&7Boom!"
 victory-preview:
   countdown:
     - "&a3..."

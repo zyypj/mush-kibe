@@ -19,7 +19,8 @@ public final class SceneAnimations {
         return new SceneAnimations(List.of(new PaintVictory(), new FlyingHyenaVictory(), new FlyingPigVictory(), new BalloonsVictory(), new PumpkinHarvestVictory(),
             new HauntedVictory(), new PaparazziVictory(), new ZombieApocalypseVictory(), new GrapplerVictory(), new NecromancerVictory(), new DesertVictory(),
             new WitchVictory(), new DragonVictory(), new InfernoVictory(), new EndVictory(), new TsunamiVictory(), new WitherVictory(), new DuskVictory(),
-            new FrozenVictory(), new FestivalVictory(), new MagicalGirlVictory(), new EnchantedVictory()));
+            new FrozenVictory(), new FestivalVictory(), new MagicalGirlVictory(), new EnchantedVictory(), new AnvilVictory(), new CelestialVictory(),
+            new SkullVictory(), new RainyVictory()));
     }
 
     public static SceneAnimations finalKills() {
@@ -31,7 +32,8 @@ public final class SceneAnimations {
             new DiscoPartyFinalKill(), new FireworksFinalKill(), new GalacticFinalKill(), new MagicalGirlFinalKill(), new IgniteFinalKill(),
             new FlowerGardenFinalKill(), new CoinsFinalKill(), new MagicTrickFinalKill(), new SnowPenguinsFinalKill(), new EndPortalFinalKill(),
             new LightningFinalKill(), ShatterFinalKill.glass(), ShatterFinalKill.redstone(), new SixSevenFinalKill(), new PaintFinalKill(), new MidasTouchFinalKill(),
-            new ChineseDragonsFinalKill(), new VanillaFinalKill()));
+            new ChineseDragonsFinalKill(), new VanillaFinalKill(), new ExplosionFinalKill(), new AnvilFinalKill(), new CelestialFinalKill(),
+            new GrinningSkullFinalKill(), new RainyFinalKill()));
     }
 
     public static SceneAnimations auras() {

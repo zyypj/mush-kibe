@@ -1171,6 +1171,67 @@ kits:
     fill:
       material: MUSHROOM_SOUP
   sky_wars:
+  hg_simulator:
+    items:
+      "0":
+        material: IRON_HELMET
+      "1":
+        material: IRON_CHESTPLATE
+      "2":
+        material: IRON_LEGGINGS
+      "3":
+        material: IRON_BOOTS
+      "4":
+        material: BOWL
+        amount: 64
+      "5":
+        material: INK_SACK
+        data: 3
+        amount: 64
+      "6":
+        material: RED_MUSHROOM
+        amount: 64
+      "7":
+        material: BROWN_MUSHROOM
+        amount: 64
+      "8":
+        material: LAVA_BUCKET
+      "13":
+        material: BOWL
+        amount: 64
+      "14":
+        material: INK_SACK
+        data: 3
+        amount: 64
+      "15":
+        material: RED_MUSHROOM
+        amount: 64
+      "16":
+        material: BROWN_MUSHROOM
+        amount: 64
+      "17":
+        material: LAVA_BUCKET
+      "25":
+        material: STONE_PICKAXE
+      "26":
+        material: STONE_AXE
+      "36":
+        material: DIAMOND_SWORD
+        enchantments:
+          DAMAGE_ALL: 1
+      "37":
+        material: COBBLE_WALL
+        amount: 64
+      "38":
+        material: WOOD
+        amount: 64
+      "39":
+        material: WEB
+        amount: 2
+      "40":
+        material: LAVA_BUCKET
+      "44":
+        material: WATER_BUCKET
 
 messages:
   map-vip-only: "&cExclusivo para &aVIPs&c."
@@ -1910,6 +1971,11 @@ lobby:
         name: "Fireball Fight"
         icon:
           material: FIREBALL
+      hg_simulator:
+        slot: 21
+        name: "HG Simulator"
+        icon:
+          material: COBBLE_WALL
       pearl_fight:
         slot: 22
         name: "Pearl Fight"
@@ -3446,6 +3512,22 @@ cosmetics:
         lore:
           - "&7Seleciona um cosmético"
           - "&7aleatório que você possui"
+  final-kill:
+    cosmetics:
+      explosao:
+        name: "Explosão"
+        icon:
+          material: SULPHUR
+        stars: 0
+        description:
+          - "&7Boom!"
+        availability: DEFAULT
+  victory-effect:
+    cosmetics:
+      caveira:
+        price: 350
+      chuvoso:
+        price: 350
 victory-preview:
   world: "previa_efeito_de_vitoria"
   spawn:

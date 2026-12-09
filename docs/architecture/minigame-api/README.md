@@ -189,6 +189,8 @@ Package `customroom`. See [Custom room](../../features/custom-room/README.md) fo
 
 Victory effects, final kill effects, auras, projectile trails and kill messages are shared by every game (`CosmeticKind`), together with the catalog, the ownership profiles, the cosmetic menus and the lobby previews. A game adds its own on top (BedWars: bed destruction and wood types). Duels uses the kill effect, the victory effect and the projectile trails.
 
+The victory effect of a match plays again from the start each time it ends (`SceneCosmetics.playUntilLeft`, `AnimationPlayer.playUntilLeft`), so it lasts until the players are sent out of the match: it closes once nobody of its audience is left in the world. Each new run is staged where the winner stands and looks at that moment, so the effect follows the winner around the arena. Final kills and lobby previews play once.
+
 | Kind | Key | Ownership category | Lobby preview section |
 |---|---|---|---|
 | `VICTORY_EFFECT` | `victory-effect` | `<game>-vitoria` | `victory-preview` |
@@ -197,7 +199,7 @@ Victory effects, final kill effects, auras, projectile trails and kill messages 
 | `PROJECTILE_TRAIL` | `projectile-trail` | `<game>-rastro` | `projectile-trail-preview` |
 | `KILL_MESSAGE` | `kill-message` | `<game>-mensagem-kill` | none |
 
-- **One catalog.** `cosmetics.yml`, inside the api jar, declares every shared cosmetic once: name, icon, stars, tag, availability, description, the prices by stars and the kill message sets (`kill-messages`).
+- **One catalog.** `cosmetics.yml`, inside the api jar, declares every shared cosmetic once: name, icon, stars, tag, availability, description, the prices by stars and the kill message sets (`kill-messages`). A cosmetic with its own `price` costs that instead of the price of its stars; a game sets it in its own `cosmetics.<kind>.cosmetics.<id>.price` (Duels: the 2-star victories Caveira and Chuvoso cost 350).
 - **Ownership by game.** A cosmetic bought in one game is not owned in another: each game keeps its cosmetics in `<game>-<kind>`, generated from the game id. BedWars keeps `bedwars-vitoria` and the others it had; a new game gets its own categories without any setup.
 - **Overrides.** A game may override the catalog in its own `config.yml`, under `cosmetics.<key>`: `prices`, any field of a cosmetic, `hidden: true` to leave one out, or a cosmetic only that game has. `kill-messages` overrides the message sets. `CosmeticDefaults` merges both.
 - **One call.** `GameCosmetics.start(setup)` takes the game id and the kinds it uses, and builds the catalogs, the profiles, the effects played in the match, the auras, the trails, the kill messages and, on the game's lobby, the previews (read from the preview sections above). It gives the game the menu category of each kind (`category(kind, menus)`) and is the game's `MatchEvents`.

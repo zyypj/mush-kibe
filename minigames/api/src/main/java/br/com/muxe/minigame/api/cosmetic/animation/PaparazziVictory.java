@@ -9,8 +9,6 @@ import br.com.muxe.core.bukkit.cosmetic.animation.Timeline;
 import br.com.muxe.core.bukkit.cosmetic.animation.Vec;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
 import java.util.random.RandomGenerator;
 
 public final class PaparazziVictory implements SceneAnimation {
@@ -23,7 +21,6 @@ public final class PaparazziVictory implements SceneAnimation {
     static final int REFRESH_EVERY = 2;
     static final int REFRESHES = 20;
     static final int FACE_LIFE = (REFRESHES - 1) * REFRESH_EVERY;
-    static final double EYE_HEIGHT = 1.62;
     static final double MIN_DISTANCE = 3.1;
     static final double MAX_DISTANCE = 5.0;
     static final double MAX_BEARING = 45;
@@ -129,6 +126,10 @@ public final class PaparazziVictory implements SceneAnimation {
         return toward.length() == 0 ? new Vec(1, 0, 0) : new Vec(toward.z(), 0, -toward.x());
     }
 
+    static Placement turned(Placement placement, Vec viewer) {
+        return new Placement(placement.anchor(), rightToward(placement.anchor(), viewer));
+    }
+
     static Vec world(Placement placement, double u, double v) {
         return placement.anchor().add(placement.right().multiply(u)).add(0, v, 0);
     }
@@ -145,11 +146,6 @@ public final class PaparazziVictory implements SceneAnimation {
         return new Vec(forward.x() * cos - forward.z() * sin, 0, forward.x() * sin + forward.z() * cos);
     }
 
-    static Vec flat(Vec direction) {
-        Vec flat = new Vec(direction.x(), 0, direction.z()).normalize();
-        return flat.length() == 0 ? new Vec(0, 0, 1) : flat;
-    }
-
     private static FacePoint ellipse(double centerU, double centerV, double radiusU, double radiusV, double degrees, double[] color) {
         double radians = Math.toRadians(degrees);
         return new FacePoint(centerU + Math.cos(radians) * radiusU, centerV + Math.sin(radians) * radiusV, color);
@@ -159,10 +155,12 @@ public final class PaparazziVictory implements SceneAnimation {
         Placement[] placement = new Placement[1];
         timeline.repeat(start, Math.min(start + FACE_LIFE, LENGTH), REFRESH_EVERY, offset -> {
             if (offset == 0) {
-                placement[0] = place(feet(scene, stage), forward(scene, stage), random);
+                placement[0] = place(Winner.feet(scene, stage), Winner.facing(scene, stage), random);
                 Vec anchor = placement[0].anchor();
                 stage.sound("mob.chicken.plop", anchor, 0.6f, (float) Kit.between(random, MIN_POP_PITCH, MAX_POP_PITCH));
                 stage.particle("FIREWORKS_SPARK", anchor, SPAWN_SPARKS, Vec.ZERO, SPAWN_SPARK_SPEED);
+            } else {
+                placement[0] = turned(placement[0], Winner.feet(scene, stage));
             }
             draw(stage, placement[0], random);
         });
@@ -188,7 +186,7 @@ public final class PaparazziVictory implements SceneAnimation {
     private static void flash(Scene scene, Stage stage, Timeline timeline, RandomGenerator random, int tick) {
         Actor[] rocket = new Actor[1];
         timeline.at(tick, () -> {
-            Vec spot = flashSpot(feet(scene, stage), forward(scene, stage), random);
+            Vec spot = flashSpot(Winner.feet(scene, stage), Winner.facing(scene, stage), random);
             Burst burst = Kit.burst(Kit.BALL, true, false, Kit.WHITE);
             rocket[0] = stage.firework(spot, List.of(burst));
             rocket[0].velocity(new Vec(0, 0.05, 0));
@@ -197,18 +195,6 @@ public final class PaparazziVictory implements SceneAnimation {
         });
         timeline.at(tick + 1, () -> rocket[0].status(17));
         timeline.at(tick + 2, () -> rocket[0].remove());
-    }
-
-    private static Vec feet(Scene scene, Stage stage) {
-        return winner(scene).flatMap(stage::eyes).map(eyes -> eyes.add(0, -EYE_HEIGHT, 0)).orElse(scene.origin());
-    }
-
-    private static Vec forward(Scene scene, Stage stage) {
-        return winner(scene).flatMap(stage::look).map(PaparazziVictory::flat).orElse(scene.facing());
-    }
-
-    private static Optional<UUID> winner(Scene scene) {
-        return scene.riders().stream().findFirst();
     }
 
     record FacePoint(double u, double v, double[] color) {

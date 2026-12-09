@@ -6,18 +6,25 @@ final class PlaybackLifecycle {
         PLAY,
         FINISH,
         HOLD,
+        RESTART,
         CLOSE,
         DONE
     }
 
-    private final int length;
+    private final boolean encore;
+    private int length;
     private int tick;
     private boolean finished;
     private boolean stopped;
     private boolean closed;
 
     PlaybackLifecycle(int length) {
+        this(length, false);
+    }
+
+    PlaybackLifecycle(int length, boolean encore) {
         this.length = length;
+        this.encore = encore;
     }
 
     Step next(boolean watched) {
@@ -35,8 +42,16 @@ final class PlaybackLifecycle {
             tick++;
             return Step.PLAY;
         }
+        if (encore) {
+            tick = 0;
+            return Step.RESTART;
+        }
         finished = true;
         return Step.FINISH;
+    }
+
+    void restarted(int newLength) {
+        length = newLength;
     }
 
     void stop() {

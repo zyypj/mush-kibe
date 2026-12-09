@@ -72,7 +72,7 @@ public final class PumpkinHarvestVictory implements SceneAnimation {
     public void script(Scene scene, Stage stage, Timeline timeline, RandomGenerator random) {
         Vec origin = scene.origin();
         List<Harvest> harvests = new ArrayList<>();
-        timeline.repeat(1, LENGTH - 9, SPAWN_EVERY, offset -> stage.sound("fireworks.launch", origin, 3, 1));
+        timeline.repeat(1, LENGTH - 9, SPAWN_EVERY, offset -> stage.sound("fireworks.launch", Winner.feet(scene, stage), 3, 1));
         int copies = scene.area().copies();
         for (int drop = 0; drop < PUMPKINS * copies; drop++) {
             int start = FIRST_SPAWN + drop / copies * SPAWN_EVERY;

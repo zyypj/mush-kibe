@@ -189,6 +189,8 @@ Pacote `customroom`. Veja [Sala custom](../../features/custom-room/README.pt-BR.
 
 Efeitos de vitória, efeitos de kill final, auras, rastros de projétil e mensagens de kill são compartilhados por todos os jogos (`CosmeticKind`), junto com o catálogo, os perfis de posse, os menus de cosméticos e as prévias do lobby. Um jogo acrescenta os próprios por cima (BedWars: destruição de cama e tipos de madeira). O Duels usa o efeito de kill, o efeito de vitória e os rastros de projétil.
 
+O efeito de vitória de uma partida recomeça do início toda vez que acaba (`SceneCosmetics.playUntilLeft`, `AnimationPlayer.playUntilLeft`), então dura até os jogadores serem enviados para fora da partida: ele fecha quando ninguém da sua plateia está mais no mundo. Cada nova rodada é montada onde o vencedor está e para onde ele olha naquele momento, então o efeito acompanha o vencedor pela arena. Kills finais e prévias do lobby tocam uma vez.
+
 | Tipo | Chave | Categoria de posse | Seção da prévia no lobby |
 |---|---|---|---|
 | `VICTORY_EFFECT` | `victory-effect` | `<jogo>-vitoria` | `victory-preview` |
@@ -197,7 +199,7 @@ Efeitos de vitória, efeitos de kill final, auras, rastros de projétil e mensag
 | `PROJECTILE_TRAIL` | `projectile-trail` | `<jogo>-rastro` | `projectile-trail-preview` |
 | `KILL_MESSAGE` | `kill-message` | `<jogo>-mensagem-kill` | nenhuma |
 
-- **Um catálogo só.** O `cosmetics.yml`, dentro do jar do api, declara cada cosmético compartilhado uma vez: nome, ícone, estrelas, tag, disponibilidade, descrição, os preços por estrelas e os conjuntos de mensagens de kill (`kill-messages`).
+- **Um catálogo só.** O `cosmetics.yml`, dentro do jar do api, declara cada cosmético compartilhado uma vez: nome, ícone, estrelas, tag, disponibilidade, descrição, os preços por estrelas e os conjuntos de mensagens de kill (`kill-messages`). Um cosmético com `price` próprio custa esse valor em vez do preço das suas estrelas; um jogo define isso no seu `cosmetics.<tipo>.cosmetics.<id>.price` (Duels: as vitórias de 2 estrelas Caveira e Chuvoso custam 350).
 - **Posse por jogo.** Um cosmético comprado num jogo não vale em outro: cada jogo guarda os cosméticos em `<jogo>-<tipo>`, gerado a partir do id do jogo. O BedWars mantém `bedwars-vitoria` e as outras que já tinha; um jogo novo ganha as próprias categorias sem nenhuma configuração.
 - **Sobrescrever.** Um jogo pode sobrescrever o catálogo no próprio `config.yml`, em `cosmetics.<chave>`: `prices`, qualquer campo de um cosmético, `hidden: true` para tirar um, ou um cosmético que só esse jogo tem. `kill-messages` sobrescreve os conjuntos de mensagens. O `CosmeticDefaults` junta os dois.
 - **Uma chamada.** `GameCosmetics.start(setup)` recebe o id do jogo e os tipos que ele usa, e monta os catálogos, os perfis, os efeitos tocados na partida, as auras, os rastros, as mensagens de kill e, no lobby do jogo, as prévias (lidas das seções de prévia acima). Ele entrega ao jogo a categoria de menu de cada tipo (`category(tipo, menus)`) e é o `MatchEvents` do jogo.

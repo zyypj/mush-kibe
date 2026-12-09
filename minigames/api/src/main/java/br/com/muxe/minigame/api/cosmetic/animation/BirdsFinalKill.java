@@ -14,7 +14,7 @@ import org.bukkit.Material;
 
 public final class BirdsFinalKill implements SceneAnimation {
 
-    static final List<Bird> BIRDS = List.of(
+    public static final List<Bird> BIRDS = List.of(
         new Bird("ecad83e2628dc07da6508b526b1d72caf71aa88fd912d658b9c385ec9a42bf98", 14),
         new Bird("f17b1bd369110c5bd651ba8361d926b8543d3e34b1807ee3149faaf396426850", 3),
         new Bird("21f24d2598218f21cf59c14ec91f7bc6e75a0131a9e2ced02b9d24e409432189", 4),
@@ -86,6 +86,6 @@ public final class BirdsFinalKill implements SceneAnimation {
         timeline.at(END, stand::remove);
     }
 
-    record Bird(String texture, int wool) {
+    public record Bird(String texture, int wool) {
     }
 }

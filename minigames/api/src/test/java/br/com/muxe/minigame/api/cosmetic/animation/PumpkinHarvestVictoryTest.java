@@ -8,9 +8,12 @@ import br.com.muxe.core.bukkit.cosmetic.animation.Scene;
 import br.com.muxe.core.bukkit.cosmetic.animation.Timeline;
 import br.com.muxe.core.bukkit.cosmetic.animation.Vec;
 import br.com.muxe.minigame.api.cosmetic.animation.RecordingStage.FakeActor;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.Random;
+import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 class PumpkinHarvestVictoryTest {
@@ -165,5 +168,27 @@ class PumpkinHarvestVictoryTest {
         assertThat(count(stage, "dig.wood")).isZero();
         assertThat(stage.actors).allSatisfy(actor -> assertThat(actor.type).isEqualTo("ArmorStand"));
         assertThat(stage.actors).allSatisfy(actor -> assertThat(actor.removed()).isTrue());
+    }
+
+    @Test
+    void theFireworksLaunchWhereTheWinnerStandsNow() {
+        UUID winner = UUID.randomUUID();
+        RecordingStage stage = new RecordingStage(block -> block[1] < 27);
+        stage.eyesOf.put(winner, origin.add(0, Riders.EYE_HEIGHT, 0));
+        Timeline timeline = new Timeline();
+        new PumpkinHarvestVictory().script(new Scene(origin, new Vec(0, 0, 1), Optional.empty(), List.of(winner)), stage, timeline, new Random(2));
+        run(timeline, 0, 1);
+        Vec moved = origin.add(9, 0, -3);
+        stage.eyesOf.put(winner, moved.add(0, Riders.EYE_HEIGHT, 0));
+
+        run(timeline, 2, 1 + PumpkinHarvestVictory.SPAWN_EVERY);
+
+        List<Vec> launches = new ArrayList<>();
+        for (int index = 0; index < stage.sounds.size(); index++) {
+            if (stage.sounds.get(index).equals("fireworks.launch")) {
+                launches.add(stage.soundSpots.get(index));
+            }
+        }
+        assertThat(launches).startsWith(origin).contains(moved).containsOnlyOnce(origin);
     }
 }

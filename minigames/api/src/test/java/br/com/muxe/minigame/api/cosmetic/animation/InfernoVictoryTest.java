@@ -200,4 +200,18 @@ class InfernoVictoryTest {
 
         assertThat(launched).containsExactlyInAnyOrder(winner, other);
     }
+
+    @Test
+    void theBlazesKeepTurningTowardsTheWinnerAsTheWinnerMoves() {
+        RecordingStage stage = standing();
+        Timeline timeline = script(stage, List.of(winner));
+        run(timeline, 0, 30);
+        Vec moved = new Vec(-6.5, 27, 8.5);
+        stage.eyesOf.put(winner, moved.add(0, Riders.EYE_HEIGHT, 0));
+
+        run(timeline, 31, 31);
+
+        assertThat(actors(stage, "Blaze")).hasSize(InfernoVictory.BLAZES)
+            .allSatisfy(blaze -> assertThat(blaze.yaw).isEqualTo(blaze.position.yawTowards(moved)));
+    }
 }
