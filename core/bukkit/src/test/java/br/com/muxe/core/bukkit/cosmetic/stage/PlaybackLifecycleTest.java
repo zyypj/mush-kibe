@@ -61,4 +61,31 @@ class PlaybackLifecycleTest {
 
         assertThat(lifecycle.tick()).isEqualTo(2);
     }
+
+    @Test
+    void anEncorePlaysAgainFromTheStartInsteadOfFinishing() {
+        PlaybackLifecycle lifecycle = new PlaybackLifecycle(1, true);
+        List<Step> steps = new ArrayList<>();
+
+        for (int tick = 0; tick < 6; tick++) {
+            steps.add(lifecycle.next(true));
+        }
+
+        assertThat(steps).containsExactly(Step.PLAY, Step.PLAY, Step.RESTART, Step.PLAY, Step.PLAY, Step.RESTART);
+        assertThat(lifecycle.finished()).isFalse();
+    }
+
+    @Test
+    void anEncoreTakesTheLengthOfTheNewRunAndStopsOnceTheViewersLeave() {
+        PlaybackLifecycle lifecycle = new PlaybackLifecycle(0, true);
+        lifecycle.next(true);
+        assertThat(lifecycle.next(true)).isEqualTo(Step.RESTART);
+        lifecycle.restarted(2);
+
+        assertThat(lifecycle.next(true)).isEqualTo(Step.PLAY);
+        assertThat(lifecycle.next(true)).isEqualTo(Step.PLAY);
+        assertThat(lifecycle.next(true)).isEqualTo(Step.PLAY);
+        assertThat(lifecycle.next(false)).isEqualTo(Step.CLOSE);
+        assertThat(lifecycle.next(true)).isEqualTo(Step.DONE);
+    }
 }

@@ -209,7 +209,7 @@ public final class GameCosmetics implements MatchEvents {
 
     @Override
     public void victory(Player winner, List<Player> viewers, Area area) {
-        victories.ifPresent(scenes -> scenes.play(winner, winner.getLocation(), SceneCosmetics.facing(winner.getLocation()), Optional.empty(),
+        victories.ifPresent(scenes -> scenes.playUntilLeft(winner, winner.getLocation(), SceneCosmetics.facing(winner.getLocation()), Optional.empty(),
             SceneCosmetics.riders(winner, viewers), viewers, Optional.of(area)));
     }
 

@@ -189,6 +189,8 @@ Package `customroom`. See [Custom room](../../features/custom-room/README.md) fo
 
 Victory effects, final kill effects, auras, projectile trails and kill messages are shared by every game (`CosmeticKind`), together with the catalog, the ownership profiles, the cosmetic menus and the lobby previews. A game adds its own on top (BedWars: bed destruction and wood types). Duels uses the kill effect, the victory effect and the projectile trails.
 
+The victory effect of a match plays again from the start each time it ends (`SceneCosmetics.playUntilLeft`, `AnimationPlayer.playUntilLeft`), so it lasts until the players are sent out of the match: it closes once nobody of its audience is left in the world. Final kills and lobby previews play once.
+
 | Kind | Key | Ownership category | Lobby preview section |
 |---|---|---|---|
 | `VICTORY_EFFECT` | `victory-effect` | `<game>-vitoria` | `victory-preview` |
