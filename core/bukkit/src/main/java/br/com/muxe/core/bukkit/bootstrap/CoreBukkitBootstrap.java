@@ -20,6 +20,7 @@ import br.com.muxe.core.bukkit.command.framework.registry.PermissionMessages;
 import br.com.muxe.core.bukkit.command.framework.registry.UnknownCommands;
 import br.com.muxe.core.bukkit.config.BukkitConfigSource;
 import br.com.muxe.core.bukkit.config.DefaultedSections;
+import br.com.muxe.core.bukkit.config.CoreConfigMigrations;
 import br.com.muxe.core.bukkit.config.PluginConfig;
 import br.com.muxe.core.bukkit.config.edit.ConfigEditor;
 import br.com.muxe.core.bukkit.config.edit.ConfigReloads;
@@ -98,7 +99,7 @@ public final class CoreBukkitBootstrap {
     }
 
     public void enable() {
-        FileConfiguration config = PluginConfig.load(plugin);
+        FileConfiguration config = PluginConfig.load(plugin, CoreConfigMigrations.ALL);
         MuxeSettings settings = new SettingsLoader(SecretResolver.system()).load(new BukkitConfigSource(config));
         if (settings.server().isProxy()) {
             throw new ConfigException("server.kind PROXY is only valid on Velocity");
