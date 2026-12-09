@@ -6,9 +6,13 @@ import static org.assertj.core.api.Assertions.offset;
 import br.com.muxe.core.bukkit.cosmetic.animation.Scene;
 import br.com.muxe.core.bukkit.cosmetic.animation.Timeline;
 import br.com.muxe.core.bukkit.cosmetic.animation.Vec;
+import br.com.muxe.minigame.api.cosmetic.animation.RecordingStage.FakeActor;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
 import java.util.Random;
 import java.util.Set;
+import java.util.UUID;
 import java.util.function.Predicate;
 import org.junit.jupiter.api.Test;
 
@@ -118,5 +122,27 @@ class HauntedVictoryTest {
         assertThat(HauntedVictory.floorBelow(stage, 12.5, 27 + HauntedVictory.MAX_HEIGHT, 0.5)).hasValue(40);
         assertThat(HauntedVictory.floorBelow(stage, 2.5, 27 + HauntedVictory.MAX_HEIGHT, 0.5)).hasValue(27);
         assertThat(HauntedVictory.floorBelow(new RecordingStage(block -> false), 2.5, 42, 0.5)).isEmpty();
+    }
+
+    @Test
+    void theGhastsKeepOrbitingTheWinnerWhereverTheWinnerGoes() {
+        UUID winner = UUID.randomUUID();
+        RecordingStage stage = new RecordingStage(block -> block[1] < 27);
+        stage.eyesOf.put(winner, origin.add(0, Riders.EYE_HEIGHT, 0));
+        Timeline timeline = new Timeline();
+        new HauntedVictory().script(new Scene(origin, new Vec(0, 0, 1), Optional.empty(), List.of(winner)), stage, timeline, new Random(1));
+        for (int tick = 0; tick <= 20; tick++) {
+            timeline.run(tick);
+        }
+        Vec moved = origin.add(12, 0, -7);
+        stage.eyesOf.put(winner, moved.add(0, Riders.EYE_HEIGHT, 0));
+
+        timeline.run(21);
+
+        List<FakeActor> ghasts = stage.actors.stream().filter(actor -> actor.type.equals("Ghast")).toList();
+        assertThat(ghasts).hasSize(2).allSatisfy(ghast -> {
+            assertThat(Math.hypot(ghast.position.x() - moved.x(), ghast.position.z() - moved.z())).isCloseTo(HauntedVictory.ORBIT_RADIUS, offset(1e-9));
+            assertThat(ghast.position.y() - moved.y()).isBetween(8.2 - 1e-9, 9.8 + 1e-9);
+        });
     }
 }

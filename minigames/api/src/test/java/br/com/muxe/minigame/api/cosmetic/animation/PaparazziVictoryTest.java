@@ -178,4 +178,14 @@ class PaparazziVictoryTest {
     private static long count(double[] color) {
         return PaparazziVictory.FACE.stream().filter(point -> point.color() == color).count();
     }
+
+    @Test
+    void aFaceKeepsTurningToTheWinnerWithoutMoving() {
+        Placement placed = new Placement(new Vec(0, 2, 4), new Vec(1, 0, 0));
+
+        Placement turned = PaparazziVictory.turned(placed, new Vec(4, 0, 4));
+
+        assertThat(turned.anchor()).isEqualTo(placed.anchor());
+        assertThat(turned.right()).isEqualTo(new Vec(0, 0, -1));
+    }
 }

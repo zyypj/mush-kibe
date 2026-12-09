@@ -178,4 +178,20 @@ class EndVictoryTest {
         assertThat(endermen(stage)).hasSize(2).allMatch(FakeActor::removed);
         assertThat(sounds(stage, "mob.endermen.portal")).isEqualTo(1);
     }
+
+    @Test
+    void theVisitorKeepsStaringAtThePlayerWhileThePlayerMoves() {
+        RecordingStage stage = stage();
+        Timeline timeline = script(stage, List.of(winner));
+        run(timeline, 0, EndVictory.TELEPORT_TICK);
+        FakeActor visitor = endermen(stage).getFirst();
+        Vec beside = visitor.position;
+        Vec moved = RIDER.add(-4, 0, 5);
+        stage.eyesOf.put(winner, moved.add(0, Riders.EYE_HEIGHT, 0));
+
+        run(timeline, EndVictory.TELEPORT_TICK + 1, EndVictory.TELEPORT_TICK + 1);
+
+        assertThat(visitor.position).isEqualTo(beside);
+        assertThat(visitor.yaw).isEqualTo(beside.yawTowards(moved));
+    }
 }

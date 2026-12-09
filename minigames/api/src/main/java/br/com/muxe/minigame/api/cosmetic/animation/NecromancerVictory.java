@@ -65,7 +65,6 @@ public final class NecromancerVictory implements SceneAnimation {
     static final double UNFECT_CHANCE = 0.3;
     static final double TALK_CHANCE = 0.25;
     static final double WITHER_CHANCE = 0.05;
-    static final double WINNER_EYES = 1.62;
     static final int GROUND_BLOCK = Kit.blockId(Material.STONE, 0);
 
     @Override
@@ -160,7 +159,7 @@ public final class NecromancerVictory implements SceneAnimation {
                 clear();
                 return;
             }
-            Vec winner = winner();
+            Vec winner = Winner.feet(scene, stage);
             if (tick == 0) {
                 stage.sound("ambient.weather.thunder", winner, 0.6f, 1);
             }
@@ -183,13 +182,6 @@ public final class NecromancerVictory implements SceneAnimation {
             for (Risen risen : dead) {
                 risen.step(winner);
             }
-        }
-
-        private Vec winner() {
-            if (scene.riders().isEmpty()) {
-                return origin;
-            }
-            return stage.eyes(scene.riders().getFirst()).map(eyes -> eyes.add(0, -WINNER_EYES, 0)).orElse(origin);
         }
 
         private void orbit(Vec winner, int tick) {
@@ -249,7 +241,7 @@ public final class NecromancerVictory implements SceneAnimation {
 
             void step(Vec winner) {
                 if (rising) {
-                    rise();
+                    rise(winner);
                 } else if (walking) {
                     walk(winner);
                 } else {
@@ -289,9 +281,10 @@ public final class NecromancerVictory implements SceneAnimation {
                 rising = true;
             }
 
-            private void rise() {
+            private void rise(Vec winner) {
                 age++;
                 position = new Vec(position.x(), rising(groundY, age), position.z());
+                yaw = position.yawTowards(winner);
                 place();
                 Vec ground = new Vec(position.x(), groundY, position.z());
                 stage.particle("BLOCK_CRACK", ground, 3, new Vec(0.3, 0.1, 0.3), 0.1, GROUND_BLOCK);

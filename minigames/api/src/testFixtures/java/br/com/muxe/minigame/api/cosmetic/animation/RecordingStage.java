@@ -19,6 +19,7 @@ public final class RecordingStage implements Stage {
     public final List<FakeActor> actors = new ArrayList<>();
     public final Map<String, Integer> particles = new HashMap<>();
     public final List<String> sounds = new ArrayList<>();
+    public final List<Vec> soundSpots = new ArrayList<>();
     final List<SignedSkin> skins = new ArrayList<>();
     public final List<Float> pitches = new ArrayList<>();
     public final List<String> blocks = new ArrayList<>();
@@ -112,6 +113,7 @@ public final class RecordingStage implements Stage {
     @Override
     public void sound(String name, Vec position, float volume, float pitch) {
         sounds.add(name);
+        soundSpots.add(position);
         pitches.add(pitch);
     }
 

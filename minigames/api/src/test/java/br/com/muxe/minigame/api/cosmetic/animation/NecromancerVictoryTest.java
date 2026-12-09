@@ -150,4 +150,18 @@ class NecromancerVictoryTest {
         assertThat(stage.sounds).doesNotContain("dig.gravel");
         assertThat(stage.actors).allSatisfy(actor -> assertThat(actor.removed()).isTrue());
     }
+
+    @Test
+    void aRisingDeadTurnsTowardsTheWinnerAsTheWinnerMoves() {
+        RecordingStage stage = stage();
+        Timeline timeline = script(stage, 4);
+        timeline.run(0);
+        FakeActor first = stage.actors.stream().filter(actor -> actor.type.equals("Player")).findFirst().orElseThrow();
+        Vec moved = origin.add(6, 0, 6);
+        stage.eyes = moved.add(0, Riders.EYE_HEIGHT, 0);
+
+        timeline.run(1);
+
+        assertThat(first.yaw).isEqualTo(first.position.yawTowards(moved));
+    }
 }
