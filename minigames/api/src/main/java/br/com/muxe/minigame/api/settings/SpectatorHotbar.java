@@ -34,7 +34,10 @@ public record SpectatorHotbar(List<Entry> spectator) {
         Objects.requireNonNull(section, "Missing configuration section hotbar.spectator");
         List<Entry> entries = new ArrayList<>();
         for (Action action : Action.values()) {
-            ConfigurationSection item = Objects.requireNonNull(section.getConfigurationSection(action.key), "Missing hotbar.spectator." + action.key);
+            ConfigurationSection item = section.getConfigurationSection(action.key);
+            if (item == null) {
+                continue;
+            }
             entries.add(new Entry(action, item.getInt("slot"), item.getString("material", "STONE").toUpperCase(Locale.ROOT), item.getString("name", "")));
         }
         return new SpectatorHotbar(List.copyOf(entries));

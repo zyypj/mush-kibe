@@ -144,7 +144,7 @@ public final class MatchListener<S extends MatchState> implements Listener {
             int held = player.getInventory().getHeldItemSlot();
             if (item != null && rightClick && held == settings.waitingHotbar().leave().slot()) {
                 core.network().connectToGroup(player.getUniqueId(), settings.lobbyGroup());
-            } else if (item != null && rightClick && held == settings.waitingHotbar().menu().slot()) {
+            } else if (item != null && rightClick && settings.waitingHotbar().opensMenu(held)) {
                 handlers.openMenu(player);
             }
             return;
