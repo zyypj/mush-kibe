@@ -39,8 +39,8 @@ public final class FrozenVictory implements SceneAnimation {
         List<Column> order = FrostRules.order(scene.area(), (int) Math.floor(origin.x()), (int) Math.floor(origin.z()), random);
         Wave wave = new Wave(stage, random, Math.max(0, originY - SCAN_BELOW), Math.min(MAX_HEIGHT, originY + SCAN_ABOVE));
         timeline.lasts(LENGTH);
-        timeline.at(0, () -> stage.sound("mob.enderdragon.growl", feet(scene, stage), 3, 1));
-        timeline.repeat(LAUNCH_FIRST, LAUNCH_LAST, LAUNCH_EVERY, offset -> stage.sound("fireworks.launch", feet(scene, stage), 3, 1));
+        timeline.at(0, () -> stage.sound("mob.enderdragon.growl", Winner.feet(scene, stage), 3, 1));
+        timeline.repeat(LAUNCH_FIRST, LAUNCH_LAST, LAUNCH_EVERY, offset -> stage.sound("fireworks.launch", Winner.feet(scene, stage), 3, 1));
         timeline.repeat(FrostRules.FIRST_TICK, FrostRules.FIRST_TICK + Math.max(1, FrostRules.batches(order.size())) - 1, 1,
             batch -> wave.freeze(FrostRules.batch(order, batch)));
         timeline.repeat(0, LENGTH - 1, 1, tick -> wave.snowmen.forEach(snowman -> snowman.step(stage, random)));
@@ -48,10 +48,6 @@ public final class FrozenVictory implements SceneAnimation {
             wave.snowmen.forEach(SnowmanStroll::remove);
             wave.snowmen.clear();
         });
-    }
-
-    private static Vec feet(Scene scene, Stage stage) {
-        return scene.riders().stream().findFirst().flatMap(stage::eyes).map(eyes -> eyes.add(0, -Riders.EYE_HEIGHT, 0)).orElse(scene.origin());
     }
 
     private static final class Wave {

@@ -39,11 +39,11 @@ public final class GrapplerVictory implements SceneAnimation {
     @Override
     public void script(Scene scene, Stage stage, Timeline timeline, RandomGenerator random) {
         Session session = new Session(stage);
-        timeline.at(0, () -> begin(stage, feet(scene, stage)));
+        timeline.at(0, () -> begin(stage, Winner.feet(scene, stage)));
         for (UUID rider : scene.riders()) {
             stage.give(rider, TOOL_SLOT, Material.LEASH, TOOL_NAME, click -> session.use(rider, click));
         }
-        timeline.repeat(LAUNCH_FIRST, LENGTH, LAUNCH_EVERY, offset -> stage.sound("fireworks.launch", feet(scene, stage), 3, 1));
+        timeline.repeat(LAUNCH_FIRST, LENGTH, LAUNCH_EVERY, offset -> stage.sound("fireworks.launch", Winner.feet(scene, stage), 3, 1));
         timeline.repeat(1, LENGTH, 1, offset -> session.keepHooks());
         timeline.at(LENGTH, session::finish);
         timeline.lasts(LENGTH);
@@ -93,10 +93,6 @@ public final class GrapplerVictory implements SceneAnimation {
 
     private static boolean solid(Stage stage, Vec point) {
         return stage.solid((int) Math.floor(point.x()), (int) Math.floor(point.y()), (int) Math.floor(point.z()));
-    }
-
-    private static Vec feet(Scene scene, Stage stage) {
-        return scene.riders().stream().findFirst().flatMap(stage::eyes).map(eyes -> eyes.add(0, -EYE_HEIGHT, 0)).orElse(scene.origin());
     }
 
     private static void begin(Stage stage, Vec feet) {
