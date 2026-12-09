@@ -41,7 +41,7 @@ public final class MissionView {
             .replace("{target}", CreditFormat.format(mission.target()));
         List<String> rewards = new ArrayList<>();
         if (mission.xp() > 0) {
-            rewards.add(menu.xpReward().replace("{xp}", CreditFormat.format(mission.xp())));
+            rewards.add(menu.xpReward().replace("{xp}", CreditFormat.format(mission.xp())).replace("{mode}", texts.mode()));
         }
         if (mission.credits() > 0) {
             rewards.add(menu.creditsReward().replace("{credits}", CreditFormat.format(mission.credits())));

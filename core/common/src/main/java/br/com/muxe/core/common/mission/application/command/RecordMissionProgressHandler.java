@@ -45,7 +45,7 @@ public final class RecordMissionProgressHandler implements CommandHandler<Record
             return Result.failure(UNKNOWN_GAME, "No missions are registered for " + command.game());
         }
         Instant at = clock.instant();
-        List<Mission> active = game.get().catalog().active(command.playerId(), at, zone);
+        List<Mission> active = game.get().active(command.playerId(), at, zone);
         if (active.isEmpty()) {
             return Result.success(List.of());
         }

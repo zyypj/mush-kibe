@@ -16,6 +16,7 @@ Missões diárias e semanais compartilhadas por todos os modos de jogo, com um c
 
 - Cada jogo registra o seu catálogo ao ligar: `core.missions().register(game, catalog, rewards)`. O catálogo é lido da seção `missions` do config do jogo por `MissionConfig.from(section, goals)`, em que `goals` transforma o nome de um objetivo num `MissionGoal(id, best)`.
 - Um objetivo ou soma (kills finais, blocos destruídos) ou guarda o melhor valor alcançado (kills seguidas, esmeraldas numa vida). O `WEEKLY_MISSIONS` já vem pronto: ele conta as missões semanais completadas na semana.
+- Um jogo também pode registrar um `MissionFilter`: `core.missions().register(game, catalog, rewards, filter)`. Ele diz, por jogador, quais missões diárias e semanais podem ser sorteadas; o sorteio então escolhe só entre as permitidas, e o caminho dos créditos nunca é filtrado. O Duels o usa para os modos que o jogador escolheu. Sem filtro, toda missão pode ser sorteada.
 - Cada jogador recebe `daily-count` missões diárias sorteadas do conjunto de diárias, diferentes por jogador e por dia e fixas durante o dia; `weekly-count` semanais sorteadas por semana, iguais para todos; e todas as missões do caminho dos créditos.
 - Dias e semanas seguem o calendário no horário de São Paulo; a semana começa na segunda. O progresso pertence ao dia ou à semana em que foi feito, então um dia ou semana novo começa do zero.
 
@@ -30,6 +31,7 @@ Missões diárias e semanais compartilhadas por todos os modos de jogo, com um c
 ### Menu
 
 - `MissionMenus.open(player, back)` abre `Missões do Bed Wars` com uma linha por categoria: o ícone da categoria (`Progresso: feitas/total` e o tempo até o dia ou a semana acabar) seguido das missões dela. Uma missão em andamento tem o nome amarelo, brilha e termina com `&eEm progresso.`; uma completa tem o nome verde (`&a`), não brilha e termina com `&aCompleta!`.
+- `MissionMenus.open(player, back, extras)` deixa o jogo adicionar os seus próprios botões ao menu, como o filtro de modos do Duels.
 - `back` segue a regra do servidor para menus: um menu aberto por outro menu mostra o `Voltar` (slot 48) para ele e tem 6 linhas; aberto direto (NPC, item, comando) não tem e tem 5 linhas, como no export.
 
 ## Comandos
@@ -47,7 +49,7 @@ No config de cada jogo, em `missions`:
 | Chave | Padrão | Descrição |
 |---|---|---|
 | `daily-count`, `weekly-count` | `3`, `5` | Quantas missões diárias e semanais cada jogador recebe. |
-| `daily.<id>`, `weekly.<id>`, `credit-path.<id>` | os exports | `name`, `goal`, `target`, `xp`, `credits` e `description` (linhas com `{progress}`). |
+| `daily.<id>`, `weekly.<id>`, `credit-path.<id>` | os exports | `name`, `goal`, `target`, `xp`, `credits`, `description` (linhas com `{progress}`) e `mode`, o texto que substitui `{mode}` na recompensa de XP do menu e do anúncio (`&b+200 XP (The Bridge)`). |
 | `announce.*` | a referência | `prefix`, `name` (`{name}`, `{category}`), `description`, `progress`, `xp`, `credits`. |
 | `summary.*` | a referência | `border`, `headers.DAILY/WEEKLY/CREDIT_PATH`, `line` (`{name}`, `{progress}`, `{target}`, `{added}`) e `completed`. |
 | `menu.*` | os exports | Título, linhas (`rows` 5 sem `Voltar`, `rows-with-back` 6 com ele), slots das categorias, itens e rótulos, o nome da missão completa (`completed-name`, `&a{name}`), textos da lore, o botão `back` e as unidades de tempo. |

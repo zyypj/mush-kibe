@@ -32,7 +32,7 @@ public final class MissionTexts {
             .replace(PROGRESS, progress);
         List<String> rewards = new ArrayList<>();
         if (mission.xp() > 0) {
-            rewards.add(announce.xp().replace("{xp}", CreditFormat.format(mission.xp())));
+            rewards.add(announce.xp().replace("{xp}", CreditFormat.format(mission.xp())).replace("{mode}", texts.mode()));
         }
         if (mission.credits() > 0) {
             rewards.add(announce.credits().replace("{credits}", CreditFormat.format(mission.credits())));

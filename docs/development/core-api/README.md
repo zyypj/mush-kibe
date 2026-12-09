@@ -293,6 +293,7 @@ tracker.finish(id -> Optional.of(totals(id)));
 
 - A game declares its goals as `MissionGoal(id, best)` and reports, for each player, the match totals by goal id. The tracker announces completions on the spot, saves, and sends the summary at the end.
 - The core pays the credits; the game reward hook runs in the same transaction.
+- A game may pass a `MissionFilter` as a fourth argument of `register` to limit, per player, which daily and weekly missions are drawn, and `MissionMenus.open(player, back, extras)` to add its own buttons.
 
 ## Items
 

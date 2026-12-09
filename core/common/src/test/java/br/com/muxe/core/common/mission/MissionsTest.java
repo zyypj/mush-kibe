@@ -15,6 +15,7 @@ import br.com.muxe.core.common.mission.domain.MissionCadence;
 import br.com.muxe.core.common.mission.domain.MissionCatalog;
 import br.com.muxe.core.common.mission.domain.MissionGames;
 import br.com.muxe.core.common.mission.domain.MissionGoal;
+import br.com.muxe.core.common.mission.domain.MissionRewards;
 import br.com.muxe.core.common.mission.domain.MissionSession;
 import br.com.muxe.core.common.result.Result;
 import br.com.muxe.core.common.testing.DirectTransactions;
@@ -106,6 +107,19 @@ class MissionsTest {
 
         assertThat(result).isInstanceOfSatisfying(Result.Failure.class,
             failure -> assertThat(failure.problem().code()).isEqualTo(RecordMissionProgressHandler.UNKNOWN_GAME));
+    }
+
+    @Test
+    void aGameFilterKeepsOnlyTheMissionsThePlayerChose() {
+        UUID picky = UUID.randomUUID();
+        games.register("duels", CATALOG, MissionRewards.NONE, playerId -> playerId.equals(picky)
+            ? mission -> !mission.goal().equals(FINALS) : mission -> true);
+
+        assertThat(queries.ask(new FindMissionsQuery("duels", picky)).join().entries()).extracting(entry -> entry.mission().id())
+            .containsExactly("ninguem-me-para", "ansiedade", "complecionista");
+        assertThat(queries.ask(new FindMissionsQuery("duels", player)).join().entries()).hasSize(4);
+        Result<List<Mission>> result = commands.dispatch(new RecordMissionProgressCommand("duels", picky, Map.of("FINAL_KILLS", 35L))).join();
+        assertThat(result.orElseThrow()).isEmpty();
     }
 
     @Test
