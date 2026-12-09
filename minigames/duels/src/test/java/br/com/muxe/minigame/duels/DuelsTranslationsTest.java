@@ -22,7 +22,9 @@ class DuelsTranslationsTest {
         "end-titles.defeat.highlight",
         "end-titles.defeat.base",
         "lobby.blink-colors",
-        "levels.rainbow.digits"
+        "levels.rainbow.digits",
+        "cosmetics.menus.final-kill.lore.stars-on",
+        "cosmetics.menus.final-kill.lore.stars-off"
     );
 
     private final LocalizedConfig texts = LocalizedConfig.bundled(DuelsPlugin.class, "config.yml");

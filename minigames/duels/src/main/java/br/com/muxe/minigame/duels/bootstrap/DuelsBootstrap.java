@@ -12,14 +12,15 @@ import br.com.muxe.core.common.language.domain.Localized;
 import br.com.muxe.minigame.api.arena.ArenaSchema;
 import br.com.muxe.minigame.api.bootstrap.MatchServer;
 import br.com.muxe.minigame.api.bootstrap.MinigameBootstrap;
+import br.com.muxe.minigame.api.cosmetic.trail.TrailTask;
 import br.com.muxe.minigame.api.matchmaking.MatchConnector;
 import br.com.muxe.minigame.api.matchmaking.PingWindow;
 import br.com.muxe.minigame.api.matchmaking.ScheduledJoins;
-import br.com.muxe.minigame.api.runtime.MatchEvents;
 import br.com.muxe.minigame.api.runtime.MatchService;
 import br.com.muxe.minigame.duels.arena.DuelsArena;
 import br.com.muxe.minigame.duels.arena.DuelsSchema;
 import br.com.muxe.minigame.duels.command.DuelsCommand;
+import br.com.muxe.minigame.duels.cosmetic.DuelsCosmetics;
 import br.com.muxe.minigame.duels.kit.Kits;
 import br.com.muxe.minigame.duels.listener.DuelsHandlers;
 import br.com.muxe.minigame.duels.listener.DuelsListener;
@@ -69,6 +70,8 @@ public final class DuelsBootstrap {
     private MinigameBootstrap minigame;
     private Runnable stopLobby = () -> {
     };
+    private DuelsCosmetics cosmetics;
+    private TrailTask trails;
 
     public DuelsBootstrap(JavaPlugin plugin) {
         this.plugin = plugin;
@@ -95,6 +98,7 @@ public final class DuelsBootstrap {
             new MissionModesFilter(new PostgresDuelPreferencesRepository(), core.transactions(), profiles::loaded));
         plugin.getServer().getPluginManager().registerEvents(profiles, plugin);
         plugin.getServer().getOnlinePlayers().forEach(player -> profiles.load(player.getUniqueId()));
+        cosmetics = DuelsCosmetics.start(plugin, core, GAME, texts, messages, lobby, minigame.endTitles());
         Optional<PlayerPing> pings = PlayerPing.resolve();
         Function<Player, Optional<PingWindow>> windows = player -> MatchPreferences.pingWindow(preferencesOf(profiles, player),
             pings.map(found -> found.of(player)).orElse(OptionalInt.empty()));
@@ -103,7 +107,7 @@ public final class DuelsBootstrap {
             connector.matchPingsWith(windows);
             ScheduledJoins.register(plugin, core, GAME, connector, true);
             minigame.setup(schema);
-            DuelsLobby lobbyFeatures = DuelsLobby.start(plugin, core, texts, messages, names, connector, profiles, commands);
+            DuelsLobby lobbyFeatures = DuelsLobby.start(plugin, core, texts, messages, names, connector, profiles, commands, cosmetics);
             stopLobby = lobbyFeatures::stop;
             plugin.getLogger().info("Duels ready in lobby mode");
             return minigame.engine();
@@ -112,8 +116,9 @@ public final class DuelsBootstrap {
         LevelBadges badges = LevelBadges.from(config.getConfigurationSection("levels"));
         DuelServices services = new DuelServices(plugin, core, duels, names, Kits.from(config.getConfigurationSection("kits")), messages,
             texts.map(root -> Objectives.from(root.getConfigurationSection("scoreboard.objectives"))), DuelSettings.from(config), profiles, badges, missions);
-        MatchServer<DuelsArena, DuelMatch> server = minigame.matches(new DuelGame(services), MatchEvents.NONE);
+        MatchServer<DuelsArena, DuelMatch> server = minigame.matches(new DuelGame(services), cosmetics.events());
         MatchService<DuelsArena, DuelMatch> rooms = server.service();
+        trails = TrailTask.start(plugin, rooms, cosmetics.trails(), viewer -> preferencesOf(profiles, viewer).projectileTrails());
         String roomSchema = DuelsRoomSchema.build(texts);
         server.customRooms(() -> roomSchema);
         server.spectators().allowWhen(player -> profiles.loaded(player).map(DuelPreferences::spectators).orElse(true));
@@ -137,6 +142,12 @@ public final class DuelsBootstrap {
 
     public void disable() {
         stopLobby.run();
+        if (trails != null) {
+            trails.stop();
+        }
+        if (cosmetics != null) {
+            cosmetics.stop();
+        }
         if (minigame != null) {
             minigame.stopSetup();
             minigame.stopMatches();

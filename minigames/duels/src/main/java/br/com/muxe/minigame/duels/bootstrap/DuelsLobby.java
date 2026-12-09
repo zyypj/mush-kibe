@@ -22,6 +22,8 @@ import br.com.muxe.minigame.api.lobby.top.TopData;
 import br.com.muxe.minigame.api.lobby.top.TopSelectorSettings;
 import br.com.muxe.minigame.api.lobby.top.TopTexts;
 import br.com.muxe.minigame.api.matchmaking.MatchConnector;
+import br.com.muxe.minigame.duels.command.DuelCommand;
+import br.com.muxe.minigame.duels.cosmetic.DuelsCosmetics;
 import br.com.muxe.minigame.duels.kit.Kit;
 import br.com.muxe.minigame.duels.kit.Kits;
 import br.com.muxe.minigame.duels.lobby.DuelStatsCache;
@@ -30,6 +32,7 @@ import br.com.muxe.minigame.duels.lobby.LevelChat;
 import br.com.muxe.minigame.duels.lobby.LobbyScoreboardSettings;
 import br.com.muxe.minigame.duels.lobby.LobbySidebar;
 import br.com.muxe.minigame.duels.lobby.TopModes;
+import br.com.muxe.minigame.duels.lobby.challenge.DuelChallenger;
 import br.com.muxe.minigame.duels.lobby.kit.KitEditor;
 import br.com.muxe.minigame.duels.lobby.kit.KitEditorSettings;
 import br.com.muxe.minigame.duels.lobby.menu.DuelsLobbyMenus;
@@ -38,8 +41,6 @@ import br.com.muxe.minigame.duels.lobby.menu.DuelsMenus;
 import br.com.muxe.minigame.duels.lobby.menu.LobbyMenuSettings;
 import br.com.muxe.minigame.duels.lobby.mission.DuelsMissionMenus;
 import br.com.muxe.minigame.duels.lobby.mission.MissionFilterSettings;
-import br.com.muxe.minigame.duels.command.DuelCommand;
-import br.com.muxe.minigame.duels.lobby.challenge.DuelChallenger;
 import br.com.muxe.minigame.duels.mission.DuelsGoal;
 import br.com.muxe.minigame.duels.mission.MissionTemplates;
 import br.com.muxe.minigame.duels.mode.DuelModes;
@@ -73,7 +74,7 @@ public final class DuelsLobby {
     }
 
     public static DuelsLobby start(JavaPlugin plugin, MuxeCore core, LocalizedConfig texts, MessageCatalog messages, Localized<DuelModes> modes,
-                                   MatchConnector connector, PlayerProfiles profiles, Commands commands) {
+                                   MatchConnector connector, PlayerProfiles profiles, Commands commands, DuelsCosmetics cosmetics) {
         DuelStatsCache stats = new DuelStatsCache(plugin, core);
         stats.start();
         List<String> families = modes.standard().families().stream().map(FamilyRules::id).toList();
@@ -100,7 +101,7 @@ public final class DuelsLobby {
         DuelsMenus duelsMenus = new DuelsMenus(menuSettings, modes, badges, stats, profiles, core.commands(),
             core.mainThread(), messages, plugin.getLogger(), new DuelsMenus.Links(
                 (player, back) -> missions.open(player, Optional.of(back)),
-                (player, back) -> player.sendMessage(messages.get(player, "coming-soon")),
+                cosmetics::open,
                 kitEditor::openList));
         LobbyMenuItem menuItem = new LobbyMenuItem(plugin, duelsMenus.menuItem(), core.languages(), duelsMenus::open);
         plugin.getServer().getPluginManager().registerEvents(menuItem, plugin);

@@ -187,7 +187,7 @@ Pacote `customroom`. Veja [Sala custom](../../features/custom-room/README.pt-BR.
 
 ## Cosméticos
 
-Efeitos de vitória, efeitos de kill final, auras, rastros de projétil e mensagens de kill são compartilhados por todos os jogos (`CosmeticKind`), junto com o catálogo, os perfis de posse, os menus de cosméticos e as prévias do lobby. Um jogo acrescenta os próprios por cima (BedWars: destruição de cama e tipos de madeira).
+Efeitos de vitória, efeitos de kill final, auras, rastros de projétil e mensagens de kill são compartilhados por todos os jogos (`CosmeticKind`), junto com o catálogo, os perfis de posse, os menus de cosméticos e as prévias do lobby. Um jogo acrescenta os próprios por cima (BedWars: destruição de cama e tipos de madeira). O Duels usa o efeito de kill, o efeito de vitória e os rastros de projétil.
 
 | Tipo | Chave | Categoria de posse | Seção da prévia no lobby |
 |---|---|---|---|

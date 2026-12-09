@@ -187,7 +187,7 @@ Package `customroom`. See [Custom room](../../features/custom-room/README.md) fo
 
 ## Cosmetics
 
-Victory effects, final kill effects, auras, projectile trails and kill messages are shared by every game (`CosmeticKind`), together with the catalog, the ownership profiles, the cosmetic menus and the lobby previews. A game adds its own on top (BedWars: bed destruction and wood types).
+Victory effects, final kill effects, auras, projectile trails and kill messages are shared by every game (`CosmeticKind`), together with the catalog, the ownership profiles, the cosmetic menus and the lobby previews. A game adds its own on top (BedWars: bed destruction and wood types). Duels uses the kill effect, the victory effect and the projectile trails.
 
 | Kind | Key | Ownership category | Lobby preview section |
 |---|---|---|---|
