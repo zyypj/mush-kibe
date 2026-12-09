@@ -67,6 +67,9 @@ public final class DuelsHandlers implements GameHandlers<DuelMatch> {
         DuelMatch state = victim.state();
         if (!state.rules().damage()) {
             event.setDamage(0);
+        } else {
+            double health = event.getEntity() instanceof Player hurt ? hurt.getHealth() : event.getFinalDamage();
+            attacker.ifPresent(participant -> state.dealt(participant, Math.min(event.getFinalDamage(), health)));
         }
         attacker.ifPresent(state::hit);
     }
@@ -107,7 +110,9 @@ public final class DuelsHandlers implements GameHandlers<DuelMatch> {
         if (!state.mayBuild(event.getBlockPlaced())) {
             event.setCancelled(true);
             event.getPlayer().sendMessage(messages.get(event.getPlayer(), "build-limit"));
+            return;
         }
+        state.placed(event.getPlayer().getUniqueId());
     }
 
     @Override

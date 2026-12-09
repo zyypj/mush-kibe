@@ -36,6 +36,18 @@ class MatchmakerTest {
     }
 
     @Test
+    void aPingWindowSkipsRoomsWhosePlayersAreTooFarAndAsksForANewRoomInstead() {
+        RoomsPacket one = new RoomsPacket("duels-1", List.of(new RoomInfo("aaaaaa", "solo", "farol", true, 1, 2, 220), new RoomInfo("bbbbbb", "solo", "farol", true, 1, 2, 70)),
+            List.of(LIGHTHOUSE_SOLO));
+        RoomsPacket unknown = new RoomsPacket("duels-2", List.of(new RoomInfo("cccccc", "solo", "farol", true, 1, 2)), List.of(LIGHTHOUSE_SOLO));
+
+        assertThat(Matchmaker.plan(List.of(one), "solo", Optional.empty(), 1, Optional.of(new PingWindow(30, 50)))).contains(new Matchmaker.Target("duels-1", "bbbbbb"));
+        assertThat(Matchmaker.plan(List.of(one), "solo", Optional.empty(), 1, Optional.of(new PingWindow(260, 50)))).contains(new Matchmaker.Target("duels-1", "aaaaaa"));
+        assertThat(Matchmaker.plan(List.of(one), "solo", Optional.empty(), 1, Optional.of(new PingWindow(140, 50)))).contains(new Matchmaker.Target("duels-1", ""));
+        assertThat(Matchmaker.plan(List.of(unknown), "solo", Optional.empty(), 1, Optional.of(new PingWindow(140, 50)))).contains(new Matchmaker.Target("duels-2", "cccccc"));
+    }
+
+    @Test
     void aPartyOnlyGoesToARoomWithASeatForEveryMember() {
         RoomsPacket one = new RoomsPacket("bedwars-1", List.of(new RoomInfo("aaaaaa", "solo", "farol", true, 6, 8), new RoomInfo("bbbbbb", "solo", "farol", true, 4, 8)), List.of(LIGHTHOUSE_SOLO));
         RoomsPacket two = new RoomsPacket("bedwars-2", List.of(new RoomInfo("cccccc", "solo", "farol", true, 7, 8)), List.of(LIGHTHOUSE_SOLO));

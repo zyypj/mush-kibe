@@ -69,6 +69,7 @@ public final class DuelsListener implements Listener {
             return;
         }
         playing(player).ifPresent(runtime -> {
+            runtime.state().shot(player.getUniqueId());
             FamilyRules rules = runtime.state().rules();
             if (rules.arrowRegenSeconds() <= 0) {
                 return;

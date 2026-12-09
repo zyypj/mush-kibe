@@ -2,7 +2,7 @@ package br.com.muxe.minigame.duels.lobby;
 
 import br.com.muxe.core.bukkit.credit.CreditFormat;
 import br.com.muxe.core.bukkit.scoreboard.SidebarContent;
-import br.com.muxe.minigame.duels.level.LevelCurve;
+import br.com.muxe.core.common.stats.domain.DuelsLevels;
 import br.com.muxe.minigame.duels.stats.domain.DuelCounters;
 import br.com.muxe.minigame.duels.stats.domain.DuelStats;
 import java.util.ArrayList;
@@ -23,7 +23,7 @@ public final class LobbySidebar {
             if (line.trim().equals(LobbyScoreboardSettings.FAMILIES)) {
                 for (String family : strongest(settings, stats, families)) {
                     DuelCounters counters = stats.family(family);
-                    String badge = badges.apply(LevelCurve.of(counters.xp()).level());
+                    String badge = badges.apply(DuelsLevels.of(counters.xp()).level());
                     settings.familyLines().forEach(familyLine -> lines.add(familyLine
                         .replace("{family}", familyNames.apply(family))
                         .replace("{level}", badge)

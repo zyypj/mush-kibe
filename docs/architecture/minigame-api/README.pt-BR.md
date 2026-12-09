@@ -157,20 +157,21 @@ Sempre ligado: fogo amigo desligado, quem não está vivo não bate, o void mata
 | `runtime` | `Minigame`, `MatchState`, `MatchRules`, `MatchRuntime`, `MatchService`, `Matches`, `Stage`, `Cells`, `Death`, `MatchEvents`, `TeamPreferences` | Sem chamadas estáticas ao servidor |
 | `settings` | `MatchSettings` e suas partes, lidas do `config.yml` do jogo | Só configuração |
 | `view` | `MatchBoard` (placar), `NameTagStyle`, `EndTitles`, `TitleSweep` | |
-| `spectator` | `Ghosts`, `Spectating`, `TeleporterMenu`, `SpectatorTargets` | |
+| `spectator` | `Ghosts`, `Spectating`, `TeleporterMenu`, `SpectatorTargets`, `NetworkSpectators` | |
 | `listener` | `MatchListener`, `GameHandlers` | Sim |
 | `network`, `matchmaking` | Pacotes de salas, `RoomPublisher`, `MatchConnector`, `Matchmaker`, `RoomChoice`, `RoomDirectory`, `Reservations` | Sim |
 | `bukkit` | `BukkitStage`, `MatchWorldCells`, `MatchTicker` | Sim |
 | `bootstrap` | `MinigameBootstrap`, `MatchServer` | Sim |
 | `command` | `GlobalChatCommand` (`/g`) | Sim |
 | `cosmetic` | `GameCosmetics`, `CosmeticKind`, `CosmeticDefaults`, `CosmeticCatalog`, perfis, menus, prévias, auras, rastros, mensagens de kill e as animações de cena | Sim |
-| `lobby`, `lobby.npc`, `lobby.top` | `Spot`, `LobbyNpcs`, `LobbyNpc`, `PersonalNpc`, `NpcLines`, `TopBoards`, `TopData`, `TopSource`, `TopEntry`, `TopView`, `TopTexts`, `TopBoardSettings`, `TopSelectorSettings`, `TagColors` | Sim |
+| `lobby`, `lobby.npc`, `lobby.top` | `Spot`, `LobbyMenuItem`, `LobbyNpcs`, `LobbyNpc`, `PersonalNpc`, `NpcLines`, `TopBoards`, `TopData`, `TopSource`, `TopEntry`, `TopView`, `TopTexts`, `TopBoardSettings`, `TopSelectorSettings`, `TagColors` | Sim |
 
 - **`MatchRuntime`** roda uma partida. Nunca chama o servidor direto: tudo o que faz com os jogadores passa pela porta `Stage` (`BukkitStage` no servidor, uma falsa nos testes), então o ciclo inteiro é testado sem servidor.
 - **`MatchService`** guarda as partidas do servidor: cria numa arena pronta sorteada, escolhe a sala aberta mais cheia, segura reservas por 30 segundos, devolve quem chega à partida para a qual pode voltar, mantém as visões de chat e as name tags, fecha partidas vazias depois de `timings.empty-room-seconds` e fecha uma partida cuja lógica lança exceção. Os jogos leem ele por `Matches<S>` (`of(jogador)`, `at(local)`, `all()`, `playing(jogador)`).
 - **`MatchListener`** trata os eventos que todo jogo compartilha e chama `GameHandlers` só para um jogador vivo numa partida em jogo, então o jogo nunca repete as checagens de fase e de vivo. Também cuida da hotbar da espera (`menu`, `leave`), da hotbar de espectador (teleportador, jogador aleatório, jogador em combate, jogar novamente, sair), do aviso dos comandos de lobby (`left-match`), do void, fome, drops, crafting, camas, slots de armadura e do chat da partida com `/g`.
 - **`MatchEvents`** avisa os cosméticos sobre vitórias e kills finais.
-- **Peças de lobby** são compartilhadas pelos lobbies dos jogos. `LobbyNpcs` mostra os NPCs de modo com a quantidade de jogadores (do `RoomDirectory`), a cor `{blink}` e um `PersonalNpc` opcional, cujas linhas mudam para cada jogador; um clique executa a ação do NPC que o jogo informa. `TopBoards` mostra os hologramas de top que trocam com clique, com períodos e um seletor de modo; o jogo dá uma `TopSource` que carrega um top por categoria, modo, período e limite, e a insígnia de nível de um total de XP. Um quadro pode definir `pages` (1 a 10, padrão 10) e o seu próprio `header`, então um quadro `TOP 10` nunca troca de página. Categorias e períodos são nomes simples (`WINS`, `WEEKLY`...), então cada jogo mantém os seus próprios enums.
+- **`NetworkSpectators`** responde ao [`/assistir`](../../features/spectate/README.pt-BR.md) do core: o `MatchServer` o entrega ao `MuxeCore.spectating()`, o `MatchService.expectWatcher` guarda o espectador para a partida por 30 segundos, e um jogo limita quem pode ser assistido com `MatchServer.spectators().allowWhen(...)`.
+- **Peças de lobby** são compartilhadas pelos lobbies dos jogos. `LobbyNpcs` mostra os NPCs de modo com a quantidade de jogadores (do `RoomDirectory`), a cor `{blink}` e um `PersonalNpc` opcional, cujas linhas mudam para cada jogador; um clique executa a ação do NPC que o jogo informa. `TopBoards` mostra os hologramas de top que trocam com clique, com períodos e um seletor de modo; o jogo dá uma `TopSource` que carrega um top por categoria, modo, período e limite, e a insígnia de nível de um total de XP. Um quadro pode definir `pages` (1 a 10, padrão 10) e o seu próprio `header`, então um quadro `TOP 10` nunca troca de página. Categorias e períodos são nomes simples (`WINS`, `WEEKLY`...), então cada jogo mantém os seus próprios enums. `LobbyMenuItem` dá o item do menu do jogo na hotbar do lobby (slot e item da config do jogo), devolve o item depois do modo construção e abre o menu do jogo com um clique direito.
 
 ## Salas custom
 
@@ -263,11 +264,13 @@ Cada jogo tem seus três pacotes, com o nome do id do jogo (`MatchPackets`):
 
 | Pacote | Entrega | O que leva |
 |---|---|---|
-| `<jogo>.rooms` | volátil, 10 s | A cada 2 s, de cada servidor do jogo para o `lobby-group` e o grupo do jogo: as salas (código, modo, arena, aberta, jogadores, máximo) e as arenas prontas. |
+| `<jogo>.rooms` | volátil, 10 s | A cada 2 s, de cada servidor do jogo para o `lobby-group` e o grupo do jogo: as salas (código, modo, arena, aberta, jogadores, máximo, ping médio dos jogadores ou desconhecido) e as arenas prontas. Versão 2 (o ping foi adicionado). |
 | `<jogo>.join_request` | 5 s | De um lobby para um servidor do jogo: reservar uma vaga num modo, arena ou sala, mais uma para cada acompanhante da party. Versão 2 (os acompanhantes foram adicionados). |
 | `<jogo>.join_reply` | 5 s | Se a vaga foi reservada, o código da sala e se a sala foi criada. |
 
 O BedWars mantém `bedwars.rooms`, `bedwars.join_request` e `bedwars.join_reply`.
+
+**Intervalo de ping.** O `MatchServer` mede o ping de cada jogador (`MatchService.measurePingsWith`), então cada sala leva o ping médio dos seus jogadores. Um jogo pode dar ao `MatchConnector.matchPingsWith` uma `PingWindow` (o ping do jogador e um intervalo) por jogador: o matchmaker então pula as salas cujos jogadores têm ping médio fora do intervalo, e pede uma sala nova quando nenhuma serve. Salas vazias e salas com ping desconhecido sempre servem.
 
 ## Como o BedWars usa
 

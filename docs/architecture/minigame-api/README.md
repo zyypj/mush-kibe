@@ -157,20 +157,21 @@ Always on: friendly fire is off, players not alive cannot hit, the void kills, s
 | `runtime` | `Minigame`, `MatchState`, `MatchRules`, `MatchRuntime`, `MatchService`, `Matches`, `Stage`, `Cells`, `Death`, `MatchEvents`, `TeamPreferences` | No static server calls |
 | `settings` | `MatchSettings` and its parts, read from the game's `config.yml` | Configuration only |
 | `view` | `MatchBoard` (scoreboard), `NameTagStyle`, `EndTitles`, `TitleSweep` | |
-| `spectator` | `Ghosts`, `Spectating`, `TeleporterMenu`, `SpectatorTargets` | |
+| `spectator` | `Ghosts`, `Spectating`, `TeleporterMenu`, `SpectatorTargets`, `NetworkSpectators` | |
 | `listener` | `MatchListener`, `GameHandlers` | Yes |
 | `network`, `matchmaking` | Room packets, `RoomPublisher`, `MatchConnector`, `Matchmaker`, `RoomChoice`, `RoomDirectory`, `Reservations` | Yes |
 | `bukkit` | `BukkitStage`, `MatchWorldCells`, `MatchTicker` | Yes |
 | `bootstrap` | `MinigameBootstrap`, `MatchServer` | Yes |
 | `command` | `GlobalChatCommand` (`/g`) | Yes |
 | `cosmetic` | `GameCosmetics`, `CosmeticKind`, `CosmeticDefaults`, `CosmeticCatalog`, profiles, menus, previews, auras, trails, kill messages and the scene animations | Yes |
-| `lobby`, `lobby.npc`, `lobby.top` | `Spot`, `LobbyNpcs`, `LobbyNpc`, `PersonalNpc`, `NpcLines`, `TopBoards`, `TopData`, `TopSource`, `TopEntry`, `TopView`, `TopTexts`, `TopBoardSettings`, `TopSelectorSettings`, `TagColors` | Yes |
+| `lobby`, `lobby.npc`, `lobby.top` | `Spot`, `LobbyMenuItem`, `LobbyNpcs`, `LobbyNpc`, `PersonalNpc`, `NpcLines`, `TopBoards`, `TopData`, `TopSource`, `TopEntry`, `TopView`, `TopTexts`, `TopBoardSettings`, `TopSelectorSettings`, `TagColors` | Yes |
 
 - **`MatchRuntime`** runs one match. It never calls the server directly: everything it does to players goes through the `Stage` port (`BukkitStage` on a server, a fake in the tests), so the whole lifecycle is tested without a server.
 - **`MatchService`** keeps the matches of the server: creates them on a random ready arena, picks the fullest open room, holds reservations for 30 seconds, sends arriving players back to the match they can return to, keeps the chat views and the name tags, closes idle matches after `timings.empty-room-seconds` and closes a match whose logic throws. Games read it through `Matches<S>` (`of(player)`, `at(location)`, `all()`, `playing(player)`).
 - **`MatchListener`** handles the events every game shares and calls `GameHandlers` only for a player alive in a match being played, so a game never repeats the phase and alive checks. It also handles the waiting hotbar (`menu`, `leave`), the spectator hotbar (teleporter, random player, player in combat, play again, leave), the lobby commands warning (`left-match`), the void, hunger, drops, crafting, beds, armour slots and the match chat with `/g`.
 - **`MatchEvents`** tells cosmetics about victories and final kills.
-- **Lobby pieces** are shared by the game lobbies. `LobbyNpcs` shows the mode NPCs with their player counts (from `RoomDirectory`), the `{blink}` colour and an optional `PersonalNpc` whose lines differ per viewer; a click runs the NPC action given by the game. `TopBoards` shows the click-to-turn top holograms with periods and a mode selector; the game gives a `TopSource` that loads a top by category, mode, period and limit, and the level badge of an XP total. A board can set `pages` (1 to 10, default 10) and its own `header`, so a `TOP 10` board never turns the page. Categories and periods are plain names (`WINS`, `WEEKLY`...), so each game keeps its own enums.
+- **`NetworkSpectators`** answers the core [`/assistir`](../../features/spectate/README.md): `MatchServer` gives it to `MuxeCore.spectating()`, `MatchService.expectWatcher` keeps the viewer for the match for 30 seconds, and a game limits who may be watched with `MatchServer.spectators().allowWhen(...)`.
+- **Lobby pieces** are shared by the game lobbies. `LobbyNpcs` shows the mode NPCs with their player counts (from `RoomDirectory`), the `{blink}` colour and an optional `PersonalNpc` whose lines differ per viewer; a click runs the NPC action given by the game. `TopBoards` shows the click-to-turn top holograms with periods and a mode selector; the game gives a `TopSource` that loads a top by category, mode, period and limit, and the level badge of an XP total. A board can set `pages` (1 to 10, default 10) and its own `header`, so a `TOP 10` board never turns the page. Categories and periods are plain names (`WINS`, `WEEKLY`...), so each game keeps its own enums. `LobbyMenuItem` gives the game menu item of a lobby hotbar (slot and item from the game config), gives it back after build mode and opens the game menu on a right click.
 
 ## Custom rooms
 
@@ -263,11 +264,13 @@ Each game has its own three packets, named after the game id (`MatchPackets`):
 
 | Packet | Delivery | What it carries |
 |---|---|---|
-| `<game>.rooms` | volatile, 10 s | Every 2 s, from each game server to `lobby-group` and the game group: the rooms (code, mode, arena, open, players, max) and the ready arenas. |
+| `<game>.rooms` | volatile, 10 s | Every 2 s, from each game server to `lobby-group` and the game group: the rooms (code, mode, arena, open, players, max, average ping of the players or unknown) and the ready arenas. Version 2 (the ping was added). |
 | `<game>.join_request` | 5 s | From a lobby to a game server: reserve a seat in a mode, arena or room, plus one for each party companion. Version 2 (the companions were added). |
 | `<game>.join_reply` | 5 s | Whether the seat was reserved, the room code and whether the room was created. |
 
 BedWars keeps `bedwars.rooms`, `bedwars.join_request` and `bedwars.join_reply`.
+
+**Ping range.** `MatchServer` measures the ping of each player (`MatchService.measurePingsWith`) so every room carries the average ping of its players. A game can give `MatchConnector.matchPingsWith` a `PingWindow` (the player ping and a range) per player: the matchmaker then skips rooms with players whose average ping is outside the range, and asks for a new room when none fits. Empty rooms and rooms with unknown ping always fit.
 
 ## How BedWars uses it
 

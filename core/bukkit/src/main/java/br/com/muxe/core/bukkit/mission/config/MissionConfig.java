@@ -52,16 +52,16 @@ public record MissionConfig(MissionCatalog catalog, Map<String, Texts> texts, Me
             MissionGoal goal = MissionGoal.WEEKLY_MISSIONS.id().equals(goalName) ? MissionGoal.WEEKLY_MISSIONS
                 : goals.apply(goalName).orElseThrow(() -> new IllegalArgumentException("Unknown mission goal '" + goalName + "' at " + mission.getCurrentPath()));
             missions.add(new Mission(id, cadence, goal, mission.getLong("target", 1), mission.getLong("xp", 0), mission.getLong("credits", 0)));
-            texts.put(id, new Texts(mission.getString("name", id), mission.getStringList("description")));
+            texts.put(id, new Texts(mission.getString("name", id), mission.getStringList("description"), mission.getString("mode", "")));
         }
         return missions;
     }
 
     public Texts texts(String mission) {
-        return texts.getOrDefault(mission, new Texts(mission, List.of()));
+        return texts.getOrDefault(mission, new Texts(mission, List.of(), ""));
     }
 
-    public record Texts(String name, List<String> description) {
+    public record Texts(String name, List<String> description, String mode) {
 
         public Texts {
             description = List.copyOf(description);

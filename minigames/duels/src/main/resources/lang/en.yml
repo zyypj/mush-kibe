@@ -280,6 +280,27 @@ messages:
   result-rank-3: "<center>&c3rd {player} &7- {score}"
   result-nobody: "<center>&7Nobody"
   coming-soon: "&cThis item is coming soon."
+  duel-self: "&cYou cannot challenge yourself."
+  duel-offline: "&cThe player &f{player} &cis not online."
+  duel-not-in-lobby: "&cThe player &f{player} &cmust be in the Duels lobby."
+  duel-mode-unavailable: "&cThis mode cannot be used in challenges."
+  duel-sent: "&aYou challenged &f{player} &ato a duel of &f{mode}&a. The challenge expires in 60 seconds."
+  duel-received:
+    - ""
+    - "&f{player} &echallenged you to a duel of &f{mode}&e!"
+    - "&7The challenge expires in 60 seconds."
+  duel-accept-button: "&a&lCLICK HERE TO ACCEPT"
+  duel-accept-hover: "&7Accept the challenge of &f{player}"
+  duel-no-challenge: "&cYou have no challenge from &f{player}&c."
+  duel-accepted: "&aYou accepted the challenge of &f{player}&a. Going to the room..."
+  duel-unavailable: "&cNo duel room is available right now."
+  kit-saved: "&aInventory saved."
+  kit-reset: "&aInventory reset to the default."
+  kit-invalid: "&cPut every item of the kit in the inventory before saving."
+  kit-none: "&cThis mode has no inventory to edit."
+  chat-family-selected: "&aYour &e{family} &alevel now shows in the chat."
+  xp-redeemed: "&aYou redeemed &b{xp} XP &afor the &e{family} &amode."
+  xp-redeem-empty: "&cYou have no stored XP to redeem."
   unknown-mode: "&cUnknown mode. Modes: &f{modes}&c."
   forced-start: "&aThe match is starting."
   cannot-force-start: "&cYou are not in a waiting room."
@@ -312,7 +333,427 @@ end-titles:
   defeat:
     word: "DEFEAT"
 
+missions:
+  any-mode: "Any mode"
+  templates:
+    daily:
+      bingo:
+        name: "Bingo!"
+        description:
+          - "&fScore {target} points in"
+          - "&f{mode}: {progress}"
+      assassino:
+        name: "Assassin"
+        description:
+          - "&fGet {target} kills in"
+          - "&f{mode}: {progress}"
+      sem-piedade:
+        name: "No Mercy"
+        description:
+          - "&fDeal {target} damage in"
+          - "&f{mode}: {progress}"
+      vitorioso:
+        name: "Victorious"
+        description:
+          - "&fWin {target} games of"
+          - "&f{mode}: {progress}"
+      aquecimento:
+        name: "Warm-up"
+        description:
+          - "&fPlay {target} minutes"
+          - "&fof {mode}: {progress}"
+      demolidor:
+        name: "Wrecker"
+        description:
+          - "&fBreak {target} beds in"
+          - "&f{mode}: {progress}"
+      peso-pesado:
+        name: "Heavyweight"
+        description:
+          - "&fLand {target} hits in"
+          - "&f{mode}: {progress}"
+      arqueiro:
+        name: "Archer"
+        description:
+          - "&fShoot {target} arrows in"
+          - "&f{mode}: {progress}"
+    weekly:
+      mudando-o-mapa:
+        name: "Changing the Map"
+        description:
+          - "&fPlace {target} blocks in"
+          - "&f{mode}: {progress}"
+      de-qualquer-distancia:
+        name: "From Any Distance"
+        description:
+          - "&fShoot {target} arrows in"
+          - "&f{mode}: {progress}"
+      impiedoso:
+        name: "No Mercy"
+        description:
+          - "&fDeal {target} damage in"
+          - "&f{mode}: {progress}"
+      campeao:
+        name: "Champion"
+        description:
+          - "&fWin {target} games of"
+          - "&f{mode}: {progress}"
+      exterminador:
+        name: "Exterminator"
+        description:
+          - "&fGet {target} kills in"
+          - "&f{mode}: {progress}"
+      dedicado:
+        name: "Dedicated"
+        description:
+          - "&fPlay {target} minutes"
+          - "&fof {mode}: {progress}"
+      demolicao:
+        name: "Total Demolition"
+        description:
+          - "&fBreak {target} beds in"
+          - "&f{mode}: {progress}"
+      nocaute:
+        name: "Knockout"
+        description:
+          - "&fLand {target} hits in"
+          - "&f{mode}: {progress}"
+      artilheiro:
+        name: "Top Scorer"
+        description:
+          - "&fScore {target} points in"
+          - "&f{mode}: {progress}"
+  general:
+    weekly:
+      imparavel:
+        name: "Unstoppable!"
+        description:
+          - "&fWin {target} games in a row"
+          - "&fin Duels: {progress}"
+      fanatico:
+        name: "Fanatic"
+        description:
+          - "&fPlay {target} minutes in"
+          - "&fDuels: {progress}"
+  credit-path:
+    complecionista:
+      name: "Completionist"
+      description:
+        - "&fComplete every weekly"
+        - "&fmission: {progress}"
+  announce:
+    prefix: "&b&lMISSIONS &aYou completed "
+    name: "&e{name} &7({category})"
+    description: "&7{description}"
+    progress: "&f{progress}/{target}"
+    xp: "&b+{xp} XP ({mode})"
+    credits: "&d+{credits} credits"
+  summary:
+    border: "&a----------------------------------------"
+    headers:
+      DAILY: "&aDAILY MISSIONS"
+      WEEKLY: "&6WEEKLY MISSIONS"
+      CREDIT_PATH: "&dCREDIT PATH"
+    line: " &e{name}: &7{progress}/{target} &a(+{added})"
+    completed: " &bCOMPLETE!"
+  menu:
+    title: "Duels Missions"
+    categories:
+      DAILY:
+        label: "Daily"
+        item:
+          name: "&aDaily missions"
+      WEEKLY:
+        label: "Weekly"
+        item:
+          name: "&aWeekly missions"
+      CREDIT_PATH:
+        label: "Credit path"
+        item:
+          name: "&aCredit path"
+    category-lore:
+      - "&fProgress:"
+      - "&a{done}/{total}"
+      - " "
+      - "&fTime left:"
+      - "&a{time}"
+    mission:
+      name: "&e{name}"
+    completed-name: "&a{name}"
+    reward-one: "&eReward:"
+    reward-many: "&eRewards:"
+    xp-reward: "&b+{xp} XP ({mode})"
+    credits-reward: "&d+{credits} credits"
+    in-progress: "&eIn progress."
+    completed: "&aComplete!"
+    progress: "&a{progress}/{target}"
+    back:
+      item:
+        name: "&aBack"
+        lore:
+          - "&7To Duels Menu"
+    time:
+      day: "1 day"
+      days: "{n} days"
+      hour: "1 hour"
+      hours: "{n} hours"
+      minute: "1 minute"
+      minutes: "{n} minutes"
+  filter:
+    button:
+      item:
+        name: "&aFilter Modes"
+        lore:
+          - "&7Choose your favourite modes"
+          - "&7for your next"
+          - "&7Duels missions."
+          - " "
+          - "&7Selected: {selected}"
+          - " "
+          - "&eClick to see more."
+    selected: "&a{family}"
+    every-mode: "&aAll"
+    title: "Missions: Filter Modes"
+    name: "&a{family}"
+    add:
+      - " "
+      - "&eClick to add."
+    remove:
+      - " "
+      - "&cClick to remove."
+    back:
+      item:
+        name: "&aBack"
+        lore:
+          - "&7To Duels Missions"
+custom-room:
+  pages:
+    options:
+      title: "Room options"
 lobby:
+  kit-editor:
+    title: "Edit Inventories (1/1)"
+    name: "&a{kit}"
+    lore:
+      - " "
+      - "&eClick to edit."
+    kits:
+      gladiator:
+        name: "Gladiator"
+      gladiator_hg:
+        name: "Gladiator HG"
+      no_debuff:
+        name: "No Debuff"
+      uhc:
+        name: "UHC"
+      combo:
+        name: "Combo"
+      gapple:
+        name: "Gapple"
+      the_bridge:
+        name: "The Bridge"
+      bed_fight:
+        name: "Bed Fight"
+      fireball_fight:
+        name: "Fireball Fight"
+      pearl_fight:
+        name: "Pearl Fight"
+      bed_rush:
+        name: "Bed Rush"
+      classic:
+        name: "Classic"
+      block_fight:
+        name: "Block Fight"
+      block_sumo:
+        name: "Block Sumo"
+    back:
+      item:
+        name: "&aBack"
+        lore:
+          - "&7To Duels Menu"
+    editor:
+      title: "Edit: {kit}"
+      reset:
+        item:
+          name: "&cReset Inventory"
+          lore:
+            - "&7Reset the layout"
+            - "&7of your inventory to"
+            - "&7the default."
+      back:
+        item:
+          name: "&aBack"
+          lore:
+            - "&7To {menu}"
+      save:
+        item:
+          name: "&aSave Inventory"
+          lore:
+            - "&7Save the changes"
+            - "&7made to your inventory."
+  menu-item:
+    item:
+      name: "&aDuels Menu"
+  duels-menu:
+    title: "Duels Menu"
+    missions:
+      item:
+        name: "&aMissions"
+        lore:
+          - "&7Complete missions"
+          - "&7and earn rewards."
+          - " "
+          - "&eClick to see more."
+    cosmetics:
+      item:
+        name: "&aCosmetics"
+        lore:
+          - "&7View the available"
+          - "&7cosmetics."
+          - " "
+          - "&eClick to see more."
+    levels:
+      item:
+        name: "&aLevels"
+        lore:
+          - " "
+          - "{top}"
+          - " "
+          - "&eClick to see more."
+    levels-top:
+      - "&a1st {family}: {level}"
+      - "&e2nd {family}: {level}"
+      - "&c3rd {family}: {level}"
+    kits:
+      item:
+        name: "&aEdit Inventories"
+        lore:
+          - "&7Customize the default"
+          - "&7inventories of the modes."
+          - " "
+          - "&eClick to see more."
+    preferences:
+      item:
+        name: "&aPreferences"
+        lore:
+          - "&7Change your Duels"
+          - "&7preferences."
+          - " "
+          - "&eClick to see more."
+  levels-menu:
+    title: "Duels Levels"
+    name: "&a{family}"
+    lore:
+      - "&7Level: {level}"
+      - "&7Progress:"
+      - " &f[{bar}&f] &7({into}/{needed})"
+      - " "
+    selected:
+      - "&aSelected as default."
+    select:
+      - "&eClick to select"
+      - "&eas default."
+    redeem:
+      item:
+        name: "&aRedeem XP"
+        lore:
+          - "&7Use the XP you stored"
+          - "&7from missions to level up"
+          - "&7in any mode."
+          - " "
+          - "&7Stored XP: &b{xp}"
+          - " "
+          - "&eClick to see more."
+    back:
+      item:
+        name: "&aBack"
+        lore:
+          - "&7To Duels Menu"
+    list:
+      item:
+        name: "&aLevel List"
+        lore:
+          - " "
+          - "&7[0&l✫&7] &a[10&l✶&a] &b[20&l✽&b]"
+          - "&d[30&l✿&d] &e[40&l✸&e] &6[50&l✹&6]"
+          - "&5[60&l✣&5] &2[70&l✦&2] &9[80&l✵&9]"
+          - "&c[90&l❊&c] &4[100&l❤&4] &e[&6200✪&e]"
+          - "&b[&3300❂&b] &d[&5400❁&d] &7[&f500❋&7]"
+          - "&1[&9600✟&1] &2[&a700&l۞&2] &6[&e800&l✌&6]"
+          - "&4[&c900&l⚝&4]"
+  redeem-menu:
+    title: "Redeem XP in Duels"
+    click:
+      - "&eClick to redeem {xp}"
+      - "&eXP for this mode."
+    back:
+      item:
+        name: "&aBack"
+        lore:
+          - "&7To Duels Levels"
+  preferences-menu:
+    title: "Duels Preferences"
+    enabled: "&aEnabled"
+    disabled: "&cDisabled"
+    enable-click: "&eClick to enable."
+    disable-click: "&eClick to disable."
+    toggles:
+      spectators:
+        item:
+          name: "&aSpectators"
+          lore:
+            - "&7Allow other players"
+            - "&7to spectate your"
+            - "&7Duels matches"
+            - " "
+            - "&7Value: {value}"
+            - " "
+            - "{click}"
+      quick-play:
+        item:
+          name: "&aQuick Play Again"
+          lore:
+            - "&7Join the next match"
+            - "&7without opening the"
+            - "&7map selector"
+            - " "
+            - "&7Value: {value}"
+            - " "
+            - "{click}"
+      projectile-trails:
+        item:
+          name: "&aProjectile Trails"
+          lore:
+            - "&7Set whether you see"
+            - "&7the projectile trails"
+            - "&7of other players."
+            - " "
+            - "&7Value: {value}"
+            - " "
+            - "{click}"
+    ping:
+      item:
+        name: "&aPing Range"
+        lore:
+          - "&7Set the maximum latency"
+          - "&7range of your enemies."
+          - " "
+          - "{ranges}"
+          - " "
+          - "&eClick to switch to {next}."
+      names:
+        "50": "&a±50 ms"
+        "100": "&2±100 ms"
+        "150": "&e±150 ms"
+        "200": "&c±200 ms"
+        "0": "&7Off"
+      line: "&7- {name}"
+      selected-line: "&a- {name}&7 (Selected)"
+    back:
+      item:
+        name: "&aBack"
+        lore:
+          - "&7To Duels Menu"
   tops:
     boards:
       vitorias:

@@ -16,6 +16,7 @@ Daily and weekly missions shared by every game mode, with a credit path that pay
 
 - Each game registers its catalog on start: `core.missions().register(game, catalog, rewards)`. The catalog is read from the game's `missions` config section by `MissionConfig.from(section, goals)`, where `goals` turns a goal name into a `MissionGoal(id, best)`.
 - A goal either adds up (final kills, blocks broken) or keeps the best value reached (kills in a row, emeralds in one life). `WEEKLY_MISSIONS` is built in: it counts the weekly missions completed this week.
+- A game may also register a `MissionFilter`: `core.missions().register(game, catalog, rewards, filter)`. It gives, per player, which daily and weekly missions may be drawn; the draw then picks from the allowed ones only, and the credit path is never filtered. Duels uses it for the modes the player chose. Without a filter every mission may be drawn.
 - Every player gets `daily-count` daily missions drawn from the daily pool, different per player and per day and stable during the day; `weekly-count` weekly missions drawn per week, the same for everybody; and every credit path mission.
 - Days and weeks follow the calendar in São Paulo time; a week starts on Monday. Progress belongs to the day or week it was made in, so a new day or week starts from zero.
 
@@ -30,6 +31,7 @@ Daily and weekly missions shared by every game mode, with a credit path that pay
 ### Menu
 
 - `MissionMenus.open(player, back)` opens `Missões do Bed Wars` with one row per category: the category icon (`Progresso: done/total` and the time left until the day or week ends) followed by its missions. A mission in progress has a yellow name, glows and ends with `&eEm progresso.`; a completed one has a green name (`&a`), does not glow and ends with `&aCompleta!`.
+- `MissionMenus.open(player, back, extras)` lets the game add its own buttons to the menu, such as the mode filter of Duels.
 - `back` follows the server rule for menus: a menu opened from another menu shows `Voltar` (slot 48) back to it and has 6 rows; opened directly (NPC, item, command) it has none and 5 rows, as in the export.
 
 ## Commands
@@ -47,7 +49,7 @@ In each game's config, under `missions`:
 | Key | Default | Description |
 |---|---|---|
 | `daily-count`, `weekly-count` | `3`, `5` | How many daily and weekly missions each player gets. |
-| `daily.<id>`, `weekly.<id>`, `credit-path.<id>` | the exports | `name`, `goal`, `target`, `xp`, `credits` and `description` (lines with `{progress}`). |
+| `daily.<id>`, `weekly.<id>`, `credit-path.<id>` | the exports | `name`, `goal`, `target`, `xp`, `credits`, `description` (lines with `{progress}`) and `mode`, the text that replaces `{mode}` in the XP reward of the menu and of the announcement (`&b+200 XP (The Bridge)`). |
 | `announce.*` | the reference | `prefix`, `name` (`{name}`, `{category}`), `description`, `progress`, `xp`, `credits`. |
 | `summary.*` | the reference | `border`, `headers.DAILY/WEEKLY/CREDIT_PATH`, `line` (`{name}`, `{progress}`, `{target}`, `{added}`) and `completed`. |
 | `menu.*` | the exports | Title, rows (`rows` 5 without `Voltar`, `rows-with-back` 6 with it), category slots, items and labels, the name of a completed mission (`completed-name`, `&a{name}`), lore texts, the `back` button and the time units. |

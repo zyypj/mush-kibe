@@ -1,9 +1,11 @@
 package br.com.muxe.minigame.duels.match;
 
+import br.com.muxe.core.bukkit.mission.tracker.MissionTracker;
 import br.com.muxe.core.bukkit.text.Colors;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.bukkit.text.Title;
 import br.com.muxe.core.common.language.domain.Language;
+import br.com.muxe.core.common.stats.domain.DuelsLevels;
 import br.com.muxe.minigame.api.match.Match;
 import br.com.muxe.minigame.api.match.MatchPhase;
 import br.com.muxe.minigame.api.match.Participant;
@@ -15,7 +17,7 @@ import br.com.muxe.minigame.duels.game.Lives;
 import br.com.muxe.minigame.duels.game.TeamTally;
 import br.com.muxe.minigame.duels.game.TimeLimit;
 import br.com.muxe.minigame.duels.kit.Kit;
-import br.com.muxe.minigame.duels.level.LevelCurve;
+import br.com.muxe.minigame.duels.mission.MissionTotals;
 import br.com.muxe.minigame.duels.mode.DuelModes.DuelMode;
 import br.com.muxe.minigame.duels.mode.DuelStyle;
 import br.com.muxe.minigame.duels.mode.FamilyRules;
@@ -47,6 +49,7 @@ public final class DuelMatch implements MatchState {
     public static final String GAME = "duels";
 
     private static final String SCORE_SEPARATOR = "&7 - ";
+    private static final int MISSION_CHECK_SECONDS = 5;
     private static final BlockFace[] SIDES = {BlockFace.NORTH, BlockFace.SOUTH, BlockFace.EAST, BlockFace.WEST};
 
     private final MatchRuntime<DuelMatch> runtime;
@@ -62,8 +65,14 @@ public final class DuelMatch implements MatchState {
     private final Map<UUID, Integer> goalsBy = new HashMap<>();
     private final Map<UUID, Integer> hits = new HashMap<>();
     private final Map<UUID, Integer> bedsBroken = new HashMap<>();
+    private final Map<UUID, Integer> finalKills = new HashMap<>();
     private final Map<TeamColor, Location> beds = new EnumMap<>(TeamColor.class);
     private final Map<UUID, Long> storedXp = new ConcurrentHashMap<>();
+    private final Map<UUID, Long> streaks = new ConcurrentHashMap<>();
+    private final Map<UUID, Double> damage = new HashMap<>();
+    private final Map<UUID, Integer> blocks = new HashMap<>();
+    private final Map<UUID, Integer> arrows = new HashMap<>();
+    private MissionTracker missions;
     private TeamTally goals = new TeamTally(List.of());
     private TeamTally teamHits = new TeamTally(List.of());
     private Lives lives = new Lives(1, List.of());
@@ -109,6 +118,7 @@ public final class DuelMatch implements MatchState {
                 return;
             }
             storedXp.put(player, stats.family(rules.id()).xp());
+            streaks.put(player, stats.family(rules.id()).winstreak());
         });
     }
 
@@ -121,6 +131,8 @@ public final class DuelMatch implements MatchState {
         teamHits = new TeamTally(match.teams().keySet());
         lives = new Lives(rules.lives(), match.players().stream().map(Participant::id).toList());
         arena.beds().forEach((team, point) -> beds.put(team, runtime.location(point)));
+        missions = new MissionTracker(services.core(), GAME, services.missions(), "duel " + match.code(), services.plugin().getLogger());
+        missions.begin(match.players().stream().filter(player -> match.ranked(player.id())).map(Participant::id).toList());
     }
 
     @Override
@@ -159,6 +171,9 @@ public final class DuelMatch implements MatchState {
                 }
             }
         }
+        if (missions != null && match.elapsed() % MISSION_CHECK_SECONDS == 0) {
+            missions.check(id -> missionTotals(id, false, Optional.empty()));
+        }
         if (limit.over(match.elapsed())) {
             runtime.announce("time-over");
             runtime.end(leader());
@@ -178,6 +193,9 @@ public final class DuelMatch implements MatchState {
         Participant victim = death.victim();
         if (rules.style() == DuelStyle.LIVES) {
             int left = lives.lose(victim.id());
+            if (left == 0) {
+                death.killer().ifPresent(killer -> finalKills.merge(killer.id(), 1, Integer::sum));
+            }
             if (left == 1) {
                 runtime.announce("last-life", "player", runtime.coloredName(victim));
             } else if (left > 1) {
@@ -197,9 +215,15 @@ public final class DuelMatch implements MatchState {
             boolean won = winner.filter(participant.team()::equals).isPresent();
             DuelResult result = winner.isEmpty() ? DuelResult.DRAW : won ? DuelResult.WIN : DuelResult.LOSS;
             long scored = goalsBy.getOrDefault(participant.id(), 0);
-            long xp = services.settings().xp().of(won, participant.kills(), scored, bedsBroken.getOrDefault(participant.id(), 0));
-            outcomes.add(new DuelOutcome(participant.id(), mode.id(), rules.id(), participant.kills(), participant.deaths(), scored, result, xp));
+            long beds = bedsBroken.getOrDefault(participant.id(), 0);
+            long xp = services.settings().xp().of(won, participant.kills(), scored, beds);
+            long objective = scored + beds + finalKills.getOrDefault(participant.id(), 0);
+            outcomes.add(new DuelOutcome(participant.id(), mode.id(), rules.id(), participant.kills(), participant.deaths(), objective, result, xp));
             reward(participant.id(), xp);
+        }
+        if (missions != null) {
+            missions.finish(id -> missionTotals(id, true, winner));
+            missions = null;
         }
         if (outcomes.isEmpty() || match.matchId().isEmpty()) {
             return;
@@ -235,7 +259,7 @@ public final class DuelMatch implements MatchState {
     @Override
     public String chatBadge(UUID player) {
         Long xp = storedXp.get(player);
-        return xp == null ? "" : services.badges().of(LevelCurve.of(xp).level()) + " ";
+        return xp == null ? "" : services.badges().of(DuelsLevels.of(xp).level()) + " ";
     }
 
     public void moved(Player player, Location to) {
@@ -263,6 +287,20 @@ public final class DuelMatch implements MatchState {
             return;
         }
         score(participant.get());
+    }
+
+    public void dealt(Participant attacker, double amount) {
+        if (amount > 0) {
+            damage.merge(attacker.id(), amount, Double::sum);
+        }
+    }
+
+    public void placed(UUID player) {
+        blocks.merge(player, 1, Integer::sum);
+    }
+
+    public void shot(UUID player) {
+        arrows.merge(player, 1, Integer::sum);
     }
 
     public boolean mayBuild(Block block) {
@@ -415,8 +453,8 @@ public final class DuelMatch implements MatchState {
         }
         long after = before + xp;
         storedXp.put(id, after);
-        int level = LevelCurve.of(after).level();
-        if (level > LevelCurve.of(before).level()) {
+        int level = DuelsLevels.of(after).level();
+        if (level > DuelsLevels.of(before).level()) {
             runtime.player(id).ifPresent(player -> player.sendMessage(messages.get(player, "level-up", "level", services.badges().of(level), "family",
                 familyName(player))));
         }
@@ -424,6 +462,21 @@ public final class DuelMatch implements MatchState {
 
     private String familyName(Player player) {
         return services.names().in(runtime.language(player.getUniqueId())).family(rules.id()).map(FamilyRules::name).orElse(rules.name());
+    }
+
+    private Optional<Map<String, Long>> missionTotals(UUID id, boolean over, Optional<TeamColor> winner) {
+        return match.player(id).filter(participant -> match.ranked(id)).map(participant -> MissionTotals.of(rules.id(), new MissionTotals.Numbers(
+            over,
+            participant.team() != null && winner.filter(participant.team()::equals).isPresent(),
+            participant.kills(),
+            Math.round(damage.getOrDefault(id, 0.0)),
+            goalsBy.getOrDefault(id, 0),
+            bedsBroken.getOrDefault(id, 0),
+            blocks.getOrDefault(id, 0),
+            arrows.getOrDefault(id, 0),
+            hits.getOrDefault(id, 0),
+            match.elapsed(),
+            streaks.getOrDefault(id, 0L))));
     }
 
     private void removeBed(Block block) {

@@ -108,6 +108,22 @@ class PostgresDuelsStatsRepositoryIntegrationTest {
     }
 
     @Test
+    void storedXpAddsUpAndIsTakenAllAtOnce() {
+        UUID player = UUID.randomUUID();
+
+        transactions.inTransaction("test.store", () -> {
+            repository.storeXp(player, 500, WEDNESDAY);
+            repository.storeXp(player, 800, WEDNESDAY);
+            return null;
+        });
+
+        assertThat(transactions.readOnly("test.stored", () -> repository.storedXp(player))).isEqualTo(1300);
+        assertThat(transactions.inTransaction("test.take", () -> repository.takeStoredXp(player))).isEqualTo(1300);
+        assertThat(transactions.inTransaction("test.take", () -> repository.takeStoredXp(player))).isZero();
+        assertThat(transactions.readOnly("test.stored", () -> repository.storedXp(player))).isZero();
+    }
+
+    @Test
     void topsJoinTheAccountNameSkipZerosAndOrderByValue() {
         UUID first = UUID.randomUUID();
         UUID second = UUID.randomUUID();

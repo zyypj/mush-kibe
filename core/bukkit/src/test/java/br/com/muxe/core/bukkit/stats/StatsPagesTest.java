@@ -7,6 +7,8 @@ import br.com.muxe.core.bukkit.stats.StatsPages.Click;
 import br.com.muxe.core.bukkit.stats.StatsPages.Shown;
 import br.com.muxe.core.common.language.domain.Language;
 import br.com.muxe.core.common.stats.domain.BedWarsTotals;
+import br.com.muxe.core.common.stats.domain.DuelsCounters;
+import br.com.muxe.core.common.stats.domain.DuelsTotals;
 import br.com.muxe.core.common.stats.domain.ModeTotals;
 import java.util.List;
 import java.util.Map;
@@ -32,7 +34,7 @@ class StatsPagesTest {
         assertThat(hub).extracting(shown -> shown.icon().material()).containsExactly(Material.MUSHROOM_SOUP, Material.DIAMOND_SWORD, Material.IRON_CHESTPLATE,
             Material.EYE_OF_ENDER, Material.BED, Material.DIAMOND_PICKAXE, Material.WOOL, Material.REDSTONE, Material.WORKBENCH, Material.MELON_BLOCK);
         assertThat(hub.get(6).icon().data()).isEqualTo((short) 11);
-        assertThat(hub).extracting(Shown::click).containsExactly(Click.NOTHING, Click.SOON, Click.NOTHING, Click.SOON, Click.BEDWARS, Click.NOTHING,
+        assertThat(hub).extracting(Shown::click).containsExactly(Click.NOTHING, Click.DUELS, Click.NOTHING, Click.SOON, Click.BEDWARS, Click.NOTHING,
             Click.NOTHING, Click.NOTHING, Click.NOTHING, Click.NOTHING);
         assertThat(hub.getFirst().icon().lore()).contains("§7Vitórias Minimuxe: §a0", "§7Coins: §60").noneMatch(line -> line.toLowerCase().contains("mush"));
     }
@@ -87,5 +89,45 @@ class StatsPagesTest {
 
         assertThat(page).noneMatch(shown -> shown.click() == Click.BACK);
         assertThat(page.getFirst().icon().lore()).startsWith("§7Nível: §7[1§l✫§7]", "§7XP: §a0");
+    }
+
+    @Test
+    void theDuelsPageShowsEveryFamilyWithItsLevelAndObjective() {
+        DuelsCounters bridge = new DuelsCounters(155, 129, 26, 1288, 620, 378, 0, 14, 17_132);
+        DuelsTotals totals = new DuelsTotals(Map.of("the_bridge", bridge), Map.of());
+
+        List<Shown> page = StatsPages.duels(PORTUGUESE.duels(), totals, true, "Suas estatísticas");
+
+        assertThat(PORTUGUESE.duels().title(SELF)).isEqualTo("Suas estatísticas (Duels)");
+        assertThat(page).hasSize(17);
+        Shown theBridge = page.stream().filter(shown -> shown.target().equals("the_bridge")).findFirst().orElseThrow();
+        assertThat(theBridge.icon().name()).isEqualTo("§aThe Bridge");
+        assertThat(theBridge.icon().lore()).containsExactly("§7Nível: §b[20§l✽§b]", "§7XP: §a17.132", " ", "§7Partidas: §a155", " ", "§7Vitórias: §a129",
+            "§7Derrotas: §a26", " ", "§7Kills: §a1.288", "§7Mortes: §a620", " ", "§7Winstreak: §a0", "§7Maior Winstreak: §a14", " ", "§7Pontos: §a378", " ",
+            "§eClique para ver mais.");
+        assertThat(theBridge.click()).isEqualTo(Click.DUELS_FAMILY);
+        Shown combo = page.stream().filter(shown -> shown.target().equals("combo")).findFirst().orElseThrow();
+        assertThat(combo.click()).isEqualTo(Click.NOTHING);
+        assertThat(combo.icon().lore()).startsWith("§7Nível: §7[0§l✫§7]").endsWith("§7Maior Winstreak: §a0");
+        assertThat(page.getLast().click()).isEqualTo(Click.BACK);
+        assertThat(page.getLast().icon().lore()).containsExactly("§7Para Suas estatísticas");
+    }
+
+    @Test
+    void aFamilyWithSeveralModesOpensOnePagePerMode() {
+        StatsSettings.Family bridge = PORTUGUESE.duels().family("the_bridge").orElseThrow();
+        DuelsTotals totals = new DuelsTotals(Map.of(), Map.of("the_bridge_2v2", new DuelsCounters(57, 47, 10, 519, 247, 117, 0, 20, 0)));
+
+        List<Shown> page = StatsPages.duelsModes(PORTUGUESE.duels(), bridge, totals, "Suas estatísticas (Duels)");
+
+        assertThat(PORTUGUESE.duels().modes().title(SELF, bridge.name())).isEqualTo("Suas estatísticas (The Bridge)");
+        assertThat(page).extracting(Shown::slot).containsExactly(9, 11, 13, 15, 17, 22);
+        assertThat(page.get(1).icon().name()).isEqualTo("§aThe Bridge 2v2");
+        assertThat(page.get(1).icon().amount()).isEqualTo(2);
+        assertThat(page.get(1).icon().lore()).containsExactly("§7Partidas: §a57", " ", "§7Vitórias: §a47", "§7Derrotas: §a10", " ", "§7Kills: §a519",
+            "§7Mortes: §a247", " ", "§7Winstreak: §a0", "§7Maior Winstreak: §a20", " ", "§7Pontos: §a117");
+        assertThat(page.getLast().icon().lore()).containsExactly("§7Para Suas estatísticas (Duels)");
+        assertThat(ENGLISH.duels().modes().title(OTHER, "The Bridge")).isEqualTo("LoneRival's statistics (The Bridge)");
+        assertThat(ENGLISH.duels().family("block_sumo").orElseThrow().objective()).isEqualTo("Final kills");
     }
 }

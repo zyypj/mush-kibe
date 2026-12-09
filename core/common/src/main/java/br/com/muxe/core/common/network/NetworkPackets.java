@@ -26,6 +26,8 @@ import br.com.muxe.core.common.network.player.PlayerLocateResponse;
 import br.com.muxe.core.common.network.server.ServerShutdownPacket;
 import br.com.muxe.core.common.network.server.ServerStatusPacket;
 import br.com.muxe.core.common.network.shop.PromotionChangedPacket;
+import br.com.muxe.core.common.network.spectate.SpectateReply;
+import br.com.muxe.core.common.network.spectate.SpectateRequest;
 
 public final class NetworkPackets {
 
@@ -58,6 +60,8 @@ public final class NetworkPackets {
             .register(CustomRoomCatalogPacket.TYPE)
             .register(CreateCustomRoomRequest.TYPE)
             .register(CreateCustomRoomReply.TYPE)
+            .register(SpectateRequest.TYPE)
+            .register(SpectateReply.TYPE)
             .register(LanguageChangedPacket.TYPE);
     }
 }

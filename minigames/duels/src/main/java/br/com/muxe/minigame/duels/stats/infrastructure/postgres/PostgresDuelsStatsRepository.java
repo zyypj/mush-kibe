@@ -69,6 +69,11 @@ public final class PostgresDuelsStatsRepository implements DuelsStatsRepository 
     private static final Column<UUID> MATCH_ID = RECORDED.column("match_id", SqlType.UUID);
     private static final Column<Instant> RECORDED_AT = RECORDED.column("recorded_at", SqlType.TIMESTAMPTZ);
 
+    private static final Table STORED = Table.of("duels", "stored_xp");
+    private static final Column<UUID> STORED_PLAYER = STORED.column("player_id", SqlType.UUID);
+    private static final Column<Long> STORED_XP = STORED.column("xp", SqlType.BIGINT);
+    private static final Column<Instant> STORED_AT = STORED.column("updated_at", SqlType.TIMESTAMPTZ);
+
     private static final Column<Integer> LIMIT = Sql.parameter("limit", SqlType.INTEGER);
     private static final Column<UUID> TOP_PLAYER = Sql.parameter("player_id", SqlType.UUID);
     private static final Column<String> TOP_NAME = Sql.parameter("name", SqlType.TEXT);
@@ -110,6 +115,31 @@ public final class PostgresDuelsStatsRepository implements DuelsStatsRepository 
         .map(row -> new Scoped(row.get(SCOPE), row.get(TARGET), counters(row)))
         .named("duels.stats.find");
 
+    private static final Select<Long> FIND_STORED = Sql.select(STORED_XP).from(STORED)
+        .where(STORED_PLAYER.eq())
+        .map(row -> row.get(STORED_XP))
+        .named("duels.stored_xp.find");
+
+    private static final Select<Long> LOCK_STORED = Sql.query("SELECT xp FROM duels.stored_xp WHERE player_id = ? FOR UPDATE")
+        .parameters(STORED_PLAYER)
+        .columns(STORED_XP)
+        .map(row -> row.get(STORED_XP))
+        .named("duels.stored_xp.lock");
+
+    private static final Write<Void> STORE = Sql.<Void>insertInto(STORED)
+        .as("s")
+        .value(STORED_PLAYER)
+        .value(STORED_XP)
+        .value(STORED_AT)
+        .onConflict(STORED_PLAYER)
+        .doUpdate(STORED_XP, "s.xp + EXCLUDED.xp")
+        .doUpdate(STORED_AT)
+        .named("duels.stored_xp.store");
+
+    private static final Write<Void> CLEAR_STORED = Sql.deleteFrom(STORED)
+        .where(STORED_PLAYER.eq())
+        .named("duels.stored_xp.clear");
+
     private static final Map<TopCategory, Select<TopEntry>> TOPS = tops();
 
     @Override
@@ -140,6 +170,25 @@ public final class PostgresDuelsStatsRepository implements DuelsStatsRepository 
             }
         }
         return new DuelStats(families, modes);
+    }
+
+    @Override
+    public long storedXp(UUID playerId) {
+        return FIND_STORED.first(STORED_PLAYER.is(playerId)).orElse(0L);
+    }
+
+    @Override
+    public void storeXp(UUID playerId, long xp, Instant at) {
+        STORE.execute(STORED_PLAYER.is(playerId), STORED_XP.is(xp), STORED_AT.is(at));
+    }
+
+    @Override
+    public long takeStoredXp(UUID playerId) {
+        long stored = LOCK_STORED.first(STORED_PLAYER.is(playerId)).orElse(0L);
+        if (stored > 0) {
+            CLEAR_STORED.execute(STORED_PLAYER.is(playerId));
+        }
+        return stored;
     }
 
     @Override

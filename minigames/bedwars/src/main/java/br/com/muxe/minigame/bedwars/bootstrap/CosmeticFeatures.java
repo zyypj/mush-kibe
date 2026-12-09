@@ -29,6 +29,7 @@ import br.com.muxe.minigame.api.cosmetic.message.MessageSets;
 import br.com.muxe.minigame.api.cosmetic.profile.CosmeticProfileListener;
 import br.com.muxe.minigame.api.cosmetic.profile.CosmeticProfiles;
 import br.com.muxe.minigame.api.cosmetic.trail.TrailCosmetics;
+import br.com.muxe.minigame.api.lobby.LobbyMenuItem;
 import br.com.muxe.minigame.api.runtime.MatchEvents;
 import br.com.muxe.minigame.api.settings.MatchSounds;
 import br.com.muxe.minigame.api.view.EndTitles;
@@ -37,7 +38,6 @@ import br.com.muxe.minigame.bedwars.cosmetic.BedWarsCosmetics;
 import br.com.muxe.minigame.bedwars.cosmetic.animation.BedAnimations;
 import br.com.muxe.minigame.bedwars.cosmetic.command.CosmeticCommand;
 import br.com.muxe.minigame.bedwars.cosmetic.menu.BedWarsMenu;
-import br.com.muxe.minigame.bedwars.cosmetic.menu.BedWarsMenuItem;
 import br.com.muxe.minigame.bedwars.cosmetic.menu.BedWarsMenuSettings;
 import br.com.muxe.minigame.bedwars.cosmetic.preview.BedPreview;
 import br.com.muxe.minigame.bedwars.cosmetic.preview.PreviewSettings;
@@ -130,7 +130,7 @@ final class CosmeticFeatures implements MatchEvents {
             player -> Colors.translate(core.permissions().display(player.getUniqueId()).color()) + player.getName());
         BedWarsMenu menu = new BedWarsMenu(menus.map(BedWarsMenuSettings::from), cosmeticMenus, messages);
         if (lobby) {
-            BedWarsMenuItem item = new BedWarsMenuItem(plugin, texts.map(root -> MenuSlot.from(section(root, "lobby.menu-item"))), core.languages(), menu);
+            LobbyMenuItem item = new LobbyMenuItem(plugin, texts.map(root -> MenuSlot.from(section(root, "lobby.menu-item"))), core.languages(), menu::open);
             plugin.getServer().getPluginManager().registerEvents(item, plugin);
             core.buildMode().addHook(item);
             plugin.getServer().getOnlinePlayers().forEach(item::give);

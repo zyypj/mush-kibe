@@ -2,9 +2,9 @@ package br.com.muxe.minigame.duels.lobby;
 
 import br.com.muxe.core.bukkit.api.MuxeCore;
 import br.com.muxe.core.bukkit.stats.LevelBadges;
+import br.com.muxe.core.common.stats.domain.DuelsLevels;
 import br.com.muxe.minigame.api.lobby.top.TopEntry;
 import br.com.muxe.minigame.api.lobby.top.TopSource;
-import br.com.muxe.minigame.duels.level.LevelCurve;
 import br.com.muxe.minigame.duels.stats.application.query.FindDuelTopQuery;
 import br.com.muxe.minigame.duels.stats.domain.StatsPeriod;
 import br.com.muxe.minigame.duels.stats.domain.StatsScope;
@@ -36,6 +36,6 @@ public final class DuelsTops {
     }
 
     public static LongFunction<String> levels(LevelBadges badges) {
-        return xp -> badges.of(LevelCurve.of(xp).level());
+        return xp -> badges.of(DuelsLevels.of(xp).level());
     }
 }

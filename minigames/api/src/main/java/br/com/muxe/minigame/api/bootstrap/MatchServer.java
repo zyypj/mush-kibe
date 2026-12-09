@@ -2,6 +2,7 @@ package br.com.muxe.minigame.api.bootstrap;
 
 import br.com.muxe.core.bukkit.api.MuxeCore;
 import br.com.muxe.core.bukkit.command.framework.Commands;
+import br.com.muxe.core.bukkit.nms.PlayerPing;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.common.language.domain.Localized;
 import br.com.muxe.core.common.match.MatchReturns;
@@ -24,6 +25,7 @@ import br.com.muxe.minigame.api.runtime.MatchService;
 import br.com.muxe.minigame.api.runtime.MatchState;
 import br.com.muxe.minigame.api.runtime.Minigame;
 import br.com.muxe.minigame.api.settings.MatchSettings;
+import br.com.muxe.minigame.api.spectator.NetworkSpectators;
 import br.com.muxe.minigame.api.view.EndTitles;
 import br.com.muxe.minigame.engine.MinigameEngine;
 import br.com.muxe.minigame.engine.arena.ArenaCatalog;
@@ -37,6 +39,7 @@ import br.com.muxe.minigame.engine.world.server.MuxeWorlds;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ThreadLocalRandom;
@@ -60,6 +63,7 @@ public final class MatchServer<A extends MatchArena, S extends MatchState> {
     private final MatchTicker ticker;
     private final StrandedRescue rescue;
     private final ModeNames modeNames;
+    private final NetworkSpectators<S> spectators;
 
     private MatchServer(JavaPlugin plugin, MuxeCore core, MessageCatalog messages, Commands commands, MatchPackets packets, MatchWorld world,
                         MatchService<A, S> service, RoomPublisher publisher, MatchTicker ticker, StrandedRescue rescue, ModeNames modeNames) {
@@ -74,6 +78,8 @@ public final class MatchServer<A extends MatchArena, S extends MatchState> {
         this.publisher = publisher;
         this.ticker = ticker;
         this.rescue = rescue;
+        this.spectators = new NetworkSpectators<>(service, name -> Optional.ofNullable(Bukkit.getPlayerExact(name)).map(Player::getUniqueId));
+        core.spectating().provide(spectators);
     }
 
     static <A extends MatchArena, S extends MatchState> MatchServer<A, S> start(JavaPlugin plugin, MuxeCore core, List<GameMode> modes, MessageCatalog messages,
@@ -113,6 +119,7 @@ public final class MatchServer<A extends MatchArena, S extends MatchState> {
             return accepted;
         });
         service.openRoomsOnlyWhen(mode -> core.scheduledGames().allowsNewRoom(game, mode));
+        PlayerPing.resolve().ifPresent(pings -> service.measurePingsWith(id -> Optional.ofNullable(Bukkit.getPlayer(id)).map(pings::of).orElse(OptionalInt.empty())));
         MatchTicker ticker = MatchTicker.start(plugin, service);
         StrandedRescue rescue = StrandedRescue.start(plugin, core, service, settings.lobbyGroup());
         engine.track(service::activeMatches, () -> catalog.all().size());
@@ -125,6 +132,10 @@ public final class MatchServer<A extends MatchArena, S extends MatchState> {
 
     public MatchService<A, S> service() {
         return service;
+    }
+
+    public NetworkSpectators<S> spectators() {
+        return spectators;
     }
 
     public RoomPublisher publisher() {

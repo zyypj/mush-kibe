@@ -1237,6 +1237,27 @@ messages:
   result-rank-3: "<center>&c3º {player} &7- {score}"
   result-nobody: "<center>&7Ninguém"
   coming-soon: "&cEste item chega em breve."
+  duel-self: "&cVocê não pode desafiar a si mesmo."
+  duel-offline: "&cO jogador &f{player} &cnão está online."
+  duel-not-in-lobby: "&cO jogador &f{player} &cprecisa estar no lobby do Duels."
+  duel-mode-unavailable: "&cEste modo não pode ser usado em desafios."
+  duel-sent: "&aVocê desafiou &f{player} &apara um duelo de &f{mode}&a. O desafio expira em 60 segundos."
+  duel-received:
+    - ""
+    - "&f{player} &ete desafiou para um duelo de &f{mode}&e!"
+    - "&7O desafio expira em 60 segundos."
+  duel-accept-button: "&a&lCLIQUE AQUI PARA ACEITAR"
+  duel-accept-hover: "&7Aceitar o desafio de &f{player}"
+  duel-no-challenge: "&cVocê não tem um desafio de &f{player}&c."
+  duel-accepted: "&aVocê aceitou o desafio de &f{player}&a. Indo para a sala..."
+  duel-unavailable: "&cNenhuma sala de duelo está disponível agora."
+  kit-saved: "&aInventário salvo."
+  kit-reset: "&aInventário redefinido para o padrão."
+  kit-invalid: "&cColoque todos os itens do kit no inventário antes de salvar."
+  kit-none: "&cEste modo não tem inventário para editar."
+  chat-family-selected: "&aAgora o seu nível de &e{family} &aaparece no chat."
+  xp-redeemed: "&aVocê resgatou &b{xp} de XP &apara o modo &e{family}&a."
+  xp-redeem-empty: "&cVocê não tem XP guardado para resgatar."
   unknown-mode: "&cModo inválido. Modos: &f{modes}&c."
   forced-start: "&aA partida vai começar."
   cannot-force-start: "&cVocê não está numa sala de espera."
@@ -1365,7 +1386,886 @@ sky-wars-loot:
       material: STONE_AXE
       weight: 2
 
+missions:
+  daily-count: 3
+  weekly-count: 5
+  any-mode: "Qualquer modo"
+  templates:
+    daily:
+      bingo:
+        goal: GOALS
+        target: 25
+        xp: 200
+        families:
+          - the_bridge
+        name: "Bingo!"
+        description:
+          - "&fFaça {target} pontos no"
+          - "&f{mode}: {progress}"
+      assassino:
+        goal: KILLS
+        target: 10
+        targets:
+          the_bridge: 30
+          bed_fight: 30
+          fireball_fight: 30
+          bed_rush: 30
+          pearl_fight: 30
+          block_sumo: 30
+        xp: 200
+        families:
+          - gladiator
+          - no_debuff
+          - uhc
+          - combo
+          - gapple
+          - lava
+          - the_bridge
+          - sumo
+          - bed_fight
+          - fireball_fight
+          - pearl_fight
+          - bed_rush
+          - classic
+          - block_fight
+          - block_sumo
+        name: "Assassino"
+        description:
+          - "&fFaça {target} kills no"
+          - "&f{mode}: {progress}"
+      sem-piedade:
+        goal: DAMAGE
+        target: 1000
+        xp: 200
+        families:
+          - gladiator
+          - no_debuff
+          - uhc
+          - combo
+          - gapple
+          - lava
+          - the_bridge
+          - bed_fight
+          - fireball_fight
+          - bed_rush
+          - classic
+          - block_fight
+        name: "Sem piedade"
+        description:
+          - "&fCause {target} de dano no"
+          - "&fmodo {mode}: {progress}"
+      vitorioso:
+        goal: WINS
+        target: 5
+        xp: 200
+        families:
+          - gladiator
+          - no_debuff
+          - uhc
+          - combo
+          - gapple
+          - lava
+          - the_bridge
+          - sumo
+          - boxing
+          - bed_fight
+          - fireball_fight
+          - pearl_fight
+          - bed_rush
+          - classic
+          - block_fight
+          - block_sumo
+        name: "Vitorioso"
+        description:
+          - "&fVença {target} partidas de"
+          - "&f{mode}: {progress}"
+      aquecimento:
+        goal: MINUTES
+        target: 15
+        xp: 200
+        families:
+          - gladiator
+          - no_debuff
+          - uhc
+          - combo
+          - gapple
+          - lava
+          - the_bridge
+          - sumo
+          - boxing
+          - bed_fight
+          - fireball_fight
+          - pearl_fight
+          - bed_rush
+          - classic
+          - block_fight
+          - block_sumo
+        name: "Aquecimento"
+        description:
+          - "&fJogue por {target} minutos"
+          - "&fde {mode}: {progress}"
+      demolidor:
+        goal: BEDS
+        target: 3
+        xp: 200
+        families:
+          - bed_fight
+          - fireball_fight
+          - bed_rush
+        name: "Demolidor"
+        description:
+          - "&fQuebre {target} camas no"
+          - "&f{mode}: {progress}"
+      peso-pesado:
+        goal: HITS
+        target: 300
+        xp: 200
+        families:
+          - boxing
+        name: "Peso-pesado"
+        description:
+          - "&fAcerte {target} golpes no"
+          - "&f{mode}: {progress}"
+      arqueiro:
+        goal: ARROWS
+        target: 50
+        xp: 200
+        families:
+          - uhc
+          - the_bridge
+          - classic
+        name: "Arqueiro"
+        description:
+          - "&fAtire {target} flechas no"
+          - "&f{mode}: {progress}"
+    weekly:
+      mudando-o-mapa:
+        goal: BLOCKS
+        target: 4000
+        xp: 800
+        credits: 15
+        families:
+          - gladiator
+          - uhc
+          - the_bridge
+          - bed_fight
+          - fireball_fight
+          - pearl_fight
+          - bed_rush
+          - block_fight
+          - block_sumo
+        name: "Mudando o mapa"
+        description:
+          - "&fColoque {target} blocos no"
+          - "&f{mode}: {progress}"
+      de-qualquer-distancia:
+        goal: ARROWS
+        target: 200
+        xp: 800
+        credits: 15
+        families:
+          - uhc
+          - the_bridge
+          - classic
+        name: "De qualquer distância"
+        description:
+          - "&fAtire {target} flechas no"
+          - "&f{mode}: {progress}"
+      impiedoso:
+        goal: DAMAGE
+        target: 6000
+        xp: 800
+        credits: 15
+        families:
+          - gladiator
+          - no_debuff
+          - uhc
+          - combo
+          - gapple
+          - lava
+          - the_bridge
+          - bed_fight
+          - fireball_fight
+          - bed_rush
+          - classic
+          - block_fight
+        name: "Sem piedade"
+        description:
+          - "&fCause {target} de dano no"
+          - "&fmodo {mode}: {progress}"
+      campeao:
+        goal: WINS
+        target: 25
+        xp: 800
+        credits: 15
+        families:
+          - gladiator
+          - no_debuff
+          - uhc
+          - combo
+          - gapple
+          - lava
+          - the_bridge
+          - sumo
+          - boxing
+          - bed_fight
+          - fireball_fight
+          - pearl_fight
+          - bed_rush
+          - classic
+          - block_fight
+          - block_sumo
+        name: "Campeão"
+        description:
+          - "&fVença {target} partidas de"
+          - "&f{mode}: {progress}"
+      exterminador:
+        goal: KILLS
+        target: 50
+        targets:
+          the_bridge: 150
+          bed_fight: 150
+          fireball_fight: 150
+          bed_rush: 150
+          pearl_fight: 150
+          block_sumo: 150
+        xp: 800
+        credits: 15
+        families:
+          - gladiator
+          - no_debuff
+          - uhc
+          - combo
+          - gapple
+          - lava
+          - the_bridge
+          - sumo
+          - bed_fight
+          - fireball_fight
+          - pearl_fight
+          - bed_rush
+          - classic
+          - block_fight
+          - block_sumo
+        name: "Exterminador"
+        description:
+          - "&fFaça {target} kills no"
+          - "&f{mode}: {progress}"
+      dedicado:
+        goal: MINUTES
+        target: 60
+        xp: 800
+        credits: 15
+        families:
+          - gladiator
+          - no_debuff
+          - uhc
+          - combo
+          - gapple
+          - lava
+          - the_bridge
+          - sumo
+          - boxing
+          - bed_fight
+          - fireball_fight
+          - pearl_fight
+          - bed_rush
+          - classic
+          - block_fight
+          - block_sumo
+        name: "Dedicado"
+        description:
+          - "&fJogue por {target} minutos"
+          - "&fde {mode}: {progress}"
+      demolicao:
+        goal: BEDS
+        target: 15
+        xp: 800
+        credits: 15
+        families:
+          - bed_fight
+          - fireball_fight
+          - bed_rush
+        name: "Demolição total"
+        description:
+          - "&fQuebre {target} camas no"
+          - "&f{mode}: {progress}"
+      nocaute:
+        goal: HITS
+        target: 1500
+        xp: 800
+        credits: 15
+        families:
+          - boxing
+        name: "Nocaute"
+        description:
+          - "&fAcerte {target} golpes no"
+          - "&f{mode}: {progress}"
+      artilheiro:
+        goal: GOALS
+        target: 100
+        xp: 800
+        credits: 15
+        families:
+          - the_bridge
+        name: "Artilheiro"
+        description:
+          - "&fFaça {target} pontos no"
+          - "&f{mode}: {progress}"
+  general:
+    weekly:
+      imparavel:
+        goal: WIN_STREAK
+        target: 5
+        xp: 500
+        credits: 15
+        name: "Imparável!"
+        description:
+          - "&fVença {target} partidas em sequência"
+          - "&fno Duels: {progress}"
+      fanatico:
+        goal: MINUTES
+        target: 25
+        xp: 500
+        credits: 15
+        name: "Fanático"
+        description:
+          - "&fJogue por {target} minutos no"
+          - "&fDuels: {progress}"
+  credit-path:
+    complecionista:
+      goal: WEEKLY_MISSIONS
+      target: 5
+      credits: 15
+      name: "Complecionista"
+      description:
+        - "&fComplete todas as missões"
+        - "&fsemanais: {progress}"
+  announce:
+    prefix: "&b&lMISSÕES &aVocê completou "
+    name: "&e{name} &7({category})"
+    description: "&7{description}"
+    progress: "&f{progress}/{target}"
+    xp: "&b+{xp} XP ({mode})"
+    credits: "&d+{credits} créditos"
+  summary:
+    border: "&a----------------------------------------"
+    headers:
+      DAILY: "&aMISSÕES DIÁRIAS"
+      WEEKLY: "&6MISSÕES SEMANAIS"
+      CREDIT_PATH: "&dCAMINHO DOS CRÉDITOS"
+    line: " &e{name}: &7{progress}/{target} &a(+{added})"
+    completed: " &bCOMPLETO!"
+  menu:
+    title: "Missões do Duels"
+    rows: 5
+    rows-with-back: 5
+    categories:
+      DAILY:
+        slot: 10
+        label: "Diária"
+        item:
+          material: INK_SACK
+          data: 10
+          name: "&aMissões diárias"
+      WEEKLY:
+        slot: 19
+        label: "Semanal"
+        item:
+          material: INK_SACK
+          data: 11
+          name: "&aMissões semanais"
+      CREDIT_PATH:
+        slot: 28
+        label: "Caminho dos créditos"
+        item:
+          material: DOUBLE_PLANT
+          name: "&aCaminho dos créditos"
+    category-lore:
+      - "&fProgresso:"
+      - "&a{done}/{total}"
+      - " "
+      - "&fTempo restante:"
+      - "&a{time}"
+    mission:
+      material: PAPER
+      name: "&e{name}"
+    completed-name: "&a{name}"
+    reward-one: "&eRecompensa:"
+    reward-many: "&eRecompensas:"
+    xp-reward: "&b+{xp} XP ({mode})"
+    credits-reward: "&d+{credits} créditos"
+    in-progress: "&eEm progresso."
+    completed: "&aCompleta!"
+    progress: "&a{progress}/{target}"
+    back:
+      slot: 40
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Menu do Duels"
+    time:
+      day: "1 dia"
+      days: "{n} dias"
+      hour: "1 hora"
+      hours: "{n} horas"
+      minute: "1 minuto"
+      minutes: "{n} minutos"
+  filter:
+    button:
+      slot: 36
+      item:
+        material: HOPPER
+        name: "&aFiltrar modos"
+        lore:
+          - "&7Selecione os modos preferidos"
+          - "&7para as suas próximas"
+          - "&7missões do Duels."
+          - " "
+          - "&7Selecionados: {selected}"
+          - " "
+          - "&eClique para ver mais."
+    selected: "&a{family}"
+    separator: "&7, "
+    every-mode: "&aTodos"
+    title: "Missões: Filtrar modos"
+    rows: 5
+    name: "&a{family}"
+    add:
+      - " "
+      - "&eClique para adicionar."
+    remove:
+      - " "
+      - "&cClique para remover."
+    back:
+      slot: 40
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Missões do Duels"
+custom-room:
+  root: options
+  pages:
+    options:
+      title: "Opções da sala"
+      rows: 3
 lobby:
+  kit-editor:
+    title: "Editar inventários (1/1)"
+    rows: 6
+    name: "&a{kit}"
+    lore:
+      - " "
+      - "&eClique para editar."
+    kits:
+      gladiator:
+        slot: 10
+        name: "Gladiator"
+        icon:
+          material: IRON_FENCE
+      gladiator_hg:
+        slot: 11
+        name: "Gladiator HG"
+        icon:
+          material: IRON_FENCE
+      no_debuff:
+        slot: 12
+        name: "No Debuff"
+        icon:
+          material: POTION
+          data: 16421
+          glow: true
+      uhc:
+        slot: 13
+        name: "UHC"
+        icon:
+          material: FISHING_ROD
+      combo:
+        slot: 14
+        name: "Combo"
+        icon:
+          material: DIAMOND_SWORD
+      gapple:
+        slot: 15
+        name: "Gapple"
+        icon:
+          material: GOLDEN_APPLE
+          data: 1
+          glow: true
+      the_bridge:
+        slot: 16
+        name: "The Bridge"
+        icon:
+          material: STAINED_CLAY
+          data: 11
+      bed_fight:
+        slot: 19
+        name: "Bed Fight"
+        icon:
+          material: BED
+      fireball_fight:
+        slot: 20
+        name: "Fireball Fight"
+        icon:
+          material: FIREBALL
+      pearl_fight:
+        slot: 22
+        name: "Pearl Fight"
+        icon:
+          material: ENDER_PEARL
+      bed_rush:
+        slot: 23
+        name: "Bed Rush"
+        icon:
+          material: INK_SACK
+          data: 14
+      classic:
+        slot: 24
+        name: "Classic"
+        icon:
+          material: WOOD_SWORD
+      block_fight:
+        slot: 25
+        name: "Block Fight"
+        icon:
+          material: WOOL
+          data: 14
+      block_sumo:
+        slot: 28
+        name: "Block Sumô"
+        icon:
+          material: GOLD_BLOCK
+    back:
+      slot: 48
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Menu do Duels"
+    editor:
+      title: "Editar: {kit}"
+      separator:
+        material: STAINED_GLASS_PANE
+        name: " "
+      reset:
+        slot: 48
+        item:
+          material: STAINED_CLAY
+          data: 14
+          name: "&cRedefinir inventário"
+          lore:
+            - "&7Redefina a configuração"
+            - "&7de seu inventário para"
+            - "&7o padrão."
+      back:
+        slot: 49
+        item:
+          material: ARROW
+          name: "&aVoltar"
+          lore:
+            - "&7Para {menu}"
+      save:
+        slot: 50
+        item:
+          material: STAINED_CLAY
+          data: 5
+          name: "&aSalvar inventário"
+          lore:
+            - "&7Salve as alterações"
+            - "&7feitas em seu inventário."
+  menu-item:
+    slot: 3
+    item:
+      material: EMERALD
+      name: "&aMenu do Duels"
+  family-order:
+    - gladiator
+    - no_debuff
+    - uhc
+    - combo
+    - gapple
+    - lava
+    - the_bridge
+    - sumo
+    - boxing
+    - bed_fight
+    - fireball_fight
+    - pearl_fight
+    - bed_rush
+    - classic
+    - block_fight
+    - block_sumo
+  family-slots:
+    - 10
+    - 11
+    - 12
+    - 13
+    - 14
+    - 15
+    - 16
+    - 19
+    - 20
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 28
+    - 29
+    - 30
+    - 31
+  family-icons:
+    gladiator:
+      material: IRON_FENCE
+    no_debuff:
+      material: POTION
+      data: 16421
+      glow: true
+    uhc:
+      material: FISHING_ROD
+    combo:
+      material: DIAMOND_SWORD
+    gapple:
+      material: GOLDEN_APPLE
+      data: 1
+      glow: true
+    lava:
+      material: SKULL_ITEM
+      data: 3
+      skull-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWFlOTdkYTM1ZGQzMjNkNGRiODY2YTE2ZTQ3M2IxYTJiNDNkNjIwNmFhMzk4NDMwZTkxYTJjZWYwY2FhNzA2ZCJ9fX0="
+    the_bridge:
+      material: STAINED_CLAY
+      data: 11
+    sumo:
+      material: STICK
+    boxing:
+      material: INK_SACK
+      data: 1
+    bed_fight:
+      material: BED
+    fireball_fight:
+      material: FIREBALL
+    pearl_fight:
+      material: ENDER_PEARL
+    bed_rush:
+      material: INK_SACK
+      data: 14
+    classic:
+      material: WOOD_SWORD
+    block_fight:
+      material: WOOL
+      data: 14
+    block_sumo:
+      material: GOLD_BLOCK
+    sky_wars:
+      material: EYE_OF_ENDER
+  duels-menu:
+    title: "Menu do Duels"
+    rows: 3
+    missions:
+      slot: 9
+      item:
+        material: STORAGE_MINECART
+        name: "&aMissões"
+        lore:
+          - "&7Complete as missões"
+          - "&7e ganhe recompensas."
+          - " "
+          - "&eClique para ver mais."
+    cosmetics:
+      slot: 11
+      item:
+        material: RAW_FISH
+        data: 3
+        name: "&aCosméticos"
+        lore:
+          - "&7Visualize os cosméticos"
+          - "&7disponíveis."
+          - " "
+          - "&eClique para ver mais."
+    levels:
+      slot: 13
+      item:
+        material: EXP_BOTTLE
+        glow: true
+        name: "&aNíveis"
+        lore:
+          - " "
+          - "{top}"
+          - " "
+          - "&eClique para ver mais."
+    levels-top:
+      - "&a1º {family}: {level}"
+      - "&e2º {family}: {level}"
+      - "&c3º {family}: {level}"
+    kits:
+      slot: 15
+      item:
+        material: ANVIL
+        name: "&aEditar inventários"
+        lore:
+          - "&7Customize os inventários"
+          - "&7padrões dos modos."
+          - " "
+          - "&eClique para ver mais."
+    preferences:
+      slot: 17
+      item:
+        material: DIODE
+        name: "&aPreferências"
+        lore:
+          - "&7Altere as preferências"
+          - "&7do Duels."
+          - " "
+          - "&eClique para ver mais."
+  levels-menu:
+    title: "Níveis do Duels"
+    rows: 5
+    name: "&a{family}"
+    lore:
+      - "&7Nível: {level}"
+      - "&7Progresso:"
+      - " &f[{bar}&f] &7({into}/{needed})"
+      - " "
+    selected:
+      - "&aSelecionado como padrão."
+    select:
+      - "&eClique para selecionar"
+      - "&ecomo padrão."
+    redeem:
+      slot: 36
+      item:
+        material: EXP_BOTTLE
+        glow: true
+        name: "&aResgatar XP"
+        lore:
+          - "&7Utilize o seu XP guardado"
+          - "&7de missões para subir"
+          - "&7de nível em algum modo."
+          - " "
+          - "&7XP Guardado: &b{xp}"
+          - " "
+          - "&eClique para ver mais."
+    back:
+      slot: 39
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Menu do Duels"
+    list:
+      slot: 40
+      item:
+        material: PAPER
+        name: "&aLista de Níveis"
+        lore:
+          - " "
+          - "&7[0&l✫&7] &a[10&l✶&a] &b[20&l✽&b]"
+          - "&d[30&l✿&d] &e[40&l✸&e] &6[50&l✹&6]"
+          - "&5[60&l✣&5] &2[70&l✦&2] &9[80&l✵&9]"
+          - "&c[90&l❊&c] &4[100&l❤&4] &e[&6200✪&e]"
+          - "&b[&3300❂&b] &d[&5400❁&d] &7[&f500❋&7]"
+          - "&1[&9600✟&1] &2[&a700&l۞&2] &6[&e800&l✌&6]"
+          - "&4[&c900&l⚝&4]"
+  redeem-menu:
+    title: "Resgatar XP no Duels"
+    rows: 5
+    click:
+      - "&eClique para resgatar {xp}"
+      - "&ede XP para este modo."
+    back:
+      slot: 40
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Níveis do Duels"
+  preferences-menu:
+    title: "Preferências do Duels"
+    rows: 4
+    enabled: "&aAtivado"
+    disabled: "&cDesativado"
+    enable-click: "&eClique para ativar."
+    disable-click: "&eClique para desativar."
+    on-dye:
+      material: INK_SACK
+      data: 10
+    off-dye:
+      material: INK_SACK
+      data: 8
+    toggles:
+      spectators:
+        slot: 10
+        dye-slot: 19
+        item:
+          material: COMPASS
+          name: "&aEspectadores"
+          lore:
+            - "&7Permitir outros jogadores"
+            - "&7espectarem suas partidas"
+            - "&7de Duels"
+            - " "
+            - "&7Valor: {value}"
+            - " "
+            - "{click}"
+      quick-play:
+        slot: 12
+        dye-slot: 21
+        item:
+          material: PAPER
+          name: "&aJogar novamente rápido"
+          lore:
+            - "&7Entre na próxima partida"
+            - "&7sem abrir o seletor de"
+            - "&7mapas"
+            - " "
+            - "&7Valor: {value}"
+            - " "
+            - "{click}"
+      projectile-trails:
+        slot: 16
+        dye-slot: 25
+        item:
+          material: ARROW
+          name: "&aRastros de Projétil"
+          lore:
+            - "&7Defina a visibilidade"
+            - "&7de rastros de projétil"
+            - "&7dos outros jogadores."
+            - " "
+            - "&7Valor: {value}"
+            - " "
+            - "{click}"
+    ping:
+      slot: 14
+      dye-slot: 23
+      item:
+        material: HOPPER
+        name: "&aIntervalo de ping"
+        lore:
+          - "&7Defina o intervalo máximo"
+          - "&7de latência de seus inimigos."
+          - " "
+          - "{ranges}"
+          - " "
+          - "&eClique para trocar para {next}."
+      names:
+        "50": "&a±50 ms"
+        "100": "&2±100 ms"
+        "150": "&e±150 ms"
+        "200": "&c±200 ms"
+        "0": "&7Desligado"
+      line: "&7- {name}"
+      selected-line: "&a- {name}&7 (Selecionado)"
+    back:
+      slot: 31
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Menu do Duels"
   tops:
     label-above-stand: 2.38125
     boards:

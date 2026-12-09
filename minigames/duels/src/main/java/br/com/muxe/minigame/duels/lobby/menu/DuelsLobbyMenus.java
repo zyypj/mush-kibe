@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import org.bukkit.entity.Player;
 
@@ -37,10 +37,10 @@ public final class DuelsLobbyMenus {
     private final TagColors colors;
     private final MessageCatalog messages;
     private final GameConnector games;
-    private final BiConsumer<Player, String> editKit;
+    private final KitEditing editKit;
 
     public DuelsLobbyMenus(Localized<LobbyMenuSettings> settings, Localized<DuelModes> modes, ModeNames modeNames, MatchConnector connector, TopData tops,
-                           TagColors colors, MessageCatalog messages, GameConnector games, BiConsumer<Player, String> editKit) {
+                           TagColors colors, MessageCatalog messages, GameConnector games, KitEditing editKit) {
         this.settings = settings;
         this.modes = modes;
         this.modeNames = modeNames;
@@ -52,11 +52,32 @@ public final class DuelsLobbyMenus {
         this.editKit = editKit;
     }
 
+    @FunctionalInterface
+    public interface KitEditing {
+
+        void edit(Player player, String family, String backTitle, Consumer<Player> back);
+    }
+
+    @FunctionalInterface
+    public interface Play {
+
+        void play(Player player, String mode, Optional<String> arena);
+    }
+
     public boolean hasFamily(String family) {
         return settings.standard().family(family).isPresent();
     }
 
     public void openFamily(Player player, String family, boolean fromAll) {
+        openFamily(player, family, fromAll, Optional.empty());
+    }
+
+    public void openChallenge(Player player, Play challenge) {
+        openAll(player, Optional.of(challenge));
+    }
+
+    private void openFamily(Player player, String family, boolean fromAll, Optional<Play> challenge) {
+        Play play = challenge.orElse(connector::join);
         Language language = messages.language(player);
         LobbyMenuSettings menus = settings.in(language);
         Optional<LobbyMenuSettings.FamilyMenu> found = menus.family(family);
@@ -77,19 +98,24 @@ public final class DuelsLobbyMenus {
                 .lore(MenuLines.expand(menu.lore().orElse(menus.modeLore()), top, directory.playersIn(mode)));
             builder.button(entry.getValue().slot(), icon, context -> {
                 context.close();
-                connector.join(context.player(), mode, Optional.empty());
+                play.play(context.player(), mode, Optional.empty());
             });
             entry.getValue().mapSlot().ifPresent(slot -> builder.button(slot, menus.mapButton().replacing("variant", variant),
-                context -> chooseMap(context.player(), family, mode, fromAll)));
+                context -> chooseMap(context.player(), family, mode, fromAll, challenge)));
         }
-        menu.editSlot().ifPresent(slot -> builder.button(slot, menus.editButton(), context -> editKit.accept(context.player(), family)));
+        menu.editSlot().ifPresent(slot -> builder.button(slot, menus.editButton(), context -> editKit.edit(context.player(), family, menu.title(),
+            back -> openFamily(back, family, fromAll, challenge))));
         if (fromAll) {
-            builder.button(menu.backSlot(), menus.backButton(), context -> openAll(context.player()));
+            builder.button(menu.backSlot(), menus.backButton(), context -> openAll(context.player(), challenge));
         }
         builder.build().open(player);
     }
 
     public void openAll(Player player) {
+        openAll(player, Optional.empty());
+    }
+
+    private void openAll(Player player, Optional<Play> challenge) {
         Language language = messages.language(player);
         LobbyMenuSettings menus = settings.in(language);
         LobbyMenuSettings.All menu = menus.all();
@@ -110,8 +136,12 @@ public final class DuelsLobbyMenus {
             ItemBuilder icon = slot.item().amount(MenuLines.amount(players)).lore(lore);
             builder.button(slot.slot(), icon, context -> {
                 switch (slot.action()) {
-                    case FAMILY, SEPARATE -> openFamily(context.player(), id, true);
+                    case FAMILY, SEPARATE -> openFamily(context.player(), id, true, challenge);
                     case GAME -> {
+                        if (challenge.isPresent()) {
+                            context.player().sendMessage(messages.get(language, "duel-mode-unavailable"));
+                            return;
+                        }
                         context.close();
                         games.connect(context.player(), slot.group(), slot.item().name());
                     }
@@ -122,7 +152,7 @@ public final class DuelsLobbyMenus {
         builder.build().open(player);
     }
 
-    private void chooseMap(Player player, String family, String mode, boolean fromAll) {
+    private void chooseMap(Player player, String family, String mode, boolean fromAll, Optional<Play> challenge) {
         Language language = messages.language(player);
         if (!player.hasPermission(MAP_PERMISSION)) {
             player.sendMessage(messages.get(language, "map-vip-only"));
@@ -132,10 +162,11 @@ public final class DuelsLobbyMenus {
             player.sendMessage(messages.get(language, "map-none"));
             return;
         }
-        openMaps(player, family, mode, fromAll, 0);
+        openMaps(player, family, mode, fromAll, 0, challenge);
     }
 
-    private void openMaps(Player player, String family, String mode, boolean fromAll, int page) {
+    private void openMaps(Player player, String family, String mode, boolean fromAll, int page, Optional<Play> challenge) {
+        Play play = challenge.orElse(connector::join);
         Language language = messages.language(player);
         LobbyMenuSettings.Maps menu = settings.in(language).maps();
         RoomDirectory directory = connector.directory();
@@ -153,16 +184,16 @@ public final class DuelsLobbyMenus {
             ItemBuilder icon = menu.map().replacing("map", arena.displayName(), "available", String.valueOf(rooms.available()), "total", String.valueOf(rooms.total()));
             builder.button(menu.slots().get(index), icon, context -> {
                 context.close();
-                connector.join(context.player(), mode, Optional.of(arena.name()));
+                play.play(context.player(), mode, Optional.of(arena.name()));
             });
         }
         String title = settings.in(language).family(family).map(LobbyMenuSettings.FamilyMenu::title).orElse(familyName(language, family));
-        builder.button(menu.back().slot(), menu.back().item().replacing("family", title), context -> openFamily(context.player(), family, fromAll));
+        builder.button(menu.back().slot(), menu.back().item().replacing("family", title), context -> openFamily(context.player(), family, fromAll, challenge));
         if (current > 0) {
-            builder.button(menu.previous().slot(), menu.previous().item(), context -> openMaps(context.player(), family, mode, fromAll, current - 1));
+            builder.button(menu.previous().slot(), menu.previous().item(), context -> openMaps(context.player(), family, mode, fromAll, current - 1, challenge));
         }
         if (current < pages - 1) {
-            builder.button(menu.next().slot(), menu.next().item(), context -> openMaps(context.player(), family, mode, fromAll, current + 1));
+            builder.button(menu.next().slot(), menu.next().item(), context -> openMaps(context.player(), family, mode, fromAll, current + 1, challenge));
         }
         builder.build().open(player);
     }

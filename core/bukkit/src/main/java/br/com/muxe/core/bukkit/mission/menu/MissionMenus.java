@@ -15,6 +15,7 @@ import java.time.ZoneId;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.Executor;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -48,6 +49,11 @@ public final class MissionMenus {
     }
 
     public void open(Player player, Optional<Consumer<Player>> back) {
+        open(player, back, (viewer, builder) -> {
+        });
+    }
+
+    public void open(Player player, Optional<Consumer<Player>> back, BiConsumer<Player, Menu.Builder> extras) {
         MissionConfig config = configs.in(languages.of(player.getUniqueId()));
         if (config.menu() == null) {
             return;
@@ -58,12 +64,12 @@ public final class MissionMenus {
                 return;
             }
             if (player.isOnline()) {
-                menu(config, board, back).open(player);
+                menu(config, board, back, builder -> extras.accept(player, builder)).open(player);
             }
         }, mainThread);
     }
 
-    private Menu menu(MissionConfig config, MissionBoard board, Optional<Consumer<Player>> back) {
+    private Menu menu(MissionConfig config, MissionBoard board, Optional<Consumer<Player>> back, Consumer<Menu.Builder> extras) {
         MissionConfig.Menu menu = config.menu();
         Menu.Builder builder = Menu.builder(menu.title()).rows(MissionView.rows(menu, back.isPresent()));
         for (Map.Entry<MissionCadence, MissionConfig.Category> category : menu.categories().entrySet()) {
@@ -83,6 +89,7 @@ public final class MissionMenus {
             }
         }
         back.ifPresent(target -> builder.button(menu.backSlot(), menu.back(), context -> target.accept(context.player())));
+        extras.accept(builder);
         return builder.build();
     }
 }

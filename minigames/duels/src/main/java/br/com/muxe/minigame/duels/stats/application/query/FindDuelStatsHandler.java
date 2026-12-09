@@ -23,6 +23,7 @@ public final class FindDuelStatsHandler implements QueryHandler<FindDuelStatsQue
 
     @Override
     public DuelStats handle(FindDuelStatsQuery query) {
-        return transactions.readOnly("duels.stats.find", () -> stats.stats(query.playerId(), query.period(), query.period().start(clock.instant(), zone)));
+        return transactions.readOnly("duels.stats.find", () -> stats.stats(query.playerId(), query.period(), query.period().start(clock.instant(), zone))
+            .withStoredXp(stats.storedXp(query.playerId())));
     }
 }

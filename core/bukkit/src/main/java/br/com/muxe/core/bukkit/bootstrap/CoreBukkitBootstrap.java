@@ -57,6 +57,8 @@ import br.com.muxe.core.bukkit.scheduledgame.ScheduledAnnouncer;
 import br.com.muxe.core.bukkit.scheduledgame.ScheduledGame;
 import br.com.muxe.core.bukkit.scheduledgame.ScheduledGames;
 import br.com.muxe.core.bukkit.scheduledgame.ScheduledPlay;
+import br.com.muxe.core.bukkit.spectate.SpectateCommand;
+import br.com.muxe.core.bukkit.spectate.SpectateService;
 import br.com.muxe.core.bukkit.stats.StatsCommand;
 import br.com.muxe.core.bukkit.stats.StatsMenus;
 import br.com.muxe.core.bukkit.stats.StatsSettings;
@@ -167,6 +169,10 @@ public final class CoreBukkitBootstrap {
             "Missing configuration section menus.statistics"))), messages, core.queries(), mainThread, plugin.getLogger());
         core.statistics(statistics);
         commands.register(new StatsCommand(statistics, preferences, core.queries(), mainThread, messages));
+        SpectateService spectating = new SpectateService(core, plugin.getLogger());
+        spectating.start();
+        core.spectating(spectating);
+        commands.register(new SpectateCommand(spectating));
         UltraPlusService ultraPlus = new UltraPlusService(UltraPlusSettings.from(texts.standard()), permissions, core.commands(), core.queries(), mainThread,
             permissions::refresh, plugin.getLogger());
         plugin.getServer().getPluginManager().registerEvents(ultraPlus, plugin);

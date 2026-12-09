@@ -425,6 +425,227 @@ menus:
             - " "
             - "&7Blocks killed: &a0"
             - "&7Blocks found: &a0"
+    duels:
+      title: "Your statistics (Duels)"
+      title-other: "{name}'s statistics (Duels)"
+      back:
+        item:
+          name: "&aBack"
+          lore:
+            - "&7To {parent}"
+      lore:
+        - "&7Level: {level}"
+        - "&7XP: &a{xp}"
+        - " "
+        - "&7Games: &a{games}"
+        - " "
+        - "&7Wins: &a{wins}"
+        - "&7Losses: &a{losses}"
+        - " "
+        - "&7Kills: &a{kills}"
+        - "&7Deaths: &a{deaths}"
+        - " "
+        - "&7Winstreak: &a{winstreak}"
+        - "&7Best Winstreak: &a{best-winstreak}"
+      objective: "&7{label}: &a{value}"
+      more:
+        - " "
+        - "&eClick to view more."
+      families:
+        gladiator:
+          name: "Gladiator"
+          item:
+            name: "&aGladiator"
+          modes:
+            gladiator:
+              item:
+                name: "&aGladiator 1v1"
+            gladiator_2v2:
+              item:
+                name: "&aGladiator 2v2"
+            gladiator_hg:
+              item:
+                name: "&aGladiator HG 1v1"
+            gladiator_hg_2v2:
+              item:
+                name: "&aGladiator HG 2v2"
+        no_debuff:
+          name: "No Debuff"
+          item:
+            name: "&aNo Debuff"
+          modes:
+            no_debuff:
+              item:
+                name: "&aNo Debuff 1v1"
+            no_debuff_2v2:
+              item:
+                name: "&aNo Debuff 2v2"
+        uhc:
+          name: "UHC"
+          item:
+            name: "&aUHC"
+          modes:
+            uhc:
+              item:
+                name: "&aUHC 1v1"
+            uhc_2v2:
+              item:
+                name: "&aUHC 2v2"
+            uhc_4v4:
+              item:
+                name: "&aUHC 4v4"
+            uhc_build:
+              item:
+                name: "&aUHC Build 1v1"
+        combo:
+          name: "Combo"
+          item:
+            name: "&aCombo"
+        gapple:
+          name: "Gapple"
+          item:
+            name: "&aGapple"
+        lava:
+          name: "Lava"
+          item:
+            name: "&aLava"
+        the_bridge:
+          name: "The Bridge"
+          objective: "Points"
+          item:
+            name: "&aThe Bridge"
+          modes:
+            the_bridge:
+              item:
+                name: "&aThe Bridge 1v1"
+            the_bridge_2v2:
+              item:
+                name: "&aThe Bridge 2v2"
+            the_bridge_3v3:
+              item:
+                name: "&aThe Bridge 3v3"
+            the_bridge_4v4:
+              item:
+                name: "&aThe Bridge 4v4"
+            the_bridge_1v1v1v1:
+              item:
+                name: "&aThe Bridge 1v1v1v1"
+        sumo:
+          name: "Sumo"
+          item:
+            name: "&aSumo"
+        boxing:
+          name: "Boxing"
+          item:
+            name: "&aBoxing"
+        bed_fight:
+          name: "Bed Fight"
+          objective: "Beds broken"
+          item:
+            name: "&aBed Fight"
+          modes:
+            bed_fight:
+              item:
+                name: "&aBed Fight 1v1"
+            bed_fight_2v2:
+              item:
+                name: "&aBed Fight 2v2"
+        fireball_fight:
+          name: "Fireball Fight"
+          objective: "Beds broken"
+          item:
+            name: "&aFireball Fight"
+          modes:
+            fireball_fight:
+              item:
+                name: "&aFireball Fight 1v1"
+            fireball_fight_2v2:
+              item:
+                name: "&aFireball Fight 2v2"
+        pearl_fight:
+          name: "Pearl Fight"
+          item:
+            name: "&aPearl Fight"
+        bed_rush:
+          name: "Bed Rush"
+          objective: "Beds broken"
+          item:
+            name: "&aBed Rush"
+        classic:
+          name: "Classic"
+          item:
+            name: "&aClassic"
+          modes:
+            classic:
+              item:
+                name: "&aClassic 1v1"
+            classic_2v2:
+              item:
+                name: "&aClassic 2v2"
+        block_fight:
+          name: "Block Fight"
+          item:
+            name: "&aBlock Fight"
+          modes:
+            block_fight:
+              item:
+                name: "&aBlock Fight 1v1"
+            block_fight_2v2:
+              item:
+                name: "&aBlock Fight 2v2"
+        block_sumo:
+          name: "Block Sumo"
+          objective: "Final kills"
+          item:
+            name: "&aBlock Sumo"
+      modes-page:
+        title: "Your statistics ({family})"
+        title-other: "{name}'s statistics ({family})"
+        back:
+          item:
+            name: "&aBack"
+            lore:
+              - "&7To {parent}"
+        lore:
+          - "&7Games: &a{games}"
+          - " "
+          - "&7Wins: &a{wins}"
+          - "&7Losses: &a{losses}"
+          - " "
+          - "&7Kills: &a{kills}"
+          - "&7Deaths: &a{deaths}"
+          - " "
+          - "&7Winstreak: &a{winstreak}"
+          - "&7Best Winstreak: &a{best-winstreak}"
+      level-badges:
+        badges:
+          '0': '&7[{level}&l✫&7]'
+          '10': '&a[{level}&l✶&a]'
+          '20': '&b[{level}&l✽&b]'
+          '30': '&d[{level}&l✿&d]'
+          '40': '&e[{level}&l✸&e]'
+          '50': '&6[{level}&l✹&6]'
+          '60': '&5[{level}&l✣&5]'
+          '70': '&2[{level}&l✦&2]'
+          '80': '&9[{level}&l✵&9]'
+          '90': '&c[{level}&l❊&c]'
+          '100': '&4[{level}&l❤&4]'
+          '200': '&e[&6{level}✪&e]'
+          '300': '&b[&3{level}❂&b]'
+          '400': '&d[&5{level}❁&d]'
+          '500': '&7[&f{level}❋&7]'
+          '600': '&1[&9{level}✟&1]'
+          '700': '&2[&a{level}&l۞&2]'
+          '800': '&6[&e{level}&l✌&6]'
+          '900': '&4[&c{level}&l⚝&4]'
+        rainbow:
+          open: '&c['
+          digits:
+          - '&6'
+          - '&e'
+          - '&a'
+          - '&b'
+          close: '&dΩ&5]'
     bedwars:
       title: "Your statistics (Bed Wars)"
       title-other: "{name}'s statistics (Bed Wars)"
@@ -1470,11 +1691,9 @@ custom-room:
     duels:
       title: "Select mode (Duels)"
       modes:
-        sopa:
-          name: "&aSoup"
         gladiator:
           name: "&aGladiator"
-        no-debuff:
+        no_debuff:
           name: "&aNo Debuff"
         uhc:
           name: "&aUHC"
@@ -1484,27 +1703,25 @@ custom-room:
           name: "&aGapple"
         lava:
           name: "&aLava"
-        the-bridge:
+        the_bridge:
           name: "&aThe Bridge"
         sumo:
           name: "&aSumo"
         boxing:
           name: "&aBoxing"
-        bed-fight:
+        bed_fight:
           name: "&aBed Fight"
-        fireball-fight:
+        fireball_fight:
           name: "&aFireball Fight"
-        hg-simulator:
-          name: "&aHG Simulator"
-        pearl-fight:
+        pearl_fight:
           name: "&aPearl Fight"
-        bed-rush:
+        bed_rush:
           name: "&aBed Rush"
         classic:
           name: "&aClassic"
-        block-fight:
+        block_fight:
           name: "&aBlock Fight"
-        block-sumo:
+        block_sumo:
           name: "&aBlock Sumo"
   room-menu:
     create-title: "Creating room..."
@@ -2055,6 +2272,12 @@ messages:
   party-invites-off: "&f{player} &cdoes not accept party invites."
   statistics-soon: "&cComing soon."
   statistics-not-found: "&cThe player &f{player} &chas never joined the server."
+  spectate-self: "&cYou cannot watch yourself."
+  spectate-offline: "&cThe player &f{player} &cis not online."
+  spectate-not-playing: "&cThe player &f{player} &cis not in a match."
+  spectate-disabled: "&cThe player &f{player} &cdoes not allow spectators."
+  spectate-sending: "&aConnecting to watch &f{player}&a..."
+  spectate-failed: "&cCould not watch &f{player} &cright now."
   account:
     usage: "&cUsage: &f/account <player>"
     not-found: "&cThe player &f{player} &chas never joined the server."

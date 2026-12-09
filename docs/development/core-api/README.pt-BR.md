@@ -297,6 +297,7 @@ tracker.finish(id -> Optional.of(totals(id)));
 
 - Um jogo declara os seus objetivos como `MissionGoal(id, best)` e informa, para cada jogador, os totais da partida por id de objetivo. O tracker anuncia as conclusões na hora, salva e manda o resumo no fim.
 - O core paga os créditos; a recompensa do jogo roda na mesma transação.
+- Um jogo pode passar um `MissionFilter` como quarto argumento do `register` para limitar, por jogador, quais missões diárias e semanais são sorteadas, e usar `MissionMenus.open(player, back, extras)` para adicionar os seus próprios botões.
 
 ## Itens
 

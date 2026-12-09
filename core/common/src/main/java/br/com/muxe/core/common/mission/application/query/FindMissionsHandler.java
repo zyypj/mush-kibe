@@ -3,7 +3,6 @@ package br.com.muxe.core.common.mission.application.query;
 import br.com.muxe.core.common.cqrs.query.QueryHandler;
 import br.com.muxe.core.common.mission.domain.Mission;
 import br.com.muxe.core.common.mission.domain.MissionBoard;
-import br.com.muxe.core.common.mission.domain.MissionCatalog;
 import br.com.muxe.core.common.mission.domain.MissionGames;
 import br.com.muxe.core.common.mission.domain.MissionRepository;
 import br.com.muxe.core.common.persistence.transaction.Transactions;
@@ -33,8 +32,7 @@ public final class FindMissionsHandler implements QueryHandler<FindMissionsQuery
     @Override
     public MissionBoard handle(FindMissionsQuery query) {
         Instant at = clock.instant();
-        MissionCatalog catalog = games.find(query.game()).map(MissionGames.Game::catalog).orElse(MissionCatalog.empty());
-        List<Mission> active = catalog.active(query.playerId(), at, zone);
+        List<Mission> active = games.find(query.game()).map(game -> game.active(query.playerId(), at, zone)).orElse(List.of());
         if (active.isEmpty()) {
             return new MissionBoard(List.of());
         }

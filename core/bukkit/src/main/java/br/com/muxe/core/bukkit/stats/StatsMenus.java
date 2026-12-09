@@ -5,7 +5,9 @@ import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.common.cqrs.query.QueryBus;
 import br.com.muxe.core.common.language.domain.Localized;
 import br.com.muxe.core.common.stats.application.query.FindBedWarsTotalsQuery;
+import br.com.muxe.core.common.stats.application.query.FindDuelsTotalsQuery;
 import br.com.muxe.core.common.stats.domain.BedWarsTotals;
+import br.com.muxe.core.common.stats.domain.DuelsTotals;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.Executor;
@@ -42,6 +44,9 @@ public final class StatsMenus {
                     }
                     case SOON -> context.player().sendMessage(messages.get(context.player(), SOON));
                     case BEDWARS -> openBedWars(context.player(), target, Optional.of(player -> openHub(player, target, back)));
+                    case DUELS -> openDuels(context.player(), target, Optional.of(player -> openHub(player, target, back)));
+                    case DUELS_FAMILY -> {
+                    }
                     case BACK -> back.ifPresent(open -> open.accept(context.player()));
                 }
             });
@@ -58,6 +63,48 @@ public final class StatsMenus {
                 showBedWars(viewer, target, error == null ? totals : BedWarsTotals.EMPTY, back);
             }
         }));
+    }
+
+    public void openDuels(Player viewer, Target target, Optional<Consumer<Player>> back) {
+        queries.ask(new FindDuelsTotalsQuery(target.id())).whenComplete((totals, error) -> mainThread.execute(() -> {
+            if (error != null) {
+                logger.log(Level.WARNING, "Could not load the Duels statistics of " + target.name() + ": " + error.getMessage());
+            }
+            if (viewer.isOnline()) {
+                showDuels(viewer, target, error == null ? totals : DuelsTotals.EMPTY, back);
+            }
+        }));
+    }
+
+    private void showDuels(Player viewer, Target target, DuelsTotals totals, Optional<Consumer<Player>> back) {
+        StatsSettings current = settings.in(messages.language(viewer));
+        StatsSettings.Duels page = current.duels();
+        Menu.Builder menu = Menu.builder(page.title(target)).rows(page.rows());
+        for (StatsPages.Shown entry : StatsPages.duels(page, totals, back.isPresent(), current.hub().title(target))) {
+            menu.button(entry.slot(), entry.icon(), context -> {
+                if (entry.click() == StatsPages.Click.BACK) {
+                    back.ifPresent(open -> open.accept(context.player()));
+                } else if (entry.click() == StatsPages.Click.DUELS_FAMILY) {
+                    showDuelsFamily(context.player(), target, totals, entry.target(), player -> showDuels(player, target, totals, back));
+                }
+            });
+        }
+        menu.build().open(viewer);
+    }
+
+    private void showDuelsFamily(Player viewer, Target target, DuelsTotals totals, String familyId, Consumer<Player> back) {
+        StatsSettings.Duels page = settings.in(messages.language(viewer)).duels();
+        page.family(familyId).ifPresent(family -> {
+            Menu.Builder menu = Menu.builder(page.modes().title(target, family.name())).rows(page.modes().rows());
+            for (StatsPages.Shown entry : StatsPages.duelsModes(page, family, totals, page.title(target))) {
+                menu.button(entry.slot(), entry.icon(), context -> {
+                    if (entry.click() == StatsPages.Click.BACK) {
+                        back.accept(context.player());
+                    }
+                });
+            }
+            menu.build().open(viewer);
+        });
     }
 
     private void showBedWars(Player viewer, Target target, BedWarsTotals totals, Optional<Consumer<Player>> back) {

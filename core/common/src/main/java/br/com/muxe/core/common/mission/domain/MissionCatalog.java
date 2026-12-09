@@ -8,6 +8,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
+import java.util.function.Predicate;
 
 public record MissionCatalog(List<Mission> daily, List<Mission> weekly, List<Mission> creditPath, int dailyCount, int weeklyCount) {
 
@@ -24,11 +25,15 @@ public record MissionCatalog(List<Mission> daily, List<Mission> weekly, List<Mis
     }
 
     public List<Mission> active(UUID playerId, Instant at, ZoneId zone) {
+        return active(playerId, at, zone, mission -> true);
+    }
+
+    public List<Mission> active(UUID playerId, Instant at, ZoneId zone, Predicate<Mission> allowed) {
         List<Mission> active = new ArrayList<>();
         LocalDate day = MissionCadence.DAILY.start(at, zone);
         LocalDate week = MissionCadence.WEEKLY.start(at, zone);
-        active.addAll(draw(daily, dailyCount, playerId.getMostSignificantBits() ^ playerId.getLeastSignificantBits() ^ day.toEpochDay() * DAILY_SALT));
-        active.addAll(draw(weekly, weeklyCount, week.toEpochDay()));
+        active.addAll(draw(daily.stream().filter(allowed).toList(), dailyCount, playerId.getMostSignificantBits() ^ playerId.getLeastSignificantBits() ^ day.toEpochDay() * DAILY_SALT));
+        active.addAll(draw(weekly.stream().filter(allowed).toList(), weeklyCount, week.toEpochDay()));
         active.addAll(creditPath);
         return List.copyOf(active);
     }

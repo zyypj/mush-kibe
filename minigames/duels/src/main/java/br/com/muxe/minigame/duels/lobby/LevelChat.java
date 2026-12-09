@@ -2,7 +2,7 @@ package br.com.muxe.minigame.duels.lobby;
 
 import br.com.muxe.core.bukkit.stats.LevelBadges;
 import br.com.muxe.core.bukkit.text.Colors;
-import br.com.muxe.minigame.duels.level.LevelCurve;
+import br.com.muxe.core.common.stats.domain.DuelsLevels;
 import br.com.muxe.minigame.duels.profile.PlayerProfiles;
 import br.com.muxe.minigame.duels.stats.domain.DuelStats;
 import java.util.Comparator;
@@ -39,7 +39,7 @@ public final class LevelChat implements Listener {
 
     public static String badge(LevelBadges badges, String chosen, DuelStats stats, List<String> families) {
         long xp = family(chosen, stats, families).map(family -> stats.family(family).xp()).orElse(0L);
-        return badges.of(LevelCurve.of(xp).level());
+        return badges.of(DuelsLevels.of(xp).level());
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)

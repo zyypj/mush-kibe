@@ -56,7 +56,16 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 - **NPCs** (`lobby.npcs`): um por família, mais `TODOS OS MODOS` e `MISSÕES`, com as skins capturadas, os jogadores dos grupos em `players` e um `NOVO!` piscando (`{blink}`, cores `lobby.blink-colors`). Um clique abre o menu da família; `TODOS OS MODOS` abre o menu de todos os modos.
 - **Menu da família** (`lobby.menus.families.<id>`): um botão por modo, com a quantidade de jogadores (como quantidade do item, de 1 a 64), o top 3 de winstreak diária daquele modo e `Clique para entrar.`. Um clique entra no modo. Abaixo de cada modo, o botão de mapa deixa um jogador com `muxe.duels.map-select` escolher a arena (menu de mapas com páginas); os outros recebem `map-vip-only`. A bigorna abre o editor de kit. O menu só tem `Voltar` quando é aberto pelo menu de todos os modos.
 - **Todos os modos** (`lobby.menus.all`): um item por família. A maioria abre o menu da família; Bed Wars envia o jogador ao grupo `bedwars`; Sopa e HG Simulator dizem em breve.
+- **Menu do Duels**: a esmeralda `Menu do Duels` no slot 3 da hotbar (`lobby.menu-item`) abre `lobby.duels-menu` com Missões, Cosméticos, Níveis (com as três famílias mais fortes do jogador), Editar inventários e Preferências.
+- **Níveis** (`lobby.levels-menu`): todas as famílias, a mais forte primeiro, com a insígnia e uma barra de progresso de 12 partes (`[▮▮▮▮▮▮▮▮▮▮▮▮] (1132/1500)`). Um clique faz daquela família a que aparece no chat (`chat-family-selected`); a família em uso brilha e diz `Selecionado como padrão.`. `Resgatar XP` mostra o XP guardado das missões e abre `lobby.redeem-menu`, onde um clique numa família move todo ele para ela (`xp-redeemed`, ou `xp-redeem-empty` sem XP guardado). `Lista de Níveis` mostra todas as insígnias.
+- **Preferências** (`lobby.preferences-menu`): Espectadores, Jogar novamente rápido e Rastros de Projétil ligam e desligam; Intervalo de ping passa por Desligado, ±50, ±100, ±150 e ±200 ms. Cada opção tem o seu item e um corante verde ou cinza embaixo, e um clique em qualquer um muda a opção. O Intervalo de ping só entra em salas cujos jogadores têm ping médio dentro do intervalo em volta do ping do jogador (senão, uma sala nova é aberta). Com Jogar novamente rápido desligado, `Jogar novamente` abre o menu de mapas do modo para quem tem `muxe.duels.map-select` quando ele tem mais de um mapa; senão, entra na próxima partida na hora.
+- **Editor de inventários** (`lobby.kit-editor`): `Editar inventários` lista os kits que têm itens; um clique abre `Editar: <kit>`, um baú de 6 linhas com o inventário do kit acima da linha de vidro e a hotbar abaixo dela. Os itens só se movem dentro desses slots: cliques no inventário do próprio jogador, shift, teclas numéricas e drops são bloqueados, e um item deixado no cursor some quando o menu fecha. `Salvar inventário` salva a arrumação (`kit-saved`; `kit-invalid` quando falta um item), `Redefinir inventário` volta ao padrão e salva (`kit-reset`), e `Voltar` volta ao menu que o abriu. A bigorna do menu de uma família abre o kit dessa família, ou do seu primeiro modo com kit. Itens iguais (várias pilhas de cacau) são intercambiáveis. As partidas já entregam cada kit na arrumação salva.
+- **Missões** (`missions`): as [missões](../missions/README.pt-BR.md) do core, abertas por `Missões` no menu do Duels (com `Voltar`) ou pelo NPC de missões (sem ele). O catálogo é escrito como modelos: cada modelo em `missions.templates.daily` ou `.weekly` tem um objetivo, uma meta (e `targets.<família>` para trocá-la), XP, créditos e as famílias a que se aplica, e vira uma missão por família (`the_bridge-bingo`), com `{mode}` e `{target}` preenchidos no nome e na descrição. As diárias dão 200 XP e as semanais 800 XP e 15 créditos na família; as missões gerais (`Imparável!`, 5 vitórias seguidas num modo, e `Fanático`, 25 minutos no Duels) dão 500 XP de qualquer modo e 15 créditos, e esse XP fica guardado para o `Resgatar XP`. O caminho dos créditos é `Complecionista` (todas as semanais, 15 créditos). Toda família tem pelo menos 3 diárias e 5 semanais para sortear.
+- Objetivos por família: `WINS`, `KILLS` (10 por dia, 30 nos modos com renascimento), `DAMAGE` (dano causado, limitado à vida da vítima), `GOALS`, `BEDS`, `BLOCKS` (blocos colocados), `ARROWS` (flechas atiradas), `HITS` (Boxing) e `MINUTES`; objetivos gerais `ANY:MINUTES` e `ANY:WIN_STREAK`, que usa a sequência de vitórias da família. As partidas informam os totais a cada 5 segundos e no fim; empates e jogadores que não contam para o ranking não somam nada.
+- **Filtro de modos**: `Filtrar modos` (`missions.filter`, slot 36) mostra os modos escolhidos, ou `Todos`, e abre `Missões: Filtrar modos`, onde um clique adiciona ou remove uma família (as escolhidas brilham). As missões diárias e semanais são sorteadas só das famílias escolhidas, mais as missões gerais; sem nenhuma escolhida, todas contam. A escolha é salva com as preferências (`mission_modes`).
+- O Sky Wars fica fora dos menus de níveis, resgate e missões, como na referência.
 - **Tops** (`lobby.tops`): `VITÓRIAS`, `NÍVEL` (top 100, 10 páginas) e `WINSTREAK` (top 10, uma página) da família selecionada, com Semanal, Mensal e Total (Total primeiro no top de nível). Funcionam como os [tops do BedWars](../bedwars/README.pt-BR.md): um clique nos nomes troca a página, um clique na parte de baixo troca o período. O suporte `SELECIONAR MODO` passa por `lobby.tops.mode-order`, começando no The Bridge.
+- **Desafios** (`/duel <nome>`, alias `/duelo`): quem desafia escolhe o modo no menu de todos os modos (e o mapa, com `muxe.duels.map-select`). Modos de outros servidores respondem `duel-mode-unavailable`. O alvo precisa estar em um lobby do Duels (`duel-not-in-lobby`). O alvo recebe `duel-received` e uma linha clicável `/duel aceitar <nome>`, e quem desafiou recebe `duel-sent`. O desafio dura 60 segundos e some quando o alvo sai. Aceitar cria uma sala privada para os dois no servidor do Duels menos cheio que tem o modo: é uma [sala custom](../custom-room/README.pt-BR.md) (`custom-room` tem a sua única página de opções), sem rank, que começa quando os dois chegam. Os dois jogadores são então enviados para lá.
 - **Parkour e caixa**: recursos do Muxe-Core. `minigames/duels/placements/import.yml` tem o parkour capturado (início, 15 checkpoints e fim) e o caixa `duels`; copie para `plugins/Muxe-Core/import.yml` em um lobby do Duels e use `/npc importar`.
 
 ## Comandos
@@ -65,6 +74,8 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 |---|---|---|
 | `/duels entrar <modo>` | Entra em uma partida desse modo. | |
 | `/duels iniciar` | Inicia agora a partida em que você está. | `muxe.duels.admin` |
+| `/duel <jogador>`, `/duelo <jogador>` | Desafia um jogador de um lobby do Duels para um duelo privado. | |
+| `/duel aceitar <jogador>` | Aceita o desafio desse jogador. | |
 | `/duels finalizar` | Encerra a partida em que você está. | `muxe.duels.admin` |
 | `/arena ...` | Cria e configura arenas (Minigame API). | `muxe.minigame.setup` |
 
@@ -91,7 +102,18 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 | `lobby.scoreboard.*` | a captura | `title`, `lines` (`{families}`, `{players}`), `family-lines` (`{family}`, `{level}`, `{wins}`, `{winstreak}`), `default-families`, `shown-families`. |
 | `lobby.npcs.<id>` | a captura | `location`, `skin`, `players` (grupos contados), `lines`, `action`. |
 | `lobby.npc-labels` | 2.35, depois 0.28125 e 0.46875 | Altura das linhas dos NPCs. |
+| `messages.duel-*` | textos em português | Respostas do `/duel`; `duel-received` é uma lista. |
+| `custom-room` | uma página `options` | Schema de sala custom do Duels, usado pelas salas privadas de duelo. |
 | `lobby.menus.*` | as transcrições | Botões de modo, mapa, edição e voltar, os menus das famílias, o menu de mapas e o menu de todos os modos. |
+| `lobby.menu-item` | slot 3, esmeralda | O item do menu do Duels na hotbar do lobby. |
+| `lobby.family-order`, `lobby.family-slots`, `lobby.family-icons.<família>` | a referência | Ordem, slots e ícones das famílias nos menus de níveis, resgate e missões. |
+| `lobby.duels-menu.*`, `lobby.levels-menu.*`, `lobby.redeem-menu.*`, `lobby.preferences-menu.*` | a referência | Menus do Duels, de níveis, de resgatar XP e de preferências. `{top}`, `{level}`, `{bar}`, `{into}`, `{needed}`, `{xp}`, `{value}`, `{click}`, `{ranges}`, `{next}`. |
+| `missions.daily-count`, `missions.weekly-count` | 3, 5 | Missões sorteadas por dia e por semana. |
+| `missions.templates.daily.<id>`, `missions.templates.weekly.<id>` | veja acima | `goal`, `target`, `targets.<família>`, `xp`, `credits`, `families`, `name`, `description` (`{mode}`, `{target}`, `{progress}`). |
+| `missions.general.weekly.<id>`, `missions.credit-path.<id>`, `missions.any-mode` | veja acima | Missões de qualquer modo e o texto mostrado como o modo delas (`Qualquer modo`). |
+| `missions.menu.*`, `missions.announce.*`, `missions.summary.*` | a referência | Como nas missões do core, com `{mode}` na recompensa de XP. |
+| `missions.filter.*` | a referência | Botão do filtro (`{selected}`), `selected`, `separator`, `every-mode`, título do menu, linhas, `name`, lore de `add` e `remove` e botão de voltar. |
+| `lobby.kit-editor.*` | a referência | Lista de kits (`kits.<kit>` com `slot`, `name` e `icon`), botão de voltar e o título do editor, separador de vidro e os botões de redefinir, voltar (`{menu}`) e salvar. |
 | `lobby.tops.boards.<id>` | os três tops | `category` (`WINS`, `LEVEL`, `WINSTREAK`), `title`, `location`, `periods`, `pages` (padrão 10), `header` (padrão `lobby.tops.header`). |
 | `lobby.tops.mode-order` | todas as famílias | Ordem do seletor de modo; a primeira é a padrão. |
 | `lobby.tops.*` | como no BedWars | Textos, espaçamentos, recarga e o seletor. |
@@ -100,7 +122,12 @@ Todo texto legível tem a sua versão em inglês no mesmo caminho em `lang/en.ym
 
 ## Pacotes
 
-O Duels usa os pacotes de sala da Minigame API para listar as partidas e enviar jogadores a elas. Não tem pacote próprio.
+O Duels usa os pacotes de sala da Minigame API para listar as partidas e enviar jogadores a elas, e o `custom_room.create_request` para abrir as salas privadas de duelo. Tem dois pacotes próprios:
+
+| Id | Destino | Política | Para quê |
+|---|---|---|---|
+| `duels.challenge` | o lobby do Duels do alvo | standard, 5 s | Id e nome de quem desafia, nome do alvo, modo e mapa (vazio para qualquer um). |
+| `duels.challenge_reply` | o lobby de quem desafia | standard, 5 s | `DELIVERED` ou `NOT_FOUND`. |
 
 ## Dados
 
@@ -108,7 +135,9 @@ Migração `db/migration/duels/V1__create_stats_settings_and_kit_layouts.sql`:
 
 - `player_stats`: contadores e XP por jogador, escopo (família ou modo), alvo e período (`DAILY`, `WEEKLY`, `MONTHLY`, `TOTAL`). Uma partida atualiza todos os períodos da sua família e as linhas diária e total do seu modo.
 - `recorded_matches`: partidas já contadas, para que uma nova tentativa nunca conte duas vezes.
-- `player_settings`: preferências, incluindo a família do chat.
+- `player_stats.goals` guarda o objetivo da família: pontos no The Bridge, camas quebradas nos modos de cama e kills finais nos modos com vidas. O [menu de estatísticas](../statistics/README.pt-BR.md) do core lê as linhas da vida toda.
+- `player_settings`: preferências: a família do chat, espectadores, jogar novamente rápido, intervalo de ping e rastros de projétil (V2), e os modos das missões (`mission_modes`, separados por vírgula, V3).
+- `stored_xp`: XP guardado das missões até ser resgatado (V2). `StoreXpCommand` soma nele; `RedeemStoredXpCommand` move todo ele para uma família numa transação, ou falha com `duels.stored-xp.empty`.
 - `kit_layouts`: a hotbar salva de cada kit.
 
 ## Métricas
@@ -120,6 +149,7 @@ Nenhuma própria; as métricas da Minigame API cobrem as partidas.
 - [Minigame API](../../architecture/minigame-api/README.pt-BR.md): partidas, salas e os NPCs e tops de lobby compartilhados.
 - [Parkour](../parkour/README.pt-BR.md) e [Loja](../shop/README.pt-BR.md): parkour e caixa do lobby.
 - [Idioma](../language/README.pt-BR.md): todo texto no idioma de quem lê.
+- [Missões](../missions/README.pt-BR.md): catálogo registrado como `duels` com filtro por modo; a recompensa soma o XP na família ou o guarda.
 
 ## Critérios de aceitação
 
@@ -130,6 +160,7 @@ Nenhuma própria; as métricas da Minigame API cobrem as partidas.
 - [x] A escolha de mapa é limitada a `muxe.duels.map-select`.
 - [x] Os tops do lobby mostram vitórias, nível e winstreak por família, com o seletor de modo.
 - [x] O chat do lobby mostra a insígnia de nível escolhida ou a mais forte.
+- [x] Um desafio é aceito uma vez, pelo nome, em até 60 segundos (`ChallengesTest`), em uma sala do servidor menos cheio que tem o modo (`ChallengeRoomsTest`).
 
 ## Falhas e recuperação
 
@@ -138,5 +169,5 @@ Nenhuma própria; as métricas da Minigame API cobrem as partidas.
 
 ## Limitações conhecidas
 
-- Desafios com `/duel <nome>`, o editor de kit, as missões, o menu do Duels na hotbar, as preferências e o menu de níveis ainda não estão prontos; os seus botões dizem em breve.
+- Os cosméticos ainda não estão prontos; o seu botão diz em breve. O `/duel` só funciona entre jogadores em lobbies do Duels. A preferência de rastros de projétil é salva, mas não tem efeito até os cosméticos de rastro de projétil existirem. A preferência de espectadores decide quem o [`/assistir`](../spectate/README.pt-BR.md) pode assistir.
 - A arena de teste substitui os mapas reais.
