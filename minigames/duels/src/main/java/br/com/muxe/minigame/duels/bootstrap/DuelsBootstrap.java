@@ -4,6 +4,7 @@ import br.com.muxe.core.bukkit.api.MuxeCore;
 import br.com.muxe.core.bukkit.command.framework.Commands;
 import br.com.muxe.core.bukkit.config.PluginConfig;
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
+import br.com.muxe.core.bukkit.mission.config.MissionConfig;
 import br.com.muxe.core.bukkit.stats.LevelBadges;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.common.language.domain.Localized;
@@ -23,12 +24,18 @@ import br.com.muxe.minigame.duels.listener.DuelsListener;
 import br.com.muxe.minigame.duels.match.DuelGame;
 import br.com.muxe.minigame.duels.match.DuelMatch;
 import br.com.muxe.minigame.duels.match.DuelServices;
+import br.com.muxe.minigame.duels.mission.DuelsGoal;
+import br.com.muxe.minigame.duels.mission.DuelsMissionRewards;
+import br.com.muxe.minigame.duels.mission.MissionModesFilter;
+import br.com.muxe.minigame.duels.mission.MissionTemplates;
 import br.com.muxe.minigame.duels.mode.DuelModes;
 import br.com.muxe.minigame.duels.preferences.PreferencesModule;
+import br.com.muxe.minigame.duels.preferences.infrastructure.postgres.PostgresDuelPreferencesRepository;
 import br.com.muxe.minigame.duels.profile.PlayerProfiles;
 import br.com.muxe.minigame.duels.settings.DuelSettings;
 import br.com.muxe.minigame.duels.settings.Objectives;
 import br.com.muxe.minigame.duels.stats.StatsModule;
+import br.com.muxe.minigame.duels.stats.infrastructure.postgres.PostgresDuelsStatsRepository;
 import br.com.muxe.minigame.engine.MinigameEngine;
 import br.com.muxe.minigame.engine.mode.GameMode;
 import br.com.muxe.minigame.engine.mode.GameModeLoader;
@@ -71,6 +78,9 @@ public final class DuelsBootstrap {
         StatsModule.register(core.commands(), core.queries(), core.transactions(), core.clock(), STATS_ZONE);
         PreferencesModule.register(core.commands(), core.queries(), core.transactions(), core.clock());
         PlayerProfiles profiles = new PlayerProfiles(core, plugin.getLogger());
+        Localized<MissionConfig> missions = texts.map(root -> MissionConfig.from(MissionTemplates.expand(root), DuelsGoal::find));
+        core.missions().register(GAME, missions.standard().catalog(), new DuelsMissionRewards(new PostgresDuelsStatsRepository(), STATS_ZONE),
+            new MissionModesFilter(new PostgresDuelPreferencesRepository(), core.transactions(), profiles::loaded));
         plugin.getServer().getPluginManager().registerEvents(profiles, plugin);
         plugin.getServer().getOnlinePlayers().forEach(player -> profiles.load(player.getUniqueId()));
         if (lobby) {
@@ -85,7 +95,7 @@ public final class DuelsBootstrap {
 
         LevelBadges badges = LevelBadges.from(config.getConfigurationSection("levels"));
         DuelServices services = new DuelServices(plugin, core, duels, names, Kits.from(config.getConfigurationSection("kits")), messages,
-            texts.map(root -> Objectives.from(root.getConfigurationSection("scoreboard.objectives"))), DuelSettings.from(config), profiles, badges);
+            texts.map(root -> Objectives.from(root.getConfigurationSection("scoreboard.objectives"))), DuelSettings.from(config), profiles, badges, missions);
         MatchServer<DuelsArena, DuelMatch> server = minigame.matches(new DuelGame(services), MatchEvents.NONE);
         MatchService<DuelsArena, DuelMatch> rooms = server.service();
         MatchConnector again = server.playAgainConnector();

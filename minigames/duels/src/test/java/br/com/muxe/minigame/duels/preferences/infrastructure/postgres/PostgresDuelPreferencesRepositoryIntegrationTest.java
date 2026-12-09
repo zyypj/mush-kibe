@@ -12,6 +12,7 @@ import br.com.muxe.minigame.duels.kit.KitLayout;
 import br.com.muxe.minigame.duels.preferences.domain.DuelPreferences;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -55,9 +56,9 @@ class PostgresDuelPreferencesRepositoryIntegrationTest {
 
         assertThat(transactions.readOnly("test.find", () -> repository.find(player))).isEmpty();
         save(player, new DuelPreferences("the_bridge", false, true, 100, true));
-        save(player, new DuelPreferences("uhc", false, false, 150, false));
+        save(player, new DuelPreferences("uhc", false, false, 150, false, List.of("uhc", "sumo")));
 
-        assertThat(transactions.readOnly("test.find", () -> repository.find(player))).contains(new DuelPreferences("uhc", false, false, 150, false));
+        assertThat(transactions.readOnly("test.find", () -> repository.find(player))).contains(new DuelPreferences("uhc", false, false, 150, false, List.of("uhc", "sumo")));
     }
 
     @Test

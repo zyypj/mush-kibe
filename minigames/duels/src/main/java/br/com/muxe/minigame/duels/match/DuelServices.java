@@ -3,6 +3,7 @@ package br.com.muxe.minigame.duels.match;
 import br.com.muxe.core.bukkit.api.MuxeCore;
 import br.com.muxe.core.bukkit.stats.LevelBadges;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
+import br.com.muxe.core.bukkit.mission.config.MissionConfig;
 import br.com.muxe.core.common.language.domain.Localized;
 import br.com.muxe.minigame.duels.kit.Kits;
 import br.com.muxe.minigame.duels.mode.DuelModes;
@@ -21,6 +22,7 @@ public record DuelServices(
     Localized<Objectives> objectives,
     DuelSettings settings,
     PlayerProfiles profiles,
-    LevelBadges badges
+    LevelBadges badges,
+    Localized<MissionConfig> missions
 ) {
 }

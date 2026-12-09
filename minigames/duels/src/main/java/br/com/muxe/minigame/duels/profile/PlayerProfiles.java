@@ -9,6 +9,7 @@ import br.com.muxe.minigame.duels.preferences.application.query.FindPreferencesQ
 import br.com.muxe.minigame.duels.preferences.domain.DuelPreferences;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.UnaryOperator;
@@ -43,6 +44,10 @@ public final class PlayerProfiles implements Listener {
 
     public Found of(UUID player) {
         return profiles.getOrDefault(player, Found.EMPTY);
+    }
+
+    public Optional<DuelPreferences> loaded(UUID player) {
+        return Optional.ofNullable(profiles.get(player)).map(Found::preferences);
     }
 
     public DuelPreferences preferences(UUID player) {

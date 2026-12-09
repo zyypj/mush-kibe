@@ -60,6 +60,9 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 - **Levels** (`lobby.levels-menu`): every family, strongest first, with its badge and a 12-piece progress bar (`[▮▮▮▮▮▮▮▮▮▮▮▮] (1132/1500)`). A click makes that family the one shown in the chat (`chat-family-selected`); the family in use glows and says `Selecionado como padrão.`. `Resgatar XP` shows the XP stored from missions and opens `lobby.redeem-menu`, where a click on a family moves all of it into that family (`xp-redeemed`, or `xp-redeem-empty` with nothing stored). `Lista de Níveis` shows every badge.
 - **Preferences** (`lobby.preferences-menu`): Espectadores, Jogar novamente rápido and Rastros de Projétil switch on and off; Intervalo de ping cycles Desligado, ±50, ±100, ±150 and ±200 ms. Each option has its item and a lime or grey dye under it, and a click on either changes it.
 - **Kit editor** (`lobby.kit-editor`): `Editar inventários` lists the kits that have items; a click opens `Editar: <kit>`, a 6-row chest with the kit inventory above the glass row and the hotbar under it. Items move only inside those slots: clicks on the player's own inventory, shift clicks, number keys and drops are blocked, and an item left on the cursor is dropped when the menu closes. `Salvar inventário` saves the arrangement (`kit-saved`; `kit-invalid` when an item is missing), `Redefinir inventário` goes back to the default and saves it (`kit-reset`), and `Voltar` goes back to the menu that opened it. The anvil of a family menu opens the kit of that family, or of its first mode with a kit. Equal items (several stacks of cocoa) are interchangeable. Matches already deliver each kit in the saved arrangement.
+- **Missions** (`missions`): the [missions](../missions/README.md) of the core, opened from `Missões` in the Duels menu (with `Voltar`) or from the missions NPC (without it). The catalog is written as templates: each template in `missions.templates.daily` or `.weekly` has a goal, a target (and `targets.<family>` overrides), XP, credits and the families it applies to, and becomes one mission per family (`the_bridge-bingo`), with `{mode}` and `{target}` filled in the name and description. Daily missions give 200 XP and weekly ones 800 XP and 15 credits to the family; the general missions (`Imparável!`, 5 wins in a row in one mode, and `Fanático`, 25 minutes in Duels) give 500 XP for any mode and 15 credits, and that XP is stored for `Resgatar XP`. The credit path is `Complecionista` (every weekly mission, 15 credits). Every family has at least 3 daily and 5 weekly missions to draw from.
+- Goals per family: `WINS`, `KILLS` (10 per day, 30 in modes with respawn), `DAMAGE` (damage dealt, capped at the victim's health), `GOALS`, `BEDS`, `BLOCKS` (blocks placed), `ARROWS` (arrows shot), `HITS` (Boxing) and `MINUTES`; general goals `ANY:MINUTES` and `ANY:WIN_STREAK`, which uses the win streak of the family. Matches report the totals every 5 seconds and at the end; draws and players who are not ranked count nothing.
+- **Mode filter**: `Filtrar modos` (`missions.filter`, slot 36) shows the chosen modes, or `Todos`, and opens `Missões: Filtrar modos`, where a click adds or removes a family (the chosen ones glow). Daily and weekly missions are drawn only from the chosen families, plus the general missions; with nothing chosen every family counts. The choice is saved with the preferences (`mission_modes`).
 - Sky Wars is left out of the levels, redeem and missions menus, as in the reference.
 - **Tops** (`lobby.tops`): `VITÓRIAS`, `NÍVEL` (top 100, 10 pages) and `WINSTREAK` (top 10, one page) of the selected family, with Semanal, Mensal and Total (Total first on the level top). They work like the [BedWars tops](../bedwars/README.md): a click on the names turns the page, a click on the bottom changes the period. The `SELECIONAR MODO` stand cycles through `lobby.tops.mode-order`, starting at The Bridge.
 - **Parkour and cash register**: Muxe-Core features. `minigames/duels/placements/import.yml` holds the captured parkour (start, 15 checkpoints, end) and the `duels` cash register; copy it to `plugins/Muxe-Core/import.yml` on one Duels lobby and run `/npc importar`.
@@ -100,6 +103,11 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 | `lobby.menu-item` | slot 3, emerald | The Duels menu item of the lobby hotbar. |
 | `lobby.family-order`, `lobby.family-slots`, `lobby.family-icons.<family>` | the reference | Order, slots and icons of the families in the levels, redeem and missions menus. |
 | `lobby.duels-menu.*`, `lobby.levels-menu.*`, `lobby.redeem-menu.*`, `lobby.preferences-menu.*` | the reference | Duels, levels, redeem XP and preferences menus. `{top}`, `{level}`, `{bar}`, `{into}`, `{needed}`, `{xp}`, `{value}`, `{click}`, `{ranges}`, `{next}`. |
+| `missions.daily-count`, `missions.weekly-count` | 3, 5 | Missions drawn per day and per week. |
+| `missions.templates.daily.<id>`, `missions.templates.weekly.<id>` | see above | `goal`, `target`, `targets.<family>`, `xp`, `credits`, `families`, `name`, `description` (`{mode}`, `{target}`, `{progress}`). |
+| `missions.general.weekly.<id>`, `missions.credit-path.<id>`, `missions.any-mode` | see above | Missions for any mode and the text shown as their mode (`Qualquer modo`). |
+| `missions.menu.*`, `missions.announce.*`, `missions.summary.*` | the reference | As in the core missions, with `{mode}` in the XP reward. |
+| `missions.filter.*` | the reference | Filter button (`{selected}`), `selected`, `separator`, `every-mode`, menu title, rows, `name`, `add` and `remove` lore and back button. |
 | `lobby.kit-editor.*` | the reference | Kit list (`kits.<kit>` with `slot`, `name` and `icon`), back button and the editor title, glass separator, reset, back (`{menu}`) and save buttons. |
 | `lobby.tops.boards.<id>` | the three tops | `category` (`WINS`, `LEVEL`, `WINSTREAK`), `title`, `location`, `periods`, `pages` (default 10), `header` (default `lobby.tops.header`). |
 | `lobby.tops.mode-order` | every family | Order of the mode selector; the first is the default. |
@@ -117,7 +125,7 @@ Migration `db/migration/duels/V1__create_stats_settings_and_kit_layouts.sql`:
 
 - `player_stats`: counters and XP per player, scope (family or mode), target and period (`DAILY`, `WEEKLY`, `MONTHLY`, `TOTAL`). A match updates every period of its family and the daily and total rows of its mode.
 - `recorded_matches`: matches already counted, so a retry never counts twice.
-- `player_settings`: preferences: the chat family, spectators, quick play, ping range and projectile trails (V2).
+- `player_settings`: preferences: the chat family, spectators, quick play, ping range and projectile trails (V2), and the mission modes (`mission_modes`, comma separated, V3).
 - `stored_xp`: XP stored from missions until it is redeemed (V2). `StoreXpCommand` adds to it; `RedeemStoredXpCommand` moves all of it into one family in one transaction, or fails with `duels.stored-xp.empty`.
 - `kit_layouts`: the saved hotbar of each kit.
 
@@ -130,6 +138,7 @@ None of its own; the Minigame API metrics cover the matches.
 - [Minigame API](../../architecture/minigame-api/README.md): matches, rooms and the shared lobby NPCs and tops.
 - [Parkour](../parkour/README.md) and [Shop](../shop/README.md): lobby parkour and cash register.
 - [Language](../language/README.md): every text in the reader's language.
+- [Missions](../missions/README.md): catalog registered as `duels` with a filter by mode; the reward hook adds the XP to the family or stores it.
 
 ## Acceptance criteria
 
@@ -148,5 +157,5 @@ None of its own; the Minigame API metrics cover the matches.
 
 ## Known limitations
 
-- `/duel <nome>` challenges, missions and cosmetics are not done yet; their buttons say coming soon. The spectators, quick play, ping range and projectile trails preferences are saved but not applied yet.
+- `/duel <nome>` challenges and cosmetics are not done yet; their buttons say coming soon. The spectators, quick play, ping range and projectile trails preferences are saved but not applied yet.
 - The test arena stands in for the real maps.

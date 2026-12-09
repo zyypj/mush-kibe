@@ -24,6 +24,7 @@ public final class PostgresDuelPreferencesRepository implements DuelPreferencesR
     private static final Column<Boolean> QUICK_PLAY = SETTINGS.column("quick_play", SqlType.BOOLEAN);
     private static final Column<Integer> PING_RANGE = SETTINGS.column("ping_range", SqlType.INTEGER);
     private static final Column<Boolean> PROJECTILE_TRAILS = SETTINGS.column("projectile_trails", SqlType.BOOLEAN);
+    private static final Column<String> MISSION_MODES = SETTINGS.column("mission_modes", SqlType.TEXT);
     private static final Column<Instant> UPDATED_AT = SETTINGS.column("updated_at", SqlType.TIMESTAMPTZ);
 
     private static final Table LAYOUTS = Table.of("duels", "kit_layouts");
@@ -32,10 +33,10 @@ public final class PostgresDuelPreferencesRepository implements DuelPreferencesR
     private static final Column<String> LAYOUT = LAYOUTS.column("layout", SqlType.TEXT);
     private static final Column<Instant> LAYOUT_UPDATED_AT = LAYOUTS.column("updated_at", SqlType.TIMESTAMPTZ);
 
-    private static final Select<DuelPreferences> FIND = Sql.select(CHAT_FAMILY, SPECTATORS, QUICK_PLAY, PING_RANGE, PROJECTILE_TRAILS).from(SETTINGS)
+    private static final Select<DuelPreferences> FIND = Sql.select(CHAT_FAMILY, SPECTATORS, QUICK_PLAY, PING_RANGE, PROJECTILE_TRAILS, MISSION_MODES).from(SETTINGS)
         .where(PLAYER_ID.eq())
         .map(row -> new DuelPreferences(row.get(CHAT_FAMILY), row.get(SPECTATORS), row.get(QUICK_PLAY), row.get(PING_RANGE),
-            row.get(PROJECTILE_TRAILS)))
+            row.get(PROJECTILE_TRAILS), DuelPreferences.parseModes(row.get(MISSION_MODES))))
         .named("duels.preferences.find");
 
     private static final Write<Void> SAVE = Sql.<Void>insertInto(SETTINGS)
@@ -45,8 +46,9 @@ public final class PostgresDuelPreferencesRepository implements DuelPreferencesR
         .value(QUICK_PLAY)
         .value(PING_RANGE)
         .value(PROJECTILE_TRAILS)
+        .value(MISSION_MODES)
         .value(UPDATED_AT)
-        .onConflict(PLAYER_ID).doUpdate(CHAT_FAMILY, SPECTATORS, QUICK_PLAY, PING_RANGE, PROJECTILE_TRAILS, UPDATED_AT)
+        .onConflict(PLAYER_ID).doUpdate(CHAT_FAMILY, SPECTATORS, QUICK_PLAY, PING_RANGE, PROJECTILE_TRAILS, MISSION_MODES, UPDATED_AT)
         .named("duels.preferences.save");
 
     private static final Select<StoredLayout> FIND_LAYOUTS = Sql.select(KIT, LAYOUT).from(LAYOUTS)
@@ -75,7 +77,7 @@ public final class PostgresDuelPreferencesRepository implements DuelPreferencesR
     public void save(UUID playerId, DuelPreferences preferences, Instant at) {
         SAVE.execute(PLAYER_ID.is(playerId), CHAT_FAMILY.is(preferences.chatFamily()), SPECTATORS.is(preferences.spectators()),
             QUICK_PLAY.is(preferences.quickPlay()), PING_RANGE.is(preferences.pingRange()), PROJECTILE_TRAILS.is(preferences.projectileTrails()),
-            UPDATED_AT.is(at));
+            MISSION_MODES.is(preferences.modesText()), UPDATED_AT.is(at));
     }
 
     @Override

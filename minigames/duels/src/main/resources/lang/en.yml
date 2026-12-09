@@ -319,6 +319,199 @@ end-titles:
   defeat:
     word: "DEFEAT"
 
+missions:
+  any-mode: "Any mode"
+  templates:
+    daily:
+      bingo:
+        name: "Bingo!"
+        description:
+          - "&fScore {target} points in"
+          - "&f{mode}: {progress}"
+      assassino:
+        name: "Assassin"
+        description:
+          - "&fGet {target} kills in"
+          - "&f{mode}: {progress}"
+      sem-piedade:
+        name: "No Mercy"
+        description:
+          - "&fDeal {target} damage in"
+          - "&f{mode}: {progress}"
+      vitorioso:
+        name: "Victorious"
+        description:
+          - "&fWin {target} games of"
+          - "&f{mode}: {progress}"
+      aquecimento:
+        name: "Warm-up"
+        description:
+          - "&fPlay {target} minutes"
+          - "&fof {mode}: {progress}"
+      demolidor:
+        name: "Wrecker"
+        description:
+          - "&fBreak {target} beds in"
+          - "&f{mode}: {progress}"
+      peso-pesado:
+        name: "Heavyweight"
+        description:
+          - "&fLand {target} hits in"
+          - "&f{mode}: {progress}"
+      arqueiro:
+        name: "Archer"
+        description:
+          - "&fShoot {target} arrows in"
+          - "&f{mode}: {progress}"
+    weekly:
+      mudando-o-mapa:
+        name: "Changing the Map"
+        description:
+          - "&fPlace {target} blocks in"
+          - "&f{mode}: {progress}"
+      de-qualquer-distancia:
+        name: "From Any Distance"
+        description:
+          - "&fShoot {target} arrows in"
+          - "&f{mode}: {progress}"
+      impiedoso:
+        name: "No Mercy"
+        description:
+          - "&fDeal {target} damage in"
+          - "&f{mode}: {progress}"
+      campeao:
+        name: "Champion"
+        description:
+          - "&fWin {target} games of"
+          - "&f{mode}: {progress}"
+      exterminador:
+        name: "Exterminator"
+        description:
+          - "&fGet {target} kills in"
+          - "&f{mode}: {progress}"
+      dedicado:
+        name: "Dedicated"
+        description:
+          - "&fPlay {target} minutes"
+          - "&fof {mode}: {progress}"
+      demolicao:
+        name: "Total Demolition"
+        description:
+          - "&fBreak {target} beds in"
+          - "&f{mode}: {progress}"
+      nocaute:
+        name: "Knockout"
+        description:
+          - "&fLand {target} hits in"
+          - "&f{mode}: {progress}"
+      artilheiro:
+        name: "Top Scorer"
+        description:
+          - "&fScore {target} points in"
+          - "&f{mode}: {progress}"
+  general:
+    weekly:
+      imparavel:
+        name: "Unstoppable!"
+        description:
+          - "&fWin {target} games in a row"
+          - "&fin Duels: {progress}"
+      fanatico:
+        name: "Fanatic"
+        description:
+          - "&fPlay {target} minutes in"
+          - "&fDuels: {progress}"
+  credit-path:
+    complecionista:
+      name: "Completionist"
+      description:
+        - "&fComplete every weekly"
+        - "&fmission: {progress}"
+  announce:
+    prefix: "&b&lMISSIONS &aYou completed "
+    name: "&e{name} &7({category})"
+    description: "&7{description}"
+    progress: "&f{progress}/{target}"
+    xp: "&b+{xp} XP ({mode})"
+    credits: "&d+{credits} credits"
+  summary:
+    border: "&a----------------------------------------"
+    headers:
+      DAILY: "&aDAILY MISSIONS"
+      WEEKLY: "&6WEEKLY MISSIONS"
+      CREDIT_PATH: "&dCREDIT PATH"
+    line: " &e{name}: &7{progress}/{target} &a(+{added})"
+    completed: " &bCOMPLETE!"
+  menu:
+    title: "Duels Missions"
+    categories:
+      DAILY:
+        label: "Daily"
+        item:
+          name: "&aDaily missions"
+      WEEKLY:
+        label: "Weekly"
+        item:
+          name: "&aWeekly missions"
+      CREDIT_PATH:
+        label: "Credit path"
+        item:
+          name: "&aCredit path"
+    category-lore:
+      - "&fProgress:"
+      - "&a{done}/{total}"
+      - " "
+      - "&fTime left:"
+      - "&a{time}"
+    mission:
+      name: "&e{name}"
+    completed-name: "&a{name}"
+    reward-one: "&eReward:"
+    reward-many: "&eRewards:"
+    xp-reward: "&b+{xp} XP ({mode})"
+    credits-reward: "&d+{credits} credits"
+    in-progress: "&eIn progress."
+    completed: "&aComplete!"
+    progress: "&a{progress}/{target}"
+    back:
+      item:
+        name: "&aBack"
+        lore:
+          - "&7To Duels Menu"
+    time:
+      day: "1 day"
+      days: "{n} days"
+      hour: "1 hour"
+      hours: "{n} hours"
+      minute: "1 minute"
+      minutes: "{n} minutes"
+  filter:
+    button:
+      item:
+        name: "&aFilter Modes"
+        lore:
+          - "&7Choose your favourite modes"
+          - "&7for your next"
+          - "&7Duels missions."
+          - " "
+          - "&7Selected: {selected}"
+          - " "
+          - "&eClick to see more."
+    selected: "&a{family}"
+    every-mode: "&aAll"
+    title: "Missions: Filter Modes"
+    name: "&a{family}"
+    add:
+      - " "
+      - "&eClick to add."
+    remove:
+      - " "
+      - "&cClick to remove."
+    back:
+      item:
+        name: "&aBack"
+        lore:
+          - "&7To Duels Missions"
 lobby:
   kit-editor:
     title: "Edit Inventories (1/1)"

@@ -1372,6 +1372,465 @@ sky-wars-loot:
       material: STONE_AXE
       weight: 2
 
+missions:
+  daily-count: 3
+  weekly-count: 5
+  any-mode: "Qualquer modo"
+  templates:
+    daily:
+      bingo:
+        goal: GOALS
+        target: 25
+        xp: 200
+        families:
+          - the_bridge
+        name: "Bingo!"
+        description:
+          - "&fFaça {target} pontos no"
+          - "&f{mode}: {progress}"
+      assassino:
+        goal: KILLS
+        target: 10
+        targets:
+          the_bridge: 30
+          bed_fight: 30
+          fireball_fight: 30
+          bed_rush: 30
+          pearl_fight: 30
+          block_sumo: 30
+        xp: 200
+        families:
+          - gladiator
+          - no_debuff
+          - uhc
+          - combo
+          - gapple
+          - lava
+          - the_bridge
+          - sumo
+          - bed_fight
+          - fireball_fight
+          - pearl_fight
+          - bed_rush
+          - classic
+          - block_fight
+          - block_sumo
+        name: "Assassino"
+        description:
+          - "&fFaça {target} kills no"
+          - "&f{mode}: {progress}"
+      sem-piedade:
+        goal: DAMAGE
+        target: 1000
+        xp: 200
+        families:
+          - gladiator
+          - no_debuff
+          - uhc
+          - combo
+          - gapple
+          - lava
+          - the_bridge
+          - bed_fight
+          - fireball_fight
+          - bed_rush
+          - classic
+          - block_fight
+        name: "Sem piedade"
+        description:
+          - "&fCause {target} de dano no"
+          - "&fmodo {mode}: {progress}"
+      vitorioso:
+        goal: WINS
+        target: 5
+        xp: 200
+        families:
+          - gladiator
+          - no_debuff
+          - uhc
+          - combo
+          - gapple
+          - lava
+          - the_bridge
+          - sumo
+          - boxing
+          - bed_fight
+          - fireball_fight
+          - pearl_fight
+          - bed_rush
+          - classic
+          - block_fight
+          - block_sumo
+        name: "Vitorioso"
+        description:
+          - "&fVença {target} partidas de"
+          - "&f{mode}: {progress}"
+      aquecimento:
+        goal: MINUTES
+        target: 15
+        xp: 200
+        families:
+          - gladiator
+          - no_debuff
+          - uhc
+          - combo
+          - gapple
+          - lava
+          - the_bridge
+          - sumo
+          - boxing
+          - bed_fight
+          - fireball_fight
+          - pearl_fight
+          - bed_rush
+          - classic
+          - block_fight
+          - block_sumo
+        name: "Aquecimento"
+        description:
+          - "&fJogue por {target} minutos"
+          - "&fde {mode}: {progress}"
+      demolidor:
+        goal: BEDS
+        target: 3
+        xp: 200
+        families:
+          - bed_fight
+          - fireball_fight
+          - bed_rush
+        name: "Demolidor"
+        description:
+          - "&fQuebre {target} camas no"
+          - "&f{mode}: {progress}"
+      peso-pesado:
+        goal: HITS
+        target: 300
+        xp: 200
+        families:
+          - boxing
+        name: "Peso-pesado"
+        description:
+          - "&fAcerte {target} golpes no"
+          - "&f{mode}: {progress}"
+      arqueiro:
+        goal: ARROWS
+        target: 50
+        xp: 200
+        families:
+          - uhc
+          - the_bridge
+          - classic
+        name: "Arqueiro"
+        description:
+          - "&fAtire {target} flechas no"
+          - "&f{mode}: {progress}"
+    weekly:
+      mudando-o-mapa:
+        goal: BLOCKS
+        target: 4000
+        xp: 800
+        credits: 15
+        families:
+          - gladiator
+          - uhc
+          - the_bridge
+          - bed_fight
+          - fireball_fight
+          - pearl_fight
+          - bed_rush
+          - block_fight
+          - block_sumo
+        name: "Mudando o mapa"
+        description:
+          - "&fColoque {target} blocos no"
+          - "&f{mode}: {progress}"
+      de-qualquer-distancia:
+        goal: ARROWS
+        target: 200
+        xp: 800
+        credits: 15
+        families:
+          - uhc
+          - the_bridge
+          - classic
+        name: "De qualquer distância"
+        description:
+          - "&fAtire {target} flechas no"
+          - "&f{mode}: {progress}"
+      impiedoso:
+        goal: DAMAGE
+        target: 6000
+        xp: 800
+        credits: 15
+        families:
+          - gladiator
+          - no_debuff
+          - uhc
+          - combo
+          - gapple
+          - lava
+          - the_bridge
+          - bed_fight
+          - fireball_fight
+          - bed_rush
+          - classic
+          - block_fight
+        name: "Sem piedade"
+        description:
+          - "&fCause {target} de dano no"
+          - "&fmodo {mode}: {progress}"
+      campeao:
+        goal: WINS
+        target: 25
+        xp: 800
+        credits: 15
+        families:
+          - gladiator
+          - no_debuff
+          - uhc
+          - combo
+          - gapple
+          - lava
+          - the_bridge
+          - sumo
+          - boxing
+          - bed_fight
+          - fireball_fight
+          - pearl_fight
+          - bed_rush
+          - classic
+          - block_fight
+          - block_sumo
+        name: "Campeão"
+        description:
+          - "&fVença {target} partidas de"
+          - "&f{mode}: {progress}"
+      exterminador:
+        goal: KILLS
+        target: 50
+        targets:
+          the_bridge: 150
+          bed_fight: 150
+          fireball_fight: 150
+          bed_rush: 150
+          pearl_fight: 150
+          block_sumo: 150
+        xp: 800
+        credits: 15
+        families:
+          - gladiator
+          - no_debuff
+          - uhc
+          - combo
+          - gapple
+          - lava
+          - the_bridge
+          - sumo
+          - bed_fight
+          - fireball_fight
+          - pearl_fight
+          - bed_rush
+          - classic
+          - block_fight
+          - block_sumo
+        name: "Exterminador"
+        description:
+          - "&fFaça {target} kills no"
+          - "&f{mode}: {progress}"
+      dedicado:
+        goal: MINUTES
+        target: 60
+        xp: 800
+        credits: 15
+        families:
+          - gladiator
+          - no_debuff
+          - uhc
+          - combo
+          - gapple
+          - lava
+          - the_bridge
+          - sumo
+          - boxing
+          - bed_fight
+          - fireball_fight
+          - pearl_fight
+          - bed_rush
+          - classic
+          - block_fight
+          - block_sumo
+        name: "Dedicado"
+        description:
+          - "&fJogue por {target} minutos"
+          - "&fde {mode}: {progress}"
+      demolicao:
+        goal: BEDS
+        target: 15
+        xp: 800
+        credits: 15
+        families:
+          - bed_fight
+          - fireball_fight
+          - bed_rush
+        name: "Demolição total"
+        description:
+          - "&fQuebre {target} camas no"
+          - "&f{mode}: {progress}"
+      nocaute:
+        goal: HITS
+        target: 1500
+        xp: 800
+        credits: 15
+        families:
+          - boxing
+        name: "Nocaute"
+        description:
+          - "&fAcerte {target} golpes no"
+          - "&f{mode}: {progress}"
+      artilheiro:
+        goal: GOALS
+        target: 100
+        xp: 800
+        credits: 15
+        families:
+          - the_bridge
+        name: "Artilheiro"
+        description:
+          - "&fFaça {target} pontos no"
+          - "&f{mode}: {progress}"
+  general:
+    weekly:
+      imparavel:
+        goal: WIN_STREAK
+        target: 5
+        xp: 500
+        credits: 15
+        name: "Imparável!"
+        description:
+          - "&fVença {target} partidas em sequência"
+          - "&fno Duels: {progress}"
+      fanatico:
+        goal: MINUTES
+        target: 25
+        xp: 500
+        credits: 15
+        name: "Fanático"
+        description:
+          - "&fJogue por {target} minutos no"
+          - "&fDuels: {progress}"
+  credit-path:
+    complecionista:
+      goal: WEEKLY_MISSIONS
+      target: 5
+      credits: 15
+      name: "Complecionista"
+      description:
+        - "&fComplete todas as missões"
+        - "&fsemanais: {progress}"
+  announce:
+    prefix: "&b&lMISSÕES &aVocê completou "
+    name: "&e{name} &7({category})"
+    description: "&7{description}"
+    progress: "&f{progress}/{target}"
+    xp: "&b+{xp} XP ({mode})"
+    credits: "&d+{credits} créditos"
+  summary:
+    border: "&a----------------------------------------"
+    headers:
+      DAILY: "&aMISSÕES DIÁRIAS"
+      WEEKLY: "&6MISSÕES SEMANAIS"
+      CREDIT_PATH: "&dCAMINHO DOS CRÉDITOS"
+    line: " &e{name}: &7{progress}/{target} &a(+{added})"
+    completed: " &bCOMPLETO!"
+  menu:
+    title: "Missões do Duels"
+    rows: 5
+    rows-with-back: 5
+    categories:
+      DAILY:
+        slot: 10
+        label: "Diária"
+        item:
+          material: INK_SACK
+          data: 10
+          name: "&aMissões diárias"
+      WEEKLY:
+        slot: 19
+        label: "Semanal"
+        item:
+          material: INK_SACK
+          data: 11
+          name: "&aMissões semanais"
+      CREDIT_PATH:
+        slot: 28
+        label: "Caminho dos créditos"
+        item:
+          material: DOUBLE_PLANT
+          name: "&aCaminho dos créditos"
+    category-lore:
+      - "&fProgresso:"
+      - "&a{done}/{total}"
+      - " "
+      - "&fTempo restante:"
+      - "&a{time}"
+    mission:
+      material: PAPER
+      name: "&e{name}"
+    completed-name: "&a{name}"
+    reward-one: "&eRecompensa:"
+    reward-many: "&eRecompensas:"
+    xp-reward: "&b+{xp} XP ({mode})"
+    credits-reward: "&d+{credits} créditos"
+    in-progress: "&eEm progresso."
+    completed: "&aCompleta!"
+    progress: "&a{progress}/{target}"
+    back:
+      slot: 40
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Menu do Duels"
+    time:
+      day: "1 dia"
+      days: "{n} dias"
+      hour: "1 hora"
+      hours: "{n} horas"
+      minute: "1 minuto"
+      minutes: "{n} minutos"
+  filter:
+    button:
+      slot: 36
+      item:
+        material: HOPPER
+        name: "&aFiltrar modos"
+        lore:
+          - "&7Selecione os modos preferidos"
+          - "&7para as suas próximas"
+          - "&7missões do Duels."
+          - " "
+          - "&7Selecionados: {selected}"
+          - " "
+          - "&eClique para ver mais."
+    selected: "&a{family}"
+    separator: "&7, "
+    every-mode: "&aTodos"
+    title: "Missões: Filtrar modos"
+    rows: 5
+    name: "&a{family}"
+    add:
+      - " "
+      - "&eClique para adicionar."
+    remove:
+      - " "
+      - "&cClique para remover."
+    back:
+      slot: 40
+      item:
+        material: ARROW
+        name: "&aVoltar"
+        lore:
+          - "&7Para Missões do Duels"
 lobby:
   kit-editor:
     title: "Editar inventários (1/1)"
