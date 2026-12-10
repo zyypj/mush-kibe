@@ -20,8 +20,8 @@ How the Muxe network is split into servers and how players move between them.
 | `proxy` | `PROXY` | The only public entry point. Picks servers, guards authentication, answers player lookups. |
 | `auth` | `AUTH` | Where every player starts. `/register` or `/login`, then the player is sent to a lobby. |
 | `lobby` | `LOBBY` | The main lobby, where players choose a game with `/jogar`. |
-| `skywars-lobby`, `bedwars-lobby`, … | `LOBBY` | A game's own lobby (`<game>-lobby`): Muxe-Lobby plus the game plugin in lobby mode, where players pick a mode, a map or a room. |
-| `skywars`, `bedwars`, … | `MINIGAME` | One game per server. Each server runs many matches of the same game. |
+| `skywars-lobby`, `bedwars-lobby`, `duels-lobby`, … | `LOBBY` | A game's own lobby (`<game>-lobby`): Muxe-Lobby plus the game plugin in lobby mode, where players pick a mode, a map or a room. |
+| `skywars`, `bedwars`, `duels`, … | `MINIGAME` | One game per server. Each server runs many matches of the same game. |
 | `afk` | `AFK` | Where non-VIP players idle in a lobby wait until they move. See [AFK server](../../features/afk/README.md). |
 
 Every process connects to the shared infrastructure:
@@ -64,7 +64,7 @@ connect ─► proxy picks the least loaded auth server
            or to the least loaded skywars server when no game lobby is up
 ```
 
-A premium player, or a cracked player resuming a login session from the same IP, is authenticated when they log in to the proxy and goes straight to the least loaded lobby. On any server, choosing a mode asks a game server to reserve a seat (`play.join_request`) and then sends the player, and their party, to that server. See [Minigame API](../minigame-api/README.md).
+A premium player, or a cracked player resuming a login session from the same IP, is authenticated when they log in to the proxy and goes straight to the least loaded lobby. On a game lobby, choosing a mode asks a game server to reserve a seat (`<game>.join_request`) and then sends the player, and their party, to that server. See [Minigame API](../minigame-api/README.md).
 
 Until a player is authenticated, the proxy refuses every connection to a server outside the auth group. See [Network routing](../../features/network-routing/README.md).
 

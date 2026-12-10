@@ -209,6 +209,8 @@ Packets defined in `core:common` (`br.com.muxe.core.common.network`). Feature pa
 | `custom_room.catalog` | `CustomRoomCatalogPacket` | group | volatile, 30 s | A game server's custom room options, modes and ready arenas, for the lobbies. See [Custom room](../../features/custom-room/README.md#packets). |
 | `custom_room.create_request` | `CreateCustomRoomRequest` | server | standard, max age 5 s | Ask a game server to open a custom room. |
 | `custom_room.create_reply` | `CreateCustomRoomReply` | requester | standard, max age 5 s | Whether the room was created, and its code. |
+| `spectate.request` | `SpectateRequest` | server | standard, max age 5 s | Ask the server where a player is to prepare a spectator of their match (`/assistir`, `/spec`). See [Spectate](../../features/spectate/README.md#packets). |
+| `spectate.reply` | `SpectateReply` | requester | standard, max age 5 s | Whether the spectator was accepted, the player is not in a match, or they turned spectators off. |
 | `party.*` | `PartyActionPacket`, `PartyNoticePacket`, `PartyUpdatedPacket`, `PartyRemovedPacket`, `PartySyncRequest`/`Response`, `PartyGatherRequest`/`Response` | proxy, server, broadcast | standard | The party commands, messages and state. See [Party](../../features/party/README.md#packets). |
 
 ## Metrics

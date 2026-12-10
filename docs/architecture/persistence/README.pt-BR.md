@@ -112,6 +112,7 @@ Todo comando tem um nome estável e de baixa cardinalidade (`named("account.save
 | `auth` | `servers:auth` | `credentials` |
 | `lobby` | `servers:lobby` | Nenhuma. A `player_settings` (V1) foi apagada pela V2 depois que as suas linhas foram para `core.player_visibility`. |
 | `bedwars` | `minigames:bedwars` | `player_stats` e `favourite_maps` (V1), `recorded_matches` (V2), `quick_buy` (V3), `preferences` (V4), `hotbar_layout` (V5), `favourite_team_color` (V6) |
+| `duels` | `minigames:duels` | `player_stats` (por família e modo, lida também pela página de estatísticas do core), `recorded_matches`, `player_settings` e `kit_layouts` (V1), `player_settings.projectile_trails` e `stored_xp` (V2), `player_settings.mission_modes` (V3) |
 
 ## Tipos de dados
 

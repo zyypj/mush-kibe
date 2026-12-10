@@ -209,6 +209,8 @@ Pacotes definidos em `core:common` (`br.com.muxe.core.common.network`). Pacotes 
 | `custom_room.catalog` | `CustomRoomCatalogPacket` | grupo | volátil, 30 s | As opções de sala custom, os modos e as arenas prontas de um servidor de jogo, para os lobbies. Veja [Sala custom](../../features/custom-room/README.pt-BR.md#pacotes). |
 | `custom_room.create_request` | `CreateCustomRoomRequest` | servidor | padrão, idade máxima 5 s | Pede a um servidor de jogo que abra uma sala custom. |
 | `custom_room.create_reply` | `CreateCustomRoomReply` | quem pediu | padrão, idade máxima 5 s | Se a sala foi criada, e o código dela. |
+| `spectate.request` | `SpectateRequest` | servidor | padrão, idade máxima 5 s | Pede ao servidor em que um jogador está que prepare um espectador da partida dele (`/assistir`, `/spec`). Veja [Assistir](../../features/spectate/README.pt-BR.md#pacotes). |
+| `spectate.reply` | `SpectateReply` | quem pediu | padrão, idade máxima 5 s | Se o espectador foi aceito, se o jogador não está em partida ou se desligou os espectadores. |
 | `party.*` | `PartyActionPacket`, `PartyNoticePacket`, `PartyUpdatedPacket`, `PartyRemovedPacket`, `PartySyncRequest`/`Response`, `PartyGatherRequest`/`Response` | proxy, servidor, broadcast | padrão | Os comandos, mensagens e o estado da party. Veja [Party](../../features/party/README.pt-BR.md#pacotes). |
 
 ## Métricas

@@ -20,8 +20,8 @@ Como a rede Muxe é dividida em servidores e como os jogadores se movem entre el
 | `proxy` | `PROXY` | A única porta de entrada pública. Escolhe servidores, protege a autenticação, responde a buscas por jogadores. |
 | `auth` | `AUTH` | Onde todo jogador começa. `/register` ou `/login`, depois o jogador é enviado a um lobby. |
 | `lobby` | `LOBBY` | O lobby principal, onde os jogadores escolhem um jogo com `/jogar`. |
-| `skywars-lobby`, `bedwars-lobby`, … | `LOBBY` | O lobby próprio de um jogo (`<jogo>-lobby`): Muxe-Lobby mais o plugin do jogo em modo lobby, onde os jogadores escolhem um modo, um mapa ou uma sala. |
-| `skywars`, `bedwars`, … | `MINIGAME` | Um jogo por servidor. Cada servidor roda várias partidas do mesmo jogo. |
+| `skywars-lobby`, `bedwars-lobby`, `duels-lobby`, … | `LOBBY` | O lobby próprio de um jogo (`<jogo>-lobby`): Muxe-Lobby mais o plugin do jogo em modo lobby, onde os jogadores escolhem um modo, um mapa ou uma sala. |
+| `skywars`, `bedwars`, `duels`, … | `MINIGAME` | Um jogo por servidor. Cada servidor roda várias partidas do mesmo jogo. |
 | `afk` | `AFK` | Onde os jogadores não VIP parados em um lobby esperam até se mover. Veja [Servidor AFK](../../features/afk/README.pt-BR.md). |
 
 Todo processo se conecta à infraestrutura compartilhada:
@@ -64,7 +64,7 @@ conecta ─► o proxy escolhe o servidor de auth menos cheio
            ou ao servidor de skywars menos cheio quando nenhum lobby do jogo está no ar
 ```
 
-Um jogador premium, ou um jogador cracked que retoma uma sessão de login do mesmo IP, é autenticado ao entrar no proxy e vai direto ao lobby menos cheio. Em qualquer servidor, escolher um modo pede a um servidor do jogo que reserve uma vaga (`play.join_request`) e depois envia o jogador, e a party dele, para esse servidor. Veja [API de minigames](../minigame-api/README.pt-BR.md).
+Um jogador premium, ou um jogador cracked que retoma uma sessão de login do mesmo IP, é autenticado ao entrar no proxy e vai direto ao lobby menos cheio. Em um lobby de jogo, escolher um modo pede a um servidor do jogo que reserve uma vaga (`<game>.join_request`) e depois envia o jogador, e a party dele, para esse servidor. Veja [API de minigames](../minigame-api/README.pt-BR.md).
 
 Até um jogador estar autenticado, o proxy recusa toda conexão a um servidor fora do grupo de auth. Veja [Roteamento da rede](../../features/network-routing/README.pt-BR.md).
 
