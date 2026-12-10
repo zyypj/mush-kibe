@@ -34,6 +34,7 @@ A player head placed in the world that shows, one at a time, the social networks
 
 - Clicks share the anti-spam of Muxe-Core (`spam.*`) with NPCs, cash registers, the hotbar and the parkour items: three clicks within 1 second block them for 3 seconds with `&cAguarde 2,9s para usar novamente.`
 - Clicking the head never places or breaks anything: the click is cancelled.
+- The label and the message follow the [language](../language/README.md) of each player, with the English texts at `social-heads.networks` in `lang/en.yml`; the label is sent again as soon as the player uses `/idioma`. The texture and the order of the networks are the same for everyone.
 
 ### Shared by the server group
 
