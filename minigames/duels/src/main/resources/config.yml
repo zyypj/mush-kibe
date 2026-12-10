@@ -1908,10 +1908,120 @@ missions:
           - "&7Para Missões do Duels"
 custom-room:
   root: options
+  knockback:
+    title: "Alterar knockback"
+    entries:
+      vertical:
+        name: "Vertical"
+        description:
+          - "&7Valor base do impulso"
+          - "&7vertical."
+      horizontal:
+        name: "Horizontal"
+        description:
+          - "&7Valor base do impulso"
+          - "&7horizontal."
+      vertical-boost:
+        name: "Vertical (Boost)"
+        description:
+          - "&7Valor de boost do impulso"
+          - "&7vertical."
+      horizontal-boost:
+        name: "Horizontal (Boost)"
+        description:
+          - "&7Valor de boost do impulso"
+          - "&7horizontal."
+      vertical-limit:
+        name: "Vertical máximo"
+        description:
+          - "&7Valor máximo do impulso"
+          - "&7vertical base."
+      vertical-friction:
+        name: "Atrito Vertical"
+        description:
+          - "&7Divisor do impulso vertical"
+          - "&7anterior."
+      horizontal-friction:
+        name: "Atrito Horizontal"
+        description:
+          - "&7Divisor do impulso horizontal"
+          - "&7anterior."
+      attacker-multiplier:
+        name: "Multiplicador de atacante"
+        description:
+          - "&7Multiplicador horizontal"
+          - "&7aplicado ao atacar alguém."
+      restore-velocity:
+        name: "Restaurar impulso"
+        description:
+          - "&7Se o impulso anterior"
+          - "&7é restaurado após ser"
+          - "&7enviado ao jogador."
+      simulate-y:
+        name: "Simular Y"
+        description:
+          - "&7Faz uma simulação vertical"
+          - "&7do jogador baseado no"
+          - "&7ping antes de aplicar"
+          - "&7um impulso."
+      keep-sprint:
+        name: "Manter sprint"
+        description:
+          - "&7Mantém o estado de sprint"
+          - "&7ao causar um impulso."
+      ignore-sprint:
+        name: "Ignorar sprint"
+        description:
+          - "&7Desativa o boost especial"
+          - "&7de sprint."
+      use-rotation:
+        name: "Usar rotação"
+        description:
+          - "&7Utiliza a rotação do"
+          - "&7atacante para causar"
+          - "&7o impulso."
+      click-limiter:
+        name: "Limitador de cliques"
+        description:
+          - "&7Controla a força do"
+          - "&7limitador de cliques"
+          - "&7de knockback."
+    values:
+      "off": "Desativado"
+      low: "Baixo"
+      normal: "Normal"
+      high: "Alto"
   pages:
     options:
-      title: "Opções da sala"
+      title: "Opções"
       rows: 3
+      back-slot: 21
+      entries:
+        team-size:
+          type: stepper
+          slot: 10
+          key: team-size
+          material: SKULL_ITEM
+          data: 3
+          name: "Tamanho do time"
+          description:
+            - "&7A quantidade de jogadores"
+            - "&7por time."
+          default: mode-team-size
+          min: "1"
+          max: mode-players
+          step: 1
+        knockback:
+          type: link
+          slot: 11
+          material: STICK
+          name: "Knockback"
+          page: knockback
+          lore:
+            - "&7Valores de impulso dos"
+            - "&7hits."
+            - " "
+            - "&eClique para ver mais."
 lobby:
   kit-editor:
     title: "Editar inventários (1/1)"

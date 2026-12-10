@@ -2793,74 +2793,340 @@ custom-room:
           slot: 11
           material: IRON_FENCE
           name: "&aGladiator"
+          menu: duels-gladiator
         no_debuff:
           slot: 12
           material: POTION
           data: 16421
           name: "&aNo Debuff"
+          menu: duels-no-debuff
         uhc:
           slot: 13
           material: FISHING_ROD
           name: "&aUHC"
+          menu: duels-uhc
         combo:
           slot: 14
           material: DIAMOND_SWORD
           name: "&aCombo"
+          menu: duels-combo
         gapple:
           slot: 15
           material: GOLDEN_APPLE
           data: 1
           name: "&aGapple"
+          menu: duels-gapple
         lava:
           slot: 16
           material: SKULL_ITEM
           data: 3
           name: "&aLava"
           skull-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWFlOTdkYTM1ZGQzMjNkNGRiODY2YTE2ZTQ3M2IxYTJiNDNkNjIwNmFhMzk4NDMwZTkxYTJjZWYwY2FhNzA2ZCJ9fX0="
+          menu: duels-lava
         the_bridge:
           slot: 19
           material: STAINED_CLAY
           data: 11
           name: "&aThe Bridge"
+          menu: duels-the-bridge
         sumo:
           slot: 20
           material: STICK
           name: "&aSumô"
+          menu: duels-sumo
         boxing:
           slot: 21
           material: INK_SACK
           data: 1
           name: "&aBoxing"
+          menu: duels-boxing
         bed_fight:
           slot: 22
           material: BED
           name: "&aBed Fight"
+          menu: duels-bed-fight
         fireball_fight:
           slot: 23
           material: FIREBALL
           name: "&aFireball Fight"
+          menu: duels-fireball-fight
         pearl_fight:
           slot: 25
           material: ENDER_PEARL
           name: "&aPearl Fight"
+          menu: duels-pearl-fight
         bed_rush:
           slot: 28
           material: INK_SACK
           data: 14
           name: "&aBed Rush"
+          menu: duels-bed-rush
         classic:
           slot: 29
           material: WOOD_SWORD
           name: "&aClassic"
+          menu: duels-classic
         block_fight:
           slot: 30
           material: WOOL
           data: 14
           name: "&aBlock Fight"
+          menu: duels-block-fight
         block_sumo:
           slot: 31
           material: GOLD_BLOCK
           name: "&aBlock Sumô"
+          menu: duels-block-sumo
+    duels-gladiator:
+      title: "Selecionar modo (Gladiator)"
+      rows: 3
+      back-slot: 21
+      game: duels
+      parent: duels
+      modes:
+        gladiator:
+          slot: 10
+          material: IRON_FENCE
+          name: "&aGladiator 1v1"
+        gladiator_2v2:
+          slot: 11
+          material: IRON_FENCE
+          name: "&aGladiator 2v2"
+        gladiator_hg:
+          slot: 12
+          material: IRON_FENCE
+          name: "&aGladiator HG 1v1"
+        gladiator_hg_2v2:
+          slot: 13
+          material: IRON_FENCE
+          name: "&aGladiator HG 2v2"
+    duels-no-debuff:
+      title: "Selecionar modo (No Debuff)"
+      rows: 3
+      back-slot: 21
+      game: duels
+      parent: duels
+      modes:
+        no_debuff:
+          slot: 10
+          material: POTION
+          data: 16421
+          name: "&aNo Debuff 1v1"
+        no_debuff_2v2:
+          slot: 11
+          material: POTION
+          data: 16421
+          name: "&aNo Debuff 2v2"
+    duels-uhc:
+      title: "Selecionar modo (UHC)"
+      rows: 3
+      back-slot: 21
+      game: duels
+      parent: duels
+      modes:
+        uhc:
+          slot: 10
+          material: FISHING_ROD
+          name: "&aUHC 1v1"
+        uhc_2v2:
+          slot: 11
+          material: FISHING_ROD
+          name: "&aUHC 2v2"
+        uhc_4v4:
+          slot: 12
+          material: FISHING_ROD
+          name: "&aUHC 4v4"
+        uhc_build:
+          slot: 13
+          material: FISHING_ROD
+          name: "&aUHC Build 1v1"
+    duels-combo:
+      title: "Selecionar modo (Combo)"
+      rows: 3
+      back-slot: 21
+      game: duels
+      parent: duels
+      modes:
+        combo:
+          slot: 10
+          material: DIAMOND_SWORD
+          name: "&aCombo 1v1"
+    duels-gapple:
+      title: "Selecionar modo (Gapple)"
+      rows: 3
+      back-slot: 21
+      game: duels
+      parent: duels
+      modes:
+        gapple:
+          slot: 10
+          material: GOLDEN_APPLE
+          data: 1
+          name: "&aGapple 1v1"
+    duels-lava:
+      title: "Selecionar modo (Lava)"
+      rows: 3
+      back-slot: 21
+      game: duels
+      parent: duels
+      modes:
+        lava:
+          slot: 10
+          material: SKULL_ITEM
+          data: 3
+          skull-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWFlOTdkYTM1ZGQzMjNkNGRiODY2YTE2ZTQ3M2IxYTJiNDNkNjIwNmFhMzk4NDMwZTkxYTJjZWYwY2FhNzA2ZCJ9fX0="
+          name: "&aLava 1v1"
+    duels-the-bridge:
+      title: "Selecionar modo (The Bridge)"
+      rows: 3
+      back-slot: 21
+      game: duels
+      parent: duels
+      modes:
+        the_bridge:
+          slot: 10
+          material: STAINED_CLAY
+          data: 11
+          name: "&aThe Bridge 1v1"
+        the_bridge_2v2:
+          slot: 11
+          material: STAINED_CLAY
+          data: 11
+          name: "&aThe Bridge 2v2"
+        the_bridge_3v3:
+          slot: 12
+          material: STAINED_CLAY
+          data: 11
+          name: "&aThe Bridge 3v3"
+        the_bridge_4v4:
+          slot: 13
+          material: STAINED_CLAY
+          data: 11
+          name: "&aThe Bridge 4v4"
+        the_bridge_1v1v1v1:
+          slot: 14
+          material: STAINED_CLAY
+          data: 11
+          name: "&aThe Bridge 1v1v1v1"
+    duels-sumo:
+      title: "Selecionar modo (Sumô)"
+      rows: 3
+      back-slot: 21
+      game: duels
+      parent: duels
+      modes:
+        sumo:
+          slot: 10
+          material: STICK
+          name: "&aSumô 1v1"
+    duels-boxing:
+      title: "Selecionar modo (Boxing)"
+      rows: 3
+      back-slot: 21
+      game: duels
+      parent: duels
+      modes:
+        boxing:
+          slot: 10
+          material: INK_SACK
+          data: 1
+          name: "&aBoxing 1v1"
+    duels-bed-fight:
+      title: "Selecionar modo (Bed Fight)"
+      rows: 3
+      back-slot: 21
+      game: duels
+      parent: duels
+      modes:
+        bed_fight:
+          slot: 10
+          material: BED
+          name: "&aBed Fight 1v1"
+        bed_fight_2v2:
+          slot: 11
+          material: BED
+          name: "&aBed Fight 2v2"
+    duels-fireball-fight:
+      title: "Selecionar modo (Fireball Fight)"
+      rows: 3
+      back-slot: 21
+      game: duels
+      parent: duels
+      modes:
+        fireball_fight:
+          slot: 10
+          material: FIREBALL
+          name: "&aFireball Fight 1v1"
+        fireball_fight_2v2:
+          slot: 11
+          material: FIREBALL
+          name: "&aFireball Fight 2v2"
+    duels-pearl-fight:
+      title: "Selecionar modo (Pearl Fight)"
+      rows: 3
+      back-slot: 21
+      game: duels
+      parent: duels
+      modes:
+        pearl_fight:
+          slot: 10
+          material: ENDER_PEARL
+          name: "&aPearl Fight 1v1"
+    duels-bed-rush:
+      title: "Selecionar modo (Bed Rush)"
+      rows: 3
+      back-slot: 21
+      game: duels
+      parent: duels
+      modes:
+        bed_rush:
+          slot: 10
+          material: INK_SACK
+          data: 14
+          name: "&aBed Rush 1v1"
+    duels-classic:
+      title: "Selecionar modo (Classic)"
+      rows: 3
+      back-slot: 21
+      game: duels
+      parent: duels
+      modes:
+        classic:
+          slot: 10
+          material: WOOD_SWORD
+          name: "&aClassic 1v1"
+        classic_2v2:
+          slot: 11
+          material: WOOD_SWORD
+          name: "&aClassic 2v2"
+    duels-block-fight:
+      title: "Selecionar modo (Block Fight)"
+      rows: 3
+      back-slot: 21
+      game: duels
+      parent: duels
+      modes:
+        block_fight:
+          slot: 10
+          material: WOOL
+          data: 14
+          name: "&aBlock Fight 1v1"
+        block_fight_2v2:
+          slot: 11
+          material: WOOL
+          data: 14
+          name: "&aBlock Fight 2v2"
+    duels-block-sumo:
+      title: "Selecionar modo (Block Sumô)"
+      rows: 3
+      back-slot: 21
+      game: duels
+      parent: duels
+      modes:
+        block_sumo:
+          slot: 10
+          material: GOLD_BLOCK
+          name: "&aBlock Sumô Solo"
   room-menu:
     create-title: "Criando sala..."
     room-title: "Sua sala"

@@ -40,6 +40,27 @@ class CustomRoomSettingsTest {
     }
 
     @Test
+    void eachDuelsFamilyOpensItsOwnModesAndComesBackToDuels() {
+        CustomRoomSettings settings = CustomRoomSettings.from(DefaultedSections.of(serverFileWithoutNewSections(), "custom-room"));
+
+        assertThat(settings.section("mode-menus.duels.modes.sumo").getString("menu")).isEqualTo("duels-sumo");
+        assertThat(settings.section("mode-menus.duels-sumo").getString("title")).isEqualTo("Selecionar modo (Sumô)");
+        assertThat(settings.section("mode-menus.duels-sumo").getString("parent")).isEqualTo("duels");
+        assertThat(settings.section("mode-menus.duels-sumo").getString("game")).isEqualTo("duels");
+        assertThat(settings.section("mode-menus.duels-sumo").getInt("back-slot")).isEqualTo(21);
+        assertThat(settings.section("mode-menus.duels-sumo.modes").getKeys(false)).containsExactly("sumo");
+        assertThat(settings.item("mode-menus.duels-sumo.modes.sumo").material()).isEqualTo(Material.STICK);
+        assertThat(settings.item("mode-menus.duels-sumo.modes.sumo").name()).isEqualTo("§aSumô 1v1");
+        assertThat(settings.slot("mode-menus.duels-sumo.modes.sumo")).isEqualTo(10);
+        assertThat(settings.section("mode-menus.duels-the-bridge.modes").getKeys(false))
+            .containsExactly("the_bridge", "the_bridge_2v2", "the_bridge_3v3", "the_bridge_4v4", "the_bridge_1v1v1v1");
+        for (String family : settings.section("mode-menus.duels.modes").getKeys(false)) {
+            String submenu = settings.section("mode-menus.duels.modes." + family).getString("menu");
+            assertThat(settings.section("mode-menus." + submenu + ".modes").getKeys(false)).as(family).contains(family);
+        }
+    }
+
+    @Test
     void aServerFileWithoutTheKnockbackStillHasTheProfiles() {
         YamlConfiguration server = serverFileWithoutNewSections();
 

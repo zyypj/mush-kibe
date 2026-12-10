@@ -527,9 +527,105 @@ missions:
         lore:
           - "&7To Duels Missions"
 custom-room:
+  knockback:
+    title: "Change knockback"
+    entries:
+      vertical:
+        name: "Vertical"
+        description:
+          - "&7Base value of the vertical"
+          - "&7knockback."
+      horizontal:
+        name: "Horizontal"
+        description:
+          - "&7Base value of the horizontal"
+          - "&7knockback."
+      vertical-boost:
+        name: "Vertical (Boost)"
+        description:
+          - "&7Boost value of the vertical"
+          - "&7knockback."
+      horizontal-boost:
+        name: "Horizontal (Boost)"
+        description:
+          - "&7Boost value of the horizontal"
+          - "&7knockback."
+      vertical-limit:
+        name: "Maximum vertical"
+        description:
+          - "&7Maximum value of the base"
+          - "&7vertical knockback."
+      vertical-friction:
+        name: "Vertical friction"
+        description:
+          - "&7Divisor of the previous"
+          - "&7vertical knockback."
+      horizontal-friction:
+        name: "Horizontal friction"
+        description:
+          - "&7Divisor of the previous"
+          - "&7horizontal knockback."
+      attacker-multiplier:
+        name: "Attacker multiplier"
+        description:
+          - "&7Horizontal multiplier"
+          - "&7applied when you hit someone."
+      restore-velocity:
+        name: "Restore velocity"
+        description:
+          - "&7Whether the previous velocity"
+          - "&7is restored after the"
+          - "&7knockback is sent."
+      simulate-y:
+        name: "Simulate Y"
+        description:
+          - "&7Simulates the vertical"
+          - "&7position of the player from"
+          - "&7their ping before applying"
+          - "&7the knockback."
+      keep-sprint:
+        name: "Keep sprint"
+        description:
+          - "&7Keeps the sprint state"
+          - "&7when dealing knockback."
+      ignore-sprint:
+        name: "Ignore sprint"
+        description:
+          - "&7Turns off the special"
+          - "&7sprint boost."
+      use-rotation:
+        name: "Use rotation"
+        description:
+          - "&7Uses the rotation of the"
+          - "&7attacker to apply"
+          - "&7the knockback."
+      click-limiter:
+        name: "Click limiter"
+        description:
+          - "&7Controls the strength of"
+          - "&7the knockback click"
+          - "&7limiter."
+    values:
+      "off": "Off"
+      low: "Low"
+      normal: "Normal"
+      high: "High"
   pages:
     options:
-      title: "Room options"
+      title: "Options"
+      entries:
+        team-size:
+          name: "Team size"
+          description:
+            - "&7The number of players"
+            - "&7per team."
+        knockback:
+          name: "Knockback"
+          lore:
+            - "&7Knockback values of"
+            - "&7the hits."
+            - " "
+            - "&eClick to see more."
 lobby:
   kit-editor:
     title: "Edit Inventories (1/1)"

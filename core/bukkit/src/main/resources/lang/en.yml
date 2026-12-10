@@ -1723,6 +1723,116 @@ custom-room:
           name: "&aBlock Fight"
         block_sumo:
           name: "&aBlock Sumo"
+    duels-gladiator:
+      title: "Select mode (Gladiator)"
+      modes:
+        gladiator:
+          name: "&aGladiator 1v1"
+        gladiator_2v2:
+          name: "&aGladiator 2v2"
+        gladiator_hg:
+          name: "&aGladiator HG 1v1"
+        gladiator_hg_2v2:
+          name: "&aGladiator HG 2v2"
+    duels-no-debuff:
+      title: "Select mode (No Debuff)"
+      modes:
+        no_debuff:
+          name: "&aNo Debuff 1v1"
+        no_debuff_2v2:
+          name: "&aNo Debuff 2v2"
+    duels-uhc:
+      title: "Select mode (UHC)"
+      modes:
+        uhc:
+          name: "&aUHC 1v1"
+        uhc_2v2:
+          name: "&aUHC 2v2"
+        uhc_4v4:
+          name: "&aUHC 4v4"
+        uhc_build:
+          name: "&aUHC Build 1v1"
+    duels-combo:
+      title: "Select mode (Combo)"
+      modes:
+        combo:
+          name: "&aCombo 1v1"
+    duels-gapple:
+      title: "Select mode (Gapple)"
+      modes:
+        gapple:
+          name: "&aGapple 1v1"
+    duels-lava:
+      title: "Select mode (Lava)"
+      modes:
+        lava:
+          name: "&aLava 1v1"
+    duels-the-bridge:
+      title: "Select mode (The Bridge)"
+      modes:
+        the_bridge:
+          name: "&aThe Bridge 1v1"
+        the_bridge_2v2:
+          name: "&aThe Bridge 2v2"
+        the_bridge_3v3:
+          name: "&aThe Bridge 3v3"
+        the_bridge_4v4:
+          name: "&aThe Bridge 4v4"
+        the_bridge_1v1v1v1:
+          name: "&aThe Bridge 1v1v1v1"
+    duels-sumo:
+      title: "Select mode (Sumo)"
+      modes:
+        sumo:
+          name: "&aSumo 1v1"
+    duels-boxing:
+      title: "Select mode (Boxing)"
+      modes:
+        boxing:
+          name: "&aBoxing 1v1"
+    duels-bed-fight:
+      title: "Select mode (Bed Fight)"
+      modes:
+        bed_fight:
+          name: "&aBed Fight 1v1"
+        bed_fight_2v2:
+          name: "&aBed Fight 2v2"
+    duels-fireball-fight:
+      title: "Select mode (Fireball Fight)"
+      modes:
+        fireball_fight:
+          name: "&aFireball Fight 1v1"
+        fireball_fight_2v2:
+          name: "&aFireball Fight 2v2"
+    duels-pearl-fight:
+      title: "Select mode (Pearl Fight)"
+      modes:
+        pearl_fight:
+          name: "&aPearl Fight 1v1"
+    duels-bed-rush:
+      title: "Select mode (Bed Rush)"
+      modes:
+        bed_rush:
+          name: "&aBed Rush 1v1"
+    duels-classic:
+      title: "Select mode (Classic)"
+      modes:
+        classic:
+          name: "&aClassic 1v1"
+        classic_2v2:
+          name: "&aClassic 2v2"
+    duels-block-fight:
+      title: "Select mode (Block Fight)"
+      modes:
+        block_fight:
+          name: "&aBlock Fight 1v1"
+        block_fight_2v2:
+          name: "&aBlock Fight 2v2"
+    duels-block-sumo:
+      title: "Select mode (Block Sumo)"
+      modes:
+        block_sumo:
+          name: "&aBlock Sumo Solo"
   room-menu:
     create-title: "Creating room..."
     room-title: "Your room"
