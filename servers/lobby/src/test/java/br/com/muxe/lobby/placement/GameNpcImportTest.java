@@ -63,7 +63,7 @@ class GameNpcImportTest {
             Map.entry("DUELS", "duels"),
             Map.entry("BED WARS", "bedwars"),
             Map.entry("SKY WARS", "skywars"),
-            Map.entry("THE BRIDGE", "thebridge"),
+            Map.entry("THE BRIDGE", "duels"),
             Map.entry("PARTY", "party"),
             Map.entry("HIDE AND SEEK", "hideandseek"),
             Map.entry("CTF", "ctf")

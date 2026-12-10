@@ -71,7 +71,7 @@ Doze NPCs de jogo ficam em fila na frente do spawn, do x 12.5 ao -9.5 no y 33.37
 | DUELS | `duels` | `duels` | Espada de diamante | `&d&lNOVIDADE!`, nome, contagem |
 | BED WARS | `bedwars` | `bedwars` | Cama | nome, contagem |
 | SKY WARS | `skywars` | `skywars` | Olho do fim | nome, contagem |
-| THE BRIDGE | `thebridge` | `thebridge` | Argila tingida branca | nome, contagem |
+| THE BRIDGE | `thebridge` | `duels` | Argila tingida branca | nome, contagem |
 | PARTY | `party` | `party` | Bolo | nome, contagem |
 | HIDE AND SEEK | `hideandseek` | `hideandseek` | Bloco de melancia | nome, contagem |
 | CTF | `ctf` | `ctf` | Lã vermelha | nome, contagem |

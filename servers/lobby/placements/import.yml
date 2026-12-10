@@ -143,7 +143,7 @@ npcs:
       yaw: -171.5625
       pitch: 0.0
   thebridge:
-    group: thebridge
+    group: duels
     name: "THE BRIDGE"
     skin-name: ""
     skin:
