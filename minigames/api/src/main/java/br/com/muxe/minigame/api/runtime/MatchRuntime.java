@@ -514,7 +514,7 @@ public final class MatchRuntime<S extends MatchState> {
 
     public void end(Optional<TeamColor> winner) {
         match.end();
-        state.ending();
+        state.ending(winner);
         List<UUID> audience = online();
         for (UUID id : audience) {
             stage.sound(id, settings.sounds().matchEnd());

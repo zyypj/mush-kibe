@@ -92,7 +92,7 @@ server.listen(new SkyWarsHandlers());
 | Every 5 ticks | Shows the health below the name. | `fastTick` |
 | A player dies | Finds the killer (last enemy hit within 15 seconds; for a final death, whoever took the team's respawn away), credits kills and assists, says the death message, turns the player into a spectator where they died and either schedules the respawn (with the `died` sound) or eliminates them. The player is not teleported: they are thrown up at 1.5 blocks per tick and float there (`Stage.knockUp`); a player who fell into the void is put back at the height of their team spawn, keeping x and z (`Stage.raiseTo`). | `died`, `deathMessage` |
 | A team is out | Says `team-eliminated`. When one team is left (or none, in a match forced with one team) the match ends. | `standingsChanged` |
-| The match ends | Plays the end sounds, gives the winners and spectators their hotbar, shows the victory or defeat title, draws a celebrant for the victory cosmetic, sends the centred result with the rankings. | `ending`, `ended`, `score`, `area` |
+| The match ends | Plays the end sounds, gives the winners and spectators their hotbar, shows the victory or defeat title, draws a celebrant for the victory cosmetic, sends the centred result with the rankings. `ending(winner)` runs before the result and `ended(winner)` after it. | `ending`, `ended`, `score`, `area` |
 | `timings.restart-seconds` later | Sends everyone to `lobby-group`, and closes the match 3 seconds after. | `closed` |
 
 ### Respawn and final kills

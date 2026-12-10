@@ -46,7 +46,7 @@ public interface MatchState {
         return standard;
     }
 
-    default void ending() {
+    default void ending(Optional<TeamColor> winner) {
     }
 
     default void ended(Optional<TeamColor> winner) {

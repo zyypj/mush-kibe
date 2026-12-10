@@ -44,6 +44,10 @@ public final class HealthDisplay {
         return (int) Math.ceil(health);
     }
 
+    public static int points(double health, double absorption) {
+        return points(health + Math.max(0, absorption));
+    }
+
     static boolean mustRebuild(Set<String> shown, Set<String> alive) {
         return !alive.containsAll(shown);
     }

@@ -2,6 +2,7 @@ package br.com.muxe.minigame.api.bukkit;
 
 import br.com.muxe.core.bukkit.api.MuxeCore;
 import br.com.muxe.core.bukkit.effect.SoundCue;
+import br.com.muxe.core.bukkit.nms.PlayerAbsorption;
 import br.com.muxe.core.bukkit.scoreboard.Sidebar;
 import br.com.muxe.core.bukkit.text.CenteredText;
 import br.com.muxe.core.bukkit.text.ChatLines;
@@ -58,6 +59,7 @@ public final class BukkitStage implements Stage {
     private final MatchReturns returns;
     private final Logger logger;
     private final Map<UUID, Sidebar> sidebars = new HashMap<>();
+    private final Optional<PlayerAbsorption> absorption = PlayerAbsorption.resolve();
 
     public BukkitStage(MuxeCore core, World world, Cell cell, HealthDisplay health, EndTitles endTitles, MatchReturns returns, Logger logger) {
         this.core = core;
@@ -202,7 +204,8 @@ public final class BukkitStage implements Stage {
     public void health(Collection<UUID> viewers, Collection<UUID> alive) {
         Map<String, Integer> points = new HashMap<>();
         for (UUID id : alive) {
-            player(id).ifPresent(player -> points.put(player.getName(), HealthDisplay.points(player.getHealth())));
+            player(id).ifPresent(player -> points.put(player.getName(),
+                HealthDisplay.points(player.getHealth(), absorption.map(hearts -> hearts.of(player)).orElse(0.0))));
         }
         for (UUID viewer : viewers) {
             Sidebar sidebar = sidebars.get(viewer);

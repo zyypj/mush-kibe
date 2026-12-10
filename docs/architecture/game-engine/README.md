@@ -36,7 +36,7 @@ The engine gives the low-level pieces every game needs (modes, the start countdo
 
 ## Health below the name
 
-`HealthDisplay` shows the health of the players alive under their names, as `20 ❤`, and as a yellow number to the right of the name in the tab list, in every minigame. The game calls `show(scoreboard, alive)` for each viewer's scoreboard a few times a second (BedWars every 5 ticks), with the names of the players alive and their health rounded up (`points(health)`). A player missing from the list loses both at once. The label (the heart) comes from the game's messages.
+`HealthDisplay` shows the health of the players alive under their names, as `20 ❤`, and as a yellow number to the right of the name in the tab list, in every minigame. The game calls `show(scoreboard, alive)` for each viewer's scoreboard a few times a second (BedWars every 5 ticks), with the names of the players alive and their health plus their absorption hearts, rounded up (`points(health, absorption)`, so a golden apple shows 24). A player missing from the list loses both at once. The label (the heart) comes from the game's messages.
 
 ## Level up
 

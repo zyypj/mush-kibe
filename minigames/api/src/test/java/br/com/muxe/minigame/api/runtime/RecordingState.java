@@ -52,7 +52,7 @@ public final class RecordingState implements MatchState {
     }
 
     @Override
-    public void ending() {
+    public void ending(Optional<TeamColor> winner) {
         calls.add("ending");
     }
 

@@ -15,6 +15,13 @@ class HealthDisplayTest {
     }
 
     @Test
+    void absorptionHeartsAddToTheHealthShown() {
+        assertThat(HealthDisplay.points(20.0, 4.0)).isEqualTo(24);
+        assertThat(HealthDisplay.points(13.5, 0)).isEqualTo(14);
+        assertThat(HealthDisplay.points(10.0, -1)).isEqualTo(10);
+    }
+
+    @Test
     void aPlayerWhoStopsBeingAliveIsRemovedFromTheTags() {
         assertThat(HealthDisplay.mustRebuild(Set.of("tadeu", "lia"), Set.of("tadeu", "lia", "rui"))).isFalse();
         assertThat(HealthDisplay.mustRebuild(Set.of("tadeu", "lia"), Set.of("tadeu"))).isTrue();

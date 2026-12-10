@@ -393,7 +393,7 @@ public final class BedWarsMatch implements MatchState {
     }
 
     @Override
-    public void ending() {
+    public void ending(Optional<TeamColor> winner) {
         for (UUID id : runtime.online()) {
             hideChestLabels(id);
             forges.hide(id);
