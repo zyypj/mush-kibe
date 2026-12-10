@@ -21,7 +21,7 @@ O menu `Cosméticos` do baú da hotbar do lobby e os títulos: uma linha ou uma 
 |---|---|
 | Ping | `&ePing: &a<cor><ms>ms`, verde abaixo de 80 ms, amarelo abaixo de 150, dourado abaixo de 300, vermelho acima |
 | Clan | `&eMembro de &7...` (clans ainda não existem) |
-| Tempo jogado | `&eTempo jogado: &b<horas> horas` |
+| Tempo jogado | `&eTempo jogado: &b<horas> horas` (`hora` para uma hora) |
 | Desde | `&eDesde &b<ano do primeiro login>` |
 | Sua medalha | A medalha escolhida em negrito (`&6&l℧`); nada enquanto o jogador não tiver uma |
 | Nyan Cat | O Nyan Cat animado: 21 linhas de 34 pixels, 4 quadros, um a cada 4 ticks |

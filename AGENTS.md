@@ -65,3 +65,5 @@ Read these before changing code, in this order:
 - Every documentation change is made in English and Portuguese in the same change.
 - Before finishing a task, check whether any documentation describes something you changed (features, packets, metrics, configuration, commands, permissions), and update it.
 - A new packet type, metric, command, permission or configuration key is documented in the feature that owns it.
+- Documentation is part of every change, never a follow-up. A task is not done while any document still describes the old behavior, including the summaries that point to it: the feature list in [docs/README.md](docs/README.md), the current state in [README.md](README.md), the architecture documents and the development guides.
+- A document found out of date while working, even outside the task, is fixed in the same branch, in its own `docs` commit.

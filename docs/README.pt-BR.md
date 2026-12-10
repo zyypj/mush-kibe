@@ -47,8 +47,8 @@ Tudo sobre a Muxe está documentado aqui, em inglês e português. As regras de 
 - [Ultra+](features/ultra-plus/README.pt-BR.md): emblemas, o `Menu do Ultra+` com a recompensa mensal e os níveis de tag, a cor do `+`, o voo na sala de espera e o intervalo do chat.
 - [Parkour](features/parkour/README.pt-BR.md): um parkour cronometrado no lobby, com checkpoints, itens para reiniciar ou voltar, e um recorde pessoal por mapa, compartilhado pelo grupo de servidores.
 - [Loja](features/shop/README.pt-BR.md): `/loja`, os menus de compra, as caixas registradoras e a promoção da rede.
-- [SkyWars](features/skywars/README.pt-BR.md): esqueleto do plugin e modos.
-- [BedWars](features/bedwars/README.pt-BR.md): esqueleto do plugin e modos.
+- [SkyWars](features/skywars/README.pt-BR.md): esqueleto do plugin e modos; a jogabilidade ainda não foi implementada.
+- [BedWars](features/bedwars/README.pt-BR.md): camas, forjas, loja, melhorias de time e armadilhas em todos os modos, Mega e Pilares incluídos, com cosméticos, missões, estatísticas e o lobby do BedWars.
 - [Duels](features/duels/README.pt-BR.md): duelos 1v1 e em times em 17 famílias, cada uma com as suas regras, kit e knockback, e o lobby do Duels.
 - [Editor de permissões](features/permission-editor/README.pt-BR.md): um site servido pelo proxy para editar cargos, herança, permissões, tags, trilhas e jogadores, aberto com `/editor`.
 - [Localização da conta (GeoIP)](features/geoip/README.pt-BR.md): país, região, cidade e rede de cada login pela MaxMind GeoLite2, sem guardar o endereço.

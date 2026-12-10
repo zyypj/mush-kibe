@@ -18,11 +18,11 @@ Players who are not VIP and stand still for 5 minutes in a lobby are moved to a 
 - A player counts as active when they arrive and whenever they walk, jump, chat, run a command, click a block or the air, or click in an inventory. Only turning the head, or falling straight down, does not count.
 - Once a second (`afk.check-interval`) the lobby looks for players who have not been active for 5 minutes (`afk.idle-after`). Players with `muxe.afk.bypass` are skipped; VIP and every rank above it have it (it is seeded on `vip`, so `mvp`, `pro`, `ultra`, the partners and the staff inherit it; `admin` has `*`).
 - An idle player is sent to the least loaded server of the `afk` group (`afk.server-group`) with room, with no message. Before that, the lobby stores which server they are on (`afk:return:<player>` in `MuxeCore.store()`, for `afk.origin-ttl`, 12 hours).
-- When no AFK server is alive or has room, the player stays where they are. The countdown restarts after each attempt, so a player who is still in the lobby is tried again 5 minutes later.
+- When no AFK server is alive or has room, nobody is sent and idle players stay where they are until one has room. Sending a player restarts their countdown, so a player who is still in the lobby after a move that did not happen is tried again 5 minutes later.
 
 ### On the AFK server
 
-- The player arrives on the map's spawn (`spawn`, 8.5, 63, 8.5 facing the sign), in Adventure mode, with full health and hunger and an empty inventory. Damage, hunger, breaking, placing, dropping, picking up, clicking blocks and inventories are blocked for everyone outside [build mode](../lobby/README.md).
+- The player arrives on the map's spawn (`spawn`, 8.5, 63, 8.5 facing the sign), in Adventure mode, without flight or experience, with full health and hunger and an empty inventory. Damage and hunger are off for everyone; breaking, placing, dropping, picking up, clicking blocks and inventories are blocked for everyone outside [build mode](../lobby/README.md). Mobs do not spawn naturally and it never rains.
 - Players on the AFK server do not see each other. This also keeps them from pushing each other, which would count as moving.
 - On arrival they see the title `&c&lVOCÊ ESTÁ AFK` with the subtitle `&7Mova-se para voltar ao lobby.`, and in the chat:
 
@@ -113,7 +113,7 @@ None beyond the packet metrics of `player.connect`.
 
 ## Failures and recovery
 
-- **No AFK server alive or full:** idle players stay in the lobby and are tried again 5 minutes later.
+- **No AFK server alive or full:** idle players stay in the lobby and are sent as soon as an AFK server has room.
 - **The server the player came from went down:** moving takes them to the least loaded main lobby.
 - **No lobby alive either:** the proxy answers `no-server`, the player stays on the AFK server, and moving after 5 seconds tries again.
 - **Redis down:** the lobby cannot store the origin, and the move request does not reach the proxy, so the player stays in the lobby. On the AFK server, reading the origin fails and the return is tried again on the next movement.

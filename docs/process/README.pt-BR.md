@@ -65,7 +65,7 @@ Uma mudança está concluída quando:
 - [ ] `./gradlew build` passa localmente e na CI.
 - [ ] Comportamentos novos que dependem do PostgreSQL ou do Redis têm um teste de integração.
 - [ ] Existem métricas para novos pacotes, commands e operações lentas.
-- [ ] A documentação da feature foi criada ou atualizada, em inglês e português.
+- [ ] A documentação da feature foi criada ou atualizada, em inglês e português, junto com todo resumo que descreve a feature (a lista de features em [docs/README.pt-BR.md](../README.pt-BR.md) e o estado atual no [README](../../README.pt-BR.md)).
 - [ ] As decisões de arquitetura que mudaram estão registradas como um [ADR](../decisions/README.pt-BR.md).
 - [ ] O pull request foi revisado e mesclado na `development`.
 - [ ] Foi validada nos servidores de homologação antes de chegar à produção.

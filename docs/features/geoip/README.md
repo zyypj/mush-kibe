@@ -68,7 +68,7 @@ None.
 
 ## Data
 
-- The location columns of the account (country, region, city, network), written by `SaveAccountLocationCommand`.
+- The account's row in `core.account_locations` (country, region, city, network and `updated_at`, `V9`), written by `SaveAccountLocationCommand`.
 - `plugins/muxe-proxy/geoip/GeoLite2-City.mmdb` and `GeoLite2-ASN.mmdb`.
 
 ## Metrics

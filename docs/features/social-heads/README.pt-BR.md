@@ -34,6 +34,7 @@ Uma cabeça de jogador colocada no mundo que mostra, uma por vez, as redes socia
 
 - Os cliques usam o anti-spam do Muxe-Core (`spam.*`) junto com os NPCs, as caixas registradoras, a hotbar e os itens do parkour: três cliques dentro de 1 segundo bloqueiam por 3 segundos com `&cAguarde 2,9s para usar novamente.`
 - Clicar na cabeça nunca coloca nem quebra nada: o clique é cancelado.
+- O rótulo e a mensagem seguem o [idioma](../language/README.pt-BR.md) de cada jogador, com os textos em inglês em `social-heads.networks` no `lang/en.yml`; o rótulo é enviado de novo assim que o jogador usa o `/idioma`. A textura e a ordem das redes são as mesmas para todos.
 
 ### Compartilhada pelo grupo de servidores
 

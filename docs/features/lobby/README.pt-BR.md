@@ -120,8 +120,7 @@ Um jogador que não é VIP e fica parado por 5 minutos é levado ao servidor AFK
 | `/setspawn` (`/setlobby`) | Salva a posição atual como spawn deste lobby. | `muxe.lobby.setspawn` |
 | `/fly` (`/voar`) | Liga ou desliga o voo. | `muxe.lobby.fly` |
 | `/lobbyconfig ver\|definir\|adicionar\|remover\|local\|recarregar ...` | Vê e altera o `config.yml` do lobby dentro do jogo; veja [Alterando a configuração no jogo](#alterando-a-configuração-no-jogo). | `muxe.admin.config` |
-| `/build <on\|off>` | Liga ou desliga o modo construção em qualquer servidor; sem argumento, alterna. Vem do Muxe-Core. | `muxe.afk.bypass` | Nunca ser enviado ao [servidor AFK](../afk/README.pt-BR.md) por ficar parado. Semeada no `vip`. | op |
-| `muxe.build` |
+| `/build <on\|off>` | Liga ou desliga o modo construção em qualquer servidor; sem argumento, alterna. Vem do Muxe-Core. | `muxe.build` |
 
 O `/jogar` completa os jogos configurados com tab.
 
@@ -132,6 +131,7 @@ O `/jogar` completa os jogos configurados com tab.
 | `muxe.lobby.fly` | Usar o `/fly`, chegar acima do spawn, voando, e voar de novo depois do modo construção. Semeada no `vip`, então todo cargo acima do VIP também tem. | op |
 | `muxe.build` | Usar o `/build` (Muxe-Core) para quebrar, colocar, largar e pegar itens no Criativo. | op |
 | `muxe.lobby.setspawn` | Usar `/setspawn`. | op |
+| `muxe.afk.bypass` | Nunca ser enviado ao [servidor AFK](../afk/README.pt-BR.md) por ficar parado. Semeada no `vip`. | op |
 | `muxe.admin.config` | Usar o `/lobbyconfig` (e o `/coreconfig`, `/bwconfig`). Declarada pelo Muxe-Core. | op |
 
 ## Alterando a configuração no jogo

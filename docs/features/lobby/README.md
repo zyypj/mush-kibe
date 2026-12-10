@@ -117,8 +117,7 @@ A player who is not VIP and stands still for 5 minutes is moved to the AFK serve
 | `/setspawn` (`/setlobby`) | Saves the current position as the spawn of this lobby. | `muxe.lobby.setspawn` |
 | `/fly` (`/voar`) | Turns flight on or off. | `muxe.lobby.fly` |
 | `/lobbyconfig ver\|definir\|adicionar\|remover\|local\|recarregar ...` | Views and changes the lobby `config.yml` in game; see [Changing the configuration in game](#changing-the-configuration-in-game). | `muxe.admin.config` |
-| `/build <on\|off>` | Turns build mode on or off on any server; without an argument it toggles. Provided by Muxe-Core. | `muxe.afk.bypass` | Never sent to the [AFK server](../afk/README.md) for standing still. Seeded on `vip`. | op |
-| `muxe.build` |
+| `/build <on\|off>` | Turns build mode on or off on any server; without an argument it toggles. Provided by Muxe-Core. | `muxe.build` |
 
 `/jogar` completes the configured games with tab.
 
@@ -129,6 +128,7 @@ A player who is not VIP and stands still for 5 minutes is moved to the AFK serve
 | `muxe.lobby.fly` | Use `/fly`, arrive above the spawn, flying, and fly again after build mode. Seeded on `vip`, so every rank above VIP has it too. | op |
 | `muxe.build` | Use `/build` (Muxe-Core) to break, place, drop and pick up items in Creative. | op |
 | `muxe.lobby.setspawn` | Use `/setspawn`. | op |
+| `muxe.afk.bypass` | Never sent to the [AFK server](../afk/README.md) for standing still. Seeded on `vip`. | op |
 | `muxe.admin.config` | Use `/lobbyconfig` (and `/coreconfig`, `/bwconfig`). Declared by Muxe-Core. | op |
 
 ## Changing the configuration in game
