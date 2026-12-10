@@ -54,6 +54,10 @@ class CustomRoomSettingsTest {
         assertThat(settings.slot("mode-menus.duels-sumo.modes.sumo")).isEqualTo(10);
         assertThat(settings.section("mode-menus.duels-the-bridge.modes").getKeys(false))
             .containsExactly("the_bridge", "the_bridge_2v2", "the_bridge_3v3", "the_bridge_4v4", "the_bridge_1v1v1v1");
+        assertThat(settings.item("mode-menus.duels-the-bridge.modes.the_bridge").amount()).isEqualTo(1);
+        assertThat(settings.item("mode-menus.duels-the-bridge.modes.the_bridge_4v4").amount()).isEqualTo(4);
+        assertThat(settings.item("mode-menus.duels-the-bridge.modes.the_bridge_4v4").data()).isEqualTo((short) 11);
+        assertThat(settings.item("mode-menus.duels-the-bridge.modes.the_bridge_1v1v1v1").data()).isEqualTo((short) 14);
         for (String family : settings.section("mode-menus.duels.modes").getKeys(false)) {
             String submenu = settings.section("mode-menus.duels.modes." + family).getString("menu");
             assertThat(settings.section("mode-menus." + submenu + ".modes").getKeys(false)).as(family).contains(family);

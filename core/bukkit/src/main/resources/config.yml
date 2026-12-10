@@ -2992,21 +2992,24 @@ custom-room:
           slot: 11
           material: STAINED_CLAY
           data: 11
+          amount: 2
           name: "&aThe Bridge 2v2"
         the_bridge_3v3:
           slot: 12
           material: STAINED_CLAY
           data: 11
+          amount: 3
           name: "&aThe Bridge 3v3"
         the_bridge_4v4:
           slot: 13
           material: STAINED_CLAY
           data: 11
+          amount: 4
           name: "&aThe Bridge 4v4"
         the_bridge_1v1v1v1:
           slot: 14
           material: STAINED_CLAY
-          data: 11
+          data: 14
           name: "&aThe Bridge 1v1v1v1"
     duels-sumo:
       title: "Selecionar modo (Sumô)"
