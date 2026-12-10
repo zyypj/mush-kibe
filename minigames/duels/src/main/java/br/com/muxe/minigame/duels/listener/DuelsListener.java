@@ -6,6 +6,7 @@ import br.com.muxe.minigame.api.runtime.MatchService;
 import br.com.muxe.minigame.duels.arena.DuelsArena;
 import br.com.muxe.minigame.duels.match.DuelMatch;
 import java.util.Optional;
+import org.bukkit.Material;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -17,6 +18,7 @@ import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.event.entity.EntityRegainHealthEvent;
 import org.bukkit.event.entity.EntityRegainHealthEvent.RegainReason;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
+import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 
 public final class DuelsListener implements Listener {
@@ -41,7 +43,22 @@ public final class DuelsListener implements Listener {
         if (!(event.getEntity() instanceof Player player) || event instanceof EntityDamageByEntityEvent || event.getCause() == DamageCause.VOID) {
             return;
         }
-        playing(player).filter(runtime -> !runtime.state().rules().damage()).ifPresent(runtime -> event.setDamage(0));
+        playing(player).ifPresent(runtime -> {
+            if (event.getCause() == DamageCause.FALL && !runtime.state().rules().fallDamage()) {
+                event.setCancelled(true);
+            } else if (!runtime.state().rules().damage()) {
+                event.setDamage(0);
+            }
+        });
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onConsume(PlayerItemConsumeEvent event) {
+        if (event.getItem().getType() != Material.GOLDEN_APPLE) {
+            return;
+        }
+        playing(event.getPlayer()).filter(runtime -> runtime.state().rules().instantGoldenApple())
+            .ifPresent(runtime -> runtime.state().ateGoldenApple(event.getPlayer()));
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)

@@ -598,6 +598,9 @@ families:
     name: "The Bridge"
     style: bridge
     build: true
+    natural-regen: false
+    fall-damage: false
+    instant-golden-apple: true
     goals: 5
     respawn-seconds: 0
     arrow-regen-ticks: 70

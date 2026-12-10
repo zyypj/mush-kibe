@@ -5,7 +5,8 @@ import java.util.List;
 import java.util.Locale;
 import org.bukkit.configuration.ConfigurationSection;
 
-public record FamilyRules(String id, String name, DuelStyle style, boolean damage, boolean build, boolean breakMap, boolean naturalRegen, boolean soups,
+public record FamilyRules(String id, String name, DuelStyle style, boolean damage, boolean build, boolean breakMap, boolean naturalRegen, boolean fallDamage,
+                          boolean instantGoldenApple, boolean soups,
                           boolean goldenHeads, boolean fireballs, int hitDelayTicks, int arrowRegenTicks, int goals, int hits, int lives,
                           int respawnSeconds, int timeLimitSeconds, int cageSeconds, int buildHeight, List<String> scoreOrder,
                           List<Effect> effects) {
@@ -31,6 +32,8 @@ public record FamilyRules(String id, String name, DuelStyle style, boolean damag
             section.getBoolean("build", false),
             section.getBoolean("break-map", false),
             section.getBoolean("natural-regen", true),
+            section.getBoolean("fall-damage", true),
+            section.getBoolean("instant-golden-apple", false),
             section.getBoolean("soups", false),
             section.getBoolean("golden-heads", false),
             section.getBoolean("fireballs", false),

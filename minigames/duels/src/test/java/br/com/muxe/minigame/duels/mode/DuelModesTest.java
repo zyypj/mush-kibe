@@ -40,7 +40,7 @@ class DuelModesTest {
     }
 
     @Test
-    void theBridgeScoresGoalsAndRespawnsAtOnce() {
+    void theBridgeScoresGoalsRespawnsAtOnceAndHealsOnlyWithGoldenApples() {
         FamilyRules bridge = modes.rules("the_bridge_2v2");
 
         assertThat(bridge.style()).isEqualTo(DuelStyle.BRIDGE);
@@ -48,6 +48,11 @@ class DuelModesTest {
         assertThat(bridge.respawnSeconds()).isZero();
         assertThat(bridge.respawns()).isTrue();
         assertThat(bridge.arrowRegenTicks()).isEqualTo(70);
+        assertThat(bridge.naturalRegen()).isFalse();
+        assertThat(bridge.fallDamage()).isFalse();
+        assertThat(bridge.instantGoldenApple()).isTrue();
+        assertThat(modes.rules("sumo").fallDamage()).isTrue();
+        assertThat(modes.rules("sumo").instantGoldenApple()).isFalse();
         assertThat(bridge.cageSeconds()).isEqualTo(5);
         assertThat(bridge.scoreOrder()).containsExactly("vermelho", "azul", "verde", "amarelo");
         assertThat(modes.modesWith(DuelStyle.BRIDGE)).containsExactly("the_bridge", "the_bridge_2v2", "the_bridge_3v3", "the_bridge_4v4", "the_bridge_1v1v1v1");

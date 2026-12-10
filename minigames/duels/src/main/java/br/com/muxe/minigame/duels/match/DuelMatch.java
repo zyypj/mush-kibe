@@ -56,6 +56,7 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitRunnable;
 
 public final class DuelMatch implements MatchState {
@@ -296,6 +297,16 @@ public final class DuelMatch implements MatchState {
     @Override
     public Optional<String> countdownVariant() {
         return Optional.of(rules.id());
+    }
+
+    public void ateGoldenApple(Player player) {
+        services.plugin().getServer().getScheduler().runTask(services.plugin(), () -> {
+            if (!player.isOnline() || !match.isAlive(player.getUniqueId())) {
+                return;
+            }
+            player.removePotionEffect(PotionEffectType.REGENERATION);
+            player.setHealth(player.getMaxHealth());
+        });
     }
 
     public void regainArrow(Player player) {
