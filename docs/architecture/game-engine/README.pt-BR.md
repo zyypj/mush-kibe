@@ -79,7 +79,7 @@ O mundo de setup é um mundo `muxe_setup_<nome>`, editado no criativo e voando. 
 |---|---|
 | `/arena` ou `/arena ajuda` | A checklist, com uma linha clicável por passo e time: `✔` feito, `✘` faltando, `○` opcional. `[Definir]`, `[+]` e `[-]` executam o comando, e o hover diz como se posicionar. Quando o schema tem uma âncora de time, cada outro passo de time vira uma linha só, com quantos times estão feitos, e os botões vão para o time mais perto. A checklist é enviada de novo a cada mudança. |
 | `/arena definir <passo> [time]` | Marca o passo na posição do jogador. Um ponto único é substituído e uma lista cresce até o máximo. Sem o time, um passo de time vai para o time com a âncora mais perto. Marcar a âncora de um time também marca os blocos ligados a ela, como a cama mais perto. |
-| `/arena definir <região> <1\|2>` | Marca a Pos 1 ou a Pos 2 de uma região; a ajuda mostra os botões `[Pos 1]` e `[Pos 2]`. Sem o número, marca o primeiro canto que falta. |
+| `/arena definir <região> <1\|2>` | Marca a Pos 1 ou a Pos 2 de uma região; a ajuda mostra os botões `[Pos 1]` e `[Pos 2]`. Uma região de cada time vai para o time com a âncora mais perto. Sem o número, marca o primeiro canto que falta. |
 | `/arena remover <passo> [time]` | Remove o ponto mais perto do jogador, ou o passo inteiro quando ele tem um ponto só. Sem o time, usa o time mais perto, como o `definir`. |
 | `/arena time <adicionar\|remover> <cor>` | Escolhe os times nos modos em que eles não são fixos. Remover um time remove os pontos dele. |
 | `/arena nome <nome>` | Muda o nome de exibição do mapa. |

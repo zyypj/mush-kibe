@@ -139,7 +139,12 @@ public final class SetupHelp {
         line.add(ChatButton.text(mark + messages.get("setup-help-item", "label", step.label(), "count", count)));
         String hint = messages.get("setup-help-hint-" + step.kind().name().toLowerCase(Locale.ROOT));
         String nearest = messages.get("setup-help-nearest-hint");
-        if (items.stream().anyMatch(item -> !item.full())) {
+        if (step.kind() == StepKind.REGION) {
+            for (int corner = 1; corner <= 2; corner++) {
+                line.add(ChatButton.run(messages.get("setup-help-pos", "index", String.valueOf(corner)), command("definir", step, null) + " " + corner,
+                    messages.get("setup-help-pos-hover", "index", String.valueOf(corner)), hint, nearest));
+            }
+        } else if (items.stream().anyMatch(item -> !item.full())) {
             String key = step.isList() ? "setup-help-add" : "setup-help-define";
             line.add(ChatButton.run(messages.get(key), command("definir", step, null), messages.get(key + "-hover"), hint, nearest));
         }

@@ -27,6 +27,7 @@ class SetupHelpTest {
     private static final SetupStep BED = SetupStep.single("cama", "Cama", StepKind.BLOCK, true, "&c&lCAMA", "{team}");
     private static final SetupStep IRON = SetupStep.many("ferro", "Gerador de ferro", StepKind.CENTER, true, 1, 4, "&f&lFERRO #{index}", "{team}");
     private static final SetupStep VOID = SetupStep.single("void", "Altura do void", StepKind.HEIGHT, false);
+    private static final SetupStep CAGE = new SetupStep("jaula", "Jaula", StepKind.REGION, true, 0, 2, List.of("&b&lJAULA", "{team}", "&7Pos {index}"));
     private static final SetupStep AREA = new SetupStep("area-espera", "Área da espera", StepKind.REGION, false, 2, 2, List.of("&e&lÁREA", "&7Pos {index}"));
 
     private final MessageCatalog messages = SetupMessages.defaults();
@@ -44,7 +45,7 @@ class SetupHelpTest {
 
         @Override
         public List<SetupStep> steps(String mode) {
-            return List.of(WAITING, BED, IRON, VOID, AREA);
+            return mode.equals("1v1") ? List.of(WAITING, BED, IRON, VOID, AREA, CAGE) : List.of(WAITING, BED, IRON, VOID, AREA);
         }
     };
 
@@ -94,6 +95,18 @@ class SetupHelpTest {
         assertThat(plainLines(lines)).noneMatch(line -> line.contains("Gerador de ferro do"));
         assertThat(commands(lines)).contains("/arena definir ferro", "/arena remover ferro");
         assertThat(plainLines(lines).indexOf("✘ Gerador de ferro (1/2 times) [+] [-]")).isGreaterThan(plainLines(lines).indexOf("✘ Cama do Vermelho [Definir]"));
+    }
+
+    @Test
+    void aRegionOfEachTeamHasPosButtonsForTheNearestTeamLikeTheWaitingArea() {
+        ArenaDraft draft = ArenaDraft.create("1v1_slip", "1v1", schema);
+        draft.set(BED, TeamColor.AZUL, Point.block(4, 70, 4));
+        draft.setCorner(CAGE, TeamColor.AZUL, 1, Point.block(3, 70, 3));
+
+        List<List<ChatButton>> lines = help.lines(draft, SetupChecklist.of(schema, draft), Optional.of(BED));
+
+        assertThat(plainLines(lines)).anyMatch(line -> line.startsWith("✔ Jaula (") && line.endsWith("[Pos 1] [Pos 2] [-]"));
+        assertThat(commands(lines)).contains("/arena definir jaula 1", "/arena definir jaula 2", "/arena definir area-espera 1");
     }
 
     @Test

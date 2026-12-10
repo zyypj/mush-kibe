@@ -79,7 +79,7 @@ The setup world is a `muxe_setup_<name>` world, edited in creative and flying. S
 |---|---|
 | `/arena` or `/arena ajuda` | The checklist, with one clickable line per step and team: `✔` done, `✘` missing, `○` optional. `[Definir]`, `[+]` and `[-]` run the command, and the hover says how to stand. When the schema has a team anchor, every other team step is one line with how many teams are done, and its buttons go to the nearest team. The checklist is sent again after every change. |
 | `/arena definir <step> [team]` | Marks the step at the player's position. A single point is replaced and a list grows up to its maximum. Without the team, a team step goes to the team whose anchor is nearest. Marking a team's anchor also marks its linked blocks, such as the nearest bed. |
-| `/arena definir <region> <1\|2>` | Marks Pos 1 or Pos 2 of a region; the help shows `[Pos 1]` and `[Pos 2]` buttons. Without the number, the first missing corner is marked. |
+| `/arena definir <region> <1\|2>` | Marks Pos 1 or Pos 2 of a region; the help shows `[Pos 1]` and `[Pos 2]` buttons. A region of each team goes to the team whose anchor is nearest. Without the number, the first missing corner is marked. |
 | `/arena remover <step> [team]` | Removes the point nearest to the player, or the whole step when it has a single point. Without the team, it uses the nearest team, like `definir`. |
 | `/arena time <adicionar\|remover> <colour>` | Chooses the teams in modes whose teams are not fixed. Removing a team removes its points. |
 | `/arena nome <name>` | Changes the display name of the map. |
