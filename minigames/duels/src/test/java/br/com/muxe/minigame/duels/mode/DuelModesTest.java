@@ -51,6 +51,9 @@ class DuelModesTest {
         assertThat(bridge.naturalRegen()).isFalse();
         assertThat(bridge.fallDamage()).isFalse();
         assertThat(bridge.instantGoldenApple()).isTrue();
+        assertThat(bridge.goalProtection()).isEqualTo(5);
+        assertThat(bridge.spawnProtection()).isEqualTo(3);
+        assertThat(modes.rules("sumo").goalProtection()).isZero();
         assertThat(modes.rules("sumo").fallDamage()).isTrue();
         assertThat(modes.rules("sumo").instantGoldenApple()).isFalse();
         assertThat(bridge.cageSeconds()).isEqualTo(5);

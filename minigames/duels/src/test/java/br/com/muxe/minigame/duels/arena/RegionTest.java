@@ -46,6 +46,22 @@ class RegionTest {
     }
 
     @Test
+    void blocksNearAGoalOrASpawnAreProtectedWithinTheirRadius() {
+        DuelsArena arena = new DuelsArena("casa", "Casa", "the_bridge", null, Point.block(0, 100, 0), List.of(), Point.block(0, 100, 0), 0,
+            OptionalInt.empty(), Map.of(TeamColor.AZUL, Point.block(40, 105, 8)),
+            Map.of(TeamColor.AZUL, new BridgeGoal(new Region(36, 90, 7, 38, 93, 9), new Point(37.5, 96.3, 8.5, 0, 0))), Map.of(), Map.of());
+
+        assertThat(arena.nearGoal(43, 98, 14, 5)).isTrue();
+        assertThat(arena.nearGoal(44, 93, 8, 5)).isFalse();
+        assertThat(arena.nearGoal(37, 99, 8, 5)).isFalse();
+        assertThat(arena.nearGoal(37, 94, 8, 0)).isFalse();
+        assertThat(arena.nearSpawn(43, 102, 11, 3)).isTrue();
+        assertThat(arena.nearSpawn(44, 105, 8, 3)).isFalse();
+        assertThat(arena.nearSpawn(40, 109, 8, 3)).isFalse();
+        assertThat(new Region(0, 0, 0, 1, 1, 1).grow(2)).isEqualTo(new Region(-2, -2, -2, 3, 3, 3));
+    }
+
+    @Test
     void aRegionNeedsTwoCorners() {
         assertThatThrownBy(() -> Region.of(List.of(new Point(0, 0, 0, 0, 0)))).isInstanceOf(IllegalArgumentException.class);
     }

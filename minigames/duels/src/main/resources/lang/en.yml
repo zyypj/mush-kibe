@@ -274,6 +274,8 @@ messages:
   health-below-name: "&c❤"
   level-up: "&b&lCONGRATULATIONS &7You reached level {level} &7in &a{family}&7!"
   xp: "&b+{xp} XP &7({family})"
+  xp-win: "&b+{xp} XP (Win)"
+  level-progress: "{level} &f[{bar}&f] {next}&7 ({into}/{needed})"
   team-eliminated: "&f&lTEAM ELIMINATED &f» &cThe {team-color}{team} Team &chas been eliminated."
   cannot-place: "&cYou can't place blocks here."
   cannot-break: "&cYou can't break this block."
@@ -506,13 +508,14 @@ missions:
     xp: "&b+{xp} XP ({mode})"
     credits: "&d+{credits} credits"
   summary:
-    border: "&a----------------------------------------"
+    border: "&a--------------------------------------"
     headers:
-      DAILY: "&aDAILY MISSIONS"
-      WEEKLY: "&6WEEKLY MISSIONS"
-      CREDIT_PATH: "&dCREDIT PATH"
-    line: " &e{name}: &7{progress}/{target} &a(+{added})"
-    completed: " &bCOMPLETE!"
+      DAILY: "&a&lDAILY MISSIONS"
+      WEEKLY: "&6&lWEEKLY MISSIONS"
+      CREDIT_PATH: "&d&lCREDIT PATH"
+    line: " &e{name}: &7{progress}/{target} &a(+{added}) "
+    hover-progress: "&f{progress}/{target} &a(+{added})"
+    completed: "&bCOMPLETE!"
   menu:
     title: "Duels Missions"
     categories:

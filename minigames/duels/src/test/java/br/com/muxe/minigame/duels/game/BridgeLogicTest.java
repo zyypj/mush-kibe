@@ -2,6 +2,7 @@ package br.com.muxe.minigame.duels.game;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import br.com.muxe.core.common.stats.domain.DuelsLevels;
 import br.com.muxe.minigame.engine.team.TeamColor;
 import java.util.List;
 import org.junit.jupiter.api.Test;
@@ -45,5 +46,11 @@ class BridgeLogicTest {
         assertThat(cooldown.level(19)).isZero();
         assertThat(new ArrowCooldown(0).enabled()).isFalse();
         assertThat(new ArrowCooldown(0).progress(10)).isZero();
+    }
+
+    @Test
+    void theLevelBarHasFiftyPiecesFilledByTheProgressIntoTheLevel() {
+        assertThat(LevelBar.of(new DuelsLevels.Progress(20, 1232, 1500))).isEqualTo("&a" + "|".repeat(41) + "&7" + "|".repeat(9));
+        assertThat(LevelBar.of(new DuelsLevels.Progress(0, 0, 500))).isEqualTo("&a&7" + "|".repeat(50));
     }
 }

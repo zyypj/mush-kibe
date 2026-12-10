@@ -14,8 +14,9 @@ class BridgeKitTest {
     private final ConfigurationSection config = LocalizedConfig.bundled(DuelsPlugin.class, "config.yml").standard();
 
     @Test
-    void theBridgeWearsAStainedGlassHelmetInTheTeamColourAndUnbreakableTools() {
+    void theBridgeWearsAStainedGlassHelmetInTheTeamColourAndShowsItsUnbreakableToolsAndEfficiencyPickaxe() {
         ConfigurationSection section = config.getConfigurationSection("kits.the_bridge");
+        assertThat(section.getInt("items.44.enchantments.DIG_SPEED")).isEqualTo(2);
         section.set("items.44.enchantments", null);
         Kit kit = Kit.from("the_bridge", section);
         List<KitItem> armor = kit.armor();
@@ -27,6 +28,8 @@ class BridgeKitTest {
         assertThat(kit.items().get(36).item().isUnbreakable()).isTrue();
         assertThat(kit.items().get(37).item().isUnbreakable()).isTrue();
         assertThat(kit.items().get(44).item().isUnbreakable()).isTrue();
+        assertThat(List.of(kit.items().get(36), kit.items().get(37), kit.items().get(44), armor.get(1), armor.get(2), armor.get(3)))
+            .allMatch(item -> !item.item().hidesFlags());
     }
 
     @Test

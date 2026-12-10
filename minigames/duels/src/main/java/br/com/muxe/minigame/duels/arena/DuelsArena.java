@@ -76,6 +76,14 @@ public record DuelsArena(
         return spawns.get(team);
     }
 
+    public boolean nearGoal(int x, int y, int z, int radius) {
+        return radius > 0 && goals.values().stream().anyMatch(goal -> goal.region().grow(radius).contains(x, y, z));
+    }
+
+    public boolean nearSpawn(int x, int y, int z, int radius) {
+        return radius > 0 && spawns.values().stream().anyMatch(spawn -> Region.between(spawn, spawn).grow(radius).contains(x, y, z));
+    }
+
     public Optional<TeamColor> goalAt(int x, int y, int z) {
         return goals.entrySet().stream().filter(entry -> entry.getValue().region().contains(x, y, z)).map(Map.Entry::getKey).findFirst();
     }

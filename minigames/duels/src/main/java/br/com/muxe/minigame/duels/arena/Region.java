@@ -36,6 +36,10 @@ public record Region(int minX, int minY, int minZ, int maxX, int maxY, int maxZ)
         return blocks;
     }
 
+    public Region grow(int radius) {
+        return new Region(minX - radius, minY - radius, minZ - radius, maxX + radius, maxY + radius, maxZ + radius);
+    }
+
     public boolean contains(int x, int y, int z) {
         return x >= minX && x <= maxX && y >= minY && y <= maxY && z >= minZ && z <= maxZ;
     }

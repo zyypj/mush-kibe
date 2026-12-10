@@ -607,6 +607,8 @@ families:
     time-limit-seconds: 900
     cage-seconds: 5
     build-height: 8
+    goal-protection-radius: 5
+    spawn-protection-radius: 3
     score-order:
       - vermelho
       - azul
@@ -1033,12 +1035,15 @@ kits:
         armor-slot: helmet
         team-color: true
       - material: LEATHER_CHESTPLATE
+        hide-flags: false
         team-color: true
         unbreakable: true
       - material: LEATHER_LEGGINGS
+        hide-flags: false
         team-color: true
         unbreakable: true
       - material: LEATHER_BOOTS
+        hide-flags: false
         team-color: true
         unbreakable: true
     items:
@@ -1046,9 +1051,11 @@ kits:
         material: ARROW
       "36":
         material: IRON_SWORD
+        hide-flags: false
         unbreakable: true
       "37":
         material: BOW
+        hide-flags: false
         unbreakable: true
       "38":
         material: STAINED_CLAY
@@ -1063,6 +1070,7 @@ kits:
         amount: 8
       "44":
         material: DIAMOND_PICKAXE
+        hide-flags: false
         unbreakable: true
         enchantments:
           DIG_SPEED: 2
@@ -1331,6 +1339,8 @@ messages:
   health-below-name: "&c❤"
   level-up: "&b&lPARABÉNS &7Você subiu para o nível {level} &7em &a{family}&7!"
   xp: "&b+{xp} XP &7({family})"
+  xp-win: "&b+{xp} XP (Vitória)"
+  level-progress: "{level} &f[{bar}&f] {next}&7 ({into}/{needed})"
   team-eliminated: "&f&lTIME ELIMINADO &f» &cO {team-color}Time {team} &cfoi eliminado."
   cannot-place: "&cVocê não pode colocar blocos aqui."
   cannot-break: "&cVocê não pode quebrar este bloco."
@@ -1903,13 +1913,15 @@ missions:
     xp: "&b+{xp} XP ({mode})"
     credits: "&d+{credits} créditos"
   summary:
-    border: "&a----------------------------------------"
+    border: "&a--------------------------------------"
+    spaced: true
     headers:
-      DAILY: "&aMISSÕES DIÁRIAS"
-      WEEKLY: "&6MISSÕES SEMANAIS"
-      CREDIT_PATH: "&dCAMINHO DOS CRÉDITOS"
-    line: " &e{name}: &7{progress}/{target} &a(+{added})"
-    completed: " &bCOMPLETO!"
+      DAILY: "&a&lMISSÕES DIÁRIAS"
+      WEEKLY: "&6&lMISSÕES SEMANAIS"
+      CREDIT_PATH: "&d&lCAMINHO DOS CRÉDITOS"
+    line: " &e{name}: &7{progress}/{target} &a(+{added}) "
+    hover-progress: "&f{progress}/{target} &a(+{added})"
+    completed: "&bCOMPLETO!"
   menu:
     title: "Missões do Duels"
     rows: 5

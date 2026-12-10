@@ -33,6 +33,17 @@ class DuelsMatchSettingsTest {
     }
 
     @Test
+    void theEndOfAMatchSaysTheXpTheLevelBarAndTheMissionsAsRecorded() {
+        ConfigurationSection root = texts.standard();
+
+        assertThat(root.getString("messages.xp-win")).isEqualTo("&b+{xp} XP (Vitória)");
+        assertThat(root.getString("messages.level-progress")).isEqualTo("{level} &f[{bar}&f] {next}&7 ({into}/{needed})");
+        assertThat(root.getBoolean("missions.summary.spaced")).isTrue();
+        assertThat(root.getString("missions.summary.border")).isEqualTo("&a" + "-".repeat(38));
+        assertThat(root.getString("missions.summary.headers.DAILY")).isEqualTo("&a&lMISSÕES DIÁRIAS");
+    }
+
+    @Test
     void theBridgeHasItsOwnRecordedCountdownBoardAndGoalMessages() {
         MatchSettings portuguese = MatchSettings.from(texts.in(Language.PORTUGUESE));
         MatchSettings english = MatchSettings.from(texts.in(Language.ENGLISH));

@@ -109,7 +109,7 @@ public final class DuelsHandlers implements GameHandlers<DuelMatch> {
         }
         if (!state.mayBuild(event.getBlockPlaced())) {
             event.setCancelled(true);
-            event.getPlayer().sendMessage(messages.get(event.getPlayer(), "build-limit"));
+            event.getPlayer().sendMessage(messages.get(event.getPlayer(), state.isProtected(event.getBlockPlaced()) ? "cannot-place" : "build-limit"));
             return;
         }
         state.placed(event.getPlayer().getUniqueId());

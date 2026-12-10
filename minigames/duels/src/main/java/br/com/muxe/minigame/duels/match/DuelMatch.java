@@ -19,6 +19,7 @@ import br.com.muxe.minigame.api.runtime.MatchState;
 import br.com.muxe.minigame.duels.arena.DuelsArena;
 import br.com.muxe.minigame.duels.game.ArrowCooldown;
 import br.com.muxe.minigame.duels.game.GoalDots;
+import br.com.muxe.minigame.duels.game.LevelBar;
 import br.com.muxe.minigame.duels.game.Lives;
 import br.com.muxe.minigame.duels.game.ScoreOrder;
 import br.com.muxe.minigame.duels.game.TeamFormat;
@@ -98,6 +99,8 @@ public final class DuelMatch implements MatchState {
     private Lives lives = new Lives(1, List.of());
     private int cageLeft;
     private Optional<String> lastScorer = Optional.empty();
+    private Optional<Runnable> finalGoal = Optional.empty();
+    private final List<DuelOutcome> outcomes = new ArrayList<>();
     private boolean cagesRemembered;
     private final Map<UUID, List<SpawnedHologram>> goalLabels = new HashMap<>();
 
@@ -236,8 +239,8 @@ public final class DuelMatch implements MatchState {
     }
 
     @Override
-    public void ended(Optional<TeamColor> winner) {
-        List<DuelOutcome> outcomes = new ArrayList<>();
+    public void ending(Optional<TeamColor> winner) {
+        outcomes.clear();
         for (Participant participant : match.players()) {
             if (participant.team() == null || !match.ranked(participant.id())) {
                 continue;
@@ -249,8 +252,14 @@ public final class DuelMatch implements MatchState {
             long xp = services.settings().xp().of(won, participant.kills(), scored, beds);
             long objective = scored + beds + finalKills.getOrDefault(participant.id(), 0);
             outcomes.add(new DuelOutcome(participant.id(), mode.id(), rules.id(), participant.kills(), participant.deaths(), objective, result, xp));
-            reward(participant.id(), xp);
+            reward(participant.id(), xp, result);
         }
+    }
+
+    @Override
+    public void ended(Optional<TeamColor> winner) {
+        finalGoal.ifPresent(Runnable::run);
+        finalGoal = Optional.empty();
         if (missions != null) {
             missions.finish(id -> missionTotals(id, true, winner));
             missions = null;
@@ -258,7 +267,7 @@ public final class DuelMatch implements MatchState {
         if (outcomes.isEmpty() || match.matchId().isEmpty()) {
             return;
         }
-        services.core().commands().dispatch(new RecordDuelCommand(match.matchId().get(), outcomes)).whenComplete((result, error) -> {
+        services.core().commands().dispatch(new RecordDuelCommand(match.matchId().get(), List.copyOf(outcomes))).whenComplete((result, error) -> {
             if (error != null || !result.isSuccess()) {
                 services.plugin().getLogger().log(Level.WARNING, "Could not save the stats of duel " + match.code(), error);
             }
@@ -410,12 +419,15 @@ public final class DuelMatch implements MatchState {
     }
 
     public boolean mayBuild(Block block) {
+        return !isProtected(block) && arena.buildLimit().stream().allMatch(limit -> block.getY() <= limit);
+    }
+
+    public boolean isProtected(Block block) {
         int x = mapX(block.getX() + 0.5);
         int z = mapZ(block.getZ() + 0.5);
-        if (arena.goalAt(x, block.getY(), z).isPresent() || arena.inCage(x, block.getY(), z)) {
-            return false;
-        }
-        return arena.buildLimit().stream().allMatch(limit -> block.getY() <= limit);
+        int y = block.getY();
+        return arena.goalAt(x, y, z).isPresent() || arena.inCage(x, y, z)
+            || arena.nearGoal(x, y, z, rules.goalProtection()) || arena.nearSpawn(x, y, z, rules.spawnProtection());
     }
 
     public void hit(Participant attacker) {
@@ -487,9 +499,10 @@ public final class DuelMatch implements MatchState {
         String color = Colors.translate(team.color());
         Text upper = language -> match.teamText(team).in(language).toUpperCase(Locale.ROOT);
         boolean won = rules.goals() > 0 && teamGoals >= rules.goals();
-        runtime.announceCentered(won ? "goal-final" : "goal-scored", "player", name, "health", health, "goal", String.valueOf(teamGoals),
+        Runnable box = () -> runtime.announceCentered(won ? "goal-final" : "goal-scored", "player", name, "health", health, "goal", String.valueOf(teamGoals),
             "score", score, "team-color", color, "team", upper);
         if (won) {
+            finalGoal = Optional.of(box);
             for (Player player : runtime.onlinePlayers()) {
                 Title.builder().title(messages.get(player, "winner-title", "team-color", color, "team", upper))
                     .subtitle(messages.get(player, "winner-subtitle", "score", score))
@@ -498,6 +511,7 @@ public final class DuelMatch implements MatchState {
             later(() -> runtime.end(Optional.of(team)));
             return;
         }
+        box.run();
         lastScorer = Optional.of(name);
         later(this::nextRound);
     }
@@ -623,15 +637,20 @@ public final class DuelMatch implements MatchState {
         return Colors.translate(String.join(SCORE_SEPARATOR, parts));
     }
 
-    private void reward(UUID id, long xp) {
-        runtime.player(id).ifPresent(player -> player.sendMessage(messages.get(player, "xp", "xp", String.valueOf(xp), "family", familyName(player))));
+    private void reward(UUID id, long xp, DuelResult result) {
+        String key = result == DuelResult.WIN ? "xp-win" : "xp";
+        runtime.player(id).ifPresent(player -> player.sendMessage(messages.get(player, key, "xp", String.valueOf(xp), "family", familyName(player))));
         Long before = storedXp.get(id);
         if (before == null) {
             return;
         }
         long after = before + xp;
         storedXp.put(id, after);
-        int level = DuelsLevels.of(after).level();
+        DuelsLevels.Progress progress = DuelsLevels.of(after);
+        runtime.player(id).ifPresent(player -> player.sendMessage(messages.get(player, "level-progress", "level", services.badges().of(progress.level()),
+            "next", services.badges().of(progress.level() + 1), "bar", LevelBar.of(progress), "into", String.valueOf(progress.into()),
+            "needed", String.valueOf(progress.needed()))));
+        int level = progress.level();
         if (level > DuelsLevels.of(before).level()) {
             runtime.player(id).ifPresent(player -> player.sendMessage(messages.get(player, "level-up", "level", services.badges().of(level), "family",
                 familyName(player))));

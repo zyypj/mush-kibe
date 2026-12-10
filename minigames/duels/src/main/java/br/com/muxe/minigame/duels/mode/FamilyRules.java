@@ -8,7 +8,7 @@ import org.bukkit.configuration.ConfigurationSection;
 public record FamilyRules(String id, String name, DuelStyle style, boolean damage, boolean build, boolean breakMap, boolean naturalRegen, boolean fallDamage,
                           boolean instantGoldenApple, boolean soups,
                           boolean goldenHeads, boolean fireballs, int hitDelayTicks, int arrowRegenTicks, int goals, int hits, int lives,
-                          int respawnSeconds, int timeLimitSeconds, int cageSeconds, int buildHeight, List<String> scoreOrder,
+                          int respawnSeconds, int timeLimitSeconds, int cageSeconds, int buildHeight, int goalProtection, int spawnProtection, List<String> scoreOrder,
                           List<Effect> effects) {
 
     public static final int STANDARD_HIT_DELAY = 20;
@@ -46,6 +46,8 @@ public record FamilyRules(String id, String name, DuelStyle style, boolean damag
             section.getInt("time-limit-seconds", 0),
             section.getInt("cage-seconds", 0),
             section.getInt("build-height", 0),
+            section.getInt("goal-protection-radius", 0),
+            section.getInt("spawn-protection-radius", 0),
             section.getStringList("score-order"),
             effects
         );
