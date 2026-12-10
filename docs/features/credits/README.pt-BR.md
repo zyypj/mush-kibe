@@ -37,7 +37,7 @@ Os cosméticos do BedWars têm o próprio `/cosmeticos dar`, descrito no [BedWar
 | Permissão | Concede |
 |---|---|
 | `muxe.credits.admin` | `/creditos ver`, `dar` e `remover`. |
-| `muxe.cosmetic.all` | Possuir todos os cosméticos do BedWars (ops, por padrão) e todos os títulos do lobby. |
+| `muxe.cosmetic.all` | Possuir todos os cosméticos do BedWars e do Duels (ops, por padrão) e todos os títulos do lobby. |
 | `muxe.cosmetic.ultra` | Possuir os cosméticos marcados `Incluso no ULTRA`. A migração V14 dá essa permissão ao grupo `ultra`. |
 | `muxe.cosmetic.vip` | Possuir os cosméticos marcados `Incluso no VIP` (e, nos níveis ULTRA e ULTRA+, os do VIP também). Nenhuma migração dá essa permissão: dê ao grupo `vip`. |
 | `muxe.cosmetic.ultraplus` | Possuir os cosméticos marcados `Incluso no ULTRA+` e os do ULTRA e do VIP. A migração V24 dá essa permissão ao grupo `ultra+`. |
@@ -71,6 +71,7 @@ Comandos e consultas em `br.com.muxe.core.common`: `ChangeCreditsCommand`, `Find
 
 - [Lobby](../lobby/README.pt-BR.md): o `{credits}` da scoreboard.
 - [BedWars](../bedwars/README.pt-BR.md#cosméticos-de-destruição-de-cama): os cosméticos de destruição de cama.
+- [Duels](../duels/README.pt-BR.md): os cosméticos de kill, vitória e rastro de projétil, comprados com créditos como os do BedWars.
 - [Títulos](../titles/README.pt-BR.md): os títulos do lobby são cosméticos da categoria `lobby-title`, e as permissões `muxe.cosmetic.*` também os liberam.
 - [Missões](../missions/README.pt-BR.md) e [Ultra+](../ultra-plus/README.pt-BR.md): somam créditos ao saldo.
 
@@ -89,4 +90,4 @@ Se o banco estiver fora, o comando responde `rank-failed` e nada muda. A scorebo
 ## Limitações conhecidas
 
 - A [loja](../shop/README.pt-BR.md) lista pacotes de créditos, mas ainda não os entrega.
-- Outros servidores só ficam sabendo de uma mudança quando recarregam o saldo (o lobby a cada 30 segundos, o BedWars quando o jogador entra ou abre um menu).
+- Outros servidores só ficam sabendo de uma mudança quando recarregam o saldo (o lobby a cada 30 segundos, o BedWars e o Duels quando o jogador entra ou abre um menu).

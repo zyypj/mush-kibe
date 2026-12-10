@@ -47,7 +47,7 @@ Players group up in a party that lives on the whole network: they invite each ot
 
 - Only the leader searches for a room. A member who clicks a mode, a map or "play again" gets `Apenas o líder da party consegue procurar salas!`.
 - When the leader joins, the online members go too, wherever they are (a member in another match leaves it and can come back with `/retornar` or `/reconectar`). The room must have a free seat for each of them: rooms with fewer free seats are skipped and a new room is created when none fits. A mode that cannot hold the whole party (for example 9 players in solo, 8 seats) is refused with `Sua party tem jogadores demais para este modo.`
-- The game server reserves a seat for every member in the same room (`play.join_request` carries the companions).
+- The game server reserves a seat for every member in the same room (`<game>.join_request` version 2 carries the companions).
 - Changing lobby (`/jogar`, the game selector, `/lobby`) does not move the party; `/party teleportar` does.
 
 ### Teleport
@@ -61,7 +61,7 @@ Players group up in a party that lives on the whole network: they invite each ot
 ### Teams
 
 - At the start, the members of a party in the room are placed together on one team (`TeamAssigner` groups them before anyone else).
-- When a party is larger than a team, or the mode has teams of one, part of it ends on an enemy team. The match then says `AVISO Esta partida não conta estatísticas.` (`AVISO` dark red and bold) to everyone, and the match does not record stats for the players of that party. BedWars leaves them out of the saved results and the XP of the match.
+- When a party is larger than a team, or the mode has teams of one, part of it ends on an enemy team. The match then says `AVISO Esta partida não conta estatísticas.` (`AVISO` dark red and bold) to everyone, and the match does not record stats for the players of that party. BedWars leaves them out of the saved results and the XP of the match; Duels leaves them out of the saved results, the XP and the missions.
 - In a [custom room](../custom-room/README.md) the party is not grouped and there is no warning: each player picks a team in the room, and a custom match counts no stats.
 
 ## Commands
@@ -130,7 +130,7 @@ None besides the packet metrics of the packets above.
 ## Integrations
 
 - [Minigame API](../../architecture/minigame-api/README.md): leader-only queueing, rooms with seats for the whole party, team grouping, spectators and the stats warning.
-- [BedWars](../bedwars/README.md): leaves the players of a split party out of the stats.
+- [BedWars](../bedwars/README.md) and [Duels](../duels/README.md): leave the players of a split party out of the stats.
 - [Ranks and tags](../ranks-and-tags/README.md): the nick colours, the chat line and the Ultra+ rank.
 - [Network routing](../network-routing/README.md): the proxy moves the members; `/retornar` and `/reconectar` bring them back to a match.
 - [Custom room](../custom-room/README.md): only the leader creates a room, the online members go with them, members who join the party later are pulled in, and the room closes when the leader stops leading the party.

@@ -228,5 +228,5 @@ The Spigot server metrics of Muxe-Core. The visibility metrics moved with it and
 
 ## Known limitations
 
-- No game server group exists yet besides `skywars` and `bedwars`, so the other game NPCs show `0 jogando` and answer that no room is available.
+- No game server group exists yet besides `skywars`, `bedwars` and `duels`, so the other game NPCs show `0 jogando` and answer that no room is available.
 - The limits of the hotbar and its menus are listed in [Hotbar](../hotbar/README.md#known-limitations).

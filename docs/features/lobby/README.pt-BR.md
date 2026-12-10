@@ -231,5 +231,5 @@ As métricas de servidor Spigot do Muxe-Core. As métricas de visibilidade foram
 
 ## Limitações conhecidas
 
-- Ainda não existe grupo de servidores de jogo além de `skywars` e `bedwars`, então os outros NPCs de jogo mostram `0 jogando` e respondem que não há sala disponível.
+- Ainda não existe grupo de servidores de jogo além de `skywars`, `bedwars` e `duels`, então os outros NPCs de jogo mostram `0 jogando` e respondem que não há sala disponível.
 - As limitações da hotbar e dos seus menus estão em [Hotbar](../hotbar/README.pt-BR.md#limitações-conhecidas).

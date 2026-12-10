@@ -2,7 +2,7 @@
 
 # Hotbar
 
-The items every lobby gives to players, and the menus they open: game selector, profile, cosmetics, player visibility and lobby selector. Lives in Muxe-Core (`core:bukkit`), so every lobby of the network gets the same hotbar without configuring it: the main lobby today and, later, the lobby of each game.
+The items every lobby gives to players, and the menus they open: game selector, profile, cosmetics, player visibility and lobby selector. Lives in Muxe-Core (`core:bukkit`), so every lobby of the network gets the same hotbar without configuring it: the main lobby and the lobby of each game (such as `bedwars-lobby` and `duels-lobby`).
 
 ## User stories
 
@@ -28,6 +28,7 @@ On a server whose kind is in `hotbar.server-kinds` (only `LOBBY` by default; aut
 | 9 | Nether star, glowing | `&aSelecionar lobby` | Opens the lobby selector |
 
 - Items are used with a right click, in the air or on a block. An item only acts in its own slot and with its own material.
+- On a game lobby, the game adds its own menu item to slot 3 (the emerald `Menu do Bed Wars` or `Menu do Duels`, `lobby.menu-item` in the game's config) through `LobbyMenuItem` of the Minigame API, and gives it back when the player leaves build mode.
 - Right clicks share the anti-spam of Muxe-Core (`spam.*`) with NPCs, cash registers, social media heads and the parkour items: three uses within 1 second block them for 3 seconds with `&cAguarde 2,9s para usar novamente.`
 - Hotbar items do nothing while the player is in [build mode](../../development/core-api/README.md#build-mode). When a staff member leaves build mode, the hotbar comes back, with the current visibility dye.
 - While a player runs the [parkour](../parkour/README.md), slots 4 to 6 hold the parkour items (`Reiniciar Parkour`, `Voltar ao Checkpoint`, `Parar Parkour`) instead: the cosmetics chest of slot 5 is put away and comes back when the run ends.
@@ -137,7 +138,7 @@ Slots in `menus` are inventory slots, from 0 (top left) to 53, like in the shop.
 | Key | Default | Description |
 |---|---|---|
 | `menus.game-selector.title`, `rows` | `Selecionar jogo`, `4` | Game selector title and height. |
-| `menus.game-selector.buttons.<id>` | 14 games and `custom-room` | `slot`, `item` and, optionally, `game` (a server group), `shop` (a shop category id; empty for the default one) or `command` (a command the player runs after the menu closes). Placeholder: `{players}`. |
+| `menus.game-selector.buttons.<id>` | 14 games and `custom-room` | `slot`, `item` and, optionally, `game` (a server group, with an optional `menu`, the id of a menu that game opens on its own servers), `shop` (a shop category id; empty for the default one) or `command` (a command the player runs after the menu closes). Placeholder: `{players}`. |
 | `menus.profile.title`, `rows` | `Meu perfil`, `6` | Profile title and height. |
 | `menus.profile.head` | Slot `13`, the player's head named `{name}` | `slot` and `item` of the head. Placeholders: `{player}` (plain name), `{name}` (name with the tag prefix and color), `{first-login}`, `{credits}`. |
 | `menus.profile.ranks.line`, `ranks.permanent`, `ranks.expires` | `&7Rank: {rank} &7({time})`, `Vitalício`, ` &7Acaba em: {remaining}` | Lore line added for each rank (`{rank}` is the rank tag, such as `&aVIP`; `{time}` is the time the rank was given for, in its largest unit, or `ranks.permanent`) and, for a timed rank, the line with the time left (`{remaining}`). |
@@ -226,6 +227,7 @@ The profile reads the account with `FindAccountQuery`.
 - [x] The hotbar is given only on the server kinds in `hotbar.server-kinds`, in slots 1, 2, 5, 8 and 9, with the reference names.
 - [x] The visibility dye cycles through the three options, and the choice is saved in PostgreSQL and read back.
 - [x] The game selector shows the configured buttons, with `{players}` as the sum of the group's players, sends the player to the group and opens the shop on `shop` buttons.
+- [x] A `game` button with `menu` opens that game's menu where the game offers it, and sends the player to the game elsewhere (`GameMenusTest`).
 - [x] The profile shows the player's head, displayed tag, first login, credits and ranks.
 - [x] The lobby selector lists the lobbies of the current group in number order, centered, lime for the current one and gray for the others.
 - [x] Three quick uses start a 3-second cooldown with the remaining time as `2,9`.

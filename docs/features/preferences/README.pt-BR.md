@@ -14,7 +14,7 @@ O menu `Preferências` do `Meu perfil`, onde cada jogador escolhe como a rede o 
 ## Como funciona
 
 - **Menu:** `Preferências`, 6 linhas, aberto pelo `Preferências` (slot 31) do `Meu perfil`, com `Voltar` no slot 49 (`Para Meu perfil`). Três abas nos slots 1 a 3: `Geral` (repetidor), `Social` (cookie) e `Privacidade` (funil). A aba aberta diz `Selecionado.`, as outras `Clique para selecionar.`; a linha de vidros embaixo delas (slots 9 a 17) é cinza, com um vidro verde-limão sob a aba aberta.
-- **Entradas:** cada preferência mostra o ícone e, logo abaixo, um corante com o mesmo nome e lore; clicar em qualquer um muda na hora e salva. Uma opção liga/desliga mostra `Valor: Ativado` (corante verde-limão, nome verde) ou `Valor: Desativado` (corante cinza, nome cinza) e `Clique para desativar.`/`Clique para ativar.`. `Mensagens privadas` alterna `Público` → `Limitado` → `Amigos` → `Desativado`, listando as quatro com a escolhida marcada e `Clique para trocar para <próxima>.`
+- **Entradas:** cada preferência mostra o ícone e, logo abaixo, um corante com o mesmo nome e lore; clicar em qualquer um muda na hora, salva e toca um clique (`change-sound`). Uma opção liga/desliga mostra `Valor: Ativado` (corante verde-limão, nome verde) ou `Valor: Desativado` (corante cinza, nome cinza) e `Clique para desativar.`/`Clique para ativar.`. `Mensagens privadas` alterna `Público` → `Limitado` → `Amigos` → `Desativado`, listando as quatro com a escolhida marcada e `Clique para trocar para <próxima>.`
 - **Geral:** `Bate-papo` (slot 29, ativado), `Confirmar voltar para o lobby` (31, desativado) e `Formato da tag` (33, só Ultra+), que abre o menu `Formato da tag`.
 - **Social:** `Mensagens privadas` (28, Público), `Convite para party` (30, ativado), `Convite para clan` (32, ativado) e `Pedidos de amizade` (34, ativado).
 - **Privacidade:** `Visibilidade de estatísticas` (29, ativado), `Site: Mostrar Discord` (31, ativado) e `Site: Congelar estatísticas` (33, ativado).
@@ -87,6 +87,7 @@ Não se aplica.
 - [x] Padrões, liga/desliga e o ciclo de mensagens privadas (`PreferencesTest`), salvos por preferência (`PostgresPreferenceRepositoryIntegrationTest`).
 - [x] Bate-papo desativado esconde o chat dos outros (`PreferenceServiceTest`); o `/lobby` pede duas vezes em 5 s (`PreferencesPagesTest`); convites de party desativados são recusados (`PartyCoordinatorTest`).
 - [x] `Preferências` abre com um jeito de voltar ao perfil (`ProfileMenuTest`).
+- [x] Mudar uma preferência ou escolher um formato da tag faz o clique nos dois idiomas (`PreferencesPagesTest`, `TagFormatPagesTest`).
 - [x] `Formato da tag` mostra os seis formatos com o exemplo de quem vê e bloqueia cinco deles sem Ultra+ (`TagFormatPagesTest`); cada formato monta a linha do chat, o exemplo e a name tag, e quem usa outro formato recebe a própria linha do chat (`TagFormatLookTest`); o formato é salvo e lido (`PreferencesTest`).
 - [ ] Conferido no jogo.
 

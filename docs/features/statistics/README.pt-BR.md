@@ -69,6 +69,8 @@ Não se aplica.
 - [x] O menu dos jogos lista os dez jogos nos slots da referência, com `Voltar` só quando aberto pelo perfil (`StatsPagesTest`).
 - [x] A página do Bed Wars mostra os contadores da vida toda com ponto nos milhares e o ícone de nível (`StatsPagesTest`).
 - [x] Os contadores da vida toda são lidos por modo e os períodos menores são ignorados (`PostgresBedWarsTotalsRepositoryIntegrationTest`).
+- [x] A página do Duels mostra cada família com o nível e o objetivo, e uma família com vários modos abre uma página com um item por modo (`StatsPagesTest`).
+- [x] Os contadores da vida toda do Duels são lidos por família e modo e os períodos menores são ignorados (`PostgresDuelsTotalsRepositoryIntegrationTest`); a fórmula de nível do Duels bate com o menu de níveis (`DuelsLevelsTest`).
 - [x] `Ver estatísticas` abre as estatísticas com um jeito de voltar ao perfil (`ProfileMenuTest`).
 - [ ] Conferido no jogo.
 
@@ -79,4 +81,4 @@ Se os contadores não puderem ser lidos, a página do Bed Wars ou do Duels abre 
 ## Limitações conhecidas
 
 - Só o Bed Wars e o Duels têm estatísticas de verdade; os outros jogos mostram zeros até existirem.
-- Os ícones de nível ficam configurados duas vezes, no core e no plugin do BedWars.
+- Os ícones de nível ficam configurados duas vezes, no core e nos plugins do BedWars e do Duels.

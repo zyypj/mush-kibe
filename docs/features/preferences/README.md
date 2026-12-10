@@ -14,7 +14,7 @@ The `Preferências` menu of `Meu perfil`, where each player chooses how the netw
 ## How it works
 
 - **Menu:** `Preferências`, 6 rows, opened by `Preferências` (slot 31) of `Meu perfil`, with `Voltar` at slot 49 (`Para Meu perfil`). Three tabs at slots 1 to 3: `Geral` (repeater), `Social` (cookie) and `Privacidade` (hopper). The open tab says `Selecionado.`, the others `Clique para selecionar.`; the row of panes under them (slots 9 to 17) is grey with a lime pane under the open tab.
-- **Entries:** each preference shows its icon and, right under it, a dye with the same name and lore; clicking either changes it at once and saves it. A toggle shows `Valor: Ativado` (lime dye, green name) or `Valor: Desativado` (grey dye, grey name) and `Clique para desativar.`/`Clique para ativar.`. `Mensagens privadas` cycles `Público` → `Limitado` → `Amigos` → `Desativado`, listing all four with the selected one marked and `Clique para trocar para <next>.`
+- **Entries:** each preference shows its icon and, right under it, a dye with the same name and lore; clicking either changes it at once, saves it and plays a click (`change-sound`). A toggle shows `Valor: Ativado` (lime dye, green name) or `Valor: Desativado` (grey dye, grey name) and `Clique para desativar.`/`Clique para ativar.`. `Mensagens privadas` cycles `Público` → `Limitado` → `Amigos` → `Desativado`, listing all four with the selected one marked and `Clique para trocar para <next>.`
 - **Geral:** `Bate-papo` (slot 29, on), `Confirmar voltar para o lobby` (31, off) and `Formato da tag` (33, Ultra+ only), which opens the `Formato da tag` menu.
 - **Social:** `Mensagens privadas` (28, Público), `Convite para party` (30, on), `Convite para clan` (32, on) and `Pedidos de amizade` (34, on).
 - **Privacidade:** `Visibilidade de estatísticas` (29, on), `Site: Mostrar Discord` (31, on) and `Site: Congelar estatísticas` (33, on).
@@ -87,6 +87,7 @@ None.
 - [x] Defaults, toggles and the private messages cycle (`PreferencesTest`), saved per preference (`PostgresPreferenceRepositoryIntegrationTest`).
 - [x] Chat off hides other players' chat (`PreferenceServiceTest`); `/lobby` asks twice within 5 s (`PreferencesPagesTest`); party invites off are refused (`PartyCoordinatorTest`).
 - [x] `Preferências` opens with a way back to the profile (`ProfileMenuTest`).
+- [x] Changing a preference or choosing a tag format clicks in both languages (`PreferencesPagesTest`, `TagFormatPagesTest`).
 - [x] `Formato da tag` shows the six formats with the viewer's example and locks five of them without Ultra+ (`TagFormatPagesTest`); each format renders the chat line, the example and the name tag, and a viewer with another format gets their own chat line (`TagFormatLookTest`); the format is saved and parsed (`PreferencesTest`).
 - [ ] Checked in game.
 

@@ -30,9 +30,9 @@ Daily and weekly missions shared by every game mode, with a credit path that pay
 
 ### Menu
 
-- `MissionMenus.open(player, back)` opens `Missões do Bed Wars` with one row per category: the category icon (`Progresso: done/total` and the time left until the day or week ends) followed by its missions. A mission in progress has a yellow name, glows and ends with `&eEm progresso.`; a completed one has a green name (`&a`), does not glow and ends with `&aCompleta!`.
+- `MissionMenus.open(player, back)` opens the game's menu (`menu.title`: `Missões do Bed Wars`, `Missões do Duels`) with one row per category: the category icon (`Progresso: done/total` and the time left until the day or week ends) followed by its missions. A mission in progress has a yellow name, glows and ends with `&eEm progresso.`; a completed one has a green name (`&a`), does not glow and ends with `&aCompleta!`.
 - `MissionMenus.open(player, back, extras)` lets the game add its own buttons to the menu, such as the mode filter of Duels.
-- `back` follows the server rule for menus: a menu opened from another menu shows `Voltar` (slot 48) back to it and has 6 rows; opened directly (NPC, item, command) it has none and 5 rows, as in the export.
+- `back` follows the server rule for menus: a menu opened from another menu shows `Voltar` (slot 48 by default) back to it and has `rows-with-back` rows (6 by default); opened directly (NPC, item, command) it has none and `rows` rows (5), as in the export. Duels keeps 5 rows in both, with `Voltar` at slot 40.
 
 ## Commands
 
@@ -74,6 +74,7 @@ None besides the command and query metrics.
 
 - [Credits](../credits/README.md): mission credits are added to the balance.
 - [BedWars](../bedwars/README.md#missions): the first game with missions.
+- [Duels](../duels/README.md): missions per family with a mode filter (`MissionFilter`) and the mode named in the XP reward.
 
 ## Acceptance criteria
 
@@ -81,6 +82,7 @@ None besides the command and query metrics.
 - [x] Completing every weekly mission advances the credit path (`MissionsTest`).
 - [x] Saving pays credits and the game reward once, and a new day or week starts from zero (`MissionsTest`).
 - [x] Progress survives a round trip through PostgreSQL, per game, mission and period (`PostgresMissionRepositoryIntegrationTest`).
+- [x] A game filter keeps only the missions the player chose (`MissionsTest`), and the XP reward names the mode of the mission (`MissionViewTest`).
 - [x] The completion line, its hover and the match summary follow the reference (`BedWarsMissionsTest`).
 - [ ] Missions complete and show in game (checked in game).
 

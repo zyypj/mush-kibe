@@ -37,7 +37,7 @@ The BedWars cosmetics have their own `/cosmeticos dar`, described in [BedWars](.
 | Permission | Grants |
 |---|---|
 | `muxe.credits.admin` | `/creditos ver`, `dar` and `remover`. |
-| `muxe.cosmetic.all` | Owning every BedWars cosmetic (ops by default) and every lobby title. |
+| `muxe.cosmetic.all` | Owning every BedWars and Duels cosmetic (ops by default) and every lobby title. |
 | `muxe.cosmetic.ultra` | Owning the cosmetics marked `Incluso no ULTRA`. Migration V14 gives it to the `ultra` group. |
 | `muxe.cosmetic.vip` | Owning the cosmetics marked `Incluso no VIP` (and, on the ULTRA and ULTRA+ tiers, the VIP ones too). Not given by a migration: give it to the `vip` group. |
 | `muxe.cosmetic.ultraplus` | Owning the cosmetics marked `Incluso no ULTRA+`, and the ULTRA and VIP ones. Migration V24 gives it to the `ultra+` group. |
@@ -71,6 +71,7 @@ Commands and queries in `br.com.muxe.core.common`: `ChangeCreditsCommand`, `Find
 
 - [Lobby](../lobby/README.md): the scoreboard `{credits}`.
 - [BedWars](../bedwars/README.md#bed-destruction-cosmetics): the bed destruction cosmetics.
+- [Duels](../duels/README.md): the kill, victory and projectile trail cosmetics, bought with credits like the BedWars ones.
 - [Titles](../titles/README.md): the lobby titles are cosmetics of category `lobby-title`, and the `muxe.cosmetic.*` permissions unlock them too.
 - [Missions](../missions/README.md) and [Ultra+](../ultra-plus/README.md): they add credits to the balance.
 
@@ -89,4 +90,4 @@ If the database is unavailable, the command answers `rank-failed` and nothing ch
 ## Known limitations
 
 - The [shop](../shop/README.md) lists credit packages but does not deliver them yet.
-- Other servers learn about a change only when they reload the balance (lobby every 30 seconds, BedWars when the player joins or opens a menu).
+- Other servers learn about a change only when they reload the balance (lobby every 30 seconds, BedWars and Duels when the player joins or opens a menu).
