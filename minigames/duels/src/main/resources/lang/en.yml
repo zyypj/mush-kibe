@@ -364,7 +364,7 @@ messages:
   duels-usage:
     - "&e/duels entrar <mode> &7- Joins a room of the mode."
     - "&e/duels iniciar &7- Starts the match without waiting for the minimum."
-    - "&e/duels finalizar &7- Ends the match without a winner."
+    - "&e/duels finalizar &7- Ends the match; the team left standing wins."
   decimal-separator: "."
   kill: "{victim} &edied to {killer}&e."
   death: "{victim} &edied."

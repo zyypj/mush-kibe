@@ -677,7 +677,7 @@ messages:
   bedwars-usage:
     - "&e/bedwars entrar <mode> &7- Joins a room of the mode."
     - "&e/bedwars iniciar &7- Starts the game without waiting for the minimum."
-    - "&e/bedwars finalizar &7- Ends the game with no winner."
+    - "&e/bedwars finalizar &7- Ends the game; the team left standing wins."
   inventory-full: "&cYour inventory is full."
   purchase-limit: "&cYou have reached the purchase limit for this item."
   hotbar-slot-full: "&cThis hotbar slot already has the maximum number of entries."

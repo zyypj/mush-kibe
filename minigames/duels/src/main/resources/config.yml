@@ -1430,7 +1430,7 @@ messages:
   duels-usage:
     - "&e/duels entrar <modo> &7- Entra numa sala do modo."
     - "&e/duels iniciar &7- Começa a partida sem esperar o mínimo."
-    - "&e/duels finalizar &7- Encerra a partida sem vencedor."
+    - "&e/duels finalizar &7- Encerra a partida; vence o time que restar."
   decimal-separator: ","
   kill: "{victim} &emorreu para {killer}&e."
   death: "{victim} &emorreu."

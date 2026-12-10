@@ -100,7 +100,7 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 | `/duels iniciar` | Num servidor de partidas: inicia a sala de espera em que você está sem esperar o mínimo. | `muxe.duels.admin` |
 | `/duel <jogador>`, `/duelo <jogador>` | Num lobby do Duels: desafia um jogador de um lobby do Duels para um duelo privado. | |
 | `/duel aceitar <jogador>` | Num lobby do Duels: aceita o desafio desse jogador. | |
-| `/duels finalizar` | Num servidor de partidas: encerra a partida em que você está. | `muxe.duels.admin` |
+| `/duels finalizar` | Num servidor de partidas: encerra a partida em que você está; vence o time que restar. | `muxe.duels.admin` |
 | `/arena ...` | Num lobby do Duels: cria e configura arenas (Minigame API). | `muxe.minigame.setup` |
 
 ## Permissões

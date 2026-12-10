@@ -100,7 +100,7 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 | `/duel <jogador>`, `/duelo <jogador>` | On a Duels lobby: challenges a player of a Duels lobby to a private duel. | |
 | `/duel aceitar <jogador>` | On a Duels lobby: accepts the challenge of that player. | |
 | `/duels iniciar` | On a match server: starts the waiting room you are in without waiting for the minimum. | `muxe.duels.admin` |
-| `/duels finalizar` | On a match server: ends the match you are in. | `muxe.duels.admin` |
+| `/duels finalizar` | On a match server: ends the match you are in; the team left standing wins. | `muxe.duels.admin` |
 | `/arena ...` | On a Duels lobby: creates and sets up arenas (Minigame API). | `muxe.minigame.setup` |
 
 ## Permissions
