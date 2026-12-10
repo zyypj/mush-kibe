@@ -5,10 +5,6 @@ import br.com.muxe.core.common.cqrs.query.QueryBus;
 import br.com.muxe.core.common.persistence.transaction.Transactions;
 import br.com.muxe.minigame.bedwars.stats.application.command.RecordMatchCommand;
 import br.com.muxe.minigame.bedwars.stats.application.command.RecordMatchHandler;
-import br.com.muxe.minigame.bedwars.stats.application.command.ToggleFavouriteMapCommand;
-import br.com.muxe.minigame.bedwars.stats.application.command.ToggleFavouriteMapHandler;
-import br.com.muxe.minigame.bedwars.stats.application.query.FindFavouriteMapsHandler;
-import br.com.muxe.minigame.bedwars.stats.application.query.FindFavouriteMapsQuery;
 import br.com.muxe.minigame.bedwars.stats.application.query.FindPlayerStatsHandler;
 import br.com.muxe.minigame.bedwars.stats.application.query.FindPlayerStatsQuery;
 import br.com.muxe.minigame.bedwars.stats.application.query.FindTopHandler;
@@ -36,9 +32,7 @@ public final class StatsModule {
         ZoneId zone
     ) {
         commands.register(RecordMatchCommand.class, new RecordMatchHandler(stats, transactions, clock, zone));
-        commands.register(ToggleFavouriteMapCommand.class, new ToggleFavouriteMapHandler(stats, transactions, clock));
         queries.register(FindPlayerStatsQuery.class, new FindPlayerStatsHandler(stats, transactions, clock, zone));
         queries.register(FindTopQuery.class, new FindTopHandler(stats, transactions, clock, zone));
-        queries.register(FindFavouriteMapsQuery.class, new FindFavouriteMapsHandler(stats, transactions));
     }
 }

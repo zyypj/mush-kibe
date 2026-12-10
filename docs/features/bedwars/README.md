@@ -639,13 +639,13 @@ The Percevejo can be bought now: thrown, its snowball spawns a silverfish of the
 | `<server>/previa_aura/` | The aura preview world. Deployed to the BedWars lobby only, never committed. |
 | `bedwars.player_stats` | One row per player, mode (and `geral`), period (`diario`, `semanal`, `mensal`, `total`) and period start, with every counter and the XP. Migration `V1__create_player_stats_and_favourite_maps.sql`. |
 | `bedwars.recorded_matches` | The id of every match already saved, claimed in the same transaction as its stats, so a match saved twice counts once. Migration `V2__create_recorded_matches.sql`. |
-| `bedwars.favourite_maps` | Favourite arenas of each player. |
+| `core.favourite_maps` (game `bedwars`) | Favourite arenas of each player, shared by every server so the map menu shows them anywhere. Core migration `V25__create_favourite_maps.sql` copies the old `bedwars.favourite_maps`, and BedWars migration `V7__drop_favourite_maps.sql` drops it. Toggled with `ToggleFavouriteMapCommand` and read with `FindFavouriteMapsQuery` (`br.com.muxe.core.common.play`). |
 | `bedwars.preferences` | The BedWars preferences of each player (`show_level`, `tnt_timer`, `chest_deposit`). Migration `V4__create_preferences.sql`. |
 | `bedwars.quick_buy` | The quick buy of each player: the 21 item ids in order (`''` for an empty position). Migration `V3__create_quick_buy.sql`. |
 | `bedwars.favourite_team_color` | The favourite team colour of each player (`team_color`, the colour id). A player without a favourite has no row. Migration `V6__create_favourite_team_color.sql`. |
 | `bedwars.hotbar_layout` | The hotbar layout of each player: 9 texts, one per slot, each a comma-separated list of entries (`c:<category id>` or `i:<item id>`, `''` for an empty slot). Migration `V5__create_hotbar_layout.sql`. |
 
-Commands and queries in `br.com.muxe.minigame.bedwars.stats`: `RecordMatchCommand`, `ToggleFavouriteMapCommand`, `FindPlayerStatsQuery`, `FindTopQuery`, `FindFavouriteMapsQuery`.
+Commands and queries in `br.com.muxe.minigame.bedwars.stats`: `RecordMatchCommand`, `FindPlayerStatsQuery`, `FindTopQuery`.
 
 ## Metrics
 
@@ -678,7 +678,7 @@ Commands and queries in `br.com.muxe.minigame.bedwars.stats`: `RecordMatchComman
 - [x] Cosmetic states, prices, sorting and lore follow the exports (`CosmeticCatalogTest`).
 - [x] The kill message sets, their recorded previews, whose set is used, the lifetime counters, the fallback and the random draw follow the rules above (`MessageSetsTest`, `KillAnnouncerTest`, `KillMessagesTest`, `LifetimeTallyTest`, `OrdinalTest`, `KillMessageCosmeticTest`).
 - [x] The wood types menu, the rank inclusion and the wood the shop delivers follow the rules above (`WoodTypeCosmeticTest`, `WoodTypesTest`, `WoodDeliveryTest`, `CosmeticAccessTest`, `CosmeticListSettingsTest`).
-- [x] Deaths, assists, beds lost, XP and match outcomes are counted (`RoomStatsTest`); periods, counters, tops and favourites are saved (`StatsHandlersTest`, `StatCountersTest`, `StatsPeriodTest`, `PostgresBedWarsStatsRepositoryIntegrationTest`).
+- [x] Deaths, assists, beds lost, XP and match outcomes are counted (`RoomStatsTest`); periods, counters, tops are saved (`StatsHandlersTest`, `StatCountersTest`, `StatsPeriodTest`, `PostgresBedWarsStatsRepositoryIntegrationTest`); favourite maps are saved per game in the core (`PlayHandlersTest`, `PostgresPlayRepositoriesIntegrationTest`).
 - [x] Matchmaking picks the fullest open room or asks the emptiest server for one (`MatchmakerTest`).
 - [x] Lobby NPCs, menus, tops, the mode selector, level badges, the statistics NPC and the lobby scoreboard follow the exports and annex 1 (`LobbyViewTest`, `LobbyFormatTest`).
 - [ ] A full match checked in game.

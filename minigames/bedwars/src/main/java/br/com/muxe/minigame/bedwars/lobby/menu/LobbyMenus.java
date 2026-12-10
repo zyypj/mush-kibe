@@ -3,23 +3,24 @@ package br.com.muxe.minigame.bedwars.lobby.menu;
 import br.com.muxe.core.bukkit.api.MuxeCore;
 import br.com.muxe.core.bukkit.item.ItemBuilder;
 import br.com.muxe.core.bukkit.menu.Menu;
+import br.com.muxe.core.bukkit.play.matchmaking.MatchConnector;
+import br.com.muxe.core.bukkit.play.matchmaking.RoomDirectory;
+import br.com.muxe.core.bukkit.play.network.ArenaInfo;
 import br.com.muxe.core.bukkit.prompt.ChatPrompts;
 import br.com.muxe.core.bukkit.stats.LevelBadges;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.common.language.domain.Language;
 import br.com.muxe.core.common.language.domain.Localized;
+import br.com.muxe.core.common.play.application.command.ToggleFavouriteMapCommand;
+import br.com.muxe.core.common.play.application.query.FindFavouriteMapsQuery;
 import br.com.muxe.core.common.stats.domain.BedWarsLevels;
 import br.com.muxe.minigame.api.arena.ArenaSchema;
 import br.com.muxe.minigame.api.cosmetic.menu.MenuSlot;
 import br.com.muxe.minigame.api.lobby.top.TagColors;
 import br.com.muxe.minigame.api.lobby.top.TopData;
 import br.com.muxe.minigame.api.lobby.top.TopEntry;
-import br.com.muxe.core.bukkit.play.matchmaking.MatchConnector;
-import br.com.muxe.core.bukkit.play.matchmaking.RoomDirectory;
-import br.com.muxe.core.bukkit.play.network.ArenaInfo;
 import br.com.muxe.minigame.bedwars.lobby.LobbyLines;
-import br.com.muxe.minigame.bedwars.stats.application.command.ToggleFavouriteMapCommand;
-import br.com.muxe.minigame.bedwars.stats.application.query.FindFavouriteMapsQuery;
+import br.com.muxe.minigame.bedwars.room.BedWarsMatch;
 import br.com.muxe.minigame.bedwars.stats.application.query.FindPlayerStatsQuery;
 import br.com.muxe.minigame.bedwars.stats.domain.PlayerStats;
 import br.com.muxe.minigame.bedwars.stats.domain.StatsPeriod;
@@ -126,7 +127,7 @@ public final class LobbyMenus {
     }
 
     public void openMaps(Player player, String mode, int page, Optional<String> search) {
-        core.queries().ask(new FindFavouriteMapsQuery(player.getUniqueId())).whenCompleteAsync((favourites, error) -> {
+        core.queries().ask(new FindFavouriteMapsQuery(player.getUniqueId(), BedWarsMatch.GAME)).whenCompleteAsync((favourites, error) -> {
             if (player.isOnline()) {
                 showMaps(player, mode, page, search, error == null ? favourites : Set.of());
             }
@@ -156,7 +157,7 @@ public final class LobbyMenus {
                 .replacing("map", arena.displayName(), "available", String.valueOf(rooms.available()), "total", String.valueOf(rooms.total()));
             builder.button(menu.slots().get(index), icon, context -> {
                 if (context.isRightClick()) {
-                    core.commands().dispatch(new ToggleFavouriteMapCommand(player.getUniqueId(), arena.name()))
+                    core.commands().dispatch(new ToggleFavouriteMapCommand(player.getUniqueId(), BedWarsMatch.GAME, arena.name()))
                         .whenCompleteAsync((result, error) -> openMaps(player, mode, current, search), core.mainThread());
                     return;
                 }

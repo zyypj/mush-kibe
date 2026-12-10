@@ -25,10 +25,8 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import java.util.function.ToLongFunction;
 
@@ -81,10 +79,6 @@ public final class PostgresBedWarsStatsRepository implements BedWarsStatsReposit
     private static final Column<UUID> MATCH_ID = RECORDED.column("match_id", SqlType.UUID);
     private static final Column<Instant> RECORDED_AT = RECORDED.column("recorded_at", SqlType.TIMESTAMPTZ);
 
-    private static final Table FAVOURITES = Table.of("bedwars", "favourite_maps");
-    private static final Column<UUID> FAVOURITE_PLAYER = FAVOURITES.column("player_id", SqlType.UUID);
-    private static final Column<String> ARENA = FAVOURITES.column("arena", SqlType.TEXT);
-    private static final Column<Instant> CREATED_AT = FAVOURITES.column("created_at", SqlType.TIMESTAMPTZ);
 
     private static final Column<String> TOTAL_MODE = Sql.parameter("total_mode", SqlType.TEXT);
     private static final Column<String> TOTAL_PERIOD = Sql.parameter("total_period", SqlType.TEXT);
@@ -134,23 +128,6 @@ public final class PostgresBedWarsStatsRepository implements BedWarsStatsReposit
 
     private static final Map<TopCategory, Select<TopEntry>> TOPS = tops();
 
-    private static final Select<String> FIND_FAVOURITES = Sql.select(ARENA).from(FAVOURITES)
-        .where(FAVOURITE_PLAYER.eq())
-        .orderBy(ARENA.asc())
-        .map(row -> row.get(ARENA))
-        .named("bedwars.favourites.find");
-
-    private static final Write<Void> UNFAVOURITE = Sql.deleteFrom(FAVOURITES)
-        .where(FAVOURITE_PLAYER.eq().and(ARENA.eq()))
-        .named("bedwars.favourites.remove");
-
-    private static final Write<Void> FAVOURITE = Sql.<Void>insertInto(FAVOURITES)
-        .value(FAVOURITE_PLAYER)
-        .value(ARENA)
-        .value(CREATED_AT)
-        .onConflict(FAVOURITE_PLAYER, ARENA).doNothing()
-        .named("bedwars.favourites.add");
-
     @Override
     public void record(MatchOutcome outcome, Instant at, ZoneId zone) {
         StatCounters added = StatCounters.ZERO.plus(outcome);
@@ -193,20 +170,6 @@ public final class PostgresBedWarsStatsRepository implements BedWarsStatsReposit
             ranked.add(new TopEntry(ranked.size() + 1, entry.playerId(), entry.name(), entry.value(), entry.totalXp()));
         }
         return List.copyOf(ranked);
-    }
-
-    @Override
-    public Set<String> favouriteMaps(UUID playerId) {
-        return Collections.unmodifiableSet(new LinkedHashSet<>(FIND_FAVOURITES.list(FAVOURITE_PLAYER.is(playerId))));
-    }
-
-    @Override
-    public boolean toggleFavouriteMap(UUID playerId, String arena, Instant at) {
-        if (UNFAVOURITE.execute(FAVOURITE_PLAYER.is(playerId), ARENA.is(arena)) > 0) {
-            return false;
-        }
-        FAVOURITE.execute(FAVOURITE_PLAYER.is(playerId), ARENA.is(arena), CREATED_AT.is(at));
-        return true;
     }
 
     private static PlayerStats stats(UUID playerId, StatsPeriod period, LocalDate start) {

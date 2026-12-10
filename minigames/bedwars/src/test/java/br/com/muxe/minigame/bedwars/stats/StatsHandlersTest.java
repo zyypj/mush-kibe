@@ -10,10 +10,6 @@ import br.com.muxe.core.common.testing.DirectTransactions;
 import br.com.muxe.core.common.testing.MutableClock;
 import br.com.muxe.minigame.bedwars.stats.application.command.RecordMatchCommand;
 import br.com.muxe.minigame.bedwars.stats.application.command.RecordMatchHandler;
-import br.com.muxe.minigame.bedwars.stats.application.command.ToggleFavouriteMapCommand;
-import br.com.muxe.minigame.bedwars.stats.application.command.ToggleFavouriteMapHandler;
-import br.com.muxe.minigame.bedwars.stats.application.query.FindFavouriteMapsHandler;
-import br.com.muxe.minigame.bedwars.stats.application.query.FindFavouriteMapsQuery;
 import br.com.muxe.minigame.bedwars.stats.application.query.FindPlayerStatsHandler;
 import br.com.muxe.minigame.bedwars.stats.application.query.FindPlayerStatsQuery;
 import br.com.muxe.minigame.bedwars.stats.application.query.FindTopHandler;
@@ -40,10 +36,8 @@ class StatsHandlersTest {
     private final DirectTransactions transactions = new DirectTransactions();
     private final MutableClock clock = new MutableClock(Instant.parse("2026-11-04T15:00:00Z"));
     private final RecordMatchHandler record = new RecordMatchHandler(repository, transactions, clock, SAO_PAULO);
-    private final ToggleFavouriteMapHandler toggle = new ToggleFavouriteMapHandler(repository, transactions, clock);
     private final FindPlayerStatsHandler stats = new FindPlayerStatsHandler(repository, transactions, clock, SAO_PAULO);
     private final FindTopHandler top = new FindTopHandler(repository, transactions, clock, SAO_PAULO);
-    private final FindFavouriteMapsHandler favourites = new FindFavouriteMapsHandler(repository, transactions);
     private final UUID alice = new UUID(0, 1);
     private final UUID bruno = new UUID(0, 2);
     private final UUID carla = new UUID(0, 3);
@@ -151,23 +145,10 @@ class StatsHandlersTest {
     }
 
     @Test
-    void favouriteMapsToggle() {
-        assertThat(toggle.handle(new ToggleFavouriteMapCommand(alice, "Lighthouse"))).isEqualTo(Result.success(true));
-        assertThat(toggle.handle(new ToggleFavouriteMapCommand(alice, "Aquarium"))).isEqualTo(Result.success(true));
-
-        assertThat(favourites.handle(new FindFavouriteMapsQuery(alice))).containsExactly("Aquarium", "Lighthouse");
-
-        assertThat(toggle.handle(new ToggleFavouriteMapCommand(alice, "Lighthouse"))).isEqualTo(Result.success(false));
-        assertThat(favourites.handle(new FindFavouriteMapsQuery(alice))).containsExactly("Aquarium");
-        assertThat(favourites.handle(new FindFavouriteMapsQuery(bruno))).isEmpty();
-    }
-
-    @Test
     void invalidRequestsAreRejected() {
         MatchOutcome twice = outcome(alice, "solo", 0, MatchResult.WIN, 0);
 
         assertThatThrownBy(() -> new RecordMatchCommand(UUID.randomUUID(), List.of(twice, twice))).isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> new ToggleFavouriteMapCommand(alice, " ")).isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> new FindTopQuery(TopCategory.WINS, "solo", StatsPeriod.TOTAL, 0)).isInstanceOf(IllegalArgumentException.class);
         assertThatThrownBy(() -> new FindTopQuery(TopCategory.WINS, "solo", StatsPeriod.TOTAL, FindTopQuery.MAX_LIMIT + 1))
             .isInstanceOf(IllegalArgumentException.class);
@@ -180,11 +161,9 @@ class StatsHandlersTest {
         StatsModule.register(commands, queries, repository, transactions, clock, SAO_PAULO);
 
         commands.dispatch(new RecordMatchCommand(UUID.randomUUID(), List.of(outcome(alice, "solo", 1, MatchResult.WIN, 10)))).join();
-        commands.dispatch(new ToggleFavouriteMapCommand(alice, "Lighthouse")).join();
 
         assertThat(queries.ask(new FindPlayerStatsQuery(alice)).join().general().finalKills()).isEqualTo(1);
         assertThat(queries.ask(new FindTopQuery(TopCategory.WINS, "solo", StatsPeriod.TOTAL, 5)).join()).hasSize(1);
-        assertThat(queries.ask(new FindFavouriteMapsQuery(alice)).join()).containsExactly("Lighthouse");
     }
 
     private static MatchOutcome outcome(UUID player, String mode, long finalKills, MatchResult result, long xp) {

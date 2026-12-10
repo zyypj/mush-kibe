@@ -637,7 +637,7 @@ O Percevejo agora pode ser comprado: arremessada, a bola de neve faz surgir uma 
 | `core.owned_cosmetics`, `core.selected_cosmetics` | Cosméticos possuídos e selecionados, categoria `bedwars-cama` (e `bedwars-vitoria`, `bedwars-kill-final`, `bedwars-aura`, `bedwars-rastro`, `bedwars-mensagem-kill` e `bedwars-madeira`). Veja [Créditos e cosméticos](../credits/README.pt-BR.md). |
 | `bedwars.player_stats` | Uma linha por jogador, modo (e `geral`), período (`diario`, `semanal`, `mensal`, `total`) e início do período, com todos os contadores e o XP. Migração `V1__create_player_stats_and_favourite_maps.sql`. |
 | `bedwars.recorded_matches` | O id de cada partida já salva, reivindicado na mesma transação das estatísticas, então uma partida salva duas vezes conta uma vez só. Migração `V2__create_recorded_matches.sql`. |
-| `bedwars.favourite_maps` | Arenas favoritas de cada jogador. |
+| `core.favourite_maps` (jogo `bedwars`) | Arenas favoritas de cada jogador, compartilhadas por todos os servidores para o menu de mapas mostrá-las em qualquer um. A migração do core `V25__create_favourite_maps.sql` copia a antiga `bedwars.favourite_maps`, e a migração do BedWars `V7__drop_favourite_maps.sql` a apaga. Alternadas com `ToggleFavouriteMapCommand` e lidas com `FindFavouriteMapsQuery` (`br.com.muxe.core.common.play`). |
 | `bedwars.preferences` | As preferências de BedWars de cada jogador (`show_level`, `tnt_timer`, `chest_deposit`). Migração `V4__create_preferences.sql`. |
 | `bedwars.quick_buy` | A compra rápida de cada jogador: os 21 ids de item em ordem (`''` numa posição vazia). Migração `V3__create_quick_buy.sql`. |
 | `bedwars.favourite_team_color` | A cor de time preferida de cada jogador (`team_color`, o id da cor). Quem não tem preferida não tem linha. Migração `V6__create_favourite_team_color.sql`. |
@@ -645,7 +645,7 @@ O Percevejo agora pode ser comprado: arremessada, a bola de neve faz surgir uma 
 | `<server>/previa_quebra_de_cama/` | O mundo da prévia. Vai só para o lobby de BedWars, nunca para o repositório. |
 | `<server>/previa_aura/` | O mundo da prévia de aura. Vai só para o lobby de BedWars, nunca para o repositório. |
 
-Comandos e consultas em `br.com.muxe.minigame.bedwars.stats`: `RecordMatchCommand`, `ToggleFavouriteMapCommand`, `FindPlayerStatsQuery`, `FindTopQuery`, `FindFavouriteMapsQuery`.
+Comandos e consultas em `br.com.muxe.minigame.bedwars.stats`: `RecordMatchCommand`, `FindPlayerStatsQuery`, `FindTopQuery`.
 
 ## Métricas
 
@@ -678,7 +678,7 @@ Comandos e consultas em `br.com.muxe.minigame.bedwars.stats`: `RecordMatchComman
 - [x] Estados, preços, ordem e lore dos cosméticos seguem os exports (`CosmeticCatalogTest`).
 - [x] Os conjuntos de mensagens de kill, as prévias gravadas, de quem é o conjunto usado, os contadores da vida inteira, a alternativa e o sorteio seguem as regras acima (`MessageSetsTest`, `KillAnnouncerTest`, `KillMessagesTest`, `LifetimeTallyTest`, `OrdinalTest`, `KillMessageCosmeticTest`).
 - [x] O menu de tipos de madeira, os cosméticos por rank e a madeira que a loja entrega seguem as regras acima (`WoodTypeCosmeticTest`, `WoodTypesTest`, `WoodDeliveryTest`, `CosmeticAccessTest`, `CosmeticListSettingsTest`).
-- [x] Mortes, assistências, camas perdidas, XP e resultados das partidas são contados (`RoomStatsTest`); períodos, contadores, tops e favoritos são salvos (`StatsHandlersTest`, `StatCountersTest`, `StatsPeriodTest`, `PostgresBedWarsStatsRepositoryIntegrationTest`).
+- [x] Mortes, assistências, camas perdidas, XP e resultados das partidas são contados (`RoomStatsTest`); períodos, contadores, tops são salvos (`StatsHandlersTest`, `StatCountersTest`, `StatsPeriodTest`, `PostgresBedWarsStatsRepositoryIntegrationTest`); os mapas favoritos são salvos por jogo no core (`PlayHandlersTest`, `PostgresPlayRepositoriesIntegrationTest`).
 - [x] O matchmaking escolhe a sala aberta mais cheia ou pede uma ao servidor mais vazio (`MatchmakerTest`).
 - [x] NPCs, menus, tops, o seletor de modo, insígnias de nível, o NPC de estatísticas e a scoreboard do lobby seguem os exports e o anexo 1 (`LobbyViewTest`, `LobbyFormatTest`).
 - [ ] Uma partida completa conferida no jogo.

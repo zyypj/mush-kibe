@@ -132,27 +132,11 @@ class PostgresBedWarsStatsRepositoryIntegrationTest {
         assertThat(transactions.inTransaction("test.claim", () -> repository.claimMatch(UUID.randomUUID(), WEDNESDAY))).isTrue();
     }
 
-    @Test
-    void favouriteMapsToggle() {
-        UUID player = UUID.randomUUID();
-
-        assertThat(toggle(player, "Lighthouse")).isTrue();
-        assertThat(toggle(player, "Aquarium")).isTrue();
-        assertThat(transactions.readOnly("test.favourites", () -> repository.favouriteMaps(player))).containsExactly("Aquarium", "Lighthouse");
-
-        assertThat(toggle(player, "Lighthouse")).isFalse();
-        assertThat(transactions.readOnly("test.favourites", () -> repository.favouriteMaps(player))).containsExactly("Aquarium");
-    }
-
     private void record(MatchOutcome outcome, Instant at) {
         transactions.inTransaction("test.record", () -> {
             repository.record(outcome, at, SAO_PAULO);
             return null;
         });
-    }
-
-    private boolean toggle(UUID player, String arena) {
-        return transactions.inTransaction("test.toggle", () -> repository.toggleFavouriteMap(player, arena, WEDNESDAY));
     }
 
     private MatchOutcome outcome(UUID player, long finalKills, MatchResult result, long xp) {

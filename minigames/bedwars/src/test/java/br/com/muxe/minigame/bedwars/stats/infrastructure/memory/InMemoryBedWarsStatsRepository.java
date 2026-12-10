@@ -12,14 +12,12 @@ import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.TreeSet;
 import java.util.UUID;
 
 public final class InMemoryBedWarsStatsRepository implements BedWarsStatsRepository {
@@ -27,7 +25,6 @@ public final class InMemoryBedWarsStatsRepository implements BedWarsStatsReposit
     private static final StatsSlot TOTAL_GENERAL = new StatsSlot(PlayerStats.GENERAL, StatsPeriod.TOTAL, StatsPeriod.TOTAL_START);
 
     private final Map<UUID, Map<StatsSlot, StatCounters>> rows = new HashMap<>();
-    private final Map<UUID, Set<String>> favourites = new HashMap<>();
     private final Map<UUID, String> names = new HashMap<>();
     private final Set<UUID> recordedMatches = new HashSet<>();
 
@@ -97,21 +94,6 @@ public final class InMemoryBedWarsStatsRepository implements BedWarsStatsReposit
             entries.add(new TopEntry(entries.size() + 1, playerId, names.getOrDefault(playerId, playerId.toString()), entry.getValue(), totalXp));
         }
         return List.copyOf(entries);
-    }
-
-    @Override
-    public Set<String> favouriteMaps(UUID playerId) {
-        return Collections.unmodifiableSet(new TreeSet<>(favourites.getOrDefault(playerId, Set.of())));
-    }
-
-    @Override
-    public boolean toggleFavouriteMap(UUID playerId, String arena, Instant at) {
-        Set<String> arenas = favourites.computeIfAbsent(playerId, ignored -> new TreeSet<>());
-        if (arenas.remove(arena)) {
-            return false;
-        }
-        arenas.add(arena);
-        return true;
     }
 
     private PlayerStats stats(UUID playerId, StatsPeriod period, LocalDate start) {
