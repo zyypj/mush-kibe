@@ -175,6 +175,19 @@ parkour:
         height: 2.0375
       - text: "&cFim"
         height: 1.75625
+  sounds:
+    start:
+      sound: NOTE_PLING
+      volume: 1.0
+      pitch: 1.0
+    restart:
+      sound: NOTE_PLING
+      volume: 1.0
+      pitch: 1.0
+    checkpoint:
+      sound: NOTE_PLING
+      volume: 1.0
+      pitch: 1.0
   finish-firework:
     type: BALL_LARGE
     colors:
@@ -198,6 +211,8 @@ parkour:
 | `spam.max-clicks`, `spam.window`, `spam.cooldown` | `3`, `1s`, `3s` | Anti-spam compartilhado com a hotbar, os NPCs, as caixas registradoras e as cabeças de redes sociais. |
 
 Sem a seção `parkour`, o parkour fica desligado naquele servidor: o core registra `The parkour is off: config.yml has no 'parkour' section`, não mostra nenhum holograma e ignora as placas. O `/parkour` continua salvando os pontos, que os outros servidores do grupo mostram. Um item ou uma lista de holograma faltando, dois itens no mesmo slot, uma linha de holograma sem `text` ou `height`, ou um fogo de artifício sem cores é um erro ao ligar.
+
+Os nomes dos itens, as linhas dos hologramas e as mensagens abaixo têm sua versão em inglês no mesmo caminho do `plugins/Muxe-Core/lang/en.yml`, e cada jogador os vê no próprio [idioma](../language/README.pt-BR.md): os itens são montados no idioma de quem corre e cada linha de holograma é enviada no idioma de quem olha. `parkour-point-start` e `parkour-point-end` não têm versão em inglês, então mostram `início` e `fim` para todos.
 
 ### Mensagens
 
@@ -250,7 +265,7 @@ Nenhuma própria. `muxe_db_transaction_seconds{operation="parkour.submit_time"|"
 - [NPCs e hologramas](../npcs-and-holograms/README.pt-BR.md): o mesmo armazenamento de posicionamentos, a mesma sincronização por grupo e o mesmo `import.yml`.
 - [Hotbar](../hotbar/README.pt-BR.md): os slots 4 a 6 ficam com os itens do parkour durante a corrida; o baú de cosméticos volta depois.
 - [Lobby](../lobby/README.pt-BR.md): o voo fica desligado durante a corrida e volta depois.
-- A [API do core](../../development/core-api/README.pt-BR.md) fornece o `DisplayService` para os hologramas (com texto por jogador para o `{record}`), o `FireworkBurst` para o fogo de artifício do fim e o `SpamGuard` para o anti-spam.
+- A [API do core](../../development/core-api/README.pt-BR.md) fornece o `DisplayService` para os hologramas (com texto por jogador para o `{record}`), o `FireworkBurst` para o fogo de artifício do fim, o `SoundCue` para os sons e o `SpamGuard` para o anti-spam.
 
 ## Critérios de aceitação
 

@@ -52,7 +52,7 @@ Senhas:
 ## PostgreSQL
 
 - Escuta só na rede privada e só aceita conexões dos servidores da rede.
-- As permissões são separadas: os servidores usam um usuário que lê e escreve dados mas não altera o schema; as migrações rodam com outro usuário (`database.run-migrations: false` nos servidores que não migram). Nenhum dos dois é superusuário.
+- As permissões são separadas: os servidores usam um usuário que lê e escreve dados mas não altera o schema; as migrações rodam com outro usuário (`database.run-migrations: false` nos servidores que não migram). Essa opção só vale para o schema `core`: os plugins de auth, lobby e BedWars migram o próprio schema toda vez que habilitam. Nenhum dos dois usuários é superusuário.
 
 ## Redis
 
