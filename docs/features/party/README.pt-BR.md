@@ -47,7 +47,7 @@ Os jogadores se juntam em uma party que vale para a rede inteira: convidam uns a
 
 - Só o líder procura sala. Um membro que clica em um modo, um mapa ou em "jogar novamente" recebe `Apenas o líder da party consegue procurar salas!`.
 - Quando o líder entra, os membros online vão junto, estejam onde estiverem (um membro em outra partida sai dela e pode voltar com `/retornar` ou `/reconectar`). A sala precisa ter uma vaga livre para cada um: salas com menos vagas são puladas e uma nova sala é criada quando nenhuma serve. Um modo que não comporta a party inteira (por exemplo 9 jogadores no solo, de 8 vagas) é recusado com `Sua party tem jogadores demais para este modo.`
-- O servidor do jogo reserva uma vaga para cada membro na mesma sala (a versão 2 do `<jogo>.join_request` leva os acompanhantes).
+- O servidor do jogo reserva uma vaga para cada membro na mesma sala (o `play.join_request` leva os acompanhantes).
 - Trocar de lobby (`/jogar`, o seletor de jogos, `/lobby`) não move a party; o `/party teleportar` move.
 
 ### Teleporte

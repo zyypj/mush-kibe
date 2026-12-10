@@ -10,7 +10,7 @@ SkyWars para a rede Muxe. Fica no `minigames:skywars` (`Muxe-SkyWars`) e roda no
 
 ## Como funciona
 
-O plugin ainda é só um esqueleto (`SkyWarsPlugin` e `SkyWarsBootstrap`). Ele carrega os seus modos de jogo da configuração e cria o bootstrap da [API de minigames](../../architecture/minigame-api/README.pt-BR.md), que cria o [motor de jogo](../../architecture/game-engine/README.pt-BR.md) para o SkyWars e registra as suas métricas. Para por aí: não tem schema de arena, então o `/arena` não é registrado e nenhuma arena pode ser configurada, e nunca sobe o servidor de partidas, então não abre salas, não publica `skywars.rooms` e não joga nenhuma partida. A jogabilidade (ilhas, baús, kits, abates, vitória) ainda não foi implementada.
+O plugin ainda é só um esqueleto (`SkyWarsPlugin` e `SkyWarsBootstrap`). Ele carrega os seus modos de jogo da configuração e cria o bootstrap da [API de minigames](../../architecture/minigame-api/README.pt-BR.md), que cria o [motor de jogo](../../architecture/game-engine/README.pt-BR.md) para o SkyWars e registra as suas métricas. Para por aí: não tem schema de arena, então o `/arena` não é registrado e nenhuma arena pode ser configurada, e nunca sobe o servidor de partidas, então não abre salas, não publica salas (`play.rooms`) e não joga nenhuma partida. A jogabilidade (ilhas, baús, kits, abates, vitória) ainda não foi implementada.
 
 ## Comandos
 

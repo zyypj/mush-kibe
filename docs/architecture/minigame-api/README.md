@@ -126,7 +126,7 @@ On a match server the default world (`level-name`, usually a flat `world`) is on
 
 See [Party](../../features/party/README.md) for the player side.
 
-- **Queueing.** `MatchConnector.join` asks `PartyCheck`: a party member who is not the leader gets `party-leader-only`; a leader whose online party does not fit the mode's `maxPlayers` gets `party-too-big`. Otherwise `Matchmaker.plan(..., seats)` only picks rooms with a free seat for the leader and every online companion (`RoomInfo.hasRoom(seats)`), and creates a room when none fits. The request carries the companions; the game server reserves a seat for each one in the same room, and the lobby sends them all there. "Play again" on a match server does the same locally.
+- **Queueing.** The core owns the client side of matchmaking (`br.com.muxe.core.bukkit.play`), so every server can send a player to any game: `MuxeCore.play().connector(game)` gives the `MatchConnector` of a game, and `MinigameBootstrap.connector()` returns that same one. `MatchConnector.join` asks `PartyCheck`: a party member who is not the leader gets `party-leader-only`; a leader whose online party does not fit the largest arena of the mode (`maxPlayers`, published with each arena) gets `party-too-big`. Otherwise `Matchmaker.plan(..., seats)` only picks rooms with a free seat for the leader and every online companion (`RoomInfo.hasRoom(seats)`), and creates a room when none fits. The request carries the companions; the game server reserves a seat for each one in the same room, and the lobby sends them all there. "Play again" on a match server uses the same connector: `MatchServer.playAgainConnector()` tells it to reserve the seat locally (`joinHereWith`) when the chosen room is on this server. The room messages (`room-requesting`, `room-sending`, `room-created`, `room-unavailable`) are Muxe-Core messages.
 - **Teams.** `MatchEnvironment.parties` (`PartyGroups`, from `MuxeCore.parties()`) gives the parties present when the match starts, and `Match.start` hands them to `TeamAssigner`, which keeps each party on one team while it fits. `Match.splitParties` finds the parties that still ended on more than one team: their players are `Match.unrank`ed (`Match.ranked(id)` is `false`) and the match hears `party-split`. A game leaves unranked players out of its stats.
 - **Teleport.** On a match server, `MatchServer` answers `MuxeCore.parties().onGather`: `MatchService.gather` reserves seats in the leader's room while it has not started and has room, or keeps a spectator seat for 30 seconds once it started. Members already on the server are moved at once; the others arrive through the proxy. A reservation or a spectator seat wins over returning to an old match.
 - **Spectators.** `MatchRuntime.watch` adds a player who is not a participant: they look like a spectator, get the spectator hotbar and the board, receive the match messages and chat with everyone in it, never get an end title and are forgotten when they leave.
@@ -161,7 +161,7 @@ Always on: friendly fire is off, players not alive cannot hit, the void kills, s
 | `view` | `MatchBoard` (scoreboard), `NameTagStyle`, `EndTitles`, `TitleSweep`, `TitleRuns` | |
 | `spectator` | `Ghosts`, `Spectating`, `TeleporterMenu`, `SpectatorTargets`, `NetworkSpectators` | |
 | `listener` | `MatchListener`, `GameHandlers` | Yes |
-| `network`, `matchmaking` | Room packets, `RoomPublisher`, `MatchConnector`, `Matchmaker`, `RoomChoice`, `RoomDirectory`, `PingWindow`, `Reservations`, `PartyCheck`, `JoinNotices`, `ScheduledJoins` | Yes |
+| `network`, `matchmaking` | `RoomPublisher`, `RoomSource`, `Reservations`, `ScheduledJoins` (the packets, `MatchConnector`, `Matchmaker`, `RoomChoice`, `RoomDirectory`, `PingWindow`, `PartyCheck` and `JoinNotices` are in the core, `br.com.muxe.core.bukkit.play`) | Yes |
 | `rescue` | `StrandedPlayers` (no server), `StrandedRescue` | Partly |
 | `customroom` | `CustomRoom`, `CustomRooms`, `CustomRoomControl`, `KnockbackPage`, `RoomPort`; `customroom.bukkit`: `CustomRoomServer`, `RoomMenu`, `TeamMenu`, `RoomMenuCommand` | `customroom.bukkit`; `KnockbackPage` only for configuration |
 | `bukkit` | `BukkitStage`, `MatchWorldCells`, `MatchTicker` | Yes |
@@ -240,7 +240,7 @@ Read by `MatchSettings.from(config)` from the game's `config.yml` (`end-titles` 
 | `knockback.default` | none | Name of the [knockback profile](../../development/core-api/README.md#knockback) of every mode. Without it the server's own knockback is kept. |
 | `knockback.modes.<mode>` | | Profile of one mode, over `knockback.default`. BedWars and SkyWars use `bedwars` and `skywars`. |
 
-Messages, under `messages`: `room-joined`, `room-left`, `countdown`, `countdown-one`, `died-title`, `respawn-subtitle`, `respawn-subtitle-one`, `respawned`, `spectator-subtitle`, `cannot-break`, `reconnected`, `team-eliminated`, `match-started`, `result` (with `{top-<ranking>}` lines and `{winners}`, the winning players in their team colour), `end-subtitle` (optional: the subtitle under `VITÓRIA`/`DERROTA`, with `{winners}`, `{team-color}` and `{team}`), `result-draw`, `result-nobody`, `result-rank-1` to `result-rank-3`, `kill` and `death` (when the game has no death messages of its own), `no-arena`, `left-match`, `spectator-no-target`, `spectator-no-combat`, `global-prefix`, `global-usage`, `health-below-name`, `room-requesting`, `room-sending`, `room-created`, `room-unavailable`. Muxe-Core gives `party-leader-only`, `party-too-big` and `party-split` to every game.
+Messages, under `messages`: `room-joined`, `room-left`, `countdown`, `countdown-one`, `died-title`, `respawn-subtitle`, `respawn-subtitle-one`, `respawned`, `spectator-subtitle`, `cannot-break`, `reconnected`, `team-eliminated`, `match-started`, `result` (with `{top-<ranking>}` lines and `{winners}`, the winning players in their team colour), `end-subtitle` (optional: the subtitle under `VITÓRIA`/`DERROTA`, with `{winners}`, `{team-color}` and `{team}`), `result-draw`, `result-nobody`, `result-rank-1` to `result-rank-3`, `kill` and `death` (when the game has no death messages of its own), `no-arena`, `left-match`, `spectator-no-target`, `spectator-no-combat`, `global-prefix`, `global-usage`, `health-below-name`. Muxe-Core gives `party-leader-only`, `party-too-big`, `party-split`, `room-requesting`, `room-sending`, `room-created` and `room-unavailable` to every game.
 
 ## Languages
 
@@ -274,15 +274,13 @@ Everything the runtime shows goes out in the language of the player who reads it
 
 ## Packets
 
-Each game has its own three packets, named after the game id (`MatchPackets`):
+Every game shares three packets of the core (`PlayPackets`), each carrying the game id:
 
 | Packet | Delivery | What it carries |
 |---|---|---|
-| `<game>.rooms` | volatile, 10 s | Every 2 s, from each game server to `lobby-group` and the game group: the rooms (code, mode, arena, open, players, max, average ping of the players or unknown) and the ready arenas. Version 2 (the ping was added). |
-| `<game>.join_request` | 5 s | From a lobby to a game server: reserve a seat in a mode, arena or room, plus one for each party companion. Version 2 (the companions were added). |
-| `<game>.join_reply` | 5 s | Whether the seat was reserved, the room code and whether the room was created. |
-
-BedWars keeps `bedwars.rooms`, `bedwars.join_request` and `bedwars.join_reply`.
+| `play.rooms` | volatile, 10 s | Every 2 s, from each game server to every server: the game, the rooms (code, mode, arena, open, players, max, average ping of the players or unknown) and the ready arenas with the most players of their mode. Version 3 (the game and the arena size were added). |
+| `play.join_request` | 5 s | From any server to a game server: the game and a seat in a mode, arena or room, plus one for each party companion. Version 3 (the game was added). A game server only answers requests of its own game. |
+| `play.join_reply` | 5 s | Whether the seat was reserved, the room code and whether the room was created. |
 
 **Ping range.** `MatchServer` measures the ping of each player (`MatchService.measurePingsWith`) so every room carries the average ping of its players. A game can give `MatchConnector.matchPingsWith` a `PingWindow` (the player ping and a range) per player: the matchmaker then skips rooms with players whose average ping is outside the range, and asks for a new room when none fits. Empty rooms and rooms with unknown ping always fit.
 
@@ -308,8 +306,9 @@ BedWars keeps `bedwars.rooms`, `bedwars.join_request` and `bedwars.join_reply`.
 - `MatchServiceTest`: arriving, reservations, returning, chat, staff commands, idle matches, switching modes, rescues, the average ping of each room and spectators from another server.
 - `StrandedPlayersTest`: the 5-second grace and the 15-second retry of stranded players.
 - `CosmeticDefaultsTest`, `CosmeticMenuSettingsTest`, `CosmeticCatalogTest`, `TrailViewersTest`, `LifetimeTallyTest` and the tests of every scene animation, aura and trail: the cosmetics.
-- `PartyMatchTest`, `PartyCheckTest`, `JoinRoomRequestTest`: party seats, teams, the split warning, gathering and spectators.
+- `PartyMatchTest`: party seats, teams, the split warning, gathering and spectators.
 - `ScheduledJoinsTest`: which rooms keep a scheduled game joinable.
 - `LobbyNpcsListingTest`, `NpcLinesTest`, `TopViewTest`: the lobby NPCs, their lines and listing, and the top boards.
 - `MatchBoardTest`, `StartLengthTest`, `WaitingHotbarTest`, `SpectatorHotbarTest`: board variants, the countdown length and the optional hotbar items.
-- `ArenaSchemaTest`, `MatchmakerTest`, `RoomsPacketTest`, `ReservationsTest`, `JoinNoticesTest`, `TitleSweepTest`, `TitleRunsTest`, `EndTitlesTest`, `NameTagStyleTest`, `LiquidFlowTest`, `SpectatorTargetsTest`, `BukkitStageTest`.
+- `ArenaSchemaTest`, `ReservationsTest`, `TitleSweepTest`, `TitleRunsTest`, `EndTitlesTest`, `NameTagStyleTest`, `LiquidFlowTest`, `SpectatorTargetsTest`, `BukkitStageTest`.
+- The tests of the matchmaking client are in the core, under `br.com.muxe.core.bukkit.play`: `MatchmakerTest`, `PartyCheckTest`, `JoinNoticesTest`, `JoinMessagesTest`, `JoinRoomRequestTest` and `RoomsPacketTest`.

@@ -64,7 +64,7 @@ conecta ─► o proxy escolhe o servidor de auth menos cheio
            ou ao servidor de skywars menos cheio quando nenhum lobby do jogo está no ar
 ```
 
-Um jogador premium, ou um jogador cracked que retoma uma sessão de login do mesmo IP, é autenticado ao entrar no proxy e vai direto ao lobby menos cheio. Em um lobby de jogo, escolher um modo pede a um servidor do jogo que reserve uma vaga (`<game>.join_request`) e depois envia o jogador, e a party dele, para esse servidor. Veja [API de minigames](../minigame-api/README.pt-BR.md).
+Um jogador premium, ou um jogador cracked que retoma uma sessão de login do mesmo IP, é autenticado ao entrar no proxy e vai direto ao lobby menos cheio. Em qualquer servidor, escolher um modo pede a um servidor do jogo que reserve uma vaga (`play.join_request`) e depois envia o jogador, e a party dele, para esse servidor. Veja [API de minigames](../minigame-api/README.pt-BR.md).
 
 Até um jogador estar autenticado, o proxy recusa toda conexão a um servidor fora do grupo de auth. Veja [Roteamento da rede](../../features/network-routing/README.pt-BR.md).
 
