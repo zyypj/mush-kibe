@@ -2,7 +2,7 @@
 
 # Credits and cosmetics
 
-Credits are the network currency that buys cosmetics. Muxe-Core keeps each player's balance, the cosmetics they own and the one they selected in every category. Games such as [BedWars](../bedwars/README.md#bed-destruction-cosmetics) define their own catalogs on top of it.
+Credits are the network currency that buys cosmetics. Muxe-Core keeps each player's balance, the cosmetics they own and the one they selected in every category. Games such as [BedWars](../bedwars/README.md#bed-destruction-cosmetics) and the lobby [titles](../titles/README.md) define their own catalogs on top of it.
 
 ## User stories
 
@@ -13,7 +13,8 @@ Credits are the network currency that buys cosmetics. Muxe-Core keeps each playe
 ## How it works
 
 - Every player starts with 0 credits. A balance never goes below zero: a purchase or removal that would make it negative fails with `credits.not_enough` and changes nothing.
-- Every change is recorded with its amount, reason (`staff`, `cosmetic:<id>`...) and time.
+- Every change is recorded with its amount, reason (`staff`, `cosmetic:<id>`, `missions:<game>`, `ultra-plus-monthly-reward`) and time.
+- Credits come from staff (`/creditos dar`), from [missions](../missions/README.md) and from the [Ultra+](../ultra-plus/README.md) monthly reward.
 - A purchase spends the price and owns the cosmetic in one transaction. Buying something already owned fails with `cosmetic.already_owned` and spends nothing.
 - Staff can give a cosmetic without spending credits (`GrantCosmeticCommand`); giving one the player already owns changes nothing.
 - A player selects at most one cosmetic per category. A game decides what an unknown or missing selection means (BedWars treats it as `aleatorio`).
@@ -36,10 +37,10 @@ The BedWars cosmetics have their own `/cosmeticos dar`, described in [BedWars](.
 | Permission | Grants |
 |---|---|
 | `muxe.credits.admin` | `/creditos ver`, `dar` and `remover`. |
-| `muxe.cosmetic.all` | Owning every BedWars cosmetic (ops by default). |
+| `muxe.cosmetic.all` | Owning every BedWars cosmetic (ops by default) and every lobby title. |
 | `muxe.cosmetic.ultra` | Owning the cosmetics marked `Incluso no ULTRA`. Migration V14 gives it to the `ultra` group. |
 | `muxe.cosmetic.vip` | Owning the cosmetics marked `Incluso no VIP` (and, on the ULTRA and ULTRA+ tiers, the VIP ones too). Not given by a migration: give it to the `vip` group. |
-| `muxe.cosmetic.ultraplus` | Owning the cosmetics marked `Incluso no ULTRA+`, and the ULTRA and VIP ones. Not given by a migration: Ultra+ is not a group yet. |
+| `muxe.cosmetic.ultraplus` | Owning the cosmetics marked `Incluso no ULTRA+`, and the ULTRA and VIP ones. Migration V24 gives it to the `ultra+` group. |
 
 ## Configuration
 
@@ -64,12 +65,14 @@ Commands and queries in `br.com.muxe.core.common`: `ChangeCreditsCommand`, `Find
 
 ## Metrics
 
-None.
+`muxe_db_transaction_seconds{operation="credits.change"|"credits.find"|"cosmetics.buy"|"cosmetics.grant"|"cosmetics.select"|"cosmetics.find"}` and `muxe_cqrs_handle_seconds` for the commands and queries above.
 
 ## Integrations
 
 - [Lobby](../lobby/README.md): the scoreboard `{credits}`.
 - [BedWars](../bedwars/README.md#bed-destruction-cosmetics): the bed destruction cosmetics.
+- [Titles](../titles/README.md): the lobby titles are cosmetics of category `lobby-title`, and the `muxe.cosmetic.*` permissions unlock them too.
+- [Missions](../missions/README.md) and [Ultra+](../ultra-plus/README.md): they add credits to the balance.
 
 ## Acceptance criteria
 
@@ -85,5 +88,5 @@ If the database is unavailable, the command answers `rank-failed` and nothing ch
 
 ## Known limitations
 
-- There is no credit store yet; credits only come from staff.
+- The [shop](../shop/README.md) lists credit packages but does not deliver them yet.
 - Other servers learn about a change only when they reload the balance (lobby every 30 seconds, BedWars when the player joins or opens a menu).

@@ -27,8 +27,18 @@ O Muxe-Core carrega todas as classes de `br.com.muxe.core` quando o servidor o c
 | `mainThread()`, `async()` | Executores para a thread do servidor e para trabalho bloqueante. `async()` não é limitado: envie trabalho de banco como comando ou consulta, cujo bus é limitado (veja [Contrapressão](../../architecture/observability/README.pt-BR.md#contrapressão)). |
 | `clock()` | O relógio para injetar nos seus serviços. |
 | `messages()` | Mensagens compartilhadas do Muxe-Core. |
+| `languages()`, `texts()` | `PlayerLanguages`, o idioma de cada jogador, e o `LocalizedConfig` do próprio core (veja [Idiomas](#idiomas)). |
+| `buildMode()` | `BuildMode` (veja [Modo construção](#modo-construção)). |
 | `permissions()` | Cargos, tags e permissões dos jogadores online (veja [Cargos e permissões](#cargos-e-permissões)). |
+| `nameTags()` | `NameTags`: troca o name tag de um jogador (veja [Cargos e permissões](#cargos-e-permissões)). |
+| `sidebars()` | `SidebarOverrides`: substitui a sidebar que outro plugin desenha (veja [Scoreboard](#scoreboard)). |
+| `missions()` | `MissionGames`, onde um jogo registra suas missões e recompensas (veja [Missões](#missões)). |
 | `parties()` | As parties da rede como este servidor as vê (veja [Parties](#parties)). |
+| `knockback()` | `KnockbackService`: o perfil de knockback de cada jogador (veja [Knockback](#knockback)). |
+| `customRooms()` | `CustomRoomKit`: os menus das salas custom (veja [Salas custom](#salas-custom)). |
+| `scheduledGames()`, `scheduledPlay()` | Os modos de jogo que só abrem em horários definidos (veja [Jogos com horário](#jogos-com-horário)). |
+| `statistics()` | `StatsMenus`: os menus de estatísticas (veja [Cargos e permissões](#cargos-e-permissões)). |
+| `preferences()` | `PreferenceService`: as preferências carregadas dos jogadores online (`of`) e de qualquer jogador (`load`), veja [Preferências](../../features/preferences/README.pt-BR.md). |
 
 ## Texto
 
@@ -77,6 +87,20 @@ FileConfiguration config = PluginConfig.load(plugin);
 ```
 
 `load` salva o `config.yml` padrão quando não há nenhum, depois escreve no arquivo do servidor todas as chaves do `config.yml` do jar que faltam nele, sem mudar os valores que já estão lá, e lê o arquivo de novo. Um plugin atualizado com seções ou mensagens novas continua funcionando num servidor cujo arquivo foi criado por uma versão antiga. O BedWars e o Muxe-Core carregam a configuração assim. Sem isso, uma seção que só o jar tem é lida como uma seção vazia, e uma leitura com valor padrão explícito (como `getString("material", "")`) devolve esse padrão.
+
+O `PluginConfig` fica no pacote `br.com.muxe.core.bukkit.config`, junto com o `DefaultedSections.of(config, path)`, que dá a seção em `path`, ou a seção padrão do jar quando a do servidor falta ou está vazia.
+
+### Durações por extenso
+
+```java
+DurationWords words = DurationWords.from(texts.in(language));
+String played = words.full(Duration.ofSeconds(3725));
+String left = words.largest(Duration.ofSeconds(3725));
+```
+
+- `from(root)` lê os nomes das unidades, no singular e no plural (`day`, `days`, `hour`, `hours`, `minute`, `minutes`, `second`, `seconds`), da seção `time-units` de uma raiz de configuração; o que faltar vem do `DurationWords.PORTUGUESE`.
+- `full(duration)` escreve todas as unidades que não são zero (`1 hora 2 minutos 5 segundos`), e `0 segundos` para zero. `largest(duration)` escreve só a maior unidade, arredondada para baixo (`1 hora`).
+- O perfil e os menus do Ultra+ usam isso.
 
 ### Editor de configuração
 
@@ -195,7 +219,7 @@ ChatPrompts prompts = ChatPrompts.start(plugin, core.clock());
 prompts.ask(player, Duration.ofSeconds(60), code -> apply(code), () -> cancelled(), () -> expired());
 ```
 
-- A próxima mensagem do jogador no chat vira a resposta e não aparece no chat. Digitar `cancelar` cancela; depois do tempo limite roda o callback de expiração. As respostas chegam na main thread.
+- A próxima mensagem do jogador no chat vira a resposta e não aparece no chat. Digitar `cancelar` ou `cancel` cancela; depois do tempo limite roda o callback de expiração. As respostas chegam na main thread.
 - A lista de espera é o `PendingPrompts` do `core:common`, testado com um `MutableClock`.
 
 ### Perguntas na bigorna
@@ -481,6 +505,7 @@ MojangSkins.standard().byName("Notch").thenAccept(found -> ...);
 - Os cliques são lidos da rede: o `PacketInterceptor` adiciona um handler do Netty na conexão de cada jogador e avisa sobre o `PacketPlayInUseEntity`, porque o servidor ignora cliques em entidades que ele não conhece. Cada interceptador tem um nome de handler próprio, então vários serviços (NPCs, suportes de exibição) podem ler cliques ao mesmo tempo. O tratamento do clique roda na main thread.
 - `NpcService.start(plugin, npc -> layout, lines)` escolhe um layout por NPC (o lobby do BedWars dá ao NPC de estatísticas os seus próprios espaços).
 - `NpcService.start(plugin, layout, lines)` posiciona as linhas com um `NpcLabelLayout(bottom, gaps, spacing)`: a última linha `bottom` blocos acima dos pés e as outras subindo pelos `gaps`, depois pelo `spacing`, com o `LabelStack.upward`. `NpcLabelLayout.from(section)` lê isso da config; sem uma, o `NpcLabelLayout.STANDARD` deixa a última linha 2,05 blocos acima e as outras a 0,28 de distância.
+- `NpcService.startForViewers(plugin, layout, (viewer, npc) -> lines)` dá a cada jogador que vê o NPC as suas próprias linhas, como no idioma dele, como fazem os NPCs posicionados.
 - `new Npc(id, location, skin, Optional.of(item))` coloca um item na mão do NPC, enviado a cada jogador como equipamento logo depois que o NPC aparece. `PlacedNpcs.hand(HeldItem)` transforma um material e um data guardados nesse item.
 - `MojangSkins` busca a skin assinada de um nome original (`api.mojang.com` e `sessionserver.mojang.com`). Guarde o resultado em vez de buscar a cada inicialização.
 - `npcs.visibleTo((viewer, npc) -> ...)` esconde um NPC dos jogadores que a regra recusa, como se estivessem fora de alcance. Com isso um NPC pode existir para um jogador só, como o NPC de estatísticas do BedWars, que veste a skin de quem olha para ele.
@@ -596,6 +621,10 @@ Location target = spawn.location().orElseGet(world::getSpawnLocation);
 ## Mundos
 
 - Todo mundo de todo servidor Spigot fica ao meio-dia e sem chuva: o `ClearMidday` (pacote `br.com.muxe.core.bukkit.world`) desliga o `doDaylightCycle`, põe a hora em 6000 e limpa o clima de todo mundo carregado, inclusive os que um plugin cria depois, como os mundos das partidas, e cancela toda mudança para chuva ou trovoada. Os plugins não precisam fazer nada.
+
+## Ping dos jogadores
+
+`PlayerPing.resolve()` (pacote `br.com.muxe.core.bukkit.nms`) lê o ping que o servidor mediu para cada jogador (`of(player)`, um `OptionalInt`, vazio quando não dá para ler). Ele vem vazio, depois de um aviso, quando faltam os internos do servidor. Os [títulos](../../features/titles/README.pt-BR.md) e o `/muxe latencia` usam isso.
 
 ## Créditos
 

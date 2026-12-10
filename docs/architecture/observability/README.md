@@ -124,6 +124,7 @@ The shared virtual-thread executor (`MuxeCore.async()`, packet handlers, the met
 | `muxe_server_tick_interval_seconds` | histogram | Time between ticks. Above 0.05 s the server cannot keep 20 TPS. |
 | `muxe_server_players_online` | gauge | Players on this server. |
 | `muxe_server_players_max` | gauge | Slots of this server. |
+| `muxe_player_join_ready_seconds` | histogram | How long each player's game took to answer after joining. |
 
 ## Minigames
 
