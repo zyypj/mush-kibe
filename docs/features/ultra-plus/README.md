@@ -14,17 +14,18 @@ The perks of the Ultra+ rank: emblems next to the nick, the `Menu do Ultra+` wit
 ## How it works
 
 - **Months of Ultra+:** every time the `ultra+` rank is given with a time, its days are added to the player's total (30 days = 1 month); extending an active rank only adds the new days. A permanent Ultra+, or Ultra+ inherited from a permanent rank such as Partner, unlocks everything. The rank grants that existed before this feature were counted once by the migration.
-- **Emblemas** (4 rows, `Voltar` at slot 30 to `Meu perfil`): `Nenhum` (barrier, slot 10) and ten emblems on sugar: `Coração ❤`, `Flor ✿`, `Yin Yang ☯`, `X ✖`, `Estrela ✦`, `Sorriso ツ` (slots 11 to 16), `Estrelado ✩`, `Seta ⬅`, `Correto ✔` and `Mais +` (slots 19 to 22). Each one shows an example of the nick with it (`§5§lULTRA§6+ §5tadeu❤`). The emblem goes right after the nick, in the nick's color (`Mais` is always gold), in the chat and in the TAB (the name tag suffix), whatever tag the player shows, while they are Ultra+.
+- **Emblemas** (4 rows, `Voltar` at slot 30 to `Meu perfil` when opened from there; `/emblemas` opens it without `Voltar`): `Nenhum` (barrier, slot 10) and ten emblems on sugar: `Coração ❤`, `Flor ✿`, `Yin Yang ☯`, `X ✖`, `Estrela ✦`, `Sorriso ツ` (slots 11 to 16), `Estrelado ✩`, `Seta ⬅`, `Correto ✔` and `Mais +` (slots 19 to 22). Each one shows an example of the nick with it (`§5§lULTRA§6+ §5tadeu❤`). The emblem goes right after the nick, in the nick's color (`Mais` is always gold), in the chat and in the TAB (the name tag suffix), whatever tag the player shows, while they are Ultra+.
 - **Menu do Ultra+** (5 rows, `Voltar` at slot 39 to `Meu perfil`):
   - `Recompensa mensal` (minecart, slot 12) pays 450 credits once per calendar month in Brasília time, says `Reinicia em <time>.` until the next month and `Já resgatado.` or `Clique para resgatar.`.
   - `Cor do + (/cormais)` (slot 14) opens the `+` colors.
   - The tag levels on row 4: `Tag Nível I` (slot 28, included), `Tag Nível II` (30, 6 months, aqua), `Tag Nível III` (32, 12 months, gold) and `Tag Nível IV` (34, 24 months, red). Between them, yellow panes show the progress to the next level as a bar of ten dashes (green for each 10%) and `Meses necessários: <months>/<required> (<percent>%)`.
   - The chosen level colors the `ULTRA` and the nick of the Ultra+ tag (`§b§lULTRA§6+ §btadeu`). The tag name follows the same level and `+` colors in `/tag`, in the `/tag` messages and in the lobby scoreboard (`§bUltra§6+`).
-- **Cor do +** (4 rows, `Voltar` at slot 30 to `Menu do Ultra+`): twelve colors of the `+` of the Ultra+ tag, from `Dourado` (included) to `Preto` (12 months), one more each month.
+- **Cor do +** (4 rows, `Voltar` at slot 30 to `Menu do Ultra+` when opened from there; `/cormais` opens it without `Voltar`): twelve colors of the `+` of the Ultra+ tag: `Dourado` (included), then `Amarelo` at 2 months and one more each month up to `Preto` at 12 months.
 - A level, color or emblem shows `Selecionada.`/`Selecionado.` (and glows) when chosen, `Clique para selecionar.` when unlocked and `Bloqueado.` when the player is not Ultra+ or lacks the months. A choice that is no longer unlocked falls back to the included one.
 - **Flight in the waiting room:** players with `muxe.pregame.fly` (Ultra+) can fly in the waiting room of any match; the flight ends when the match starts.
 - **Chat interval:** members wait 3 s between chat messages, Ultra+ (`muxe.chat.fast`) 1 s, and staff (`muxe.chat.no-cooldown`) nothing. A message sent too early is not delivered and answers `messages.chat-cooldown`.
 - **Tag format:** Ultra+ players choose in `Preferências` > `Formato da tag` how they see every player's tag (chat, TAB and name tag). See [Preferences](../preferences/README.md).
+- **Other perks**, described in their own features: the `ultra+` rank inherits `ultra`, and has `muxe.cosmetic.ultraplus` (migration V24) for the `Incluso no ULTRA+` [titles](../titles/README.md) and [cosmetics](../credits/README.md#permissions), `muxe.customroom.create` (V19) for [custom rooms](../custom-room/README.md) and `muxe.party.open` (V18) for opening the [party](../party/README.md).
 
 ## Commands
 
@@ -71,7 +72,7 @@ None.
 
 ## Metrics
 
-None.
+`muxe_db_transaction_seconds{operation="ultraplus.change_style"|"ultraplus.claim_reward"|"ultraplus.find"}` and `muxe_cqrs_handle_seconds` for the commands and queries above.
 
 ## Integrations
 

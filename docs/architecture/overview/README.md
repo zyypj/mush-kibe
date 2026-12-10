@@ -11,7 +11,7 @@ The principles behind the code, how it is layered, and how a request travels thr
 | **Single responsibility** | Small classes with one reason to change: `EnvelopeCodec` only encodes envelopes, `IdempotencyGuard` only decides duplicates, `PacketPublisher` only publishes. |
 | **Open/closed** | New packets, commands, queries and middlewares are added by registering them, without editing the buses. |
 | **Liskov substitution** | Every port has interchangeable implementations: `MessageTransport` (Redis or in-memory), `IdempotencyStore` (Redis or memory), `Transactions` (JDBC or direct). |
-| **Interface segregation** | Narrow interfaces: `ServerLoad` exposes three numbers, `PacketContext` exposes the packet, its metadata and `reply`. |
+| **Interface segregation** | Narrow interfaces: `ServerLoad` exposes the online and maximum players and whether the server accepts players, `PacketContext` exposes the packet, its metadata and `reply`. |
 | **Dependency inversion** | Application code depends on ports (`AccountRepository`, `PacketBus`, `Transactions`), and the bootstrap wires concrete implementations. |
 | **CQRS** | State changes are `Command`s, reads are `Query`s, each with exactly one handler and its own bus. |
 | **Scalability** | Stateless servers coordinated through Redis and PostgreSQL; any server type can run in many copies. |
@@ -31,7 +31,7 @@ The principles behind the code, how it is layered, and how a request travels thr
 └──────────────────────────────────────────────────────────────┘
 ```
 
-- **Domain** holds the business vocabulary (`Account`, `Credential`, `Match`, `ArenaInstance`) and the rules that never change with the platform.
+- **Domain** holds the business vocabulary (`Account`, `Credential`, `Match`, `ArenaRecord`) and the rules that never change with the platform.
 - **Application** coordinates the domain through commands and queries. It defines what happens inside a transaction and which `Result` is returned.
 - **Infrastructure** implements the ports with real technology.
 - **Platform adapters** translate Bukkit and Velocity events into commands and queries, and results back into messages for the player.
@@ -59,10 +59,10 @@ Query   ──► QueryBus   ──► middlewares ──► QueryHandler   ─�
 
 1. Metrics registry and JVM metrics.
 2. Executors: a virtual-thread executor for I/O and handlers, and a scheduler.
-3. PostgreSQL pool, then the `core` schema migrations.
-4. Redis connection and the Redis transport.
+3. PostgreSQL pool, then the `core` schema migrations (when `database.run-migrations` is true).
+4. Redis connection, the Redis transport and the expiring store (`store()`).
 5. Packet registry, idempotency guard, envelope codec and the packet bus.
-6. Server directory, CQRS buses (each behind its own `BoundedExecutor`) and the account module.
+6. Server directory, CQRS buses (each behind its own `BoundedExecutor`) and the core modules that register their handlers on them (accounts, permissions, placements, parkour, shop, visibility, language, credits, cosmetics, missions, arenas, custom rooms, stats, preferences, Ultra+ and playtime).
 7. Heartbeat and the metrics HTTP endpoint.
 
 If any step fails, everything already opened is closed and startup fails with `RuntimeStartupException`. The Spigot core shuts the server down (configurable), and the proxy stops: a node that cannot reach PostgreSQL or Redis must not accept players.
@@ -84,6 +84,7 @@ Player types /login senha  (auth server, main thread)
                  └─ proxy: ProxyPacketHandlers.onAuthenticated
                       ├─ AccessPolicy.isTrustedAuthOrigin(origin)
                       ├─ AuthenticationGate.authenticate(player)
+                      ├─ LoginSessions.remember(player, address)
                       └─ ServerRouter.connect(player, lobby group)
 ```
 
@@ -96,4 +97,4 @@ Player types /login senha  (auth server, main thread)
 | A table | A Flyway migration in `src/main/resources/db/migration/<module>/` and a repository in `infrastructure/postgres`. Run `migrations().migrate("<module>", classLoader)` on enable. |
 | A reusable helper | Add it to `core:bukkit` or `core:common` and document it in the [Core API](../../development/core-api/README.md). |
 | A metric | Ask `metrics()` for a counter, timer or gauge with a `muxe_` name, and document it in [Observability](../observability/README.md). |
-| A server plugin | A module under `servers/` or `minigames/`, a `*Bootstrap`, and one line in the root `build.gradle.kts`. See [Development](../../development/README.md). |
+| A server plugin | A module under `servers/` or `minigames/`, a `*Bootstrap`, an `include` in `settings.gradle.kts` and one line in the root `build.gradle.kts`. See [Development](../../development/README.md). |
