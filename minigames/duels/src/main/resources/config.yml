@@ -1321,10 +1321,6 @@ kits:
 messages:
   map-vip-only: "&cExclusivo para &aVIPs&c."
   map-none: "&cNenhum mapa disponível para este modo agora."
-  room-requesting: "&aSolicitando nova sala..."
-  room-sending: "&aEnviando para {room}..."
-  room-created: "&aSala criada!"
-  room-unavailable: "&cNenhuma sala de &f{mode} &cdisponível no momento."
   no-arena: "&cNenhuma arena de Duels {mode} está pronta neste servidor."
   sending-to-room: "&aEnviando para {code}..."
   room-joined: "{player} &eentrou na sala (&b{players}&e/&b{max}&e)."

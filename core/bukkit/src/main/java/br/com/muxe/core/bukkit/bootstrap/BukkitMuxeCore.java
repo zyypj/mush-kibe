@@ -4,20 +4,21 @@ import br.com.muxe.core.bukkit.api.MuxeCore;
 import br.com.muxe.core.bukkit.buildmode.BuildMode;
 import br.com.muxe.core.bukkit.combat.knockback.KnockbackService;
 import br.com.muxe.core.bukkit.customroom.CustomRoomKit;
-import br.com.muxe.core.bukkit.scheduledgame.ScheduledGames;
-import br.com.muxe.core.bukkit.spectate.SpectateService;
-import br.com.muxe.core.bukkit.stats.StatsMenus;
-import br.com.muxe.core.bukkit.scheduledgame.ScheduledPlay;
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
 import br.com.muxe.core.bukkit.language.PlayerLanguages;
+import br.com.muxe.core.bukkit.menu.button.GameMenus;
 import br.com.muxe.core.bukkit.network.NetworkGateway;
+import br.com.muxe.core.bukkit.npc.NpcDirectory;
 import br.com.muxe.core.bukkit.party.Parties;
 import br.com.muxe.core.bukkit.permission.PermissionService;
 import br.com.muxe.core.bukkit.permission.display.NameTags;
+import br.com.muxe.core.bukkit.play.PlayNetwork;
 import br.com.muxe.core.bukkit.preference.PreferenceService;
-import br.com.muxe.core.bukkit.menu.button.GameMenus;
-import br.com.muxe.core.bukkit.npc.NpcDirectory;
+import br.com.muxe.core.bukkit.scheduledgame.ScheduledGames;
+import br.com.muxe.core.bukkit.scheduledgame.ScheduledPlay;
 import br.com.muxe.core.bukkit.scoreboard.SidebarOverrides;
+import br.com.muxe.core.bukkit.spectate.SpectateService;
+import br.com.muxe.core.bukkit.stats.StatsMenus;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.common.cqrs.command.CommandBus;
 import br.com.muxe.core.common.cqrs.query.QueryBus;
@@ -57,6 +58,7 @@ final class BukkitMuxeCore implements MuxeCore {
     private final SidebarOverrides sidebars = new SidebarOverrides();
     private final NpcDirectory npcDirectory = new NpcDirectory();
     private final GameMenus gameMenus = new GameMenus();
+    private final PlayNetwork play;
 
     BukkitMuxeCore(CoreRuntime runtime, Executor mainThread, NetworkGateway network, MessageCatalog messages, PlayerLanguages languages, LocalizedConfig texts,
                   BuildMode buildMode, PermissionService permissions, Parties parties, KnockbackService knockback) {
@@ -70,6 +72,8 @@ final class BukkitMuxeCore implements MuxeCore {
         this.permissions = permissions;
         this.parties = parties;
         this.knockback = knockback;
+        this.play = new PlayNetwork(this, messages,
+            (player, game, mode) -> texts.in(messages.language(player)).getString("play.games." + game + ".modes." + mode + ".name", mode));
     }
 
     @Override
@@ -161,6 +165,11 @@ final class BukkitMuxeCore implements MuxeCore {
     @Override
     public NpcDirectory npcDirectory() {
         return npcDirectory;
+    }
+
+    @Override
+    public PlayNetwork play() {
+        return play;
     }
 
     @Override

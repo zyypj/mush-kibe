@@ -46,7 +46,7 @@ Players group up in a party that lives on the whole network: they invite each ot
 
 - Only the leader searches for a room. A member who clicks a mode, a map or "play again" gets `Apenas o líder da party consegue procurar salas!`.
 - When the leader joins, the online members go too, wherever they are (a member in another match leaves it and can come back with `/retornar` or `/reconectar`). The room must have a free seat for each of them: rooms with fewer free seats are skipped and a new room is created when none fits. A mode that cannot hold the whole party (for example 9 players in solo, 8 seats) is refused with `Sua party tem jogadores demais para este modo.`
-- The game server reserves a seat for every member in the same room (`<game>.join_request` version 2 carries the companions).
+- The game server reserves a seat for every member in the same room (`play.join_request` carries the companions).
 - Changing lobby (`/jogar`, the game selector, `/lobby`) does not move the party; `/party teleportar` does.
 
 ### Teleport

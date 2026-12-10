@@ -14,9 +14,8 @@ import br.com.muxe.minigame.api.customroom.bukkit.CustomRoomServer;
 import br.com.muxe.minigame.api.listener.GameHandlers;
 import br.com.muxe.minigame.api.listener.MatchListener;
 import br.com.muxe.minigame.api.match.MatchArena;
-import br.com.muxe.minigame.api.matchmaking.MatchConnector;
+import br.com.muxe.core.bukkit.play.matchmaking.MatchConnector;
 import br.com.muxe.minigame.api.matchmaking.ScheduledJoins;
-import br.com.muxe.minigame.api.network.MatchPackets;
 import br.com.muxe.minigame.api.network.RoomPublisher;
 import br.com.muxe.minigame.api.rescue.bukkit.StrandedRescue;
 import br.com.muxe.minigame.api.runtime.MatchEnvironment;
@@ -33,7 +32,6 @@ import br.com.muxe.minigame.engine.arena.ArenaSavedPacket;
 import br.com.muxe.minigame.engine.arena.ArenaStore;
 import br.com.muxe.minigame.engine.match.HealthDisplay;
 import br.com.muxe.minigame.engine.mode.GameMode;
-import br.com.muxe.minigame.engine.mode.ModeNames;
 import br.com.muxe.minigame.engine.world.server.MatchWorld;
 import br.com.muxe.minigame.engine.world.server.MuxeWorlds;
 import java.io.IOException;
@@ -43,7 +41,6 @@ import java.util.OptionalInt;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ThreadLocalRandom;
-import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.logging.Level;
 import org.bukkit.Bukkit;
@@ -56,23 +53,19 @@ public final class MatchServer<A extends MatchArena, S extends MatchState> {
     private final MuxeCore core;
     private final MessageCatalog messages;
     private final Commands commands;
-    private final MatchPackets packets;
     private final MatchWorld world;
     private final MatchService<A, S> service;
     private final RoomPublisher publisher;
     private final MatchTicker ticker;
     private final StrandedRescue rescue;
-    private final ModeNames modeNames;
     private final NetworkSpectators<S> spectators;
 
-    private MatchServer(JavaPlugin plugin, MuxeCore core, MessageCatalog messages, Commands commands, MatchPackets packets, MatchWorld world,
-                        MatchService<A, S> service, RoomPublisher publisher, MatchTicker ticker, StrandedRescue rescue, ModeNames modeNames) {
-        this.modeNames = modeNames;
+    private MatchServer(JavaPlugin plugin, MuxeCore core, MessageCatalog messages, Commands commands, MatchWorld world,
+                        MatchService<A, S> service, RoomPublisher publisher, MatchTicker ticker, StrandedRescue rescue) {
         this.plugin = plugin;
         this.core = core;
         this.messages = messages;
         this.commands = commands;
-        this.packets = packets;
         this.world = world;
         this.service = service;
         this.publisher = publisher;
@@ -83,9 +76,9 @@ public final class MatchServer<A extends MatchArena, S extends MatchState> {
     }
 
     static <A extends MatchArena, S extends MatchState> MatchServer<A, S> start(JavaPlugin plugin, MuxeCore core, List<GameMode> modes, MessageCatalog messages,
-                                                                               Commands commands, MatchPackets packets, ArenaStore arenas, MuxeWorlds worlds,
+                                                                               Commands commands, ArenaStore arenas, MuxeWorlds worlds,
                                                                                EndTitles endTitles, MinigameEngine engine, Minigame<A, S> minigame,
-                                                                               Localized<MatchSettings> localized, MatchEvents events, ModeNames modeNames) {
+                                                                               Localized<MatchSettings> localized, MatchEvents events) {
         MatchSettings settings = localized.standard();
         String game = minigame.id();
         MatchWorld world = new MatchWorld(plugin, worlds, game);
@@ -123,11 +116,11 @@ public final class MatchServer<A extends MatchArena, S extends MatchState> {
         MatchTicker ticker = MatchTicker.start(plugin, service);
         StrandedRescue rescue = StrandedRescue.start(plugin, core, service, settings.lobbyGroup());
         engine.track(service::activeMatches, () -> catalog.all().size());
-        RoomPublisher publisher = new RoomPublisher(plugin, core, service, packets, List.of(settings.lobbyGroup(), game));
+        RoomPublisher publisher = new RoomPublisher(plugin, core, service, game);
         publisher.onPublish(packet -> ScheduledJoins.waiting(core.scheduledGames(), game, packet.rooms())
             .forEach(id -> CompletableFuture.runAsync(() -> core.scheduledGames().roomsOpen(id), core.async())));
         publisher.start();
-        return new MatchServer<>(plugin, core, messages, commands, packets, world, service, publisher, ticker, rescue, modeNames);
+        return new MatchServer<>(plugin, core, messages, commands, world, service, publisher, ticker, rescue);
     }
 
     public MatchService<A, S> service() {
@@ -143,23 +136,14 @@ public final class MatchServer<A extends MatchArena, S extends MatchState> {
     }
 
     public MatchConnector playAgainConnector() {
-        return playAgain(modeNames);
-    }
-
-    public MatchConnector playAgainConnector(Function<String, String> names) {
-        return playAgain(ModeNames.plain(names));
-    }
-
-    private MatchConnector playAgain(ModeNames names) {
-        MatchConnector connector = new MatchConnector(core, packets, messages, names, service::mode,
-            (player, request) -> service.reserve(player.getUniqueId(), request.companions(), request.mode(), request.wantedArena(), request.wantedRoom())
-                .map(reserved -> {
-                    moveToReserved(player);
-                    request.companions().forEach(companion -> Optional.ofNullable(Bukkit.getPlayer(companion)).ifPresentOrElse(this::moveToReserved,
-                        () -> core.network().connectToServer(companion, core.identity().id())));
-                    return true;
-                }).orElse(false));
-        connector.start();
+        MatchConnector connector = core.play().connector(service.minigame().id());
+        connector.joinHereWith((player, request) -> service.reserve(player.getUniqueId(), request.companions(), request.mode(), request.wantedArena(), request.wantedRoom())
+            .map(reserved -> {
+                moveToReserved(player);
+                request.companions().forEach(companion -> Optional.ofNullable(Bukkit.getPlayer(companion)).ifPresentOrElse(this::moveToReserved,
+                    () -> core.network().connectToServer(companion, core.identity().id())));
+                return true;
+            }).orElse(false));
         publisher.onPublish(connector.directory()::update);
         return connector;
     }

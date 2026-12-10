@@ -1,4 +1,4 @@
-package br.com.muxe.minigame.api.network;
+package br.com.muxe.core.bukkit.play.network;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -11,8 +11,8 @@ import org.junit.jupiter.api.Test;
 class JoinRoomRequestTest {
 
     @Test
-    void theLeaderCarriesThePartyCompanionsInANewVersion() {
-        JoinRoomRequest request = new JoinRoomRequest(UUID.randomUUID(), "solo", "farol", "", List.of(UUID.randomUUID(), UUID.randomUUID()));
+    void theRequestCarriesItsGameAndThePartyCompanions() {
+        JoinRoomRequest request = new JoinRoomRequest("bedwars", UUID.randomUUID(), "solo", "farol", "", List.of(UUID.randomUUID(), UUID.randomUUID()));
         PacketWriter out = new PacketWriter();
         JoinRoomRequest.CODEC.encode(request, out);
         PacketReader in = new PacketReader(out.toByteArray());
@@ -22,7 +22,8 @@ class JoinRoomRequestTest {
 
         assertThat(decoded).isEqualTo(request);
         assertThat(decoded.seats()).isEqualTo(3);
-        assertThat(new MatchPackets("bedwars").joinRequest().version()).isEqualTo(2);
-        assertThat(new JoinRoomRequest(UUID.randomUUID(), "solo", "", "").seats()).isEqualTo(1);
+        assertThat(decoded.game()).isEqualTo("bedwars");
+        assertThat(PlayPackets.JOIN_REQUEST.version()).isEqualTo(3);
+        assertThat(new JoinRoomRequest("bedwars", UUID.randomUUID(), "solo", "", "").seats()).isEqualTo(1);
     }
 }

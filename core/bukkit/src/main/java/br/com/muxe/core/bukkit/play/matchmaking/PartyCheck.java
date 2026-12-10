@@ -1,9 +1,9 @@
-package br.com.muxe.minigame.api.matchmaking;
+package br.com.muxe.core.bukkit.play.matchmaking;
 
 import br.com.muxe.core.bukkit.party.Parties;
-import br.com.muxe.minigame.engine.mode.GameMode;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.UUID;
 
 public record PartyCheck(Optional<String> refusal, List<UUID> companions) {
@@ -15,12 +15,12 @@ public record PartyCheck(Optional<String> refusal, List<UUID> companions) {
         companions = List.copyOf(companions);
     }
 
-    public static PartyCheck of(Parties parties, UUID player, Optional<GameMode> mode) {
+    public static PartyCheck of(Parties parties, UUID player, OptionalInt maxPlayers) {
         if (!parties.mayQueue(player)) {
             return new PartyCheck(Optional.of(LEADER_ONLY), List.of());
         }
         List<UUID> companions = parties.companions(player);
-        if (mode.isPresent() && mode.get().maxPlayers() < 1 + companions.size()) {
+        if (maxPlayers.isPresent() && maxPlayers.getAsInt() < 1 + companions.size()) {
             return new PartyCheck(Optional.of(TOO_BIG), List.of());
         }
         return new PartyCheck(Optional.empty(), companions);

@@ -8,8 +8,7 @@ import br.com.muxe.core.common.language.domain.Localized;
 import br.com.muxe.core.common.messaging.channel.PacketTarget;
 import br.com.muxe.core.common.server.ServerKind;
 import br.com.muxe.minigame.api.match.MatchArena;
-import br.com.muxe.minigame.api.matchmaking.MatchConnector;
-import br.com.muxe.minigame.api.network.MatchPackets;
+import br.com.muxe.core.bukkit.play.matchmaking.MatchConnector;
 import br.com.muxe.minigame.api.runtime.MatchEvents;
 import br.com.muxe.minigame.api.runtime.MatchState;
 import br.com.muxe.minigame.api.runtime.Minigame;
@@ -27,7 +26,6 @@ import br.com.muxe.minigame.engine.setup.session.SetupService;
 import br.com.muxe.minigame.engine.world.server.MuxeWorlds;
 import java.util.List;
 import java.util.Optional;
-import java.util.function.Function;
 import java.util.logging.Level;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -43,7 +41,6 @@ public final class MinigameBootstrap {
     private final MessageCatalog messages;
     private final Commands commands;
     private final MinigameEngine engine;
-    private final MatchPackets packets;
     private final ArenaStore arenas;
     private final MuxeWorlds worlds;
     private final EndTitles endTitles;
@@ -73,7 +70,6 @@ public final class MinigameBootstrap {
         this.messages = messages;
         this.commands = commands;
         this.engine = new MinigameEngine(game, modes, core.metrics());
-        this.packets = new MatchPackets(game);
         ArenaSavedPacket.register(core.packetRegistry());
         this.arenas = new DatabaseArenaStore(game, core.commands(), core.queries());
         this.worlds = new MuxeWorlds(plugin);
@@ -99,10 +95,6 @@ public final class MinigameBootstrap {
         return endTitles;
     }
 
-    public MatchPackets packets() {
-        return packets;
-    }
-
     public SetupService setup(SetupSchema schema) {
         setup = new SetupService(plugin, schema, messages, worlds, arenas);
         setup.onEnter(player -> core.buildMode().enter(player));
@@ -117,17 +109,7 @@ public final class MinigameBootstrap {
     }
 
     public MatchConnector connector() {
-        return connect(modeNames);
-    }
-
-    public MatchConnector connector(Function<String, String> modeNames) {
-        return connect(ModeNames.plain(modeNames));
-    }
-
-    private MatchConnector connect(ModeNames names) {
-        MatchConnector connector = new MatchConnector(core, packets, messages, names, id -> modes.stream().filter(mode -> mode.id().equals(id)).findFirst());
-        connector.start();
-        return connector;
+        return core.play().connector(game);
     }
 
     public <A extends MatchArena, S extends MatchState> MatchServer<A, S> matches(Minigame<A, S> minigame, MatchEvents events) {
@@ -140,8 +122,7 @@ public final class MinigameBootstrap {
     }
 
     public <A extends MatchArena, S extends MatchState> MatchServer<A, S> matches(Minigame<A, S> minigame, Localized<MatchSettings> settings, MatchEvents events) {
-        MatchServer<A, S> started = MatchServer.start(plugin, core, modes, messages, commands, packets, arenas, worlds, endTitles, engine, minigame, settings, events,
-            modeNames);
+        MatchServer<A, S> started = MatchServer.start(plugin, core, modes, messages, commands, arenas, worlds, endTitles, engine, minigame, settings, events);
         server = started;
         return started;
     }

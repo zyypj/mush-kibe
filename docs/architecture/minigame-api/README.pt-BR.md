@@ -124,7 +124,7 @@ Num servidor de partidas, o mundo padrão (`level-name`, normalmente um `world` 
 
 Veja [Party](../../features/party/README.pt-BR.md) para o lado do jogador.
 
-- **Procura de salas.** `MatchConnector.join` consulta o `PartyCheck`: um membro que não é o líder recebe `party-leader-only`; um líder cuja party online não cabe no `maxPlayers` do modo recebe `party-too-big`. Caso contrário, `Matchmaker.plan(..., vagas)` só escolhe salas com uma vaga livre para o líder e para cada acompanhante online (`RoomInfo.hasRoom(vagas)`), e cria uma sala quando nenhuma serve. O pedido leva os acompanhantes; o servidor do jogo reserva uma vaga para cada um na mesma sala, e o lobby manda todos para lá. O "jogar novamente" num servidor de partidas faz o mesmo localmente.
+- **Procura de salas.** O core é dono do lado cliente do matchmaking (`br.com.muxe.core.bukkit.play`), então todo servidor consegue mandar um jogador para qualquer jogo: `MuxeCore.play().connector(jogo)` dá o `MatchConnector` de um jogo, e `MinigameBootstrap.connector()` devolve esse mesmo. `MatchConnector.join` consulta o `PartyCheck`: um membro que não é o líder recebe `party-leader-only`; um líder cuja party online não cabe na maior arena do modo (`maxPlayers`, publicado com cada arena) recebe `party-too-big`. Caso contrário, `Matchmaker.plan(..., vagas)` só escolhe salas com uma vaga livre para o líder e para cada acompanhante online (`RoomInfo.hasRoom(vagas)`), e cria uma sala quando nenhuma serve. O pedido leva os acompanhantes; o servidor do jogo reserva uma vaga para cada um na mesma sala, e o lobby manda todos para lá. O "jogar novamente" num servidor de partidas usa o mesmo conector: `MatchServer.playAgainConnector()` manda ele reservar a vaga localmente (`joinHereWith`) quando a sala escolhida está neste servidor. As mensagens de sala (`room-requesting`, `room-sending`, `room-created`, `room-unavailable`) são mensagens do Muxe-Core.
 - **Times.** `MatchEnvironment.parties` (`PartyGroups`, vindo do `MuxeCore.parties()`) dá as parties presentes quando a partida começa, e `Match.start` as passa ao `TeamAssigner`, que mantém cada party em um time enquanto couber. `Match.splitParties` acha as parties que ainda ficaram em mais de um time: seus jogadores recebem `Match.unrank` (`Match.ranked(id)` fica `false`) e a partida recebe `party-split`. O jogo deixa os jogadores sem ranking fora das estatísticas.
 - **Teleporte.** Num servidor de partidas, o `MatchServer` responde o `MuxeCore.parties().onGather`: `MatchService.gather` reserva vagas na sala do líder enquanto ela não começou e tem lugar, ou guarda uma vaga de espectador por 30 segundos depois que começou. Membros que já estão no servidor são movidos na hora; os outros chegam pelo proxy. Uma reserva ou vaga de espectador vale mais que voltar a uma partida antiga.
 - **Espectadores.** `MatchRuntime.watch` adiciona um jogador que não participa: ele fica como espectador, recebe a hotbar de espectador e o placar, recebe as mensagens da partida e fala com todos nela, nunca recebe título de fim e é esquecido ao sair.
@@ -159,7 +159,7 @@ Sempre ligado: fogo amigo desligado, quem não está vivo não bate, o void mata
 | `view` | `MatchBoard` (placar), `NameTagStyle`, `EndTitles`, `TitleSweep` | |
 | `spectator` | `Ghosts`, `Spectating`, `TeleporterMenu`, `SpectatorTargets`, `NetworkSpectators` | |
 | `listener` | `MatchListener`, `GameHandlers` | Sim |
-| `network`, `matchmaking` | Pacotes de salas, `RoomPublisher`, `MatchConnector`, `Matchmaker`, `RoomChoice`, `RoomDirectory`, `Reservations` | Sim |
+| `network`, `matchmaking` | `RoomPublisher`, `RoomSource`, `Reservations`, `ScheduledJoins` (os pacotes, `MatchConnector`, `Matchmaker`, `RoomChoice` e `RoomDirectory` estão no core, `br.com.muxe.core.bukkit.play`) | Sim |
 | `bukkit` | `BukkitStage`, `MatchWorldCells`, `MatchTicker` | Sim |
 | `bootstrap` | `MinigameBootstrap`, `MatchServer` | Sim |
 | `command` | `GlobalChatCommand` (`/g`) | Sim |
@@ -236,7 +236,7 @@ Lida por `MatchSettings.from(config)` do `config.yml` do jogo:
 | `knockback.default` | nenhum | Nome do [perfil de knockback](../../development/core-api/README.pt-BR.md#knockback) de todos os modos. Sem ele, fica o knockback do próprio servidor. |
 | `knockback.modes.<modo>` | | Perfil de um modo, sobre o `knockback.default`. BedWars e SkyWars usam `bedwars` e `skywars`. |
 
-Mensagens, em `messages`: `room-joined`, `room-left`, `countdown`, `countdown-one`, `died-title`, `respawn-subtitle`, `respawn-subtitle-one`, `respawned`, `spectator-subtitle`, `cannot-break`, `reconnected`, `team-eliminated`, `match-started`, `result` (com linhas `{top-<ranking>}` e `{winners}`, os jogadores vencedores na cor do time), `end-subtitle` (opcional: o subtítulo sob `VITÓRIA`/`DERROTA`, com `{winners}`, `{team-color}` e `{team}`), `result-draw`, `result-nobody`, `result-rank-1` a `result-rank-3`, `kill` e `death` (quando o jogo não tem mensagens de morte próprias), `no-arena`, `left-match`, `spectator-no-target`, `spectator-no-combat`, `global-prefix`, `health-below-name`, `room-requesting`, `room-sending`, `room-created`, `room-unavailable`. O Muxe-Core dá `party-leader-only`, `party-too-big` e `party-split` a todos os jogos.
+Mensagens, em `messages`: `room-joined`, `room-left`, `countdown`, `countdown-one`, `died-title`, `respawn-subtitle`, `respawn-subtitle-one`, `respawned`, `spectator-subtitle`, `cannot-break`, `reconnected`, `team-eliminated`, `match-started`, `result` (com linhas `{top-<ranking>}` e `{winners}`, os jogadores vencedores na cor do time), `end-subtitle` (opcional: o subtítulo sob `VITÓRIA`/`DERROTA`, com `{winners}`, `{team-color}` e `{team}`), `result-draw`, `result-nobody`, `result-rank-1` a `result-rank-3`, `kill` e `death` (quando o jogo não tem mensagens de morte próprias), `no-arena`, `left-match`, `spectator-no-target`, `spectator-no-combat`, `global-prefix`, `health-below-name`. O Muxe-Core dá `party-leader-only`, `party-too-big`, `party-split`, `room-requesting`, `room-sending`, `room-created` e `room-unavailable` a todos os jogos.
 
 ## Idiomas
 
@@ -270,15 +270,13 @@ Tudo o que o runtime mostra sai no idioma do jogador que vai ler. Veja [Idioma](
 
 ## Pacotes
 
-Cada jogo tem seus três pacotes, com o nome do id do jogo (`MatchPackets`):
+Todos os jogos usam três pacotes do core (`PlayPackets`), cada um com o id do jogo:
 
 | Pacote | Entrega | O que leva |
 |---|---|---|
-| `<jogo>.rooms` | volátil, 10 s | A cada 2 s, de cada servidor do jogo para o `lobby-group` e o grupo do jogo: as salas (código, modo, arena, aberta, jogadores, máximo, ping médio dos jogadores ou desconhecido) e as arenas prontas. Versão 2 (o ping foi adicionado). |
-| `<jogo>.join_request` | 5 s | De um lobby para um servidor do jogo: reservar uma vaga num modo, arena ou sala, mais uma para cada acompanhante da party. Versão 2 (os acompanhantes foram adicionados). |
-| `<jogo>.join_reply` | 5 s | Se a vaga foi reservada, o código da sala e se a sala foi criada. |
-
-O BedWars mantém `bedwars.rooms`, `bedwars.join_request` e `bedwars.join_reply`.
+| `play.rooms` | volátil, 10 s | A cada 2 s, de cada servidor do jogo para todos os servidores: o jogo, as salas (código, modo, arena, aberta, jogadores, máximo, ping médio dos jogadores ou desconhecido) e as arenas prontas com o máximo de jogadores do modo. Versão 3 (o jogo e o tamanho da arena foram adicionados). |
+| `play.join_request` | 5 s | De qualquer servidor para um servidor do jogo: o jogo e uma vaga num modo, arena ou sala, mais uma para cada acompanhante da party. Versão 3 (o jogo foi adicionado). Um servidor de jogo só responde pedidos do próprio jogo. |
+| `play.join_reply` | 5 s | Se a vaga foi reservada, o código da sala e se a sala foi criada. |
 
 **Intervalo de ping.** O `MatchServer` mede o ping de cada jogador (`MatchService.measurePingsWith`), então cada sala leva o ping médio dos seus jogadores. Um jogo pode dar ao `MatchConnector.matchPingsWith` uma `PingWindow` (o ping do jogador e um intervalo) por jogador: o matchmaker então pula as salas cujos jogadores têm ping médio fora do intervalo, e pede uma sala nova quando nenhuma serve. Salas vazias e salas com ping desconhecido sempre servem.
 

@@ -1,4 +1,4 @@
-package br.com.muxe.minigame.api.network;
+package br.com.muxe.core.bukkit.play.network;
 
 import br.com.muxe.core.common.messaging.codec.PacketReader;
 import br.com.muxe.core.common.messaging.codec.PacketWriter;

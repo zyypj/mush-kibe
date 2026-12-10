@@ -1,10 +1,10 @@
-package br.com.muxe.minigame.api.matchmaking;
+package br.com.muxe.core.bukkit.play.matchmaking;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 import br.com.muxe.core.common.messaging.codec.PacketReader;
 import br.com.muxe.core.common.messaging.codec.PacketWriter;
-import br.com.muxe.minigame.api.network.JoinRoomReply;
+import br.com.muxe.core.bukkit.play.network.JoinRoomReply;
 import org.junit.jupiter.api.Test;
 
 class JoinNoticesTest {

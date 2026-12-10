@@ -7,10 +7,10 @@ import br.com.muxe.minigame.api.match.Match;
 import br.com.muxe.minigame.api.match.MatchArena;
 import br.com.muxe.minigame.api.match.Participant;
 import br.com.muxe.minigame.api.matchmaking.Reservations;
-import br.com.muxe.minigame.api.matchmaking.RoomChoice;
-import br.com.muxe.minigame.api.network.ArenaInfo;
+import br.com.muxe.core.bukkit.play.matchmaking.RoomChoice;
+import br.com.muxe.core.bukkit.play.network.ArenaInfo;
 import br.com.muxe.minigame.api.network.Reserved;
-import br.com.muxe.minigame.api.network.RoomInfo;
+import br.com.muxe.core.bukkit.play.network.RoomInfo;
 import br.com.muxe.minigame.api.network.RoomSource;
 import br.com.muxe.minigame.api.settings.StartLength;
 import br.com.muxe.minigame.api.view.NameTagStyle;
@@ -224,7 +224,7 @@ public final class MatchService<A extends MatchArena, S extends MatchState> impl
 
     @Override
     public List<ArenaInfo> arenas() {
-        return catalog.all().stream().map(loaded -> new ArenaInfo(loaded.mode(), loaded.name(), loaded.displayName())).toList();
+        return catalog.all().stream().map(loaded -> new ArenaInfo(loaded.mode(), loaded.name(), loaded.displayName(), mode(loaded.mode()).map(GameMode::maxPlayers).orElse(ArenaInfo.UNKNOWN_SIZE))).toList();
     }
 
     public void join(UUID id, String name, String mode) {

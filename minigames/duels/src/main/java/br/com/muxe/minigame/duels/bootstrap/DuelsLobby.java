@@ -23,7 +23,7 @@ import br.com.muxe.minigame.api.lobby.top.TopBoards;
 import br.com.muxe.minigame.api.lobby.top.TopData;
 import br.com.muxe.minigame.api.lobby.top.TopSelectorSettings;
 import br.com.muxe.minigame.api.lobby.top.TopTexts;
-import br.com.muxe.minigame.api.matchmaking.MatchConnector;
+import br.com.muxe.core.bukkit.play.matchmaking.MatchConnector;
 import br.com.muxe.minigame.duels.command.DuelCommand;
 import br.com.muxe.minigame.duels.cosmetic.DuelsCosmetics;
 import br.com.muxe.minigame.duels.kit.Kit;

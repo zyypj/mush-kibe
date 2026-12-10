@@ -1,8 +1,8 @@
-package br.com.muxe.minigame.api.matchmaking;
+package br.com.muxe.core.bukkit.play.matchmaking;
 
-import br.com.muxe.minigame.api.network.ArenaInfo;
-import br.com.muxe.minigame.api.network.RoomInfo;
-import br.com.muxe.minigame.api.network.RoomsPacket;
+import br.com.muxe.core.bukkit.play.network.ArenaInfo;
+import br.com.muxe.core.bukkit.play.network.RoomInfo;
+import br.com.muxe.core.bukkit.play.network.RoomsPacket;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -10,6 +10,7 @@ import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.OptionalInt;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
@@ -53,6 +54,12 @@ public final class RoomDirectory {
             }
         }
         return List.copyOf(byName.values());
+    }
+
+    public OptionalInt maxPlayers(String mode) {
+        return alive().stream().flatMap(server -> server.arenas().stream())
+            .filter(arena -> arena.mode().equals(mode) && arena.maxPlayers() > ArenaInfo.UNKNOWN_SIZE)
+            .mapToInt(ArenaInfo::maxPlayers).max();
     }
 
     public RoomCount rooms(String mode, String arena) {

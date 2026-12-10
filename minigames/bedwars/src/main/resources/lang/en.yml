@@ -587,10 +587,6 @@ missions:
       minutes: "{n} minutes"
 
 messages:
-  room-requesting: "&aRequesting a new room..."
-  room-sending: "&aSending you to {room}..."
-  room-created: "&aRoom created!"
-  room-unavailable: "&cNo &f{mode} &croom available right now."
   map-vip-only: "&cExclusive to &aVIPs&c."
   map-no-favourites: "&cYou don't have any favourite maps yet."
   map-search: "&eType the map name in the chat. To cancel, type &ccancel&e."

@@ -11,7 +11,7 @@ import br.com.muxe.core.common.network.customroom.CreateCustomRoomRequest;
 import br.com.muxe.core.common.network.player.PlayerLocateRequest;
 import br.com.muxe.core.common.network.player.PlayerLocateResponse;
 import br.com.muxe.core.common.server.directory.ServerStatus;
-import br.com.muxe.minigame.api.matchmaking.MatchConnector;
+import br.com.muxe.core.bukkit.play.matchmaking.MatchConnector;
 import br.com.muxe.minigame.duels.challenge.Challenge;
 import br.com.muxe.minigame.duels.challenge.ChallengeRooms;
 import br.com.muxe.minigame.duels.challenge.ChallengeStatus;

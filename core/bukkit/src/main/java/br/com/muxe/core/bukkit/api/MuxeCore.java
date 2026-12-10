@@ -11,6 +11,7 @@ import br.com.muxe.core.bukkit.npc.NpcDirectory;
 import br.com.muxe.core.bukkit.party.Parties;
 import br.com.muxe.core.bukkit.permission.PermissionService;
 import br.com.muxe.core.bukkit.permission.display.NameTags;
+import br.com.muxe.core.bukkit.play.PlayNetwork;
 import br.com.muxe.core.bukkit.preference.PreferenceService;
 import br.com.muxe.core.bukkit.scheduledgame.ScheduledGames;
 import br.com.muxe.core.bukkit.scheduledgame.ScheduledPlay;
@@ -92,6 +93,8 @@ public interface MuxeCore {
     NpcDirectory npcDirectory();
 
     GameMenus gameMenus();
+
+    PlayNetwork play();
 
     MissionGames missions();
 

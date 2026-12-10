@@ -1,11 +1,12 @@
 package br.com.muxe.minigame.api.matchmaking;
 
 import br.com.muxe.core.bukkit.api.MuxeCore;
+import br.com.muxe.core.bukkit.play.matchmaking.MatchConnector;
+import br.com.muxe.core.bukkit.play.network.RoomInfo;
+import br.com.muxe.core.bukkit.play.network.RoomsPacket;
 import br.com.muxe.core.bukkit.scheduledgame.ScheduledGame;
 import br.com.muxe.core.bukkit.scheduledgame.ScheduledGames;
 import br.com.muxe.core.bukkit.scheduledgame.ScheduledPlay;
-import br.com.muxe.minigame.api.network.RoomInfo;
-import br.com.muxe.minigame.api.network.RoomsPacket;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;

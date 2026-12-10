@@ -9,7 +9,7 @@ import br.com.muxe.core.bukkit.npc.NpcService;
 import br.com.muxe.core.common.language.domain.Language;
 import br.com.muxe.core.common.language.domain.LanguageLookup;
 import br.com.muxe.core.common.language.domain.Localized;
-import br.com.muxe.minigame.api.matchmaking.RoomDirectory;
+import br.com.muxe.core.bukkit.play.matchmaking.RoomDirectory;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;

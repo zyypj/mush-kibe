@@ -1,6 +1,6 @@
-package br.com.muxe.minigame.api.matchmaking;
+package br.com.muxe.core.bukkit.play.matchmaking;
 
-import br.com.muxe.minigame.api.network.RoomInfo;
+import br.com.muxe.core.bukkit.play.network.RoomInfo;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.Optional;

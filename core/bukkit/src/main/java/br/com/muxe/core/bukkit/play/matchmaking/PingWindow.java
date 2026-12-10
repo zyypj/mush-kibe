@@ -1,6 +1,6 @@
-package br.com.muxe.minigame.api.matchmaking;
+package br.com.muxe.core.bukkit.play.matchmaking;
 
-import br.com.muxe.minigame.api.network.RoomInfo;
+import br.com.muxe.core.bukkit.play.network.RoomInfo;
 
 public record PingWindow(int ping, int range) {
 

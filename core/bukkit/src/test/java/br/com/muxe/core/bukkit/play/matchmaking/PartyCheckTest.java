@@ -1,4 +1,4 @@
-package br.com.muxe.minigame.api.matchmaking;
+package br.com.muxe.core.bukkit.play.matchmaking;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -6,17 +6,17 @@ import br.com.muxe.core.bukkit.party.Parties;
 import br.com.muxe.core.bukkit.party.PartyGathering;
 import br.com.muxe.core.common.party.domain.PartyDirectory;
 import br.com.muxe.core.common.party.domain.PartySnapshot;
-import br.com.muxe.minigame.engine.mode.GameMode;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 class PartyCheckTest {
 
-    private static final GameMode SOLO = new GameMode("solo", "Solo", 2, 8, 1);
-    private static final GameMode DUEL = new GameMode("1v1", "1v1", 2, 2, 1);
+    private static final OptionalInt SOLO = OptionalInt.of(8);
+    private static final OptionalInt DUEL = OptionalInt.of(2);
     private static final UUID LEADER = UUID.randomUUID();
     private static final UUID MEMBER = UUID.randomUUID();
     private static final UUID OTHER = UUID.randomUUID();
@@ -28,14 +28,14 @@ class PartyCheckTest {
     void onlyTheLeaderMaySearchForARoom() {
         parties.directory.put(party(true, true));
 
-        assertThat(PartyCheck.of(parties, MEMBER, Optional.of(SOLO)).refusal()).contains(PartyCheck.LEADER_ONLY);
+        assertThat(PartyCheck.of(parties, MEMBER, SOLO).refusal()).contains(PartyCheck.LEADER_ONLY);
     }
 
     @Test
     void theLeaderBringsEveryOnlineCompanion() {
         parties.directory.put(party(true, false));
 
-        PartyCheck check = PartyCheck.of(parties, LEADER, Optional.of(SOLO));
+        PartyCheck check = PartyCheck.of(parties, LEADER, SOLO);
 
         assertThat(check.refusal()).isEmpty();
         assertThat(check.companions()).containsExactly(MEMBER);
@@ -45,13 +45,20 @@ class PartyCheckTest {
     void aModeTooSmallForThePartyIsRefused() {
         parties.directory.put(party(true, true));
 
-        assertThat(PartyCheck.of(parties, LEADER, Optional.of(DUEL)).refusal()).contains(PartyCheck.TOO_BIG);
-        assertThat(PartyCheck.of(parties, LEADER, Optional.of(SOLO)).refusal()).isEmpty();
+        assertThat(PartyCheck.of(parties, LEADER, DUEL).refusal()).contains(PartyCheck.TOO_BIG);
+        assertThat(PartyCheck.of(parties, LEADER, SOLO).refusal()).isEmpty();
+    }
+
+    @Test
+    void aModeOfUnknownSizeLetsThePartyTry() {
+        parties.directory.put(party(true, true));
+
+        assertThat(PartyCheck.of(parties, LEADER, OptionalInt.empty()).refusal()).isEmpty();
     }
 
     @Test
     void someoneOutOfAPartyGoesAlone() {
-        PartyCheck check = PartyCheck.of(parties, ALONE, Optional.of(DUEL));
+        PartyCheck check = PartyCheck.of(parties, ALONE, DUEL);
 
         assertThat(check.refusal()).isEmpty();
         assertThat(check.companions()).isEmpty();

@@ -1,6 +1,6 @@
-package br.com.muxe.minigame.api.matchmaking;
+package br.com.muxe.core.bukkit.play.matchmaking;
 
-import br.com.muxe.minigame.api.network.JoinRoomReply;
+import br.com.muxe.core.bukkit.play.network.JoinRoomReply;
 import java.util.List;
 
 public final class JoinNotices {

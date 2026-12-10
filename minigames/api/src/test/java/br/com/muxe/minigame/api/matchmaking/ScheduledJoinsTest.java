@@ -6,8 +6,8 @@ import br.com.muxe.core.bukkit.scheduledgame.ScheduledGame;
 import br.com.muxe.core.bukkit.scheduledgame.ScheduledGames;
 import br.com.muxe.core.common.testing.InMemoryExpiringStore;
 import br.com.muxe.core.common.testing.MutableClock;
-import br.com.muxe.minigame.api.network.RoomInfo;
-import br.com.muxe.minigame.api.network.RoomsPacket;
+import br.com.muxe.core.bukkit.play.network.RoomInfo;
+import br.com.muxe.core.bukkit.play.network.RoomsPacket;
 import java.util.List;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -31,8 +31,8 @@ class ScheduledJoinsTest {
     @Test
     void aServerWithAWaitingRoomOfTheModeIsFound() {
         List<RoomsPacket> servers = List.of(
-            new RoomsPacket("bedwars-1", List.of(room("solo", true, 1, 8)), List.of()),
-            new RoomsPacket("bedwars-2", List.of(room("mega", true, 30, 80)), List.of()));
+            new RoomsPacket("bedwars", "bedwars-1", List.of(room("solo", true, 1, 8)), List.of()),
+            new RoomsPacket("bedwars", "bedwars-2", List.of(room("mega", true, 30, 80)), List.of()));
 
         assertThat(ScheduledJoins.hasRoom(servers, "mega")).isTrue();
         assertThat(ScheduledJoins.hasRoom(servers.subList(0, 1), "mega")).isFalse();

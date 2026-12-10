@@ -1,6 +1,6 @@
 package br.com.muxe.minigame.duels.preferences;
 
-import br.com.muxe.minigame.api.matchmaking.PingWindow;
+import br.com.muxe.core.bukkit.play.matchmaking.PingWindow;
 import br.com.muxe.minigame.duels.preferences.domain.DuelPreferences;
 import java.util.Optional;
 import java.util.OptionalInt;

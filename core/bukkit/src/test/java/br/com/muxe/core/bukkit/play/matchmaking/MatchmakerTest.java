@@ -1,11 +1,11 @@
-package br.com.muxe.minigame.api.matchmaking;
+package br.com.muxe.core.bukkit.play.matchmaking;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import br.com.muxe.core.bukkit.play.network.ArenaInfo;
+import br.com.muxe.core.bukkit.play.network.RoomInfo;
+import br.com.muxe.core.bukkit.play.network.RoomsPacket;
 import br.com.muxe.core.common.testing.MutableClock;
-import br.com.muxe.minigame.api.network.ArenaInfo;
-import br.com.muxe.minigame.api.network.RoomInfo;
-import br.com.muxe.minigame.api.network.RoomsPacket;
 import java.time.Duration;
 import java.util.List;
 import java.util.Optional;
@@ -19,8 +19,8 @@ class MatchmakerTest {
 
     @Test
     void theFullestOpenRoomOfTheModeWins() {
-        RoomsPacket one = new RoomsPacket("bedwars-1", List.of(new RoomInfo("aaaaaa", "solo", "farol", true, 3, 8), new RoomInfo("bbbbbb", "solo", "canion", true, 7, 8)), List.of(LIGHTHOUSE_SOLO, CANYON_SOLO));
-        RoomsPacket two = new RoomsPacket("bedwars-2", List.of(new RoomInfo("cccccc", "solo", "farol", true, 5, 8)), List.of(LIGHTHOUSE_SOLO));
+        RoomsPacket one = new RoomsPacket("bedwars", "bedwars-1", List.of(new RoomInfo("aaaaaa", "solo", "farol", true, 3, 8), new RoomInfo("bbbbbb", "solo", "canion", true, 7, 8)), List.of(LIGHTHOUSE_SOLO, CANYON_SOLO));
+        RoomsPacket two = new RoomsPacket("bedwars", "bedwars-2", List.of(new RoomInfo("cccccc", "solo", "farol", true, 5, 8)), List.of(LIGHTHOUSE_SOLO));
 
         assertThat(Matchmaker.plan(List.of(one, two), "solo", Optional.empty())).contains(new Matchmaker.Target("bedwars-1", "bbbbbb"));
         assertThat(Matchmaker.plan(List.of(one, two), "solo", Optional.of("farol"))).contains(new Matchmaker.Target("bedwars-2", "cccccc"));
@@ -28,8 +28,8 @@ class MatchmakerTest {
 
     @Test
     void fullStartedOrOtherModeRoomsAreSkippedAndANewRoomIsAskedFromTheEmptiestServer() {
-        RoomsPacket one = new RoomsPacket("bedwars-1", List.of(new RoomInfo("aaaaaa", "solo", "farol", true, 8, 8), new RoomInfo("bbbbbb", "solo", "farol", false, 2, 8)), List.of(LIGHTHOUSE_SOLO));
-        RoomsPacket two = new RoomsPacket("bedwars-2", List.of(new RoomInfo("cccccc", "1v1", "canion-1v1", true, 1, 2)), List.of(LIGHTHOUSE_SOLO, CANYON_DUEL));
+        RoomsPacket one = new RoomsPacket("bedwars", "bedwars-1", List.of(new RoomInfo("aaaaaa", "solo", "farol", true, 8, 8), new RoomInfo("bbbbbb", "solo", "farol", false, 2, 8)), List.of(LIGHTHOUSE_SOLO));
+        RoomsPacket two = new RoomsPacket("bedwars", "bedwars-2", List.of(new RoomInfo("cccccc", "1v1", "canion-1v1", true, 1, 2)), List.of(LIGHTHOUSE_SOLO, CANYON_DUEL));
 
         assertThat(Matchmaker.plan(List.of(one, two), "solo", Optional.empty())).contains(new Matchmaker.Target("bedwars-2", ""));
         assertThat(Matchmaker.plan(List.of(one, two), "solo", Optional.of("canion"))).isEmpty();
@@ -37,9 +37,9 @@ class MatchmakerTest {
 
     @Test
     void aPingWindowSkipsRoomsWhosePlayersAreTooFarAndAsksForANewRoomInstead() {
-        RoomsPacket one = new RoomsPacket("duels-1", List.of(new RoomInfo("aaaaaa", "solo", "farol", true, 1, 2, 220), new RoomInfo("bbbbbb", "solo", "farol", true, 1, 2, 70)),
+        RoomsPacket one = new RoomsPacket("bedwars", "duels-1", List.of(new RoomInfo("aaaaaa", "solo", "farol", true, 1, 2, 220), new RoomInfo("bbbbbb", "solo", "farol", true, 1, 2, 70)),
             List.of(LIGHTHOUSE_SOLO));
-        RoomsPacket unknown = new RoomsPacket("duels-2", List.of(new RoomInfo("cccccc", "solo", "farol", true, 1, 2)), List.of(LIGHTHOUSE_SOLO));
+        RoomsPacket unknown = new RoomsPacket("bedwars", "duels-2", List.of(new RoomInfo("cccccc", "solo", "farol", true, 1, 2)), List.of(LIGHTHOUSE_SOLO));
 
         assertThat(Matchmaker.plan(List.of(one), "solo", Optional.empty(), 1, Optional.of(new PingWindow(30, 50)))).contains(new Matchmaker.Target("duels-1", "bbbbbb"));
         assertThat(Matchmaker.plan(List.of(one), "solo", Optional.empty(), 1, Optional.of(new PingWindow(260, 50)))).contains(new Matchmaker.Target("duels-1", "aaaaaa"));
@@ -49,8 +49,8 @@ class MatchmakerTest {
 
     @Test
     void aPartyOnlyGoesToARoomWithASeatForEveryMember() {
-        RoomsPacket one = new RoomsPacket("bedwars-1", List.of(new RoomInfo("aaaaaa", "solo", "farol", true, 6, 8), new RoomInfo("bbbbbb", "solo", "farol", true, 4, 8)), List.of(LIGHTHOUSE_SOLO));
-        RoomsPacket two = new RoomsPacket("bedwars-2", List.of(new RoomInfo("cccccc", "solo", "farol", true, 7, 8)), List.of(LIGHTHOUSE_SOLO));
+        RoomsPacket one = new RoomsPacket("bedwars", "bedwars-1", List.of(new RoomInfo("aaaaaa", "solo", "farol", true, 6, 8), new RoomInfo("bbbbbb", "solo", "farol", true, 4, 8)), List.of(LIGHTHOUSE_SOLO));
+        RoomsPacket two = new RoomsPacket("bedwars", "bedwars-2", List.of(new RoomInfo("cccccc", "solo", "farol", true, 7, 8)), List.of(LIGHTHOUSE_SOLO));
 
         assertThat(Matchmaker.plan(List.of(one, two), "solo", Optional.empty(), 3)).contains(new Matchmaker.Target("bedwars-1", "bbbbbb"));
         assertThat(Matchmaker.plan(List.of(one, two), "solo", Optional.empty(), 5)).contains(new Matchmaker.Target("bedwars-2", ""));
@@ -71,7 +71,7 @@ class MatchmakerTest {
     void theDirectoryForgetsSilentServersAndCountsRoomsPerMap() {
         MutableClock clock = MutableClock.startingAt("2026-11-02T12:00:00Z");
         RoomDirectory directory = new RoomDirectory(clock, Duration.ofSeconds(10));
-        directory.update(new RoomsPacket("bedwars-1", List.of(new RoomInfo("aaaaaa", "solo", "farol", true, 3, 8), new RoomInfo("bbbbbb", "solo", "farol", false, 8, 8)), List.of(LIGHTHOUSE_SOLO, CANYON_SOLO)));
+        directory.update(new RoomsPacket("bedwars", "bedwars-1", List.of(new RoomInfo("aaaaaa", "solo", "farol", true, 3, 8), new RoomInfo("bbbbbb", "solo", "farol", false, 8, 8)), List.of(LIGHTHOUSE_SOLO, CANYON_SOLO)));
 
         assertThat(directory.playersIn("solo")).isEqualTo(11);
         assertThat(directory.rooms("solo", "farol")).isEqualTo(new RoomDirectory.RoomCount(1, 2));
@@ -81,5 +81,16 @@ class MatchmakerTest {
 
         assertThat(directory.alive()).isEmpty();
         assertThat(directory.playersIn("solo")).isZero();
+    }
+
+    @Test
+    void theDirectoryKnowsTheLargestArenaOfAMode() {
+        MutableClock clock = MutableClock.startingAt("2026-12-10T00:00:00Z");
+        RoomDirectory directory = new RoomDirectory(clock, Duration.ofSeconds(10));
+        directory.update(new RoomsPacket("bedwars", "bedwars-1", List.of(), List.of(new ArenaInfo("solo", "farol", "Farol", 8), new ArenaInfo("4v4", "rio", "Rio", 8),
+            new ArenaInfo("solo", "canion", "Cânion"))));
+
+        assertThat(directory.maxPlayers("solo")).hasValue(8);
+        assertThat(directory.maxPlayers("1v1")).isEmpty();
     }
 }

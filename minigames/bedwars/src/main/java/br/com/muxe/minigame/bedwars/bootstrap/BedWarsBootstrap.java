@@ -28,7 +28,7 @@ import br.com.muxe.minigame.api.bootstrap.MinigameBootstrap;
 import br.com.muxe.minigame.api.cosmetic.aura.AuraTask;
 import br.com.muxe.minigame.api.cosmetic.trail.TrailTask;
 import br.com.muxe.minigame.api.match.MatchPhase;
-import br.com.muxe.minigame.api.matchmaking.MatchConnector;
+import br.com.muxe.core.bukkit.play.matchmaking.MatchConnector;
 import br.com.muxe.minigame.api.matchmaking.ScheduledJoins;
 import br.com.muxe.minigame.api.runtime.MatchRuntime;
 import br.com.muxe.minigame.api.runtime.MatchService;

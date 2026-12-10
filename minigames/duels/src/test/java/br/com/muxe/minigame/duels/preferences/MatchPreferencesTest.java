@@ -2,7 +2,7 @@ package br.com.muxe.minigame.duels.preferences;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import br.com.muxe.minigame.api.matchmaking.PingWindow;
+import br.com.muxe.core.bukkit.play.matchmaking.PingWindow;
 import br.com.muxe.minigame.duels.preferences.domain.DuelPreferences;
 import java.util.OptionalInt;
 import org.junit.jupiter.api.Test;

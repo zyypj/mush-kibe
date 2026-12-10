@@ -13,7 +13,7 @@ import br.com.muxe.minigame.api.lobby.top.TopSelectorView;
 import br.com.muxe.minigame.api.lobby.top.TopState;
 import br.com.muxe.minigame.api.lobby.top.TopTexts;
 import br.com.muxe.minigame.api.lobby.top.TopView;
-import br.com.muxe.minigame.api.network.ArenaInfo;
+import br.com.muxe.core.bukkit.play.network.ArenaInfo;
 import br.com.muxe.minigame.bedwars.lobby.menu.LobbyMenuSettings;
 import br.com.muxe.minigame.bedwars.lobby.menu.MapList;
 import br.com.muxe.minigame.bedwars.lobby.settings.LobbyScoreboardSettings;

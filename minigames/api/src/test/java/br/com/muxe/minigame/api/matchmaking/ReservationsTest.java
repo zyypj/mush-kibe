@@ -2,7 +2,8 @@ package br.com.muxe.minigame.api.matchmaking;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import br.com.muxe.minigame.api.network.RoomInfo;
+import br.com.muxe.core.bukkit.play.matchmaking.RoomChoice;
+import br.com.muxe.core.bukkit.play.network.RoomInfo;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;

@@ -19,7 +19,7 @@ import br.com.muxe.minigame.api.lobby.top.TopBoards;
 import br.com.muxe.minigame.api.lobby.top.TopData;
 import br.com.muxe.minigame.api.lobby.top.TopSelectorSettings;
 import br.com.muxe.minigame.api.lobby.top.TopTexts;
-import br.com.muxe.minigame.api.matchmaking.MatchConnector;
+import br.com.muxe.core.bukkit.play.matchmaking.MatchConnector;
 import br.com.muxe.minigame.bedwars.lobby.BedWarsTops;
 import br.com.muxe.minigame.bedwars.lobby.LevelChat;
 import br.com.muxe.minigame.bedwars.lobby.LobbyLines;

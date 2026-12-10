@@ -257,10 +257,6 @@ scoreboard:
 messages:
   map-vip-only: "&cExclusive to &aVIPs&c."
   map-none: "&cNo map available for this mode right now."
-  room-requesting: "&aRequesting a new room..."
-  room-sending: "&aSending you to {room}..."
-  room-created: "&aRoom created!"
-  room-unavailable: "&cNo &f{mode} &croom available right now."
   no-arena: "&cNo Duels {mode} arena is ready on this server."
   sending-to-room: "&aSending you to {code}..."
   room-joined: "{player} &ejoined the room (&b{players}&e/&b{max}&e)."
