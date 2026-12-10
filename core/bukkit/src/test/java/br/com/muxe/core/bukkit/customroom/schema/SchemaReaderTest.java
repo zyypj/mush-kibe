@@ -168,6 +168,23 @@ class SchemaReaderTest {
     }
 
     @Test
+    void readsTheDefaultsOfEachMode() {
+        String yaml = YAML + """
+            mode-defaults:
+              sumo:
+                knockback:
+                  vertical: 0.355
+                  keep-sprint: false
+            """;
+
+        RoomSchema schema = SchemaReader.parse("duels", yaml);
+
+        assertThat(schema.modeDefault("sumo", "knockback.vertical")).contains("0.355");
+        assertThat(schema.modeDefault("sumo", "knockback.keep-sprint")).contains("false");
+        assertThat(schema.modeDefault("classic", "knockback.vertical")).isEmpty();
+    }
+
+    @Test
     void theDefaultCurrencyIsNamedInTheReaderLanguage() {
         String yaml = """
             pages:

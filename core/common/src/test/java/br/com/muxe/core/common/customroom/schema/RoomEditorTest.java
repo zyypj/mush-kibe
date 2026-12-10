@@ -26,6 +26,31 @@ class RoomEditorTest {
     }
 
     @Test
+    void theDefaultsOfTheModeReplaceTheSchemaDefaults() {
+        RoomSchema base = SchemaFixtures.schema();
+        RoomSchema schema = new RoomSchema(base.game(), base.root(), base.pages(), base.currencies(),
+            Map.of("solo", Map.of("knockback.vertical", "0.355", "knockback.restore-velocity", "true", "knockback.click-limiter", "high")));
+        RoomEditor modeEditor = new RoomEditor(schema, SchemaFixtures.SOLO);
+
+        assertThat(modeEditor.decimal(SchemaFixtures.VERTICAL, RoomOptions.EMPTY)).isEqualTo("0.355");
+        assertThat(modeEditor.toggle(SchemaFixtures.RESTORE, RoomOptions.EMPTY)).isTrue();
+        assertThat(modeEditor.choice(SchemaFixtures.LIMITER, RoomOptions.EMPTY).id()).isEqualTo("high");
+        RoomOptions off = changed(modeEditor.click(SchemaFixtures.RESTORE, Click.LEFT, RoomOptions.EMPTY));
+        assertThat(off.get("knockback.restore-velocity")).contains("false");
+        assertThat(changed(modeEditor.click(SchemaFixtures.RESTORE, Click.LEFT, off)).values()).isEmpty();
+        assertThat(modeEditor.answer(new RoomEditor.Prompt("knockback.vertical", PromptKind.DECIMAL, "0.355", "Vertical", 0, 5), "0.355", RoomOptions.EMPTY))
+            .hasValueSatisfying(options -> assertThat(options.values()).isEmpty());
+    }
+
+    @Test
+    void anotherModeKeepsTheSchemaDefaults() {
+        RoomSchema base = SchemaFixtures.schema();
+        RoomSchema schema = new RoomSchema(base.game(), base.root(), base.pages(), base.currencies(), Map.of("sumo", Map.of("knockback.vertical", "0.355")));
+
+        assertThat(new RoomEditor(schema, SchemaFixtures.SOLO).decimal(SchemaFixtures.VERTICAL, RoomOptions.EMPTY)).isEqualTo("0.6");
+    }
+
+    @Test
     void theTeamSizeStopsAtThePlayersOfTheMode() {
         RoomOptions options = new RoomOptions(Map.of("team-size", "8"));
 

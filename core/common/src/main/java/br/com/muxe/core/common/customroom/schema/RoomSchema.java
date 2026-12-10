@@ -8,7 +8,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 
-public record RoomSchema(String game, String root, Map<String, OptionPage> pages, Map<String, Currency> currencies) {
+public record RoomSchema(String game, String root, Map<String, OptionPage> pages, Map<String, Currency> currencies,
+                         Map<String, Map<String, String>> modeDefaults) {
 
     public RoomSchema {
         Objects.requireNonNull(game, "game");
@@ -18,6 +19,17 @@ public record RoomSchema(String game, String root, Map<String, OptionPage> pages
         if (!pages.containsKey(root)) {
             throw new IllegalArgumentException("The root page " + root + " of " + game + " does not exist");
         }
+        Map<String, Map<String, String>> copied = new LinkedHashMap<>();
+        modeDefaults.forEach((mode, values) -> copied.put(mode, Map.copyOf(values)));
+        modeDefaults = Collections.unmodifiableMap(copied);
+    }
+
+    public RoomSchema(String game, String root, Map<String, OptionPage> pages, Map<String, Currency> currencies) {
+        this(game, root, pages, currencies, Map.of());
+    }
+
+    public Optional<String> modeDefault(String mode, String key) {
+        return Optional.ofNullable(modeDefaults.getOrDefault(mode, Map.of()).get(key));
     }
 
     public Optional<OptionPage> page(String id) {

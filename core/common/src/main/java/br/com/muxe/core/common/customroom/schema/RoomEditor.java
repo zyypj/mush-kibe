@@ -55,17 +55,18 @@ public final class RoomEditor {
     }
 
     public boolean toggle(Toggle entry, RoomOptions options) {
-        return options.flag(entry.key(), entry.defaultValue());
+        return options.flag(entry.key(), toggleDefault(entry));
     }
 
     public String decimal(Decimal entry, RoomOptions options) {
-        return options.get(entry.key()).orElse(entry.defaultValue());
+        return options.get(entry.key()).orElse(decimalDefault(entry));
     }
 
     public ChoiceValue choice(Choice entry, RoomOptions options) {
-        String chosen = options.get(entry.key(), entry.defaultValue());
+        String fallback = choiceDefault(entry);
+        String chosen = options.get(entry.key(), fallback);
         return entry.values().stream().filter(value -> value.id().equals(chosen)).findFirst()
-            .orElseGet(() -> entry.values().stream().filter(value -> value.id().equals(entry.defaultValue())).findFirst().orElse(entry.values().getFirst()));
+            .orElseGet(() -> entry.values().stream().filter(value -> value.id().equals(fallback)).findFirst().orElse(entry.values().getFirst()));
     }
 
     public int timerSeconds(Timer entry, RoomOptions options) {
@@ -132,9 +133,9 @@ public final class RoomEditor {
         return switch (entry) {
             case Link link -> new Outcome.Open(link.page());
             case Stepper stepper -> step(stepper, click, options);
-            case Toggle toggle -> changed(set(options, toggle.key(), String.valueOf(!toggle(toggle, options)), String.valueOf(toggle.defaultValue())));
+            case Toggle toggle -> changed(set(options, toggle.key(), String.valueOf(!toggle(toggle, options)), String.valueOf(toggleDefault(toggle))));
             case Decimal decimal -> new Outcome.Ask(new Prompt(decimal.key(), PromptKind.DECIMAL, decimal(decimal, options), decimal.name(), decimal.min(), decimal.max()));
-            case Choice choice -> changed(set(options, choice.key(), next(choice, options).id(), choice.defaultValue()));
+            case Choice choice -> changed(set(options, choice.key(), next(choice, options).id(), choiceDefault(choice)));
             case Timer timer -> time(timer, click, options);
             case Team team -> team(team, click, options);
             case ShopItem item -> new Outcome.EditShop(item);
@@ -239,6 +240,18 @@ public final class RoomEditor {
         };
     }
 
+    private String decimalDefault(Decimal entry) {
+        return schema.modeDefault(context.mode(), entry.key()).orElse(entry.defaultValue());
+    }
+
+    private boolean toggleDefault(Toggle entry) {
+        return schema.modeDefault(context.mode(), entry.key()).map(Boolean::parseBoolean).orElse(entry.defaultValue());
+    }
+
+    private String choiceDefault(Choice entry) {
+        return schema.modeDefault(context.mode(), entry.key()).orElse(entry.defaultValue());
+    }
+
     private ChoiceValue next(Choice entry, RoomOptions options) {
         int index = entry.values().indexOf(choice(entry, options));
         return entry.values().get((index + 1) % entry.values().size());
@@ -248,7 +261,7 @@ public final class RoomEditor {
         for (OptionEntry entry : schema.entries()) {
             switch (entry) {
                 case Decimal decimal when decimal.key().equals(key) -> {
-                    return Double.toString(Double.parseDouble(decimal.defaultValue()));
+                    return Double.toString(Double.parseDouble(decimalDefault(decimal)));
                 }
                 case ShopItem item when key.equals("shop." + item.key() + ".price") -> {
                     return String.valueOf(item.price());

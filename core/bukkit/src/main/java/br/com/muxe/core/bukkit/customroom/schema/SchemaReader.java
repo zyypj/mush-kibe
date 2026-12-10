@@ -23,6 +23,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
 public final class SchemaReader {
 
     public static final String TRANSLATIONS = "lang";
+    public static final String MODE_DEFAULTS = "mode-defaults";
 
     private static final Text IRON_ONE = Text.of("Ferro", "Iron");
     private static final Text IRON_MANY = Text.of("Ferros", "Iron");
@@ -68,7 +69,28 @@ public final class SchemaReader {
                 pages.put(id, page(id, pageSection.getConfigurationSection(id)));
             }
         }
-        return new RoomSchema(game, section.getString("root", "options"), pages, currencies);
+        return new RoomSchema(game, section.getString("root", "options"), pages, currencies, modeDefaults(section.getConfigurationSection(MODE_DEFAULTS)));
+    }
+
+    private static Map<String, Map<String, String>> modeDefaults(ConfigurationSection section) {
+        Map<String, Map<String, String>> defaults = new LinkedHashMap<>();
+        if (section == null) {
+            return defaults;
+        }
+        for (String mode : section.getKeys(false)) {
+            ConfigurationSection values = section.getConfigurationSection(mode);
+            if (values == null) {
+                continue;
+            }
+            Map<String, String> read = new LinkedHashMap<>();
+            for (String key : values.getKeys(true)) {
+                if (!values.isConfigurationSection(key)) {
+                    read.put(key, String.valueOf(values.get(key)));
+                }
+            }
+            defaults.put(mode, read);
+        }
+        return defaults;
     }
 
     private static void translate(ConfigurationSection section, Language language) {
