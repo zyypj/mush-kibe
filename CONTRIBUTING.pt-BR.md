@@ -122,7 +122,7 @@ O `CLAUDE.md` não é documentação: ele só aponta o Claude Code para o `AGENT
 Cada feature fica em sua própria pasta dentro de [`docs/features/`](docs/features/), com o mesmo nome do escopo de commit.
 
 - **Feature nova:** o pull request que a adiciona também cria a sua documentação, a partir de [`docs/features/_template/`](docs/features/_template/).
-- **Feature alterada:** o pull request que muda comportamento, comandos, permissões, configuração, pacotes, métricas ou integrações também atualiza a documentação da feature, nos dois idiomas.
+- **Feature alterada:** o pull request que muda comportamento, comandos, permissões, configuração, pacotes, métricas ou integrações também atualiza a documentação da feature, nos dois idiomas, e todo resumo que a descreve: a sua linha na [lista de features](docs/README.pt-BR.md#features) e o estado atual no [README](README.pt-BR.md#estado-atual).
 - **Feature removida:** o pull request que a remove também remove a sua documentação.
 
 A documentação descreve como a feature funciona **hoje**. O histórico fica no git e nos pull requests. Decisões que moldam a arquitetura são registradas como [ADRs](docs/decisions/README.pt-BR.md).
