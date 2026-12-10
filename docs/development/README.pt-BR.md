@@ -56,7 +56,8 @@ muxe/
     ├── engine/           mundos, mapas, setup de arenas e modos, compartilhados por todos os jogos
     ├── api/              a API de minigames: o runtime de partidas e os cosméticos sobre os quais todo jogo é feito
     ├── skywars/          Muxe-SkyWars
-    └── bedwars/          Muxe-BedWars
+    ├── bedwars/          Muxe-BedWars
+    └── duels/            Muxe-Duels
 ```
 
 | Módulo | Tipo | O que contém | Onde vai parar |
@@ -69,7 +70,7 @@ muxe/
 | `servers:afk` | Plugin Spigot | O [servidor AFK](../features/afk/README.pt-BR.md). | `muxe-afk.jar` |
 | `minigames:engine` | Biblioteca que usa a API do Spigot | O [motor de jogo](../architecture/game-engine/README.pt-BR.md). | Dentro do jar de cada jogo |
 | `minigames:api` | Biblioteca que usa a API do Spigot | A [API de minigames](../architecture/minigame-api/README.pt-BR.md). | Dentro do jar de cada jogo |
-| `minigames:skywars`, `minigames:bedwars` | Plugin Spigot | Um jogo cada. | `muxe-skywars.jar`, `muxe-bedwars.jar` |
+| `minigames:skywars`, `minigames:bedwars`, `minigames:duels` | Plugin Spigot | Um jogo cada. | `muxe-skywars.jar`, `muxe-bedwars.jar`, `muxe-duels.jar` |
 
 Os pacotes seguem o módulo: `br.com.muxe.core.common`, `br.com.muxe.core.bukkit`, `br.com.muxe.core.proxy`, `br.com.muxe.auth`, `br.com.muxe.lobby`, `br.com.muxe.afk`, `br.com.muxe.minigame.engine`, `br.com.muxe.minigame.api`, `br.com.muxe.minigame.skywars`...
 
@@ -89,6 +90,8 @@ network {
 ```
 
 Adicionar um servidor ao build é uma linha ali. A task `assemble<Name>Server` dele é criada automaticamente.
+
+O Muxe-Duels (`minigames:duels`) ainda não está no bloco, então não tem pasta de servidor: o `./gradlew build` deixa o `muxe-duels.jar` em `minigames/duels/build/libs`, para ser copiado junto com o `muxe-core-bukkit.jar` para os servidores dos grupos `duels` e `duels-lobby`.
 
 ## Regras de dependência
 

@@ -21,9 +21,9 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 
 | Family | Style | Modes |
 |---|---|---|
-| The Bridge | `bridge`: score 5 goals, cages for 5 s, build up to 8 blocks | 1v1, 2v2, 3v3, 4v4, 1v1v1v1 |
+| The Bridge | `bridge`: score 5 goals, cages for 5 s | 1v1, 2v2, 3v3, 4v4, 1v1v1v1 |
 | Sumô | `sumo`: no damage, fall off to lose | 1v1 |
-| Boxing | `boxing`: no damage, 100 hits win, Speed I | 1v1 |
+| Boxing | `boxing`: no damage, 100 hits win, Speed II (`SPEED:1`) | 1v1 |
 | Sky Wars | `sky-wars`: islands with chests (`sky-wars-loot`), the map can be broken | 1v1, 2v2 |
 | UHC | build, no natural regeneration, golden heads | 1v1, 2v2, 4v4, Build |
 | Classic | standard | 1v1, 2v2 |
@@ -39,8 +39,11 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 | Gapple | standard | 1v1 |
 | Lava | soups | 1v1 |
 
-- Every family has its own time limit (`families.<id>.time-limit-seconds`) and knockback (`knockback.modes.<id>`, falling back to `knockback.default`).
-- Kits live under `kits`. Sumô and Sky Wars have none (Sky Wars items come from the chests); Boxing is a diamond sword; Lava is soups only.
+- Every family has its own time limit (`families.<id>.time-limit-seconds`). When it runs out (`time-over`), the team ahead wins in The Bridge (goals), Boxing (hits) and the `lives` families (lives left); a tie, or any other family, ends in a draw.
+- Every mode names a knockback profile of the core in `knockback.modes.<mode>` (all the modes of a family share one), falling back to `knockback.default`.
+- Kits live under `kits`. A mode uses the kit of its family unless it names one (`modes.<id>.kit`: the Gladiator HG modes use `gladiator_hg`). Sumô and Sky Wars have none (Sky Wars items come from the chests); Boxing is a diamond sword; Lava is soups only.
+- Rules of the other families: in Sumô touching water kills; Boxing announces `hits-target` at the start; in the `lives` families each death says `lives-left` (or `last-life`) and the last one eliminates; in the `beds` families breaking the enemy bed announces `bed-destroyed` and that team stops respawning, while one's own bed says `own-bed`. A soup (Gladiator, Lava) heals 3.5 hearts and leaves a bowl; a golden head (UHC, a player head) gives Regeneration II for 5 s and Absorption for 2 minutes; a fire charge (Fireball Fight) launches a fireball. Where building is on, only blocks placed in the match can be broken (`cannot-break`), except in Sky Wars (`break-map`); explosions spare beds and cages.
+- Arenas are set up with `/arena` on a Duels lobby: waiting spawn and area, spectator spot, void height, an optional maximum build height (`limite`: a block above it says `build-limit`) and a spawn per team, plus a `jaula` per team in The Bridge modes and a `cama` per team in the bed modes.
 - Sopa and HG Simulator are played on other servers and show as coming soon for now.
 - Every duel starts 5 seconds after the room fills (`countdown.seconds`): `5...` to `1...` in green in the chat and as the subtitle, a pling that rises in pitch each second, then `VAI!` with the level-up sound.
 - Deaths say `<victim> morreu para <killer>.` (or `<victim> morreu.`), the end says `<winner> venceu.` in the chat and plays the level-up sound, and `VITÓRIA`/`DERROTA` sweep with `<winner> venceu!` below. Players go back to the lobby 5 seconds after the end.
@@ -59,17 +62,18 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 
 - Each family has its own level. Going from level `n` to `n + 1` takes `500 * ((n + 1) / 10 + 1)` XP (integer division): 500 XP per level up to level 9, 1000 up to 19, and so on.
 - XP comes from `xp-rewards`: 5 per game played, 30 per win, 3 per kill, 10 per goal and 10 per bed.
-- At the end of a match, in this order, as recorded on The Bridge: the XP earned (`xp-win`, `+<xp> XP (Vitória)`, for the winners; `xp` for the others), the level bar of the family (`level-progress`: the badge, 50 `|` filled in green by the progress, the next badge and `(<into>/<needed>)`), the result (`<winners> venceu.`), the last goal box on The Bridge, and the [missions](../missions/README.md) summary (`missions.summary`, with a blank line under the top border, bold headers and each mission on hover).
+- At the end of a match, in this order, as recorded on The Bridge: the XP earned (`xp-win`, `+<xp> XP (Vitória)`, for the winners; `xp` for the others), the level bar of the family (`level-progress`: the badge, 50 `|` filled in green by the progress, the next badge and `(<into>/<needed>)`) and `level-up` when the level went up, the result (`<winners> venceu.`), the last goal box on The Bridge, and the [missions](../missions/README.md) summary (`missions.summary`, with a blank line under the top border, bold headers and each mission on hover).
 - The badge follows `levels.badges`, and from level 1000 the rainbow badge (`levels.rainbow`).
 
 ### Lobby
 
-- **Scoreboard** (`lobby.scoreboard`): `DUELS`, the challenge hint `/duel <nome>`, then for the two families (`shown-families`) with the most XP (ties: more wins, then the order of `families`) the family name with its level badge, `Vitórias` and `Winstreak`, the player count and `muxe.com.br`. A player with fewer than two families played gets The Bridge and Bed Fight (`default-families`). Stats reload every 30 s.
+- **Scoreboard** (`lobby.scoreboard`): `DUELS`, the challenge hint `/duel <nome>`, then for the two families (`shown-families`) with the most XP (ties: more wins, then `default-families` first, then the order of `families`) the family name with its level badge, `Vitórias` and `Winstreak`, the player count and `muxe.com.br`. A player with fewer than two families played gets The Bridge and Bed Fight (`default-families`). Stats reload every 30 s.
 - **Chat**: lobby messages start with the level badge of the family chosen in the player's settings, or of the family with the most XP. A new player shows level 0.
-- **NPCs** (`lobby.npcs`): one per family, plus `TODOS OS MODOS` and `MISSÕES`, with the captured skins, the players of the groups in `players` and a blinking `NOVO!` (`{blink}`, colours `lobby.blink-colors`). A click opens that family's menu; `TODOS OS MODOS` opens the menu of all modes.
+- **NPCs** (`lobby.npcs`): The Bridge, Sumô, Boxing, Sky Wars, UHC, Classic, Bed Fight, Fireball Fight, Bed Rush, Block Sumô, Pearl Fight, Block Fight and Gladiator (No Debuff, Combo, Gapple and Lava have none), plus `TODOS OS MODOS`, `MISSÕES`, and Sopa and HG Simulator, which do nothing on click (`action: nenhuma`). They have the captured skins and the players of the modes in `players`; Classic, Block Sumô and Block Fight also show a blinking `NOVO!` (`{blink}`, colours `lobby.blink-colors`). A click opens that family's menu; `TODOS OS MODOS` opens the menu of all modes.
 - **Statistics NPC** (`lobby.stats-npc`): beside `MISSÕES`, at 46.5 62 30.5. Each player sees it as themselves (their own skin), with `SUAS ESTATÍSTICAS` / `Clique para ver!` above it. A click opens the core page `Suas estatísticas (Duels)` without `Voltar`, as it is opened directly.
-- **Family menu** (`lobby.menus.families.<id>`): one button per mode, with the number of players (as the item amount, 1 to 64), the top 3 daily winstreak of that mode and `Clique para entrar.`. A click joins the mode. Under each mode, the map button lets a player with `muxe.duels.map-select` choose the arena (paged map menu); others get `map-vip-only`. The anvil opens the kit editor. The menu has `Voltar` only when opened from the menu of all modes.
-- **All modes** (`lobby.menus.all`): one item per family. Most open the family menu; Bed Wars sends the player to the `bedwars` group; Sopa and HG Simulator say coming soon.
+- **Family menu** (`lobby.menus.families.<id>`): one button per mode, with the number of players in the lore, the top 3 daily winstreak of that mode and `Clique para entrar.`. A click joins the mode. Under each mode, the map button lets a player with `muxe.duels.map-select` choose the arena (paged map menu); others get `map-vip-only`. The anvil opens the kit editor. The menu has `Voltar` only when opened from the menu of all modes.
+- **All modes** (`lobby.menus.all`): one item per family, with the number of players as the item amount (1 to 64). Most open the family menu (Sky Wars too, labelled `Modo separado.`); Bed Wars sends the player to the `bedwars` group; Sopa and HG Simulator say coming soon.
+- **Game selector**: a button of the core game selector with `game: duels` and a family in `menu` (The Bridge has `menu: the_bridge`) opens that family's menu, without `Voltar`, when clicked on a Duels lobby; on other servers it sends the player to the `duels` group.
 - **Duels menu**: the emerald `Menu do Duels` in hotbar slot 3 (`lobby.menu-item`) opens `lobby.duels-menu` with Missões, Cosméticos, Níveis (with the player's three strongest families), Editar inventários and Preferências.
 - **Cosmetics**: Cosméticos in the Duels menu opens `Cosméticos do Duels` (`cosmetics.menus`, back to the Duels menu) with Efeito de Kill, Efeito de Vitória and Rastros de Projétil. They come from the shared Minigame API catalog, under the categories `duels-kill-final`, `duels-vitoria` and `duels-rastro`, so they are bought and selected apart from BedWars. The kill effect plays on the victim of a kill that eliminates them, the victory effect on the winner when the match ends, and the trail follows every projectile a player throws or shoots. Right click previews it in the lobby, in the worlds named by `victory-preview`, `final-kill-preview` and `projectile-trail-preview`; while those worlds are missing the preview is off and a warning is logged. The victory effect plays again from the start, around the winner wherever they stand and facing where they look, until the players are sent out of the match.
 - **Duels-only cosmetics**: the effects below are in the shared catalog, but the BedWars config hides them (`hidden: true` under `cosmetics.<kind>.cosmetics`), so only Duels lists them. Duels adds `Explosão` in `cosmetics.final-kill` and sets two victory prices in `cosmetics.victory-effect`.
@@ -78,25 +82,26 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
   - Projectile trail: `Passarinhos` (event, `Carnaval 2024`).
 - **Levels** (`lobby.levels-menu`): every family, strongest first, with its badge and a 12-piece progress bar (`[▮▮▮▮▮▮▮▮▮▮▮▮] (1132/1500)`). A click makes that family the one shown in the chat (`chat-family-selected`); the family in use glows and says `Selecionado como padrão.`. `Resgatar XP` shows the XP stored from missions and opens `lobby.redeem-menu`, where a click on a family moves all of it into that family (`xp-redeemed`, or `xp-redeem-empty` with nothing stored). `Lista de Níveis` shows every badge.
 - **Preferences** (`lobby.preferences-menu`): Espectadores, Jogar novamente rápido and Rastros de Projétil switch on and off; Intervalo de ping cycles Desligado, ±50, ±100, ±150 and ±200 ms. Each option has its item and a lime or grey dye under it, and a click on either changes it with a UI click sound (`change-sound`). The ping dye takes the colour of the selected range (lime ±50, green ±100, yellow ±150, red ±200, grey off), set in `ping.dyes`. Intervalo de ping only joins rooms whose players have an average ping within the range of the player ping (otherwise a new room is opened). With Jogar novamente rápido off, `Jogar novamente` opens the map menu of the mode for players with `muxe.duels.map-select` when it has more than one map; otherwise it joins the next match at once.
-- **Kit editor** (`lobby.kit-editor`): `Editar inventários` lists the kits that have items; a click opens `Editar: <kit>`, a 6-row chest with the kit inventory above the glass row and the hotbar under it. Items move only inside those slots: clicks on the player's own inventory, shift clicks, number keys and drops are blocked, and an item left on the cursor is dropped when the menu closes. `Salvar inventário` saves the arrangement (`kit-saved`; `kit-invalid` when an item is missing), `Redefinir inventário` goes back to the default and saves it (`kit-reset`), and `Voltar` goes back to the menu that opened it. The anvil of a family menu opens the kit of that family, or of its first mode with a kit. Equal items (several stacks of cocoa) are interchangeable. Matches already deliver each kit in the saved arrangement. The list also has `HG Simulator` (slot 21, `kits.hg_simulator`): the mode runs on another server, but its kit is edited here and saved with the other Duels kits. Sopa has no kit to edit.
-- **Missions** (`missions`): the [missions](../missions/README.md) of the core, opened from `Missões` in the Duels menu (with `Voltar`) or from the missions NPC (without it). The catalog is written as templates: each template in `missions.templates.daily` or `.weekly` has a goal, a target (and `targets.<family>` overrides), XP, credits and the families it applies to, and becomes one mission per family (`the_bridge-bingo`), with `{mode}` and `{target}` filled in the name and description. Daily missions give 200 XP and weekly ones 800 XP and 15 credits to the family; the general missions (`Imparável!`, 5 wins in a row in one mode, and `Fanático`, 25 minutes in Duels) give 500 XP for any mode and 15 credits, and that XP is stored for `Resgatar XP`. The credit path is `Complecionista` (every weekly mission, 15 credits). Every family has at least 3 daily and 5 weekly missions to draw from.
+- **Kit editor** (`lobby.kit-editor`): `Editar inventários` lists the kits that have items; a click opens `Editar: <kit>`, a 6-row chest with the kit inventory above the glass row and the hotbar under it. Items move only inside those slots: clicks on the player's own inventory, shift clicks, number keys and drops are blocked, and an item left on the cursor is cleared when the menu closes. `Salvar inventário` saves the arrangement and goes back (`kit-saved`; `kit-invalid` when an item is missing or held on the cursor), `Redefinir inventário` goes back to the default and saves it (`kit-reset`), and `Voltar` goes back to the menu that opened it. The anvil of a family menu opens the kit of that family, or of its first mode with a kit. Equal items (several stacks of cocoa) are interchangeable. Matches already deliver each kit in the saved arrangement. The list also has `HG Simulator` (slot 21, `kits.hg_simulator`): the mode runs on another server, but its kit is edited here and saved with the other Duels kits. Sopa has no kit to edit.
+- **Missions** (`missions`): the [missions](../missions/README.md) of the core, opened from `Missões` in the Duels menu (with `Voltar`) or from the missions NPC (without it). The catalog is written as templates: each template in `missions.templates.daily` or `.weekly` has a goal, a target (and `targets.<family>` overrides), XP, credits and the families it applies to, and becomes one mission per family (`the_bridge-bingo`), with `{mode}` and `{target}` filled in the name and description. Daily missions give 200 XP and weekly ones 800 XP and 15 credits to the family; the general missions (`Imparável!`, 5 wins in a row in one mode, and `Fanático`, 25 minutes in Duels) give 500 XP for any mode and 15 credits, and that XP is stored for `Resgatar XP`. The credit path is `Complecionista` (every weekly mission, 15 credits). Every family has at least 3 daily and 3 weekly missions of its own to draw from, 5 weekly with the general ones.
 - Goals per family: `WINS`, `KILLS` (10 per day, 30 in modes with respawn), `DAMAGE` (damage dealt, capped at the victim's health), `GOALS`, `BEDS`, `BLOCKS` (blocks placed), `ARROWS` (arrows shot), `HITS` (Boxing) and `MINUTES`; general goals `ANY:MINUTES` and `ANY:WIN_STREAK`, which uses the win streak of the family. Matches report the totals every 5 seconds and at the end; draws and players who are not ranked count nothing.
 - **Mode filter**: `Filtrar modos` (`missions.filter`, slot 36) shows the chosen modes, or `Todos`, and opens `Missões: Filtrar modos`, where a click adds or removes a family (the chosen ones glow). Daily and weekly missions are drawn only from the chosen families, plus the general missions; with nothing chosen every family counts. The choice is saved with the preferences (`mission_modes`).
 - Sky Wars is left out of the levels, redeem and missions menus, as in the reference.
 - **Tops** (`lobby.tops`): `VITÓRIAS`, `NÍVEL` (top 100, 10 pages) and `WINSTREAK` (top 10, one page) of the selected family, with Semanal, Mensal and Total (Total first on the level top). They work like the [BedWars tops](../bedwars/README.md): a click on the names turns the page, a click on the bottom changes the period. The `SELECIONAR MODO` stand cycles through `lobby.tops.mode-order`, starting at The Bridge.
-- **Challenges** (`/duel <nome>`, alias `/duelo`): the challenger picks the mode in the menu of all modes (and the map, with `muxe.duels.map-select`). Modes of other servers answer `duel-mode-unavailable`. The target must be on a Duels lobby (`duel-not-in-lobby`). The target gets `duel-received` and a clickable `/duel aceitar <nome>` line, and the challenger gets `duel-sent`. A challenge lasts 60 seconds and is dropped when the target leaves. Accepting it creates a private room for the challenger and the target on the least busy Duels server that has the mode: it is a [custom room](../custom-room/README.md) (`custom-room` holds its single options page), unranked, that starts once both arrive. Both players are then sent there.
+- **Challenges** (`/duel <nome>`, alias `/duelo`): the challenger picks the mode in the menu of all modes (and the map, with `muxe.duels.map-select`). Bed Wars answers `duel-mode-unavailable`, and Sopa and HG Simulator `coming-soon`. The target must be online (`duel-offline`), someone else (`duel-self`) and on a Duels lobby (`duel-not-in-lobby`). The target gets `duel-received` and a clickable `/duel aceitar <nome>` line, and the challenger gets `duel-sent`. A challenge lasts 60 seconds and is dropped when the target leaves. Accepting it creates a private room for the challenger and the target on the least busy Duels server that has the mode: it is a [custom room](../custom-room/README.md), unranked, that starts once both arrive. Both players are then sent there; with no server for the mode, or when the room is refused, the target gets `duel-unavailable`.
+- **Custom rooms** (`custom-room`): the Duels room schema, used by the custom rooms of Ultra+ parties and by `/duel`. Its `Opções` page has `Tamanho do time` (from 1 up to the players of the mode, starting at the mode's team size) and `Knockback`, which opens `Alterar knockback` (texts in `custom-room.knockback`) with the fourteen values starting at the knockback profile of the mode.
 - **Parkour and cash register**: Muxe-Core features. `minigames/duels/placements/import.yml` holds the captured parkour (start, 15 checkpoints, end) and the `duels` cash register; copy it to `plugins/Muxe-Core/import.yml` on one Duels lobby and run `/npc importar`.
 
 ## Commands
 
 | Command | Description | Permission |
 |---|---|---|
-| `/duels entrar <modo>` | Joins a match of that mode. | |
-| `/duel <jogador>`, `/duelo <jogador>` | Challenges a player of a Duels lobby to a private duel. | |
-| `/duel aceitar <jogador>` | Accepts the challenge of that player. | |
-| `/duels iniciar` | Starts the match you are in now. | `muxe.duels.admin` |
-| `/duels finalizar` | Ends the match you are in. | `muxe.duels.admin` |
-| `/arena ...` | Creates and sets up arenas (Minigame API). | `muxe.minigame.setup` |
+| `/duels entrar <modo>` | On a match server: moves the player to a room of that mode, while waiting (`unknown-mode` lists the modes). | |
+| `/duel <jogador>`, `/duelo <jogador>` | On a Duels lobby: challenges a player of a Duels lobby to a private duel. | |
+| `/duel aceitar <jogador>` | On a Duels lobby: accepts the challenge of that player. | |
+| `/duels iniciar` | On a match server: starts the waiting room you are in without waiting for the minimum. | `muxe.duels.admin` |
+| `/duels finalizar` | On a match server: ends the match you are in. | `muxe.duels.admin` |
+| `/arena ...` | On a Duels lobby: creates and sets up arenas (Minigame API). | `muxe.minigame.setup` |
 
 ## Permissions
 
@@ -112,10 +117,13 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 | Key | Default | Description |
 |---|---|---|
 | `lobby-group` | `duels-lobby` | Group whose servers run the lobby instead of matches. |
-| `modes.<id>` | the modes above | `family`, `team-size`, `kit`. |
-| `families.<id>` | the families above | Name, `style` and rules. |
-| `knockback.default`, `knockback.modes.<id>` | | Knockback per family. |
-| `kits.<id>` | | Items of each kit. |
+| `default-mode` | `the_bridge` | Mode of the room a player gets on reaching a match server with no room chosen. |
+| `modes.<id>` | the modes above | `display-name`, `family`, `min-players`, `max-players`, `team-size`, `fixed-teams`, `kit` (default: the family). |
+| `families.<id>` | the families above | `name`, `style` and the rules: `damage`, `build`, `break-map`, `natural-regen`, `fall-damage`, `instant-golden-apple`, `soups`, `golden-heads`, `fireballs`, `hit-delay-ticks`, `arrow-regen-ticks`, `goals`, `hits`, `lives`, `respawn-seconds`, `time-limit-seconds`, `cage-seconds`, `goal-protection-radius`, `spawn-protection-radius`, `score-order`, `effects` (`TYPE:amplifier`). |
+| `knockback.default`, `knockback.modes.<mode>` | `duels-classic`, one profile per mode | Knockback profile of each mode. |
+| `kits.<id>` | | `armor` and `items` (by slot) of each kit, or `fill` (Lava). |
+| `timings.*`, `countdown.*`, `sounds.*`, `hotbar.*`, `scoreboard.*`, `end-titles.*` | the reference | Match settings of the Minigame API; `countdown.variants.<family>` and `scoreboard.variants.<family>` override them for one family, and `scoreboard.objectives.*` holds the lines of each style. |
+| `sky-wars-loot.*` | 4 to 7 rolls | Items drawn into each Sky Wars chest when the match starts. |
 | `levels.badges`, `levels.rainbow` | | Level badges. |
 | `xp-rewards.*` | see above | XP per action. |
 | `lobby.scoreboard.*` | the capture | `title`, `lines` (`{families}`, `{players}`), `family-lines` (`{family}`, `{level}`, `{wins}`, `{winstreak}`), `default-families`, `shown-families`. |
@@ -123,7 +131,7 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 | `lobby.stats-npc` | 46.5 62 30.5, yaw -146.25 | `location` and `lines` of the statistics NPC; the lines use `lobby.npc-labels`. |
 | `lobby.npc-labels` | 2.35, then 0.28125 and 0.46875 | Height of the NPC lines. |
 | `messages.duel-*` | Portuguese texts | Answers of `/duel`; `duel-received` is a list. |
-| `custom-room` | one `options` page | Custom room schema of Duels, used by the private duel rooms. |
+| `custom-room` | the `options` page | Custom room schema of Duels (`pages.options`) and the texts of its knockback page (`knockback`). |
 | `lobby.menus.*` | the transcriptions | Mode, map, edit and back buttons, the family menus, the map menu and the menu of all modes. |
 | `lobby.menu-item` | slot 3, emerald | The Duels menu item of the lobby hotbar. |
 | `lobby.family-order`, `lobby.family-slots`, `lobby.family-icons.<family>` | the reference | Order, slots and icons of the families in the levels, redeem and missions menus. |
@@ -137,6 +145,8 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 | `lobby.tops.boards.<id>` | the three tops | `category` (`WINS`, `LEVEL`, `WINSTREAK`), `title`, `location`, `periods`, `pages` (default 10), `header` (default `lobby.tops.header`). |
 | `lobby.tops.mode-order` | every family | Order of the mode selector; the first is the default. |
 | `lobby.tops.*` | as in BedWars | Texts, spacing, refresh and the selector. |
+| `cosmetics.menus.*`, `cosmetics.final-kill`, `cosmetics.victory-effect` | the reference | Cosmetics menus, the free `Explosão` and the Duels prices. |
+| `victory-preview`, `final-kill-preview`, `projectile-trail-preview` | `previa_efeito_de_vitoria`, `previa_kill_final`, `previa_aura` | Worlds and layout of the lobby previews. |
 
 Every readable text has its English version at the same path in `lang/en.yml`.
 
@@ -151,14 +161,14 @@ Duels uses the room packets of the Minigame API to list its matches and send pla
 
 ## Data
 
-Migration `db/migration/duels/V1__create_stats_settings_and_kit_layouts.sql`:
+Migrations in `db/migration/duels/`: `V1__create_stats_settings_and_kit_layouts.sql`, `V2__add_projectile_trails_and_stored_xp.sql` and `V3__add_mission_modes.sql`.
 
 - `player_stats`: counters and XP per player, scope (family or mode), target and period (`DAILY`, `WEEKLY`, `MONTHLY`, `TOTAL`). A match updates every period of its family and the daily and total rows of its mode.
 - `recorded_matches`: matches already counted, so a retry never counts twice.
 - `player_stats.goals` holds the objective of the family: goals in The Bridge, beds broken in the bed modes and final kills in the modes with lives. The [statistics menu](../statistics/README.md) of the core reads the lifetime rows.
 - `player_settings`: preferences: the chat family, spectators, quick play, ping range and projectile trails (V2), and the mission modes (`mission_modes`, comma separated, V3).
 - `stored_xp`: XP stored from missions until it is redeemed (V2). `StoreXpCommand` adds to it; `RedeemStoredXpCommand` moves all of it into one family in one transaction, or fails with `duels.stored-xp.empty`.
-- `kit_layouts`: the saved hotbar of each kit.
+- `kit_layouts`: the saved arrangement of each kit.
 
 ## Metrics
 
@@ -170,6 +180,7 @@ None of its own; the Minigame API metrics cover the matches.
 - [Parkour](../parkour/README.md) and [Shop](../shop/README.md): lobby parkour and cash register.
 - [Language](../language/README.md): every text in the reader's language.
 - [Missions](../missions/README.md): catalog registered as `duels` with a filter by mode; the reward hook adds the XP to the family or stores it.
+- [Custom room](../custom-room/README.md): the Duels room schema, with team size and knockback per mode.
 
 ## Acceptance criteria
 

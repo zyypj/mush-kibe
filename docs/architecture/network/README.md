@@ -20,8 +20,8 @@ How the Muxe network is split into servers and how players move between them.
 | `proxy` | `PROXY` | The only public entry point. Picks servers, guards authentication, answers player lookups. |
 | `auth` | `AUTH` | Where every player starts. `/register` or `/login`, then the player is sent to a lobby. |
 | `lobby` | `LOBBY` | The main lobby, where players choose a game with `/jogar`. |
-| `skywars-lobby`, `bedwars-lobby`, … | `LOBBY` | A game's own lobby (`<game>-lobby`): Muxe-Lobby plus the game plugin in lobby mode, where players pick a mode, a map or a room. |
-| `skywars`, `bedwars`, … | `MINIGAME` | One game per server. Each server runs many matches of the same game. |
+| `skywars-lobby`, `bedwars-lobby`, `duels-lobby`, … | `LOBBY` | A game's own lobby (`<game>-lobby`): Muxe-Lobby plus the game plugin in lobby mode, where players pick a mode, a map or a room. |
+| `skywars`, `bedwars`, `duels`, … | `MINIGAME` | One game per server. Each server runs many matches of the same game. |
 | `afk` | `AFK` | Where non-VIP players idle in a lobby wait until they move. See [AFK server](../../features/afk/README.md). |
 
 Every process connects to the shared infrastructure:

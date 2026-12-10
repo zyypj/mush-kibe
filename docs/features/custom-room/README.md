@@ -98,7 +98,7 @@ BedWars `config.yml`: `shop.categories.<id>.custom-items` and `upgrades.custom-l
 
 | Id | Target | Policy | Purpose |
 |---|---|---|---|
-| `custom_room.catalog` | groups `lobby` and the game's `lobby-group` (BedWars: `bedwars-lobby`) | volatile, 30 s | Every 10 s from each game server: the game, its option schema (YAML in chunks), its modes and ready arenas. |
+| `custom_room.catalog` | groups `lobby` and the game's `lobby-group` (BedWars: `bedwars-lobby`, Duels: `duels-lobby`) | volatile, 30 s | Every 10 s from each game server: the game, its option schema (YAML in chunks), its modes and ready arenas. |
 | `custom_room.create_request` | one game server | 5 s | Leader, game, mode, maps, options and online party members. |
 | `custom_room.create_reply` | the lobby | 5 s | Whether the room was created and its code. |
 
@@ -115,6 +115,7 @@ None.
 - [Party](../party/README.md): the leader, the members pulled in, the room closing when leadership is lost.
 - [Minigame API](../../architecture/minigame-api/README.md#custom-rooms): the room on the game server.
 - [BedWars](../bedwars/README.md): applies every option.
+- [Duels](../duels/README.md): team size and knockback of each mode.
 - [Knockback](../../development/core-api/README.md#knockback): the knockback page and the profile of the room.
 
 ## Acceptance criteria
@@ -138,7 +139,7 @@ None.
 
 ## Known limitations
 
-- Only BedWars modes can be created; the other games and modes of the menus appear and do nothing.
+- Only BedWars and Duels modes can be created; the other games and modes of the menus appear and do nothing.
 - `Carregar mapa externo` does nothing.
 - Troca Congelante, Ressurreição and Rastreador answer "em breve". The reference's default limits of these items are not set.
 - The click limiter of the knockback skips pushes that come too soon after the last one; its tick counts are a guess (`knockback.click-limiter-ticks`).

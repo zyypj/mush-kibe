@@ -61,7 +61,7 @@ Os jogadores se juntam em uma party que vale para a rede inteira: convidam uns a
 ### Times
 
 - No início, os membros de uma party na sala ficam juntos em um time (`TeamAssigner` os agrupa antes de todos os outros).
-- Quando a party é maior que um time, ou o modo tem times de um jogador, parte dela fica em um time inimigo. A partida então diz `AVISO Esta partida não conta estatísticas.` (`AVISO` em vermelho escuro e negrito) a todos, e não registra estatísticas dos jogadores daquela party. O BedWars os deixa de fora dos resultados salvos e do XP da partida.
+- Quando a party é maior que um time, ou o modo tem times de um jogador, parte dela fica em um time inimigo. A partida então diz `AVISO Esta partida não conta estatísticas.` (`AVISO` em vermelho escuro e negrito) a todos, e não registra estatísticas dos jogadores daquela party. O BedWars os deixa de fora dos resultados salvos e do XP da partida; o Duels os deixa de fora dos resultados salvos, do XP e das missões.
 - Numa [sala custom](../custom-room/README.pt-BR.md) a party não é agrupada e não há aviso: cada jogador escolhe um time na sala, e uma partida custom não conta estatísticas.
 
 ## Comandos
@@ -130,7 +130,7 @@ Nenhuma além das métricas dos pacotes acima.
 ## Integrações
 
 - [API de minigames](../../architecture/minigame-api/README.pt-BR.md): procura de salas só pelo líder, salas com vagas para a party inteira, agrupamento nos times, espectadores e o aviso de estatísticas.
-- [BedWars](../bedwars/README.pt-BR.md): deixa os jogadores de uma party dividida fora das estatísticas.
+- [BedWars](../bedwars/README.pt-BR.md) e [Duels](../duels/README.pt-BR.md): deixam os jogadores de uma party dividida fora das estatísticas.
 - [Ranks e tags](../ranks-and-tags/README.pt-BR.md): as cores dos nicks, a linha do chat e o rank Ultra+.
 - [Roteamento da rede](../network-routing/README.pt-BR.md): o proxy move os membros; `/retornar` e `/reconectar` os levam de volta a uma partida.
 - [Sala custom](../custom-room/README.pt-BR.md): só o líder cria uma sala, os membros online vão com ele, quem entra na party depois é puxado para a sala, e a sala fecha quando o líder deixa de liderar a party.

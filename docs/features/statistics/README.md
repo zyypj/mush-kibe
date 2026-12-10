@@ -69,6 +69,8 @@ None.
 - [x] The games menu lists the ten games in the reference slots, with `Voltar` only when opened from the profile (`StatsPagesTest`).
 - [x] The Bed Wars page shows the lifetime counters with dotted thousands and the level badge (`StatsPagesTest`).
 - [x] The lifetime counters are read per mode and the shorter periods are ignored (`PostgresBedWarsTotalsRepositoryIntegrationTest`).
+- [x] The Duels page shows every family with its level and objective, and a family with several modes opens a page with one item per mode (`StatsPagesTest`).
+- [x] The Duels lifetime counters are read per family and mode and the shorter periods are ignored (`PostgresDuelsTotalsRepositoryIntegrationTest`); the Duels level formula matches the levels menu (`DuelsLevelsTest`).
 - [x] `Ver estatísticas` opens the statistics with a way back to the profile (`ProfileMenuTest`).
 - [ ] Checked in game.
 
@@ -79,4 +81,4 @@ If the counters cannot be read, the Bed Wars or Duels page opens with zeros and 
 ## Known limitations
 
 - Only Bed Wars and Duels have real statistics; the other games show zeros until they exist.
-- The badges are configured twice, in the core and in the BedWars plugin.
+- The badges are configured twice, in the core and in the BedWars and Duels plugins.

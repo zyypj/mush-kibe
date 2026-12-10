@@ -56,7 +56,8 @@ muxe/
     ├── engine/           worlds, maps, arena setup and modes, shared by every game
     ├── api/              the minigame API: the match runtime and the cosmetics every game is built on
     ├── skywars/          Muxe-SkyWars
-    └── bedwars/          Muxe-BedWars
+    ├── bedwars/          Muxe-BedWars
+    └── duels/            Muxe-Duels
 ```
 
 | Module | Kind | What it holds | Where it ends up |
@@ -69,7 +70,7 @@ muxe/
 | `servers:afk` | Spigot plugin | The [AFK server](../features/afk/README.md). | `muxe-afk.jar` |
 | `minigames:engine` | Library that uses the Spigot API | The [game engine](../architecture/game-engine/README.md). | Inside each game's jar |
 | `minigames:api` | Library that uses the Spigot API | The [minigame API](../architecture/minigame-api/README.md). | Inside each game's jar |
-| `minigames:skywars`, `minigames:bedwars` | Spigot plugin | One game each. | `muxe-skywars.jar`, `muxe-bedwars.jar` |
+| `minigames:skywars`, `minigames:bedwars`, `minigames:duels` | Spigot plugin | One game each. | `muxe-skywars.jar`, `muxe-bedwars.jar`, `muxe-duels.jar` |
 
 Packages follow the module: `br.com.muxe.core.common`, `br.com.muxe.core.bukkit`, `br.com.muxe.core.proxy`, `br.com.muxe.auth`, `br.com.muxe.lobby`, `br.com.muxe.afk`, `br.com.muxe.minigame.engine`, `br.com.muxe.minigame.api`, `br.com.muxe.minigame.skywars`...
 
@@ -89,6 +90,8 @@ network {
 ```
 
 Adding a server to the build is one line there. Its `assemble<Name>Server` task is created automatically.
+
+Muxe-Duels (`minigames:duels`) is not in the block yet, so it has no server folder: `./gradlew build` leaves `muxe-duels.jar` in `minigames/duels/build/libs`, to be copied with `muxe-core-bukkit.jar` to the servers of the `duels` and `duels-lobby` groups.
 
 ## Dependency rules
 

@@ -98,7 +98,7 @@ Mensagens (`messages` do Muxe-Core): `custom-room-creating`, `custom-room-sendin
 
 | Id | Destino | Política | Para quê |
 |---|---|---|---|
-| `custom_room.catalog` | grupos `lobby` e o `lobby-group` do jogo (BedWars: `bedwars-lobby`) | volátil, 30 s | A cada 10 s de cada servidor de jogo: o jogo, o esquema das opções (YAML em pedaços), os modos e as arenas prontas. |
+| `custom_room.catalog` | grupos `lobby` e o `lobby-group` do jogo (BedWars: `bedwars-lobby`, Duels: `duels-lobby`) | volátil, 30 s | A cada 10 s de cada servidor de jogo: o jogo, o esquema das opções (YAML em pedaços), os modos e as arenas prontas. |
 | `custom_room.create_request` | um servidor de jogo | 5 s | Líder, jogo, modo, mapas, opções e membros online da party. |
 | `custom_room.create_reply` | o lobby | 5 s | Se a sala foi criada e o código. |
 
@@ -115,6 +115,7 @@ Nenhuma.
 - [Party](../party/README.pt-BR.md): o líder, os membros puxados, a sala fechando quando a liderança é perdida.
 - [API de minigames](../../architecture/minigame-api/README.pt-BR.md#salas-custom): a sala no servidor de jogo.
 - [BedWars](../bedwars/README.pt-BR.md): aplica todas as opções.
+- [Duels](../duels/README.pt-BR.md): tamanho do time e knockback de cada modo.
 - [Knockback](../../development/core-api/README.pt-BR.md#knockback): a página de knockback e o perfil da sala.
 
 ## Critérios de aceite
@@ -138,7 +139,7 @@ Nenhuma.
 
 ## Limitações conhecidas
 
-- Só modos do BedWars podem ser criados; os outros jogos e modos dos menus aparecem e não fazem nada.
+- Só modos do BedWars e do Duels podem ser criados; os outros jogos e modos dos menus aparecem e não fazem nada.
 - `Carregar mapa externo` não faz nada.
 - Troca Congelante, Ressurreição e Rastreador respondem "em breve". Os limites padrão da referência desses itens não estão marcados.
 - O limitador de cliques do knockback pula empurrões que vêm cedo demais depois do último; os ticks de cada nível são um palpite (`knockback.click-limiter-ticks`).

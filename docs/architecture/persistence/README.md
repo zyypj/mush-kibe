@@ -112,6 +112,7 @@ Every statement has a stable, low-cardinality name (`named("account.save")`), us
 | `auth` | `servers:auth` | `credentials` |
 | `lobby` | `servers:lobby` | None. `player_settings` (V1) was dropped by V2 after its rows moved to `core.player_visibility`. |
 | `bedwars` | `minigames:bedwars` | `player_stats` and `favourite_maps` (V1), `recorded_matches` (V2), `quick_buy` (V3), `preferences` (V4), `hotbar_layout` (V5), `favourite_team_color` (V6); `favourite_maps` moved to the core and dropped (V7) |
+| `duels` | `minigames:duels` | `player_stats` (per family and mode, also read by the core's statistics page), `recorded_matches`, `player_settings` and `kit_layouts` (V1), `player_settings.projectile_trails` and `stored_xp` (V2), `player_settings.mission_modes` (V3) |
 
 ## Kinds of data
 

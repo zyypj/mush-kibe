@@ -92,14 +92,14 @@ server.listen(new SkyWarsHandlers());
 | A contagem acaba | Sorteia os times (cores favoritas de `Minigame.teamPreferences`), protege todos, coloca cada jogador no spawn do time, apaga a área de espera, avisa `match-started`, mostra o título e o subtítulo do segundo `0`, se houver, e toca `match-start`. Times sem ninguém param de renascer e estão fora. | `starting`, `spawned`, `started` |
 | A cada segundo | Conta o tempo, atualiza a contagem para renascer (`died-title` sobre `respawn-subtitle`, `respawn-subtitle-one` no último segundo, sem fade, então só o número muda, e a mesma linha no chat), renasce quem já pode (`respawned` no chat e como subtítulo), elimina quem não voltou a tempo, atualiza o placar. | `everySecond`, `playing` |
 | A cada 5 ticks | Mostra a vida abaixo do nome. | `fastTick` |
-| Um jogador morre | Acha quem matou (último inimigo que bateu em até 15 segundos; numa morte final, quem tirou o renascimento do time), credita kills e assistências, manda a mensagem de morte, deixa o jogador espectador onde morreu e agenda o renascimento (com o som `died`) ou elimina. O jogador não é teleportado: é jogado para cima a 1,5 bloco por tick e fica flutuando ali (`Stage.knockUp`); quem caiu no void volta para a altura do spawn do time, no mesmo x e z (`Stage.raiseTo`). | `died`, `deathMessage` |
+| Um jogador morre | Acha quem matou (último inimigo que bateu em até 15 segundos; numa morte final, quem tirou o renascimento do time), credita kills e assistências, manda a mensagem de morte, deixa o jogador espectador onde morreu e agenda o renascimento (com o som `died`) ou elimina. O jogador não é teleportado: é jogado para cima a 1,5 bloco por tick e fica flutuando ali (`Stage.knockUp`); quem caiu no void volta para a altura do spawn do time, no mesmo x e z (`Stage.raiseTo`). `respawnSeconds` dá o tempo de renascimento de cada morte (`timings.respawn-seconds` por padrão); com 0 o jogador nunca fica espectador: volta na hora para o spawn do time, com proteção de spawn. | `died`, `deathMessage`, `respawnSeconds` |
 | Um time sai | Avisa `team-eliminated`. Quando sobra um time (ou nenhum, numa partida forçada com um time só) a partida acaba. | `standingsChanged` |
 | A partida acaba | Toca os sons de fim, dá a hotbar dos vencedores e dos espectadores, mostra o título de vitória ou derrota, sorteia quem faz o cosmético de vitória, manda o resultado centralizado com os rankings. | `ending`, `ended`, `score`, `area` |
 | `timings.restart-seconds` depois | Manda todos para o `lobby-group` e fecha a partida 3 segundos depois. Uma [sala customizada](#salas-custom) reinicia em vez disso (`RoomControl.restartsAtEnd`). | `closed` |
 
 ### Renascimento e kills finais
 
-Um time renasce ou não (`MatchTeam.respawns`). `MatchRules.respawning()` faz os times começarem renascendo; o jogo desliga isso para um time com `stopRespawning(quem)`, e quem tirou o renascimento ganha as kills finais que ninguém mais ganhou. Uma morte enquanto o time renasce é uma morte; senão é morte final e elimina o jogador. No BedWars, quebrar a cama para o renascimento do time.
+Um time renasce ou não (`MatchTeam.respawns`). `MatchRules.respawning()` faz os times começarem renascendo; o jogo desliga isso para um time com `stopRespawning(quem)`, e quem tirou o renascimento ganha as kills finais que ninguém mais ganhou. Uma morte enquanto o time renasce é uma morte; senão é morte final e elimina o jogador. No BedWars, quebrar a cama para o renascimento do time. `MatchRuntime.respawnAt(id)` devolve um jogador vivo ao spawn do time (Duels: todos depois de um gol no The Bridge).
 
 ### Sair e voltar
 
@@ -157,11 +157,11 @@ Sempre ligado: fogo amigo desligado, quem não está vivo não bate, o void mata
 | `timeline` | `Timeline<E>`: eventos em segundos fixos e o próximo para o placar | Não |
 | `arena` | `ArenaSchema`, `ArenaView`, `StandardArena` | Não |
 | `runtime` | `Minigame`, `MatchState`, `MatchRules`, `MatchRuntime`, `MatchService`, `Matches`, `Playing`, `MatchEnvironment`, `RoomControl`, `Stage`, `Cells`, `Death`, `MatchEvents`, `TeamPreferences`, `KnockbackLookup` | Sem chamadas estáticas ao servidor |
-| `settings` | `MatchSettings` e suas partes, lidas do `config.yml` do jogo | Só configuração |
+| `settings` | `MatchSettings` e suas partes (`StartLength`, `CountdownStyle`, `CountdownPitches`, `BoardVariant`...), lidas do `config.yml` do jogo | Só configuração |
 | `view` | `MatchBoard` (placar), `NameTagStyle`, `EndTitles`, `TitleSweep`, `TitleRuns` | |
 | `spectator` | `Ghosts`, `Spectating`, `TeleporterMenu`, `SpectatorTargets`, `NetworkSpectators` | |
 | `listener` | `MatchListener`, `GameHandlers` | Sim |
-| `network`, `matchmaking` | `RoomPublisher`, `RoomSource`, `Reservations`, `ScheduledJoins` (os pacotes, `MatchConnector`, `Matchmaker`, `RoomChoice`, `RoomDirectory`, `PartyCheck` e `JoinNotices` estão no core, `br.com.muxe.core.bukkit.play`) | Sim |
+| `network`, `matchmaking` | `RoomPublisher`, `RoomSource`, `Reservations`, `ScheduledJoins` (os pacotes, `MatchConnector`, `Matchmaker`, `RoomChoice`, `RoomDirectory`, `PingWindow`, `PartyCheck` e `JoinNotices` estão no core, `br.com.muxe.core.bukkit.play`) | Sim |
 | `rescue` | `StrandedPlayers` (sem servidor), `StrandedRescue` | Em parte |
 | `customroom` | `CustomRoom`, `CustomRooms`, `CustomRoomControl`, `KnockbackPage`, `RoomPort`; `customroom.bukkit`: `CustomRoomServer`, `RoomMenu`, `TeamMenu`, `RoomMenuCommand` | `customroom.bukkit`; `KnockbackPage` só para configuração |
 | `bukkit` | `BukkitStage`, `MatchWorldCells`, `MatchTicker` | Sim |
@@ -175,7 +175,7 @@ Sempre ligado: fogo amigo desligado, quem não está vivo não bate, o void mata
 - **`MatchListener`** trata os eventos que todo jogo compartilha e chama `GameHandlers` só para um jogador vivo numa partida em jogo, então o jogo nunca repete as checagens de fase e de vivo. Também cuida da hotbar da espera (`menu`, `leave`), da hotbar de espectador (teleportador, jogador aleatório, jogador em combate, jogar novamente, sair), do aviso dos comandos de lobby (`left-match`), do void, fome, drops, crafting, camas, slots de armadura e do chat da partida com `/g`.
 - **`MatchEvents`** avisa os cosméticos sobre vitórias e kills finais.
 - **`NetworkSpectators`** responde ao [`/assistir`](../../features/spectate/README.pt-BR.md) do core: o `MatchServer` o entrega ao `MuxeCore.spectating()`, o `MatchService.expectWatcher` guarda o espectador para a partida por 30 segundos, e um jogo limita quem pode ser assistido com `MatchServer.spectators().allowWhen(...)`.
-- **Peças de lobby** são compartilhadas pelos lobbies dos jogos. `LobbyNpcs` mostra os NPCs de modo com a quantidade de jogadores (do `RoomDirectory`), a cor `{blink}` e um `PersonalNpc` opcional, cujas linhas mudam para cada jogador; um clique executa a ação do NPC que o jogo informa. `TopBoards` mostra os hologramas de top que trocam com clique, com períodos e um seletor de modo; o jogo dá uma `TopSource` que carrega um top por categoria, modo, período e limite, e a insígnia de nível de um total de XP. Um quadro pode definir `pages` (1 a 10, padrão 10) e o seu próprio `header`, então um quadro `TOP 10` nunca troca de página. Categorias e períodos são nomes simples (`WINS`, `WEEKLY`...), então cada jogo mantém os seus próprios enums. `LobbyMenuItem` dá o item do menu do jogo na hotbar do lobby (slot e item da config do jogo), devolve o item depois do modo construção e abre o menu do jogo com um clique direito.
+- **Peças de lobby** são compartilhadas pelos lobbies dos jogos. `LobbyNpcs` mostra os NPCs de modo com a quantidade de jogadores (do `RoomDirectory`), a cor `{blink}` e um `PersonalNpc` opcional, cujas linhas mudam para cada jogador; um clique executa a ação do NPC que o jogo informa. Os NPCs do lobby de cada jogo aparecem no `/npc listar` do core (`MuxeCore.npcDirectory()`), com a ação e o lugar. `TopBoards` mostra os hologramas de top que trocam com clique, com períodos e um seletor de modo; o jogo dá uma `TopSource` que carrega um top por categoria, modo, período e limite, e a insígnia de nível de um total de XP. Um quadro pode definir `pages` (1 a 10, padrão 10) e o seu próprio `header`, então um quadro `TOP 10` nunca troca de página. Categorias e períodos são nomes simples (`WINS`, `WEEKLY`...), então cada jogo mantém os seus próprios enums. `LobbyMenuItem` dá o item do menu do jogo na hotbar do lobby (slot e item da config do jogo), devolve o item depois do modo construção e abre o menu do jogo com um clique direito.
 
 ## Salas custom
 
@@ -230,7 +230,7 @@ Lida por `MatchSettings.from(config)` do `config.yml` do jogo (`end-titles` pelo
 | `countdown.pitches` | | Tom do som `countdown` em cada segundo. |
 | `countdown.variants.<id>.titles`, `.subtitles`, `.pitches`, `.sound`, `.start-sound` | os sons padrão `countdown` e `match-start` | Uma contagem própria, usada enquanto `MatchState.countdownVariant()` a nomeia: seus títulos, subtítulos e tons substituem os padrão, e o chat usa `countdown-<id>`, `countdown-one-<id>` e `match-started-<id>` quando essas mensagens existem. Uma id desconhecida mantém a contagem padrão. |
 | `countdown.seconds`, `countdown.full-seconds` | `30`, `10` (no máximo `seconds`) | Duração da contagem no mínimo e com a sala lotada. |
-| `scoreboard.*` | | Título e linhas de cada fase (`waiting`, `starting`, `playing`, `playing-eight-teams`), a linha de time (`team`, `team-you`, `status-online`, `status-offline`, `status-players`, `status-eliminated`) e o próximo evento (`event`, `no-event`). Placeholders: `{code}`, `{map}`, `{players}`, `{max}`, `{seconds}`, `{mode}`, `{winstreak}`, `{kills}`, `{final-kills}`, `{teams}`, `{event}` e os do próprio jogo (`MatchState.placeholders`). |
+| `scoreboard.*` | | Título e linhas de cada fase (`waiting`, `starting`, `playing`, `playing-eight-teams`), a linha de time (`team`, `team-you`, `status-online`, `status-offline`, `status-players`, `status-eliminated`) e o próximo evento (`event`, `no-event`). Placeholders: `{code}`, `{map}`, `{players}`, `{max}`, `{seconds}`, `{mode}`, `{winstreak}`, `{kills}`, `{final-kills}`, `{teams}`, `{event}` e os do próprio jogo (`MatchState.placeholders`). Os do jogo são preenchidos antes, então vencem os padrão de mesmo nome, e um valor com quebras de linha vira várias linhas. |
 | `scoreboard.variants.<id>.title`, `scoreboard.variants.<id>.playing` | | Um placar próprio para a fase em jogo, usado enquanto `MatchState.boardVariant()` o nomeia; uma id desconhecida mantém o placar padrão. |
 | `hotbar.waiting.menu`, `hotbar.waiting.leave` | | Itens da hotbar da espera. O `menu` é opcional (o Duels não tem). |
 | `hotbar.spectator.*` | | Itens de espectador: `teleporter`, `random-player`, `player-in-combat`, `play-again`, `leave`. Cada um é opcional: o espectador recebe só os itens que o jogo configura. |
@@ -254,7 +254,7 @@ Tudo o que o runtime mostra sai no idioma do jogador que vai ler. Veja [Idioma](
   - O `settings(Language)` e o `runtime.settings(UUID)` dão as configurações de quem lê.
   - O `modeName(GameMode)` e o `runtime.modeName()` dão o nome do modo como `Text`.
 - **Anúncios:**
-  - O `runtime.broadcast(Text)`, o `announce(key, placeholders...)`, o `announceLines(key, ...)` e o `announceCentered(key, ...)` (linhas com `<center>` saem centralizadas no chat) montam o texto uma vez para cada leitor.
+  - O `runtime.broadcast(Text)`, o `announce(key, placeholders...)`, o `announceLines(key, ...)` e o `announceCentered(key, ...)` (linhas com `<center>` saem centralizadas no chat) montam o texto uma vez para cada leitor. O `announceLines` não manda nada quando todas as linhas da mensagem estão em branco.
   - O `runtime.message(UUID, key, ...)` manda uma mensagem no idioma de quem lê.
   - O `broadcast(String)` serve só para texto que já está pronto.
   - Os nomes dos times vêm de `match.teamText(color)`: o nome da sala custom ou o `TeamColor.label()`. Os nomes dos eventos são o rótulo `Text` do `Timeline.Entry`.
@@ -300,12 +300,15 @@ Todos os jogos usam três pacotes do core (`PlayPackets`), cada um com o id do j
 
 - `MatchTest`, `ChatViewTest`, `TeamStatusTest`, `KillCreditTest`, `TimelineTest`, `RankingTest`: as regras da partida.
 - `MatchRuntimeLanguageTest`: entradas, anúncios, contagem, títulos e mensagens de morte, placares e o resultado no idioma de cada leitor, e o redesenho quando um jogador troca de idioma.
-- `MatchRuntimeTest`: o ciclo inteiro com uma `Stage` falsa (entrada, contagem, início, mortes no lugar e no void, renascimento, kills finais, quebra de blocos, saída, volta, tempo esgotado, o fim e o fechamento, saída de partida fechada, resgates sem estatística).
+- `MatchRuntimeTest`: o ciclo inteiro com uma `Stage` falsa (entrada, contagem, início, os subtítulos, tons e variantes da contagem, mortes no lugar e no void, renascimento (também sem espera e com `respawnAt`), kills finais, quebra de blocos, saída, volta, tempo esgotado, o fim e o fechamento, saída de partida fechada, resgates sem estatística).
 - `CustomRoomsTest`, `KnockbackPageTest`, `CustomRoomServerTest`: salas privadas, a contagem de 30 segundos, pausa e início imediato (`MatchRuntime.startNow`), escolha de time e espectadores, reformatar e renomear, o reinício depois do fim, o fechamento quando o líder sai, a sincronia com a party e os grupos para onde o catálogo é publicado.
 - `MatchKnockbackTest`: o perfil de knockback do modo dado na entrada, tirado na saída e trocado para a sala toda.
-- `MatchServiceTest`: chegada, reservas, volta, chat, comandos da staff, partidas vazias, troca de modo e resgates.
+- `MatchServiceTest`: chegada, reservas, volta, chat, comandos da staff, partidas vazias, troca de modo, resgates, o ping médio de cada sala e espectadores vindos de outro servidor.
 - `StrandedPlayersTest`: a espera de 5 segundos e a nova tentativa a cada 15 segundos para jogadores presos.
-- `CosmeticDefaultsTest`, `CosmeticMenuSettingsTest`, `LifetimeTallyTest` e os testes de cada animação de cena, aura e rastro: os cosméticos.
-- `PartyMatchTest`, `PartyCheckTest`, `JoinRoomRequestTest`: vagas da party, times, o aviso de party dividida, o teleporte e os espectadores.
+- `CosmeticDefaultsTest`, `CosmeticMenuSettingsTest`, `CosmeticCatalogTest`, `TrailViewersTest`, `LifetimeTallyTest` e os testes de cada animação de cena, aura e rastro: os cosméticos.
+- `PartyMatchTest`: vagas da party, times, o aviso de party dividida, o teleporte e os espectadores.
 - `ScheduledJoinsTest`: quais salas mantêm um jogo agendado disponível para entrar.
-- `ArenaSchemaTest`, `MatchmakerTest`, `ReservationsTest`, `JoinNoticesTest`, `TitleSweepTest`, `TitleRunsTest`, `EndTitlesTest`, `NameTagStyleTest`, `LiquidFlowTest`, `SpectatorTargetsTest`, `BukkitStageTest`.
+- `LobbyNpcsListingTest`, `NpcLinesTest`, `TopViewTest`: os NPCs do lobby, suas linhas e a listagem, e os quadros de top.
+- `MatchBoardTest`, `StartLengthTest`, `WaitingHotbarTest`, `SpectatorHotbarTest`: as variantes do placar, a duração da contagem e os itens opcionais da hotbar.
+- `ArenaSchemaTest`, `ReservationsTest`, `TitleSweepTest`, `TitleRunsTest`, `EndTitlesTest`, `NameTagStyleTest`, `LiquidFlowTest`, `SpectatorTargetsTest`, `BukkitStageTest`.
+- Os testes do cliente de matchmaking ficam no core, em `br.com.muxe.core.bukkit.play`: `MatchmakerTest`, `PartyCheckTest`, `JoinNoticesTest`, `JoinMessagesTest`, `JoinRoomRequestTest` e `RoomsPacketTest`.

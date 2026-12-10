@@ -52,7 +52,7 @@ Passwords:
 ## PostgreSQL
 
 - Listens only on the private network and accepts connections only from the network's servers.
-- Permissions are separated: servers use a user that can read and write data but cannot change the schema; migrations run with a separate user (`database.run-migrations: false` on the servers that do not migrate). That flag only covers the `core` schema: the auth, lobby and BedWars plugins migrate their own schema every time they enable. Neither user is a superuser.
+- Permissions are separated: servers use a user that can read and write data but cannot change the schema; migrations run with a separate user (`database.run-migrations: false` on the servers that do not migrate). That flag only covers the `core` schema: the auth, lobby, BedWars and Duels plugins migrate their own schema every time they enable. Neither user is a superuser.
 
 ## Redis
 

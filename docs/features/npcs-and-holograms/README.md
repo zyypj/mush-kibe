@@ -107,7 +107,7 @@ registers:
 | `/npc skin <id> <skin>` | Changes the skin to the one of an original player name. | `muxe.npc` |
 | `/npc nome <id> <nome>` | Changes the name shown above the NPC. | `muxe.npc` |
 | `/npc remover <id>` | Removes an NPC. | `muxe.npc` |
-| `/npc listar` | Lists the NPCs of this server group, then the NPCs a minigame puts in its lobby from its own config (`npc-list-config-line`, with the plugin that owns them; they are changed in that plugin's config). | `muxe.npc` |
+| `/npc listar` | Lists the NPCs a minigame puts in its lobby from its own config (`npc-list-config-line`, with the plugin that owns them; they are changed in that plugin's config), then the NPCs of this server group; the count in the header adds both. | `muxe.npc` |
 | `/npc importar` | Imports `plugins/Muxe-Core/import.yml` into this server group now, without a restart. | `muxe.npc` |
 | `/holograma criar <id> <texto>` (`/hologram`, `/holo`) | Creates a hologram where you stand. | `muxe.hologram` |
 | `/holograma adicionar <id> <texto>` | Adds a line at the end. | `muxe.hologram` |
@@ -194,6 +194,7 @@ Commands and queries: `SavePlacementCommand`, `RemovePlacementCommand` (fails wi
 - [x] Hologram lines go down from the first line, which never moves.
 - [x] The old `npcs.yml` format, registers and parkour points are read from `import.yml` into the server's group.
 - [x] `/npc importar` imports the file right away and says how many entries came in, that the file is missing, or that saving failed.
+- [x] `/npc listar` also lists the NPCs of the minigame configs, each plugin's until it stops (`NpcImportCommandTest`, `NpcDirectoryTest`).
 - [x] Imported NPCs with a `skin-name` and no texture get that name's skin, and keep the default skin when it is not found or Mojang fails.
 - [ ] Placing, editing and clicking NPCs and holograms works in game, and the change appears on a second server of the group (checked in game).
 
