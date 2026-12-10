@@ -41,7 +41,7 @@ None.
 
 ## Configuration
 
-Messages in the proxy `config.yml`:
+Messages in the proxy `config.yml`, with the English text at the same path in `lang/en.yml`:
 
 | Key | Description |
 |---|---|
@@ -59,7 +59,8 @@ Schema `core`, owned by `core:common`:
 
 | Table | Columns |
 |---|---|
-| `accounts` | `id` UUID primary key, `username` (empty while the name is released), `premium`, `first_seen_at`, `last_seen_at`. Unique index on `LOWER(username)`. |
+| `accounts` | `id` UUID primary key, `username` (null while the name is released), `premium`, `first_seen_at`, `last_seen_at`, `number` (sequential account number, unique, added by `V9`). Unique index on `LOWER(username)`. |
+| `account_locations` | `player_id` primary key referencing `accounts`, `country`, `region`, `city`, `asn`, `updated_at` (`V9`). Written by [GeoIP](../geoip/README.md). |
 
 ## Application
 
@@ -68,6 +69,8 @@ Schema `core`, owned by `core:common`:
 | `RecordLoginCommand` | Command | `Result<RecordedLogin>`: the account and, when a premium login took the name, the id of the account that lost it. Failures `account.invalid_username`, `account.name_case_conflict`. |
 | `FindAccountQuery` | Query | `Optional<AccountProfileView>` by id: id, current name and first login. |
 | `FindAccountByUsernameQuery` | Query | `Optional<AccountIdentityView>` by name, ignoring case: id, current name and whether the account is premium. |
+| `SaveAccountLocationCommand` | Command | `Result<Void>`: replaces the saved location (country, region, city, network) of the account. |
+| `FindAccountDetailsQuery` | Query | `Optional<AccountDetails>` by id or by name (ignoring case): the account, its number and its location, if any. |
 
 ## Metrics
 
