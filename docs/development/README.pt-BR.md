@@ -27,7 +27,8 @@ build/servers/
 ├── lobby/plugins/    muxe-core-bukkit.jar  muxe-lobby.jar
 ├── afk/plugins/      muxe-core-bukkit.jar  muxe-afk.jar
 ├── skywars/plugins/  muxe-core-bukkit.jar  muxe-skywars.jar
-└── bedwars/plugins/  muxe-core-bukkit.jar  muxe-bedwars.jar
+├── bedwars/plugins/  muxe-core-bukkit.jar  muxe-bedwars.jar
+└── duels/plugins/    muxe-core-bukkit.jar  muxe-duels.jar
 ```
 
 Cada pasta tem exatamente os jars daquele servidor: copie o conteúdo para a pasta `plugins` do servidor. Os nomes dos jars não têm versão, então um novo build substitui o arquivo antigo. A versão fica dentro de cada `plugin.yml` ou `velocity-plugin.json`.
@@ -86,12 +87,11 @@ network {
     server("afk", projects.core.bukkit, projects.servers.afk)
     server("skywars", projects.core.bukkit, projects.minigames.skywars)
     server("bedwars", projects.core.bukkit, projects.minigames.bedwars)
+    server("duels", projects.core.bukkit, projects.minigames.duels)
 }
 ```
 
 Adicionar um servidor ao build é uma linha ali. A task `assemble<Name>Server` dele é criada automaticamente.
-
-O Muxe-Duels (`minigames:duels`) ainda não está no bloco, então não tem pasta de servidor: o `./gradlew build` deixa o `muxe-duels.jar` em `minigames/duels/build/libs`, para ser copiado junto com o `muxe-core-bukkit.jar` para os servidores dos grupos `duels` e `duels-lobby`.
 
 ## Regras de dependência
 
@@ -188,6 +188,7 @@ export MUXE_MESSAGING_SECRET=...
 | `afk` | Um fork do Spigot 1.8.8 com Java 25 | `server.id: afk-1`, `group: afk`, `kind: AFK` |
 | `skywars` | Um fork do Spigot 1.8.8 com Java 25 | `server.id: skywars-1`, `group: skywars`, `kind: MINIGAME` |
 | `bedwars` | Um fork do Spigot 1.8.8 com Java 25 | `server.id: bedwars-1`, `group: bedwars`, `kind: MINIGAME` |
+| `duels` | Um fork do Spigot 1.8.8 com Java 25 | `server.id: duels-1`, `group: duels`, `kind: MINIGAME` |
 
 - O `server.id` precisa ser igual ao nome do servidor no `velocity.toml`.
 - Dê a cada servidor uma `metrics.port` diferente, ou desative as métricas.

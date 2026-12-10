@@ -9,4 +9,5 @@ network {
     server("afk", projects.core.bukkit, projects.servers.afk)
     server("skywars", projects.core.bukkit, projects.minigames.skywars)
     server("bedwars", projects.core.bukkit, projects.minigames.bedwars)
+    server("duels", projects.core.bukkit, projects.minigames.duels)
 }
