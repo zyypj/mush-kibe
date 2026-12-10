@@ -82,7 +82,13 @@ public final class MissionTracker {
         sessions.forEach((id, session) -> {
             Player online = Bukkit.getPlayer(id);
             if (online != null) {
-                MissionTexts.summary(configOf(online), session.changes()).forEach(line -> online.sendMessage(Colors.translate(line)));
+                MissionTexts.summary(configOf(online), session.changes()).forEach(line -> {
+                    if (line.hover().isEmpty()) {
+                        online.sendMessage(Colors.translate(line.label()));
+                    } else {
+                        ClickableText.send(online, line);
+                    }
+                });
             }
             save(id, session);
         });

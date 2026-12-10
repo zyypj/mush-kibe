@@ -26,7 +26,7 @@ Daily and weekly missions shared by every game mode, with a credit path that pay
 - The game reports the match totals of each player (`Map<goal, amount>`) every second and at the end. `MissionSession` turns them into progress: the difference since the last report for goals that add up, the value itself for the others.
 - When a mission completes, the player sees, on the spot, `&b&lMISSÕES &aVocê completou ` followed by the mission name and category (`&eNinguém me para! &7(Diária)`). Hovering the name shows the name, a blank line and the description with the progress (`&7Elimine 2 adversários seguidos em uma partida: &f2/2`). The rewards follow, one per line: `&b+625 XP (Bed Wars)`, `&d+15 créditos`.
 - Progress is saved when a mission completes and at the end of the match, with `RecordMissionProgressCommand(game, player, amounts)`. Saving pays the rewards of what completed in the same transaction: credits through the credit repository (reason `missions:<game>`) and the game reward (BedWars adds the XP to the player's statistics).
-- At the end of the match, every player whose missions moved sees a summary: a border, then for each category with changes its header, a blank line, one line per mission (`" &eFim da linha: &73/35 &a(+3)"`, with `" &bCOMPLETO!"` when it completed) and a blank line, then the border again.
+- At the end of the match, every player whose missions moved sees a summary: a border, then for each category with changes its header, a blank line, one line per mission (`" &eFim da linha: &73/35 &a(+3)"`, with `" &bCOMPLETO!"` when it completed) and a blank line, then the border again. Hovering a mission line shows its name and category, a blank line, its description without the progress, and `<progress>/<target> (+<added>)` (`summary.hover-progress`). With `summary.spaced: true` (Duels) a blank line follows the top border.
 
 ### Menu
 
@@ -51,7 +51,7 @@ In each game's config, under `missions`:
 | `daily-count`, `weekly-count` | `3`, `5` | How many daily and weekly missions each player gets. |
 | `daily.<id>`, `weekly.<id>`, `credit-path.<id>` | the exports | `name`, `goal`, `target`, `xp`, `credits`, `description` (lines with `{progress}`) and `mode`, the text that replaces `{mode}` in the XP reward of the menu and of the announcement (`&b+200 XP (The Bridge)`). |
 | `announce.*` | the reference | `prefix`, `name` (`{name}`, `{category}`), `description`, `progress`, `xp`, `credits`. |
-| `summary.*` | the reference | `border`, `headers.DAILY/WEEKLY/CREDIT_PATH`, `line` (`{name}`, `{progress}`, `{target}`, `{added}`) and `completed`. |
+| `summary.*` | the reference | `border`, `headers.DAILY/WEEKLY/CREDIT_PATH`, `line` (`{name}`, `{progress}`, `{target}`, `{added}`), `completed`, `hover-progress` and `spaced`. |
 | `menu.*` | the exports | Title, rows (`rows` 5 without `Voltar`, `rows-with-back` 6 with it), category slots, items and labels, the name of a completed mission (`completed-name`, `&a{name}`), lore texts, the `back` button and the time units. |
 
 ## Packets

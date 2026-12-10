@@ -26,7 +26,7 @@ Missões diárias e semanais compartilhadas por todos os modos de jogo, com um c
 - O jogo informa os totais da partida de cada jogador (`Map<objetivo, quantidade>`) a cada segundo e no fim. O `MissionSession` os transforma em progresso: a diferença desde o último envio para os objetivos que somam, o próprio valor para os outros.
 - Quando uma missão completa, o jogador vê, na hora, `&b&lMISSÕES &aVocê completou ` seguido do nome e da categoria da missão (`&eNinguém me para! &7(Diária)`). Passar o mouse no nome mostra o nome, uma linha em branco e a descrição com o progresso (`&7Elimine 2 adversários seguidos em uma partida: &f2/2`). Em seguida vêm as recompensas, uma por linha: `&b+625 XP (Bed Wars)`, `&d+15 créditos`.
 - O progresso é salvo quando uma missão completa e no fim da partida, com o `RecordMissionProgressCommand(game, player, amounts)`. Salvar paga as recompensas do que completou na mesma transação: créditos pelo repositório de créditos (motivo `missions:<jogo>`) e a recompensa do jogo (o BedWars soma o XP nas estatísticas do jogador).
-- No fim da partida, cada jogador que teve missões avançando vê um resumo: uma borda, depois, para cada categoria com mudanças, o cabeçalho, uma linha em branco, uma linha por missão (`" &eFim da linha: &73/35 &a(+3)"`, com `" &bCOMPLETO!"` quando completou) e uma linha em branco, e a borda de novo.
+- No fim da partida, cada jogador que teve missões avançando vê um resumo: uma borda, depois, para cada categoria com mudanças, o cabeçalho, uma linha em branco, uma linha por missão (`" &eFim da linha: &73/35 &a(+3)"`, com `" &bCOMPLETO!"` quando completou) e uma linha em branco, e a borda de novo. Passar o mouse numa linha de missão mostra o nome e a categoria, uma linha em branco, a descrição sem o progresso e `<progresso>/<meta> (+<somado>)` (`summary.hover-progress`). Com `summary.spaced: true` (Duels) uma linha em branco vem depois da borda de cima.
 
 ### Menu
 
@@ -51,7 +51,7 @@ No config de cada jogo, em `missions`:
 | `daily-count`, `weekly-count` | `3`, `5` | Quantas missões diárias e semanais cada jogador recebe. |
 | `daily.<id>`, `weekly.<id>`, `credit-path.<id>` | os exports | `name`, `goal`, `target`, `xp`, `credits`, `description` (linhas com `{progress}`) e `mode`, o texto que substitui `{mode}` na recompensa de XP do menu e do anúncio (`&b+200 XP (The Bridge)`). |
 | `announce.*` | a referência | `prefix`, `name` (`{name}`, `{category}`), `description`, `progress`, `xp`, `credits`. |
-| `summary.*` | a referência | `border`, `headers.DAILY/WEEKLY/CREDIT_PATH`, `line` (`{name}`, `{progress}`, `{target}`, `{added}`) e `completed`. |
+| `summary.*` | a referência | `border`, `headers.DAILY/WEEKLY/CREDIT_PATH`, `line` (`{name}`, `{progress}`, `{target}`, `{added}`), `completed`, `hover-progress` e `spaced`. |
 | `menu.*` | os exports | Título, linhas (`rows` 5 sem `Voltar`, `rows-with-back` 6 com ele), slots das categorias, itens e rótulos, o nome da missão completa (`completed-name`, `&a{name}`), textos da lore, o botão `back` e as unidades de tempo. |
 
 ## Pacotes

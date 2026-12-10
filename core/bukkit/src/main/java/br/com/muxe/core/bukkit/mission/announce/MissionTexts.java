@@ -2,6 +2,7 @@ package br.com.muxe.core.bukkit.mission.announce;
 
 import br.com.muxe.core.bukkit.credit.CreditFormat;
 import br.com.muxe.core.bukkit.mission.config.MissionConfig;
+import br.com.muxe.core.bukkit.text.ChatButton;
 import br.com.muxe.core.bukkit.text.Colors;
 import br.com.muxe.core.common.mission.domain.Mission;
 import br.com.muxe.core.common.mission.domain.MissionBoard;
@@ -40,33 +41,52 @@ public final class MissionTexts {
         return new Completion(announce.prefix(), name, List.of(name, "", announce.description().replace("{description}", description)), rewards);
     }
 
-    public static List<String> summary(MissionConfig config, List<MissionSession.Change> changes) {
+    public static List<ChatButton> summary(MissionConfig config, List<MissionSession.Change> changes) {
         if (changes.isEmpty()) {
             return List.of();
         }
         MissionConfig.Summary summary = config.summary();
-        List<String> lines = new ArrayList<>();
-        lines.add(summary.border());
+        List<ChatButton> lines = new ArrayList<>();
+        lines.add(ChatButton.text(summary.border()));
+        if (summary.spaced()) {
+            lines.add(ChatButton.text(""));
+        }
         for (MissionCadence cadence : MissionCadence.values()) {
             List<MissionSession.Change> group = changes.stream().filter(change -> change.entry().mission().cadence() == cadence).toList();
             if (group.isEmpty()) {
                 continue;
             }
-            lines.add(summary.headers().get(cadence));
-            lines.add("");
+            lines.add(ChatButton.text(summary.headers().get(cadence)));
+            lines.add(ChatButton.text(""));
             for (MissionSession.Change change : group) {
-                MissionBoard.Entry entry = change.entry();
-                String line = summary.line()
-                    .replace("{name}", config.texts(entry.mission().id()).name())
-                    .replace("{progress}", CreditFormat.format(entry.progress().progress()))
-                    .replace("{target}", CreditFormat.format(entry.mission().target()))
-                    .replace("{added}", CreditFormat.format(change.added()));
-                lines.add(entry.progress().completed() ? line + summary.completed() : line);
+                lines.add(summaryLine(config, change));
             }
-            lines.add("");
+            lines.add(ChatButton.text(""));
         }
-        lines.add(summary.border());
+        lines.add(ChatButton.text(summary.border()));
         return lines;
+    }
+
+    private static ChatButton summaryLine(MissionConfig config, MissionSession.Change change) {
+        MissionConfig.Summary summary = config.summary();
+        MissionBoard.Entry entry = change.entry();
+        Mission mission = entry.mission();
+        MissionConfig.Texts texts = config.texts(mission.id());
+        String line = progressOf(summary.line().replace("{name}", texts.name()), entry, change);
+        String name = config.announce().name().replace("{name}", texts.name()).replace("{category}", config.label(mission.cadence()));
+        String description = texts.description().stream()
+            .map(text -> Colors.strip(Colors.translate(text)).trim())
+            .collect(Collectors.joining(" "))
+            .replace(PROGRESS, "")
+            .trim();
+        return ChatButton.text(entry.progress().completed() ? line + summary.completed() : line,
+            name, "", config.announce().description().replace("{description}", description), progressOf(summary.hoverProgress(), entry, change));
+    }
+
+    private static String progressOf(String text, MissionBoard.Entry entry, MissionSession.Change change) {
+        return text.replace("{progress}", CreditFormat.format(entry.progress().progress()))
+            .replace("{target}", CreditFormat.format(entry.mission().target()))
+            .replace("{added}", CreditFormat.format(change.added()));
     }
 
     public record Completion(String prefix, String name, List<String> hover, List<String> rewards) {

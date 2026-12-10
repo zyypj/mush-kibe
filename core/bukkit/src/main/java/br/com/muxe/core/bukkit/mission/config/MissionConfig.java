@@ -90,7 +90,7 @@ public record MissionConfig(MissionCatalog catalog, Map<String, Texts> texts, Me
         }
     }
 
-    public record Summary(String border, Map<MissionCadence, String> headers, String line, String completed) {
+    public record Summary(String border, Map<MissionCadence, String> headers, String line, String completed, String hoverProgress, boolean spaced) {
 
         public Summary {
             headers = Map.copyOf(headers);
@@ -107,7 +107,9 @@ public record MissionConfig(MissionCatalog catalog, Map<String, Texts> texts, Me
                 values.getString("border", "&a----------------------------------------"),
                 headers,
                 values.getString("line", " &e{name}: &7{progress}/{target} &a(+{added})"),
-                values.getString("completed", " &bCOMPLETO!")
+                values.getString("completed", " &bCOMPLETO!"),
+                values.getString("hover-progress", "&f{progress}/{target} &a(+{added})"),
+                values.getBoolean("spaced", false)
             );
         }
     }

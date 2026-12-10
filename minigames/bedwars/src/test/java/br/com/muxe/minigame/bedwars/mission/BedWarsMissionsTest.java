@@ -9,6 +9,7 @@ import br.com.muxe.core.bukkit.mission.config.MissionConfig;
 import br.com.muxe.core.bukkit.mission.menu.MissionView;
 import br.com.muxe.core.bukkit.nms.PacketHologramTransport;
 import br.com.muxe.core.bukkit.npc.NpcLabelLayout;
+import br.com.muxe.core.bukkit.text.ChatButton;
 import br.com.muxe.core.common.mission.domain.Mission;
 import br.com.muxe.core.common.mission.domain.MissionBoard;
 import br.com.muxe.core.common.mission.domain.MissionCadence;
@@ -100,12 +101,15 @@ class BedWarsMissionsTest {
     }
 
     @Test
-    void theMatchSummaryListsWhatMovedPerCategory() {
+    void theMatchSummaryListsWhatMovedPerCategoryWithTheMissionOnHover() {
         MissionSession session = session();
         session.update(Map.of("KILL_STREAK", 2L, "FINAL_KILLS", 3L, "FAST_WIN", 1L));
 
-        List<String> lines = MissionTexts.summary(CONFIG, session.changes());
+        List<ChatButton> summary = MissionTexts.summary(CONFIG, session.changes());
+        List<String> lines = summary.stream().map(ChatButton::label).toList();
 
+        assertThat(summary.get(3).hover()).containsExactly("&eNinguém me para! &7(Diária)", "", "&7Elimine 2 adversários seguidos em uma partida:", "&f2/2 &a(+2)");
+        assertThat(summary.getFirst().hover()).isEmpty();
         assertThat(lines).containsExactly(
             "&a----------------------------------------",
             "&aMISSÕES DIÁRIAS",
