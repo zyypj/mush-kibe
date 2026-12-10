@@ -110,7 +110,7 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 | `muxe.duels.admin` | op | `/duels iniciar` and `/duels finalizar`. |
 | `muxe.minigame.setup` | op | `/arena`. |
 | `muxe.duels.map-select` | op | Choose the map of a Duels match in the family menu. |
-| `muxe.cosmetics.admin`, `muxe.cosmetic.*` | see `plugin.yml` | Duels cosmetics. |
+| `muxe.cosmetic.*` | see `plugin.yml` | Duels cosmetics. |
 
 ## Configuration
 

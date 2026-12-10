@@ -110,7 +110,7 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 | `muxe.duels.admin` | op | `/duels iniciar` e `/duels finalizar`. |
 | `muxe.minigame.setup` | op | `/arena`. |
 | `muxe.duels.map-select` | op | Escolher o mapa de uma partida do Duels no menu da família. |
-| `muxe.cosmetics.admin`, `muxe.cosmetic.*` | veja o `plugin.yml` | Cosméticos do Duels. |
+| `muxe.cosmetic.*` | veja o `plugin.yml` | Cosméticos do Duels. |
 
 ## Configuração
 
