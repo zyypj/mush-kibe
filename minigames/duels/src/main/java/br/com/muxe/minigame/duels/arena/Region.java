@@ -1,6 +1,7 @@
 package br.com.muxe.minigame.duels.arena;
 
 import br.com.muxe.minigame.engine.setup.Point;
+import java.util.ArrayList;
 import java.util.List;
 
 public record Region(int minX, int minY, int minZ, int maxX, int maxY, int maxZ) {
@@ -21,6 +22,18 @@ public record Region(int minX, int minY, int minZ, int maxX, int maxY, int maxZ)
             throw new IllegalArgumentException("A region needs two corners, got " + corners.size());
         }
         return between(corners.get(0), corners.get(1));
+    }
+
+    public List<Point> blocks() {
+        List<Point> blocks = new ArrayList<>();
+        for (int y = minY; y <= maxY; y++) {
+            for (int x = minX; x <= maxX; x++) {
+                for (int z = minZ; z <= maxZ; z++) {
+                    blocks.add(Point.block(x, y, z));
+                }
+            }
+        }
+        return blocks;
     }
 
     public boolean contains(int x, int y, int z) {

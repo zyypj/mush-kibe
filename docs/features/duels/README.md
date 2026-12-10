@@ -50,6 +50,7 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
   - A goal sends a centred box to everyone: `<player> (<health>❤) marcou! (<n>º Ponto)` and the score (`families.the_bridge.score-order`: red, blue, green, yellow, in bold). Everyone goes back to the cages with a fresh kit. The fifth goal adds `<TEAM> GANHOU!` to the box and as the title, then the match ends.
   - The board (`scoreboard.variants.the_bridge`, `THE BRIDGE`): the room code, `Tempo restante` (out of 15 minutes), one line of dots per team (`scoreboard.objectives.goal-dots`: `[V] ⬤⬤⬤⬤⬤`, filled in the team colour per goal), `Kills`, `Pontos` (the reader's goals), `Modo` (`1v1` to `4v4`, `1v1v1v1`) and the site.
   - The kit has a stained glass helmet in the team colour (`armor-slot: helmet`), unbreakable tools and leather armour. A shot arrow comes back after 70 ticks (`arrow-regen-ticks`): the XP bar empties and the level counts the seconds left, then the chicken plop plays.
+  - Arena setup: each team has a `gol` region (two corners around the whole hole; a player scores when their feet enter it) and an optional `jaula` region. The blocks inside the `jaula` are kept from the map, put back when a round starts and removed when the cages open, and nobody can build there. A team without a `jaula` gets a small glass cage in its colour around the spawn.
 
 ### Levels
 

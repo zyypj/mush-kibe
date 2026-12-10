@@ -91,6 +91,7 @@ public final class DuelMatch implements MatchState {
     private Lives lives = new Lives(1, List.of());
     private int cageLeft;
     private Optional<String> lastScorer = Optional.empty();
+    private boolean cagesRemembered;
 
     public DuelMatch(MatchRuntime<DuelMatch> runtime, DuelServices services, DuelsArena arena) {
         this.runtime = runtime;
@@ -384,7 +385,7 @@ public final class DuelMatch implements MatchState {
     public boolean mayBuild(Block block) {
         int x = mapX(block.getX() + 0.5);
         int z = mapZ(block.getZ() + 0.5);
-        if (arena.goalAt(x, block.getY(), z).isPresent()) {
+        if (arena.goalAt(x, block.getY(), z).isPresent() || arena.inCage(x, block.getY(), z)) {
             return false;
         }
         return arena.buildLimit().stream().allMatch(limit -> block.getY() <= limit);
@@ -490,8 +491,17 @@ public final class DuelMatch implements MatchState {
         if (cageLeft <= 0) {
             return;
         }
+        if (!cagesRemembered) {
+            cagesRemembered = true;
+            for (TeamColor team : match.teams().keySet()) {
+                arena.cage(team).ifPresent(cage -> cages.remember(cage.blocks().stream().map(point -> runtime.location(point).getBlock()).toList()));
+            }
+        }
+        cages.restore();
         for (TeamColor team : match.teams().keySet()) {
-            cages.build(runtime.location(arena.spawn(team)), team.woolData());
+            if (arena.cage(team).isEmpty()) {
+                cages.build(runtime.location(arena.spawn(team)), team.woolData());
+            }
         }
         cageSecond();
     }

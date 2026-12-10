@@ -50,6 +50,7 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
   - Um gol manda a todos uma caixa centralizada: `<jogador> (<vida>❤) marcou! (<n>º Ponto)` e o placar (`families.the_bridge.score-order`: vermelho, azul, verde, amarelo, em negrito). Todos voltam às cabines com o kit novo. O quinto gol acrescenta `<TIME> GANHOU!` à caixa e como título, e a partida acaba.
   - O placar (`scoreboard.variants.the_bridge`, `THE BRIDGE`): o código da sala, `Tempo restante` (de 15 minutos), uma linha de bolinhas por time (`scoreboard.objectives.goal-dots`: `[V] ⬤⬤⬤⬤⬤`, preenchidas na cor do time a cada gol), `Kills`, `Pontos` (os gols de quem lê), `Modo` (`1v1` a `4v4`, `1v1v1v1`) e o site.
   - O kit tem capacete de vidro na cor do time (`armor-slot: helmet`), ferramentas inquebráveis e armadura de couro. Uma flecha atirada volta depois de 70 ticks (`arrow-regen-ticks`): a barra de XP esvazia e o nível conta os segundos que faltam, depois toca o som da galinha.
+  - Setup da arena: cada time tem uma região `gol` (dois cantos em volta do buraco inteiro; o ponto conta quando os pés do jogador entram nela) e uma região opcional `jaula`. Os blocos dentro da `jaula` são guardados do mapa, voltam quando a rodada começa e somem quando as cabines abrem, e ninguém constrói ali. Um time sem `jaula` ganha uma pequena jaula de vidro na sua cor em volta do spawn.
 
 ### Níveis
 

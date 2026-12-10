@@ -4,7 +4,11 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import br.com.muxe.minigame.engine.setup.Point;
+import br.com.muxe.minigame.engine.setup.StepKind;
+import br.com.muxe.minigame.engine.team.TeamColor;
 import java.util.List;
+import java.util.Map;
+import java.util.OptionalInt;
 import org.junit.jupiter.api.Test;
 
 class RegionTest {
@@ -17,6 +21,28 @@ class RegionTest {
         assertThat(goal.contains(8, 59, -5)).isTrue();
         assertThat(goal.contains(11, 59, -5)).isFalse();
         assertThat(goal.contains(8, 61, -5)).isFalse();
+    }
+
+    @Test
+    void aRegionListsEveryBlockInside() {
+        Region cage = new Region(0, 10, 0, 1, 11, 2);
+
+        assertThat(cage.blocks()).hasSize(12).contains(Point.block(0, 10, 0), Point.block(1, 11, 2)).doesNotContain(Point.block(2, 10, 0));
+    }
+
+    @Test
+    void aBridgeArenaMayDrawACageForEachTeamThatNobodyCanBuildIn() {
+        DuelsArena arena = new DuelsArena("casa", "Casa", "the_bridge", null, Point.block(0, 100, 0), List.of(), Point.block(0, 100, 0), 0,
+            OptionalInt.empty(), Map.of(TeamColor.AZUL, Point.block(40, 105, 8)), Map.of(), Map.of(TeamColor.AZUL, new Region(38, 104, 6, 42, 109, 10)),
+            Map.of());
+
+        assertThat(arena.cage(TeamColor.AZUL)).contains(new Region(38, 104, 6, 42, 109, 10));
+        assertThat(arena.cage(TeamColor.VERMELHO)).isEmpty();
+        assertThat(arena.inCage(40, 104, 8)).isTrue();
+        assertThat(arena.inCage(40, 103, 8)).isFalse();
+        assertThat(DuelsSchema.CAGE.isRequired()).isFalse();
+        assertThat(DuelsSchema.CAGE.perTeam()).isTrue();
+        assertThat(DuelsSchema.CAGE.kind()).isEqualTo(StepKind.REGION);
     }
 
     @Test

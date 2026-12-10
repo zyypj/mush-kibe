@@ -12,6 +12,23 @@ public final class BridgeCages {
     private static final int HEIGHT = 3;
 
     private final List<Block> placed = new ArrayList<>();
+    private final List<Drawn> drawn = new ArrayList<>();
+
+    @SuppressWarnings("deprecation")
+    public void remember(List<Block> blocks) {
+        for (Block block : blocks) {
+            if (block.getType() != Material.AIR) {
+                drawn.add(new Drawn(block, block.getTypeId(), block.getData()));
+            }
+        }
+    }
+
+    @SuppressWarnings("deprecation")
+    public void restore() {
+        for (Drawn cage : drawn) {
+            cage.block().setTypeIdAndData(cage.type(), cage.data(), false);
+        }
+    }
 
     public void build(Location spawn, int glassData) {
         Block feet = spawn.getBlock();
@@ -29,16 +46,22 @@ public final class BridgeCages {
     }
 
     public boolean isCage(Block block) {
-        return placed.contains(block);
+        return placed.contains(block) || drawn.stream().anyMatch(cage -> cage.block().equals(block));
     }
 
     public void open() {
+        for (Drawn cage : drawn) {
+            cage.block().setType(Material.AIR, false);
+        }
         for (Block block : placed) {
             if (block.getType() == Material.STAINED_GLASS) {
                 block.setType(Material.AIR, false);
             }
         }
         placed.clear();
+    }
+
+    private record Drawn(Block block, int type, byte data) {
     }
 
     @SuppressWarnings("deprecation")

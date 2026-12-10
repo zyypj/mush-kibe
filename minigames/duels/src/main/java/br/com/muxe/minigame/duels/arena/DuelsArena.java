@@ -25,6 +25,7 @@ public record DuelsArena(
     OptionalInt buildLimit,
     Map<TeamColor, Point> spawns,
     Map<TeamColor, Region> goals,
+    Map<TeamColor, Region> cages,
     Map<TeamColor, Point> beds
 ) implements MatchArena {
 
@@ -32,17 +33,23 @@ public record DuelsArena(
         waitingArea = List.copyOf(waitingArea);
         spawns = Collections.unmodifiableMap(new LinkedHashMap<>(spawns));
         goals = Collections.unmodifiableMap(new LinkedHashMap<>(goals));
+        cages = Collections.unmodifiableMap(new LinkedHashMap<>(cages));
         beds = Collections.unmodifiableMap(new LinkedHashMap<>(beds));
     }
 
     public static DuelsArena from(LoadedArena loaded) {
         ArenaView arena = new ArenaView(loaded.arena());
         Map<TeamColor, Region> goals = new LinkedHashMap<>();
+        Map<TeamColor, Region> cages = new LinkedHashMap<>();
         Map<TeamColor, Point> beds = new LinkedHashMap<>();
         for (TeamColor team : arena.teams()) {
             List<Point> goal = arena.points(DuelsSchema.GOAL, team);
             if (goal.size() == 2) {
                 goals.put(team, Region.of(goal));
+            }
+            List<Point> cage = arena.points(DuelsSchema.CAGE, team);
+            if (cage.size() == 2) {
+                cages.put(team, Region.of(cage));
             }
             arena.points(DuelsSchema.BED, team).stream().findFirst().ifPresent(bed -> beds.put(team, bed));
         }
@@ -58,6 +65,7 @@ public record DuelsArena(
             arena.optionalHeight(DuelsSchema.BUILD_LIMIT),
             arena.perTeam(team -> arena.point(DuelsSchema.SPAWN, team)),
             goals,
+            cages,
             beds
         );
     }
@@ -74,6 +82,14 @@ public record DuelsArena(
 
     public Optional<TeamColor> goalAt(int x, int y, int z) {
         return goals.entrySet().stream().filter(entry -> entry.getValue().contains(x, y, z)).map(Map.Entry::getKey).findFirst();
+    }
+
+    public Optional<Region> cage(TeamColor team) {
+        return Optional.ofNullable(cages.get(team));
+    }
+
+    public boolean inCage(int x, int y, int z) {
+        return cages.values().stream().anyMatch(cage -> cage.contains(x, y, z));
     }
 
     public Optional<TeamColor> bedAt(int x, int y, int z) {
