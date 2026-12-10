@@ -175,6 +175,19 @@ parkour:
         height: 2.0375
       - text: "&cFim"
         height: 1.75625
+  sounds:
+    start:
+      sound: NOTE_PLING
+      volume: 1.0
+      pitch: 1.0
+    restart:
+      sound: NOTE_PLING
+      volume: 1.0
+      pitch: 1.0
+    checkpoint:
+      sound: NOTE_PLING
+      volume: 1.0
+      pitch: 1.0
   finish-firework:
     type: BALL_LARGE
     colors:
@@ -198,6 +211,8 @@ parkour:
 | `spam.max-clicks`, `spam.window`, `spam.cooldown` | `3`, `1s`, `3s` | Anti-spam shared with the hotbar, NPCs, cash registers and social media heads. |
 
 Without a `parkour` section, the parkour is off on that server: the core logs `The parkour is off: config.yml has no 'parkour' section`, shows no hologram and ignores the plates. `/parkour` still saves points, which the other servers of the group show. A missing item or hologram list, two items in the same slot, a hologram line without `text` or `height`, or a firework without colors is an error on startup.
+
+The item names, the hologram lines and the messages below have their English version at the same path in `plugins/Muxe-Core/lang/en.yml`, and each player sees them in their own [language](../language/README.md): the items are built in the runner's language and every hologram line is sent in the viewer's language. `parkour-point-start` and `parkour-point-end` have no English version, so they show `início` and `fim` to everyone.
 
 ### Messages
 
@@ -250,7 +265,7 @@ None of its own. `muxe_db_transaction_seconds{operation="parkour.submit_time"|"p
 - [NPCs and holograms](../npcs-and-holograms/README.md): same placement storage, group sync and `import.yml`.
 - [Hotbar](../hotbar/README.md): slots 4 to 6 hold the parkour items during a run; the cosmetics chest comes back afterwards.
 - [Lobby](../lobby/README.md): flight is off during a run and comes back afterwards.
-- The [Core API](../../development/core-api/README.md) provides `DisplayService` for the holograms (with per-viewer text for `{record}`), `FireworkBurst` for the finish firework and `SpamGuard` for the anti-spam.
+- The [Core API](../../development/core-api/README.md) provides `DisplayService` for the holograms (with per-viewer text for `{record}`), `FireworkBurst` for the finish firework, `SoundCue` for the sounds and `SpamGuard` for the anti-spam.
 
 ## Acceptance criteria
 

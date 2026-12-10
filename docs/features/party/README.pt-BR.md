@@ -23,6 +23,7 @@ Os jogadores se juntam em uma party que vale para a rede inteira: convidam uns a
 - Um convite dura 60 segundos (`party.invite-duration`). Quando expira, o líder e o convidado são avisados.
 - Não há limite de membros.
 - Todo nick nas mensagens da party tem a cor da tag do jogador, informada pelo servidor onde ele está.
+- O proxy envia a chave da mensagem com seus placeholders, e o servidor de cada destinatário a monta no [idioma](../language/README.pt-BR.md) daquele jogador.
 - A party acaba quando o líder usa `/party acabar`, quando o último membro sai, e também quando sobra só o líder, com a party fechada e sem convites pendentes.
 
 ### Saindo e ficando offline
@@ -40,7 +41,7 @@ Os jogadores se juntam em uma party que vale para a rede inteira: convidam uns a
 ### Chat
 
 - `/pc <mensagem>` envia aos membros online, em todos os servidores: `[PARTY]` e depois a linha normal do chat (medalha, tag, nick e mensagem), como na referência.
-- `/canal <canal>` troca o canal padrão: `default` (ou `padrao`/`padrão`), `party` ou `clan`. No canal `party`, toda mensagem do chat vai para o chat da party. Quando o jogador não está mais em uma party, o chat volta ao canal normal. `clan` responde `Você não está em um clan.` até existirem clãs. A escolha fica guardada por 7 dias no `MuxeCore.store()` (`chat:channel:<uuid>`).
+- `/canal <canal>` troca o canal padrão: `default` (ou `padrao`/`padrão`), `party` ou `clan`. Escolher `party` sem estar em uma party responde `Você não está em uma party.` No canal `party`, toda mensagem do chat vai para o chat da party. Quando o jogador não está mais em uma party, o chat volta ao canal normal. `clan` responde `Você não está em um clan.` até existirem clãs. A escolha fica guardada por 7 dias no `MuxeCore.store()` (`chat:channel:<uuid>`).
 
 ### Procura de salas
 
@@ -61,6 +62,7 @@ Os jogadores se juntam em uma party que vale para a rede inteira: convidam uns a
 
 - No início, os membros de uma party na sala ficam juntos em um time (`TeamAssigner` os agrupa antes de todos os outros).
 - Quando a party é maior que um time, ou o modo tem times de um jogador, parte dela fica em um time inimigo. A partida então diz `AVISO Esta partida não conta estatísticas.` (`AVISO` em vermelho escuro e negrito) a todos, e não registra estatísticas dos jogadores daquela party. O BedWars os deixa de fora dos resultados salvos e do XP da partida.
+- Numa [sala custom](../custom-room/README.pt-BR.md) a party não é agrupada e não há aviso: cada jogador escolhe um time na sala, e uma partida custom não conta estatísticas.
 
 ## Comandos
 
@@ -131,6 +133,7 @@ Nenhuma além das métricas dos pacotes acima.
 - [BedWars](../bedwars/README.pt-BR.md): deixa os jogadores de uma party dividida fora das estatísticas.
 - [Ranks e tags](../ranks-and-tags/README.pt-BR.md): as cores dos nicks, a linha do chat e o rank Ultra+.
 - [Roteamento da rede](../network-routing/README.pt-BR.md): o proxy move os membros; `/retornar` e `/reconectar` os levam de volta a uma partida.
+- [Sala custom](../custom-room/README.pt-BR.md): só o líder cria uma sala, os membros online vão com ele, quem entra na party depois é puxado para a sala, e a sala fecha quando o líder deixa de liderar a party.
 
 ## Critérios de aceite
 

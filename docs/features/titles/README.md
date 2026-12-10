@@ -21,7 +21,7 @@ The `Cosméticos` menu of the lobby hotbar chest and the titles: a line or an an
 |---|---|
 | Ping | `&ePing: &a<colour><ms>ms`, green below 80 ms, yellow below 150, gold below 300, red above |
 | Clan | `&eMembro de &7...` (clans do not exist yet) |
-| Tempo jogado | `&eTempo jogado: &b<hours> horas` |
+| Tempo jogado | `&eTempo jogado: &b<hours> horas` (`hora` for one hour) |
 | Desde | `&eDesde &b<year of the first login>` |
 | Sua medalha | The chosen medal in bold (`&6&l℧`); nothing while the player has none |
 | Nyan Cat | The animated Nyan Cat: 21 rows of 34 pixels, 4 frames, one every 4 ticks |

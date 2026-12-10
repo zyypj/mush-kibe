@@ -23,6 +23,7 @@ Players group up in a party that lives on the whole network: they invite each ot
 - An invite lasts 60 seconds (`party.invite-duration`). When it expires, the leader and the invited player are told.
 - There is no member limit.
 - Every nick in party messages has the colour of the player's tag, as reported by the server the player is on.
+- The proxy sends a message key with its placeholders, and the server of each recipient renders it in that player's [language](../language/README.md).
 - A party ends when the leader uses `/party acabar`, when its last member leaves, and also when it is left with only the leader, closed, without pending invites.
 
 ### Leaving and being offline
@@ -40,7 +41,7 @@ Players group up in a party that lives on the whole network: they invite each ot
 ### Chat
 
 - `/pc <mensagem>` sends to the online members, on every server: `[PARTY]`, then the normal chat line (medal, tag, nick and message), as in the reference.
-- `/canal <canal>` changes the default channel: `default` (or `padrao`/`padrão`), `party` or `clan`. In the `party` channel, every chat message goes to the party chat. When the player is not in a party any more, the chat falls back to the normal channel. `clan` answers `Você não está em um clan.` until clans exist. The choice is kept for 7 days in `MuxeCore.store()` (`chat:channel:<uuid>`).
+- `/canal <canal>` changes the default channel: `default` (or `padrao`/`padrão`), `party` or `clan`. Choosing `party` without a party answers `Você não está em uma party.` In the `party` channel, every chat message goes to the party chat. When the player is not in a party any more, the chat falls back to the normal channel. `clan` answers `Você não está em um clan.` until clans exist. The choice is kept for 7 days in `MuxeCore.store()` (`chat:channel:<uuid>`).
 
 ### Matchmaking
 
@@ -61,6 +62,7 @@ Players group up in a party that lives on the whole network: they invite each ot
 
 - At the start, the members of a party in the room are placed together on one team (`TeamAssigner` groups them before anyone else).
 - When a party is larger than a team, or the mode has teams of one, part of it ends on an enemy team. The match then says `AVISO Esta partida não conta estatísticas.` (`AVISO` dark red and bold) to everyone, and the match does not record stats for the players of that party. BedWars leaves them out of the saved results and the XP of the match.
+- In a [custom room](../custom-room/README.md) the party is not grouped and there is no warning: each player picks a team in the room, and a custom match counts no stats.
 
 ## Commands
 
@@ -131,6 +133,7 @@ None besides the packet metrics of the packets above.
 - [BedWars](../bedwars/README.md): leaves the players of a split party out of the stats.
 - [Ranks and tags](../ranks-and-tags/README.md): the nick colours, the chat line and the Ultra+ rank.
 - [Network routing](../network-routing/README.md): the proxy moves the members; `/retornar` and `/reconectar` bring them back to a match.
+- [Custom room](../custom-room/README.md): only the leader creates a room, the online members go with them, members who join the party later are pulled in, and the room closes when the leader stops leading the party.
 
 ## Acceptance criteria
 

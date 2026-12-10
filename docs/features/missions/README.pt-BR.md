@@ -42,7 +42,7 @@ Nenhuma.
 
 ## Configuração
 
-No config de cada jogo, em `missions`:
+No config de cada jogo, em `missions`, com o inglês no mesmo caminho do `lang/en.yml` do jogo:
 
 | Chave | Padrão | Descrição |
 |---|---|---|

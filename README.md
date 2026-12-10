@@ -39,7 +39,7 @@ On Windows use `gradlew.bat build`. The build compiles every module, runs all te
 
 ## Current state
 
-Early development. The platform (core, messaging, persistence, metrics, proxy routing, authentication and lobby basics) works and is tested. The minigames have their engine and plugin skeletons; gameplay is not implemented yet.
+Early development. The platform (core, messaging, persistence, metrics, proxy routing, authentication, lobby, parties, ranks and tags, credits, shop, missions and statistics) works and is tested. Every minigame is playable except SkyWars, which is still a plugin skeleton. Each game's page under [Features](docs/README.md#features) describes what it does today.
 
 ## Documentation
 

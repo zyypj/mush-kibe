@@ -2,7 +2,7 @@
 
 # Authentication
 
-How players prove who they are. Premium (original) accounts are verified by Mojang and skip passwords. Cracked accounts solve an anti-bot challenge and then register or log in on the auth server. A password login is remembered for two hours from the same IP.
+How players prove who they are. Premium (original) accounts are verified by Mojang and skip passwords. Cracked accounts solve an anti-bot challenge and then register or log in on the auth server. A password login is remembered for 24 hours (`authentication.session-duration`) from the same IP.
 
 Lives in `core:proxy` (premium detection, sessions, the gate) and `servers:auth` (`Muxe-Auth`: challenge, `/registrar`, `/logar`).
 
@@ -10,7 +10,7 @@ Lives in `core:proxy` (premium detection, sessions, the gate) and `servers:auth`
 
 - As a premium player, I want to join without typing a password, because Mojang already verified me.
 - As a cracked player, I want to create a password, so that nobody else can play with my name.
-- As a cracked player, I want to reconnect within two hours from the same place without logging in again.
+- As a cracked player, I want to reconnect within 24 hours from the same place without logging in again.
 - As an operator, I want bots stopped before they reach the password step, and repeated wrong passwords stopped too.
 - As a staff member, I want to choose where players appear on the auth server and where the challenge code is drawn, without editing files.
 
@@ -195,7 +195,7 @@ Plus `muxe_cqrs_handle_seconds` for the commands and queries above, `muxe_db_tra
 - [ ] A premium player joins straight into a lobby without a password (checked in game).
 - [ ] A cracked client using a premium name is refused by Velocity (checked in game).
 - [ ] The code is readable in front of the player and the title and action bar appear (checked in game).
-- [ ] Rejoining within two hours from the same IP skips the auth server (checked in game).
+- [ ] Rejoining within 24 hours from the same IP skips the auth server (checked in game).
 - [x] The auth server skips the flow only when the proxy says the player is authenticated; no answer or an answer about another player means not authenticated.
 - [x] A configured code position is turned to face the viewer; without it, the code appears in front of the player.
 - [ ] Staff can set the spawn and code position with `/authsetup` and preview it (checked in game).
