@@ -43,6 +43,8 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 - Kits live under `kits`. Sumô and Sky Wars have none (Sky Wars items come from the chests); Boxing is a diamond sword; Lava is soups only.
 - Sopa and HG Simulator are played on other servers and show as coming soon for now.
 - Every duel starts 5 seconds after the room fills (`countdown.seconds`): `5...` to `1...` in green in the chat and as the subtitle, a pling that rises in pitch each second, then `VAI!` with the level-up sound.
+- Deaths say `<victim> morreu para <killer>.` (or `<victim> morreu.`), the end says `<winner> venceu.` in the chat and plays the level-up sound, and `VITÓRIA`/`DERROTA` sweep with `<winner> venceu!` below. Players go back to the lobby 5 seconds after the end.
+- Sumô has a board of its own (`scoreboard.variants.sumo`): the room code (with `(C)` in custom rooms), `Tempo` (time played), each player still standing in their team colour with their ping (`scoreboard.objectives.fighter`), `Winstreak` (the reader's in Sumô) and the site. The other families keep the standard Duels board.
 
 ### Levels
 

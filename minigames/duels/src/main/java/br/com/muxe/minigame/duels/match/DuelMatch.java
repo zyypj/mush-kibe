@@ -34,6 +34,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
@@ -244,7 +245,32 @@ public final class DuelMatch implements MatchState {
     public Map<String, String> placeholders(Optional<Participant> viewer, Language language) {
         int elapsed = match.elapsed();
         String time = MatchRuntime.clock(rules.timeLimitSeconds() > 0 ? limit.left(elapsed) : elapsed);
-        return Map.of("time-left", time, "objective", objective(viewer, services.objectives().in(language)));
+        Objectives objectives = services.objectives().in(language);
+        Map<String, String> values = new HashMap<>();
+        values.put("time-left", time);
+        values.put("elapsed", MatchRuntime.clock(elapsed));
+        values.put("objective", objective(viewer, objectives));
+        values.put("winstreak", String.valueOf(viewer.map(player -> streaks.getOrDefault(player.id(), 0L)).orElse(0L)));
+        values.put("fighters", FighterLines.of(fighters(), objectives.fighter()));
+        return values;
+    }
+
+    @Override
+    public Optional<String> boardVariant() {
+        return Optional.of(rules.id());
+    }
+
+    private List<FighterLines.Fighter> fighters() {
+        List<FighterLines.Fighter> fighters = new ArrayList<>();
+        for (TeamColor team : match.teams().keySet()) {
+            for (Participant participant : match.players()) {
+                if (team.equals(participant.team()) && match.isAlive(participant.id())) {
+                    OptionalInt ping = runtime.player(participant.id()).map(services.pings()).orElse(OptionalInt.empty());
+                    fighters.add(new FighterLines.Fighter(runtime.coloredName(participant), ping));
+                }
+            }
+        }
+        return fighters;
     }
 
     @Override

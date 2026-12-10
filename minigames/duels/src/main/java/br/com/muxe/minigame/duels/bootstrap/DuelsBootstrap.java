@@ -119,7 +119,8 @@ public final class DuelsBootstrap {
 
         LevelBadges badges = LevelBadges.from(config.getConfigurationSection("levels"));
         DuelServices services = new DuelServices(plugin, core, duels, names, Kits.from(config.getConfigurationSection("kits")), messages,
-            texts.map(root -> Objectives.from(root.getConfigurationSection("scoreboard.objectives"))), DuelSettings.from(config), profiles, badges, missions);
+            texts.map(root -> Objectives.from(root.getConfigurationSection("scoreboard.objectives"))), DuelSettings.from(config), profiles, badges, missions,
+            player -> pings.map(found -> found.of(player)).orElse(OptionalInt.empty()));
         MatchServer<DuelsArena, DuelMatch> server = minigame.matches(new DuelGame(services), cosmetics.events());
         MatchService<DuelsArena, DuelMatch> rooms = server.service();
         trails = TrailTask.start(plugin, rooms, cosmetics.trails(), viewer -> preferencesOf(profiles, viewer).projectileTrails());

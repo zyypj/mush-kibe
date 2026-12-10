@@ -43,6 +43,8 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 - Os kits ficam em `kits`. Sumô e Sky Wars não têm kit (os itens do Sky Wars vêm dos baús); Boxing é uma espada de diamante; Lava é só sopa.
 - Sopa e HG Simulator são jogados em outros servidores e, por enquanto, aparecem como em breve.
 - Todo duelo começa 5 segundos depois que a sala lota (`countdown.seconds`): `5...` a `1...` em verde no chat e no subtítulo, um pling que sobe de tom a cada segundo e então `VAI!` com o som de level up.
+- As mortes dizem `<vítima> morreu para <assassino>.` (ou `<vítima> morreu.`), o fim diz `<vencedor> venceu.` no chat e toca o som de level up, e `VITÓRIA`/`DERROTA` passam com `<vencedor> venceu!` embaixo. Os jogadores voltam ao lobby 5 segundos depois do fim.
+- O Sumô tem um placar próprio (`scoreboard.variants.sumo`): o código da sala (com `(C)` nas salas custom), `Tempo` (tempo de jogo), cada jogador ainda de pé na cor do time com o seu ping (`scoreboard.objectives.fighter`), `Winstreak` (o de quem lê, no Sumô) e o site. As outras famílias mantêm o placar padrão do Duels.
 
 ### Níveis
 

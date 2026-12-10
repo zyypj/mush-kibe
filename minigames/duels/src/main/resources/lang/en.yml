@@ -209,7 +209,21 @@ scoreboard:
   status-offline: "&e✔"
   status-players: "&a{count}"
   status-eliminated: "&c✘"
+  variants:
+    sumo:
+      title: "&e&lSUMO"
+      playing:
+        - "&8{code}"
+        - ""
+        - "Time: &a{elapsed}"
+        - ""
+        - "{fighters}"
+        - ""
+        - "Winstreak: &7{winstreak}"
+        - ""
+        - "&amuxe.com.br"
   objectives:
+    fighter: "{player}: &7{ping}ms"
     bridge: "&fGoals: &a{goals}&7/&a{target}"
     boxing: "&fHits: &a{hits}&7/&a{target}"
     lives: "&fLives: &a{lives}"
@@ -263,12 +277,8 @@ messages:
   time-over: "&eTime is up!"
   build-limit: "&cYou can't build that high."
   result:
-    - ""
-    - "<center>&e&lDUEL OVER"
-    - ""
-    - "<center>&eWinner: {team-color}{team} Team"
-    - "<center>&eDuel time: &a{time}"
-    - ""
+    - "{winners} &ewon."
+  end-subtitle: "{winners}&e won!"
   result-draw:
     - ""
     - "<center>&e&lDUEL OVER"
@@ -312,8 +322,8 @@ messages:
     - "&e/duels iniciar &7- Starts the match without waiting for the minimum."
     - "&e/duels finalizar &7- Ends the match without a winner."
   decimal-separator: "."
-  kill: "{victim} &7was killed by {killer}&7."
-  death: "{victim} &7died."
+  kill: "{victim} &edied to {killer}&e."
+  death: "{victim} &edied."
   cosmetic-selected: "&aYou selected &f{name}&a."
   cosmetic-bought: "&aYou bought &f{name} &afor &d{price} credits&a."
   cosmetic-not-enough: "&cYou don't have enough credits."

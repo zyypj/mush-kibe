@@ -307,7 +307,7 @@ default-mode: the_bridge
 timings:
   respawn-seconds: 3
   rejoin-seconds: 60
-  restart-seconds: 8
+  restart-seconds: 5
   respawn-protection-seconds: 0
   empty-room-seconds: 30
 
@@ -357,7 +357,7 @@ sounds:
     volume: 1
     pitch: 1
   match-end:
-    sound: ENDERDRAGON_GROWL
+    sound: LEVEL_UP
     volume: 1
     pitch: 1
   match-end-firework:
@@ -494,7 +494,21 @@ scoreboard:
   status-offline: "&e✔"
   status-players: "&a{count}"
   status-eliminated: "&c✘"
+  variants:
+    sumo:
+      title: "&e&lSUMÔ"
+      playing:
+        - "&8{code}"
+        - ""
+        - "Tempo: &a{elapsed}"
+        - ""
+        - "{fighters}"
+        - ""
+        - "Winstreak: &7{winstreak}"
+        - ""
+        - "&amuxe.com.br"
   objectives:
+    fighter: "{player}: &7{ping}ms"
     bridge: "&fGols: &a{goals}&7/&a{target}"
     boxing: "&fHits: &a{hits}&7/&a{target}"
     lives: "&fVidas: &a{lives}"
@@ -1288,12 +1302,8 @@ messages:
   time-over: "&eO tempo acabou!"
   build-limit: "&cVocê não pode construir tão alto."
   result:
-    - ""
-    - "<center>&e&lDUELO FINALIZADO"
-    - ""
-    - "<center>&eVencedor: {team-color}Time {team}"
-    - "<center>&eTempo de duelo: &a{time}"
-    - ""
+    - "{winners} &evenceu."
+  end-subtitle: "{winners}&e venceu!"
   result-draw:
     - ""
     - "<center>&e&lDUELO FINALIZADO"
@@ -1337,8 +1347,8 @@ messages:
     - "&e/duels iniciar &7- Começa a partida sem esperar o mínimo."
     - "&e/duels finalizar &7- Encerra a partida sem vencedor."
   decimal-separator: ","
-  kill: "{victim} &7foi morto por {killer}&7."
-  death: "{victim} &7morreu."
+  kill: "{victim} &emorreu para {killer}&e."
+  death: "{victim} &emorreu."
   cosmetic-selected: "&aVocê selecionou &f{name}&a."
   cosmetic-bought: "&aVocê comprou &f{name} &apor &d{price} créditos&a."
   cosmetic-not-enough: "&cVocê não tem créditos suficientes."
@@ -1359,13 +1369,9 @@ end-titles:
     accent: "&6"
     highlight: "&e"
     base: "&f"
-    sound:
-      sound: ENDERDRAGON_GROWL
-      volume: 1
-      pitch: 1
   defeat:
     word: "DERROTA"
-    accent: "&c"
+    accent: "&4"
     highlight: "&c"
     base: "&f"
 
