@@ -36,7 +36,7 @@ The engine gives the low-level pieces every game needs (modes, the start countdo
 
 ## Health below the name
 
-`HealthDisplay` shows the health of the players alive under their names, as `20 ❤`, and as a yellow number to the right of the name in the tab list, in every minigame. The game calls `show(scoreboard, alive)` for each viewer's scoreboard a few times a second (BedWars every 5 ticks), with the names of the players alive and their health plus their absorption hearts, rounded up (`points(health, absorption)`, so a golden apple shows 24). A player missing from the list loses both at once. The label (the heart) comes from the game's messages.
+`HealthDisplay` shows the health of the players alive under their names, as `20 ❤`, and as a yellow number to the right of the name in the tab list, in every minigame. The [minigame API](../minigame-api/README.md) calls `show(scoreboard, alive)` for each viewer's scoreboard every 5 ticks while a match is being played (`BukkitStage.health`), with the names of the players alive and their health plus their absorption hearts, rounded up (`points(health, absorption)`, so a golden apple shows 24). A player missing from the list loses both at once. The label (the heart) is the game's `health-below-name` message.
 
 ## Level up
 
@@ -61,19 +61,19 @@ Each game describes what an arena needs in a `SetupSchema`, and the engine gives
 | `ArenaDraft` | The arena being set up: mode, display name, teams, points, heights and derived data (text under `data`, removed with its team like the points). |
 | `SetupChecklist` | What is done and what is missing. An arena is ready when its teams are complete and every required step has its minimum. |
 | `ArenaFiles` | Renders and parses the arena definition in expanded YAML, with `ready: true` once nothing is missing, and reads and writes `arenas/<name>.yml`. |
-| `ArenaStore` | Where arenas and maps live. `FileArenaStore` keeps `arenas/<name>.yml` and `maps/<name>.mxw` in the plugin folder; `DatabaseArenaStore(game, commands, queries)` keeps both in PostgreSQL (`core.arenas`, through `SaveArenaCommand`, `FindArenaQuery` and `ListArenasQuery`), so every server of the game reads the same arenas. `saveDefinition` saves the points and keeps the stored map. |
+| `ArenaStore` | Where arenas and maps live. `FileArenaStore` keeps `arenas/<name>.yml` and `maps/<name>.mxw` in the plugin folder; `DatabaseArenaStore(game, commands, queries)` keeps both in PostgreSQL (`core.arenas`, through `SaveArenaCommand`, `FindArenaQuery` and `ListArenasQuery`), so every server of the game reads the same arenas. `MinigameBootstrap` uses `DatabaseArenaStore`. `saveDefinition` saves the points and keeps the stored map. |
 | `ArenaSavedPacket` | `minigame.arena_saved` (game, name): sent after `/arena salvar` so the game servers reload that arena. |
 | `TeamPicker` | Picks the team whose anchor point is nearest to a position, and the nearest free block that no other team owns (both halves of a bed count as owned). |
 | `SetupService` | Opens setup worlds, applies the commands, shows the holograms and the action bar, and saves. Holograms of points in the same block are stacked, one above the other, instead of overlapping. |
 | `TeamColor` | The nine team colours: Azul `&9`, Amarelo `&e`, Ciano `&b`, Cinza `&8`, Vermelho `&c`, Rosa `&d`, Verde `&a`, Branco `&f`, Laranja `&6`, each with its wool and leather colour. |
 
-`/arena criar <name> [mode]` opens an arena. A new arena takes the mode given, else the prefix of its name; with neither, the command lists every mode of the game as a clickable line (`setup-choose-mode`, `setup-choose-mode-entry` with the mode's display name from `SetupSchema.modeName`) that runs `/arena criar <name> <mode>`, and the checklist then shows only that mode's steps. A mode that does not exist answers `setup-unknown-mode`.
+`/arena criar <name> [mode]` (`editar`) opens an arena. A new arena takes the mode given, else the prefix of its name; with neither, the command lists every mode of the game as a clickable line (`setup-choose-mode`, `setup-choose-mode-entry` with the mode's display name from `SetupSchema.modeName`) that runs `/arena criar <name> <mode>`, and the checklist then shows only that mode's steps. A mode that does not exist answers `setup-unknown-mode`. The world of the arena comes from the first of these:
 
 1. If the store has a map with blocks for `<name>`, it is loaded from it.
 2. Otherwise (no map, or one saved empty), if the server folder has a world folder named `<name>`, it is converted to the Muxe map format right away, stored and loaded, and the world folder is deleted once the map is stored. When the setup server starts it also deletes every world folder named like an arena whose map is already stored, unless a world of that name is loaded (`ImportedFolders`), so imported folders never pile up.
 3. Otherwise an empty world is created, and the player arrives at `0 60 0` to build or paste the map.
 
-The setup world is a `muxe_setup_<name>` world, edited in creative and flying. Several staff members may edit it together. `SetupService.onEnter` and `onLeave` run when a player starts and stops editing; a game can use them, for example, to put staff in build mode on a lobby. Editors may go below Y 0; falling below Y -60 brings the editor back to the start of the setup world instead of leaving it, and chat stays inside each setup: editors only hear the editors of the same arena, and players outside a setup do not hear them.
+The setup world is a `muxe_setup_<name>` world, edited in creative and flying. Several staff members may edit it together. `SetupService.onEnter` and `onLeave` run when a player starts and stops editing; `MinigameBootstrap.setup` uses them to put the editors in the core's build mode and take them out. Editors may go below Y 0; falling below Y -60 brings the editor back to the start of the setup world instead of leaving it, and chat stays inside each setup: editors only hear the editors of the same arena, and players outside a setup do not hear them.
 
 | Command | What it does |
 |---|---|
@@ -142,7 +142,7 @@ All matches of a server share the same process and main thread, so fatal problem
 
 ## Results
 
-A game saves the end of a match in **one PostgreSQL transaction** that first claims the match's unique id: saving the same id twice has no effect. BedWars gives each match a random id when it starts and keeps the claimed ids in `bedwars.recorded_matches`.
+A game saves the end of a match in **one PostgreSQL transaction** that first claims the match's unique id: saving the same id twice has no effect. The minigame API gives each match a random id when it starts (`Match.matchId`), and BedWars keeps the claimed ids in `bedwars.recorded_matches`.
 
 ## Metrics
 
@@ -150,4 +150,4 @@ A game saves the end of a match in **one PostgreSQL transaction** that first cla
 
 ## Status
 
-Implemented and tested: modes, match and arena lifecycles, the one-match-per-player rule, the arena pool, task scopes and metrics. Also implemented: the `.mxw` map format, importing world folders, the in-memory chunk loader and match cells (unit tests, plus a run on PandaSpigot 226). The match lifecycle, event routing per match and the shared gameplay rules live in the [minigame API](../minigame-api/README.md); results and rewards are still each game's.
+Implemented and tested: modes, the start countdown, the arena setup (schema, draft, checklist, team picker, arena files and both stores), the arena catalog, team assignment, room codes, level ups, the health display and metrics. Also implemented: the `.mxw` map format, importing world folders, the in-memory chunk loader and match cells (unit tests, plus a run on PandaSpigot 226). The match lifecycle, event routing per match and the shared gameplay rules live in the [minigame API](../minigame-api/README.md); results and rewards are still each game's.

@@ -44,7 +44,7 @@ None.
 
 ## Configuration
 
-In each game's config, under `missions`:
+In each game's config, under `missions`, with English at the same path in the game's `lang/en.yml`:
 
 | Key | Default | Description |
 |---|---|---|

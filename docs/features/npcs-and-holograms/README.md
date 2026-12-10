@@ -35,6 +35,7 @@ NPCs and text holograms that staff place by command, on any server. They live in
 
 - `{name}` is the NPC name and `{players}` the players online on the live servers of the game group, 0 when the group has no live server. The lines are refreshed every half second, so the count follows the servers.
 - An NPC can have its own lines instead of the lines of its action, with the same `{name}` and `{players}`: for example `&d&lNOVIDADE!` above the name, or `&eClique aqui!` instead of the count. An NPC without its own lines shows the lines of its action.
+- The lines of each action are shown in the [language](../language/README.md) of each viewer: the English ones are at `npcs.lines` in `lang/en.yml` (`&e{players} playing`, `&eClick to open the shop`). An NPC's own lines, its name and the hologram lines are shown as written.
 - An NPC can hold a 1.8 item in its hand (a material and its data, such as `WOOL` with data `14` for red wool). An unknown material is skipped with a warning and the NPC holds nothing.
 - Own lines and the item in hand are set through `import.yml` (see below).
 - The lines grow upward from the last one: the last line sits `npcs.labels.bottom` (2.25625) blocks above the NPC's feet, the line above it `npcs.labels.gaps` 1 (0.28125) higher, the next one gap 2 (0.46875) higher, and any further line `npcs.labels.spacing` (0.28) higher. So the name and the count of a game NPC stay where they are, and an extra line on top, like `&d&lNOVIDADE!`, gets a little more room.

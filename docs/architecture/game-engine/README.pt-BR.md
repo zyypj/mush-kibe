@@ -36,7 +36,7 @@ A `StartCountdown` segue as mesmas regras em todos os jogos e modos. As duraçõ
 
 ## Vida abaixo do nome
 
-`HealthDisplay` mostra a vida dos jogadores vivos embaixo do nome, como `20 ❤`, e como um número amarelo à direita do nome no tab, em todos os minigames. O jogo chama `show(placar, vivos)` para o placar de cada jogador algumas vezes por segundo (o BedWars a cada 5 ticks), com os nomes dos vivos e a vida mais os corações de absorção, arredondada para cima (`points(vida, absorção)`, então a maçã dourada mostra 24). Quem sai da lista perde as duas na hora. O texto (o coração) vem das mensagens do jogo.
+`HealthDisplay` mostra a vida dos jogadores vivos embaixo do nome, como `20 ❤`, e como um número amarelo à direita do nome no tab, em todos os minigames. A [API de minigames](../minigame-api/README.pt-BR.md) chama `show(placar, vivos)` para o placar de cada jogador a cada 5 ticks enquanto uma partida está em jogo (`BukkitStage.health`), com os nomes dos vivos e a vida mais os corações de absorção, arredondada para cima (`points(vida, absorção)`, então a maçã dourada mostra 24). Quem sai da lista perde as duas na hora. O texto (o coração) é a mensagem `health-below-name` do jogo.
 
 ## Subida de nível
 
@@ -61,19 +61,19 @@ Cada jogo descreve o que uma arena precisa num `SetupSchema`, e a engine dá a t
 | `ArenaDraft` | A arena em configuração: modo, nome de exibição, times, pontos, alturas e dados derivados (texto em `data`, removido com o time como os pontos). |
 | `SetupChecklist` | O que está feito e o que falta. Uma arena está pronta quando os times estão completos e todo passo obrigatório tem o seu mínimo. |
 | `ArenaFiles` | Gera e lê a definição da arena em YAML expandido, com `ready: true` quando não falta nada, e lê e grava `arenas/<nome>.yml`. |
-| `ArenaStore` | Onde as arenas e os mapas ficam. `FileArenaStore` guarda `arenas/<nome>.yml` e `maps/<nome>.mxw` na pasta do plugin; `DatabaseArenaStore(game, commands, queries)` guarda os dois no PostgreSQL (`core.arenas`, pelo `SaveArenaCommand`, `FindArenaQuery` e `ListArenasQuery`), então todo servidor do jogo lê as mesmas arenas. `saveDefinition` salva os pontos e mantém o mapa guardado. |
+| `ArenaStore` | Onde as arenas e os mapas ficam. `FileArenaStore` guarda `arenas/<nome>.yml` e `maps/<nome>.mxw` na pasta do plugin; `DatabaseArenaStore(game, commands, queries)` guarda os dois no PostgreSQL (`core.arenas`, pelo `SaveArenaCommand`, `FindArenaQuery` e `ListArenasQuery`), então todo servidor do jogo lê as mesmas arenas. O `MinigameBootstrap` usa o `DatabaseArenaStore`. `saveDefinition` salva os pontos e mantém o mapa guardado. |
 | `ArenaSavedPacket` | `minigame.arena_saved` (jogo, nome): enviado depois do `/arena salvar` para os servidores de jogo recarregarem aquela arena. |
 | `TeamPicker` | Escolhe o time com o ponto âncora mais perto de uma posição, e o bloco livre mais perto que nenhum outro time usa (as duas metades de uma cama contam como usadas). |
 | `SetupService` | Abre os mundos de setup, aplica os comandos, mostra os hologramas e a action bar, e salva. Hologramas de pontos no mesmo bloco ficam empilhados, um em cima do outro, em vez de sobrepostos. |
 | `TeamColor` | As nove cores de time: Azul `&9`, Amarelo `&e`, Ciano `&b`, Cinza `&8`, Vermelho `&c`, Rosa `&d`, Verde `&a`, Branco `&f`, Laranja `&6`, cada uma com a cor da lã e do couro. |
 
-`/arena criar <nome> [modo]` abre uma arena. Uma arena nova usa o modo informado, senão o prefixo do nome; sem nenhum dos dois, o comando lista todos os modos do jogo em linhas clicáveis (`setup-choose-mode`, `setup-choose-mode-entry` com o nome de exibição do modo, de `SetupSchema.modeName`) que rodam `/arena criar <nome> <modo>`, e o checklist então mostra só os passos daquele modo. Um modo que não existe responde `setup-unknown-mode`.
+`/arena criar <nome> [modo]` (`editar`) abre uma arena. Uma arena nova usa o modo informado, senão o prefixo do nome; sem nenhum dos dois, o comando lista todos os modos do jogo em linhas clicáveis (`setup-choose-mode`, `setup-choose-mode-entry` com o nome de exibição do modo, de `SetupSchema.modeName`) que rodam `/arena criar <nome> <modo>`, e o checklist então mostra só os passos daquele modo. Um modo que não existe responde `setup-unknown-mode`. O mundo da arena vem da primeira destas opções:
 
 1. Se o armazenamento tem um mapa com blocos para `<nome>`, ele é carregado dele.
 2. Senão (sem mapa, ou com um mapa salvo vazio), se a pasta do servidor tem uma pasta de mundo chamada `<nome>`, ela é convertida para o formato de mapa da Muxe na hora, guardada e carregada, e a pasta de mundo é apagada assim que o mapa fica guardado. Quando o servidor de setup sobe, ele também apaga toda pasta de mundo com o nome de uma arena cujo mapa já está guardado, a não ser que um mundo com esse nome esteja carregado (`ImportedFolders`), então as pastas importadas nunca se acumulam.
 3. Senão, um mundo vazio é criado, e o jogador chega em `0 60 0` para construir ou colar o mapa.
 
-O mundo de setup é um mundo `muxe_setup_<nome>`, editado no criativo e voando. Vários membros da staff podem editá-lo juntos. `SetupService.onEnter` e `onLeave` rodam quando um jogador começa e para de editar; um jogo pode usá-los, por exemplo, para colocar a staff no modo construção num lobby. Os editores podem descer abaixo do Y 0; cair abaixo do Y -60 leva o editor de volta ao início do mundo de setup em vez de tirá-lo dele, e o chat fica dentro de cada setup: os editores só ouvem os editores da mesma arena, e quem está fora de um setup não os ouve.
+O mundo de setup é um mundo `muxe_setup_<nome>`, editado no criativo e voando. Vários membros da staff podem editá-lo juntos. `SetupService.onEnter` e `onLeave` rodam quando um jogador começa e para de editar; o `MinigameBootstrap.setup` usa os dois para colocar os editores no modo construção do core e tirá-los dele. Os editores podem descer abaixo do Y 0; cair abaixo do Y -60 leva o editor de volta ao início do mundo de setup em vez de tirá-lo dele, e o chat fica dentro de cada setup: os editores só ouvem os editores da mesma arena, e quem está fora de um setup não os ouve.
 
 | Comando | O que faz |
 |---|---|
@@ -142,7 +142,7 @@ Todas as partidas de um servidor compartilham o mesmo processo e a mesma thread 
 
 ## Resultados
 
-Um jogo salva o fim de uma partida em **uma única transação do PostgreSQL** que primeiro reivindica o id único da partida: salvar o mesmo id duas vezes não tem efeito. O BedWars dá a cada partida um id aleatório quando ela começa e guarda os ids reivindicados em `bedwars.recorded_matches`.
+Um jogo salva o fim de uma partida em **uma única transação do PostgreSQL** que primeiro reivindica o id único da partida: salvar o mesmo id duas vezes não tem efeito. A API de minigames dá a cada partida um id aleatório quando ela começa (`Match.matchId`), e o BedWars guarda os ids reivindicados em `bedwars.recorded_matches`.
 
 ## Métricas
 
@@ -150,4 +150,4 @@ Um jogo salva o fim de uma partida em **uma única transação do PostgreSQL** q
 
 ## Estado atual
 
-Implementado e testado: modos, ciclos de vida de partida e de arena, a regra de uma partida por jogador, o pool de arenas, os escopos de tarefas e as métricas. Também implementado: o formato de mapa `.mxw`, a importação de pastas de mundo, o carregador de chunks em memória e as células das partidas (testes unitários e uma execução no PandaSpigot 226). O ciclo de vida da partida, o roteamento de eventos por partida e as regras de jogo compartilhadas ficam na [API de minigames](../minigame-api/README.pt-BR.md); resultados e recompensas ainda são de cada jogo.
+Implementado e testado: modos, a contagem de início, o setup de arenas (schema, rascunho, checklist, escolha de time, arquivos de arena e os dois armazenamentos), o catálogo de arenas, a divisão dos times, os códigos de sala, as subidas de nível, a vida abaixo do nome e as métricas. Também implementado: o formato de mapa `.mxw`, a importação de pastas de mundo, o carregador de chunks em memória e as células das partidas (testes unitários e uma execução no PandaSpigot 226). O ciclo de vida da partida, o roteamento de eventos por partida e as regras de jogo compartilhadas ficam na [API de minigames](../minigame-api/README.pt-BR.md); resultados e recompensas ainda são de cada jogo.

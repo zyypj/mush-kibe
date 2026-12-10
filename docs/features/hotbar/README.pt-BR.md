@@ -32,17 +32,19 @@ Num servidor cujo tipo está em `hotbar.server-kinds` (só `LOBBY` por padrão; 
 - Os itens da hotbar não fazem nada enquanto o jogador está no [modo construção](../../development/core-api/README.pt-BR.md#modo-construção). Quando um membro da equipe sai do modo construção, a hotbar volta, com o corante da visibilidade atual.
 - Enquanto o jogador faz o [parkour](../parkour/README.pt-BR.md), os slots 4 a 6 ficam com os itens do parkour (`Reiniciar Parkour`, `Voltar ao Checkpoint`, `Parar Parkour`): o baú de cosméticos do slot 5 é guardado e volta quando a corrida acaba.
 - Manter os itens no lugar (sem mover, largar nem pegar) é papel da proteção do servidor; no lobby principal, o [Lobby](../lobby/README.pt-BR.md#proteção) faz isso.
+- Os nomes dos itens, os menus e as mensagens seguem o [idioma](../language/README.pt-BR.md) do jogador, com os textos em inglês no `lang/en.yml`; a hotbar é dada de novo no novo idioma assim que o jogador usa o `/idioma` (a não ser que esteja no modo construção).
 - Se o `config.yml` não tiver a seção `hotbar`, o Muxe-Core registra `The hotbar is off: config.yml has no 'hotbar' section` no log e não dá hotbar.
 
 ### Seletor de jogo
 
 - Título `Selecionar jogo`, 4 linhas. Aberto pela bússola.
-- Cada botão pode mandar o jogador para um jogo ou abrir a loja:
+- Cada botão pode mandar o jogador para um jogo, abrir a loja ou rodar um comando:
   - `game: <grupo>`: o clique fecha o menu e manda o jogador para o lobby do jogo (`<grupo>-lobby`, como `bedwars-lobby`) ou, quando o jogo não tem lobby vivo, para o servidor vivo com menos jogadores do grupo, sem mensagem no chat. `{players}` conta o jogo e o seu lobby. Quando nenhum dos dois tem servidor vivo, o jogador vê `&cNenhuma sala de &f<nome> &cdisponível no momento.` no lugar. `<nome>` é o nome do botão sem cores.
   - `game: <grupo>` com `menu: <id>`: num servidor onde esse jogo oferece um menu próprio com esse id, o clique abre esse menu (o lobby do Duels abre o menu de uma família, como o NPC: `THE BRIDGE` é `game: duels` e `menu: the_bridge`); em qualquer outro lugar manda o jogador para o jogo como acima.
   - `shop: <categoria>`: abre a [loja](../shop/README.pt-BR.md) nessa categoria. Uma categoria vazia ou desconhecida abre a loja em `shop.default-category` (Ranks).
+  - `command: <comando>`: fecha o menu e faz o jogador rodar o comando (uma `/` no começo é ignorada).
 - `{players}` no nome ou na lore de um botão é a soma dos jogadores online nos servidores vivos do seu grupo, lida quando o menu abre.
-- Por padrão, ele lista 14 jogos (Bed Wars, HG, Duels, PvP, Sky Wars, The Bridge, CTF, Party, Murder, Quick Builders, Build Battle, Hide and Seek, Treino: Ponte e Nascó Mandou) e um botão `Sala customizada`, no canto inferior direito, que abre a loja na categoria Ultra+.
+- Por padrão, ele lista 14 jogos (Bed Wars, HG, Duels, PvP, Sky Wars, The Bridge, CTF, Party, Murder, Quick Builders, Build Battle, Hide and Seek, Treino: Ponte e Nascó Mandou) e um botão `Sala customizada (/salacustom)`, no canto inferior direito (slot 35), que roda o `/salacustom`, descrito em [Sala customizada](../custom-room/README.pt-BR.md).
 
 ### Perfil
 
@@ -62,7 +64,7 @@ Rank: Ultra (30 dias)
 - O nome é `&c&lNATAL &ctadeu`: o prefixo e a cor da tag exibida, como no chat. As linhas de cargo são `&7Rank: &aVIP &7(Vitalício)`. Veja [Cargos e tags](../ranks-and-tags/README.pt-BR.md).
 
 - O primeiro login vem da [conta](../accounts/README.pt-BR.md) do jogador e é formatado com `first-login.format` no fuso `first-login.time-zone`. Quando a conta não pode ser lida, aparece `first-login.unknown` (`-`).
-- Os créditos mostram `default-credits` até existir uma carteira.
+- Os créditos mostram `menus.profile.default-credits`: o perfil ainda não lê o saldo de [créditos](../credits/README.pt-BR.md) do jogador.
 - Botões: `Amigos`, `Ver estatísticas`, `Preferências`, `Medalhas`, `Sua skin`, `Nick (/nick)`, `Emblemas` (slot 40) e `Menu do Ultra+`. O `Nick` abre a loja na categoria Ultra+; `Medalhas` fecha o menu e roda `/medalha`, que envia a [lista de medalhas](../ranks-and-tags/README.pt-BR.md#medalha) no chat; `Ver estatísticas` abre as [estatísticas](../statistics/README.pt-BR.md), `Preferências` as [preferências](../preferences/README.pt-BR.md), e `Emblemas` e `Menu do Ultra+` os [menus do Ultra+](../ultra-plus/README.pt-BR.md), todos com `Voltar` de volta ao perfil; os outros ainda não fazem nada, porque os seus menus não existem.
 
 ### Seletor de lobby
@@ -135,14 +137,14 @@ Os slots em `menus` são slots do inventário, de 0 (canto superior esquerdo) a 
 | Chave | Padrão | Descrição |
 |---|---|---|
 | `menus.game-selector.title`, `rows` | `Selecionar jogo`, `4` | Título e altura do seletor de jogo. |
-| `menus.game-selector.buttons.<id>` | 14 jogos e `custom-room` | `slot`, `item` e, opcionalmente, `game` (um grupo de servidores, com um `menu` opcional) ou `shop` (o id de uma categoria da loja; vazio para a padrão). Placeholder: `{players}`. |
+| `menus.game-selector.buttons.<id>` | 14 jogos e `custom-room` | `slot`, `item` e, opcionalmente, `game` (um grupo de servidores), `shop` (o id de uma categoria da loja; vazio para a padrão) ou `command` (um comando que o jogador roda depois que o menu fecha). Placeholder: `{players}`. |
 | `menus.profile.title`, `rows` | `Meu perfil`, `6` | Título e altura do perfil. |
 | `menus.profile.head` | Slot `13`, a cabeça do jogador com o nome `{name}` | `slot` e `item` da cabeça. Placeholders: `{player}` (nome puro), `{name}` (nome com o prefixo e a cor da tag), `{first-login}`, `{credits}`. |
 | `menus.profile.ranks.line`, `ranks.permanent`, `ranks.expires` | `&7Rank: {rank} &7({time})`, `Vitalício`, ` &7Acaba em: {remaining}` | Linha da lore adicionada para cada cargo (`{rank}` é a tag do cargo, como `&aVIP`; `{time}` é o tempo pelo qual o cargo foi dado, na maior unidade, ou `ranks.permanent`) e, para um cargo com tempo, a linha com o tempo que falta (`{remaining}`). |
 | `time-units` | `dia`/`dias`, `hora`/`horas`, `minuto`/`minutos`, `segundo`/`segundos` | Palavras usadas para escrever tempos por extenso (`day`, `days`, `hour`, `hours`, `minute`, `minutes`, `second`, `seconds`). |
-| `menus.profile.buttons.<id>` | Os 8 botões do perfil | As mesmas chaves dos botões do seletor de jogo, mais `command` (um comando que o jogador roda depois que o menu fecha; `medalha` em `medals`). |
+| `menus.profile.buttons.<id>` | Os 8 botões do perfil | As mesmas chaves dos botões do seletor de jogo (`command: medalha` em `medals`, `shop: ultra-plus` em `nick`). `statistics`, `preferences`, `emblems` e `ultra-plus` abrem os seus menus, com `Voltar`, seja qual for a sua chave. |
 | `menus.profile.first-login.format`, `time-zone`, `unknown` | `dd/MM/yyyy HH:mm`, `America/Sao_Paulo`, `-` | Como o primeiro login é escrito e o que aparece quando ele é desconhecido. |
-| `menus.profile.default-credits` | `0` | Créditos mostrados até existir uma carteira. |
+| `menus.profile.default-credits` | `0` | Créditos mostrados na cabeça do perfil. |
 | `menus.lobby-selector.group` | não definido (o grupo do servidor) | Grupo listado no seletor de lobby. |
 | `menus.lobby-selector.title`, `current`, `other`, `previous-page`, `next-page` | Veja acima | Título e itens do seletor. Placeholders: `{page}`, `{pages}`, `{number}`, `{online}`, `{max}`. |
 
@@ -213,6 +215,7 @@ O perfil lê a conta com `FindAccountQuery`.
 - A [API do core](../../development/core-api/README.pt-BR.md) fornece os menus, os itens, o `ConfiguredButton`, o `GameConnector` e o `ShopAccess`.
 - O [Roteamento da rede](../network-routing/README.pt-BR.md) move o jogador para o jogo ou o lobby escolhido.
 - A [Loja](../shop/README.pt-BR.md) abre pelos botões `shop`.
+- A [Sala customizada](../custom-room/README.pt-BR.md) abre pelo `Sala customizada` do seletor de jogo.
 - As [Contas](../accounts/README.pt-BR.md) dão o primeiro login mostrado no perfil.
 - [Cargos e tags](../ranks-and-tags/README.pt-BR.md) dão o nome, a tag e os cargos da cabeça do perfil.
 - O [Lobby](../lobby/README.pt-BR.md) mantém os itens no lugar e devolve o voo depois do modo construção.
@@ -242,5 +245,5 @@ O perfil lê a conta com `FindAccountQuery`.
 - Em `Cosméticos` só os títulos funcionam por enquanto.
 - Os botões do perfil `Amigos` e `Sua skin` ainda não fazem nada.
 - Não existe sistema de amigos, então "Apenas amigos" esconde todo mundo.
-- Ainda não existem créditos: o perfil mostra `default-credits`.
+- O perfil mostra `menus.profile.default-credits`, não o saldo de créditos do jogador.
 - O `{players}` do seletor de jogo é lido quando o menu abre e não é atualizado enquanto ele está aberto.
