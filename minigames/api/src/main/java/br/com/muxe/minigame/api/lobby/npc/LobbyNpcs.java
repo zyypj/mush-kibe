@@ -1,13 +1,16 @@
 package br.com.muxe.minigame.api.lobby.npc;
 
+import br.com.muxe.core.bukkit.api.MuxeCore;
 import br.com.muxe.core.bukkit.nms.PlayerSkins;
 import br.com.muxe.core.bukkit.npc.Npc;
+import br.com.muxe.core.bukkit.npc.NpcDirectory;
 import br.com.muxe.core.bukkit.npc.NpcLabelLayout;
 import br.com.muxe.core.bukkit.npc.NpcService;
 import br.com.muxe.core.common.language.domain.Language;
 import br.com.muxe.core.common.language.domain.LanguageLookup;
 import br.com.muxe.core.common.language.domain.Localized;
 import br.com.muxe.minigame.api.matchmaking.RoomDirectory;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -63,9 +66,15 @@ public final class LobbyNpcs implements Listener {
         }
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
         plugin.getServer().getOnlinePlayers().forEach(this::addPersonalNpc);
+        MuxeCore.get().npcDirectory().provide(plugin.getName(), () -> listed(plugin.getName(), npcs.values()));
+    }
+
+    public static List<NpcDirectory.Listed> listed(String source, Collection<LobbyNpc> npcs) {
+        return npcs.stream().map(npc -> new NpcDirectory.Listed(source, npc.id(), npc.action(), npc.spot().describe())).toList();
     }
 
     public void stop() {
+        MuxeCore.get().npcDirectory().clear(plugin.getName());
         if (service != null) {
             service.stop();
         }

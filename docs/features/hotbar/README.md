@@ -39,6 +39,7 @@ On a server whose kind is in `hotbar.server-kinds` (only `LOBBY` by default; aut
 - Title `Selecionar jogo`, 4 rows. Opened by the compass.
 - Each button can send the player to a game or open the shop:
   - `game: <group>`: clicking closes the menu and sends the player to the game's lobby (`<group>-lobby`, such as `bedwars-lobby`) or, when the game has no live lobby, to the least loaded live server of the group, with no chat message. `{players}` counts the game and its lobby. When neither has a live server, the player sees `&cNenhuma sala de &f<name> &cdisponível no momento.` instead. `<name>` is the button name without colors.
+  - `game: <group>` with `menu: <id>`: on a server where that game offers its own menu with that id, the click opens it instead (the Duels lobby opens the menu of a family, as its NPC does: `THE BRIDGE` is `game: duels` and `menu: the_bridge`); anywhere else it sends the player to the game as above.
   - `shop: <category>`: opens the [shop](../shop/README.md) on that category. An empty or unknown category opens the shop on `shop.default-category` (Ranks).
 - `{players}` in a button's name or lore is the sum of the players online on the live servers of its group, read when the menu opens.
 - By default it lists 14 games (Bed Wars, HG, Duels, PvP, Sky Wars, The Bridge, CTF, Party, Murder, Quick Builders, Build Battle, Hide and Seek, Treino: Ponte and Nascó Mandou) and a `Sala customizada` button, at the bottom right, that opens the shop on the Ultra+ category.
@@ -134,7 +135,7 @@ Slots in `menus` are inventory slots, from 0 (top left) to 53, like in the shop.
 | Key | Default | Description |
 |---|---|---|
 | `menus.game-selector.title`, `rows` | `Selecionar jogo`, `4` | Game selector title and height. |
-| `menus.game-selector.buttons.<id>` | 14 games and `custom-room` | `slot`, `item` and, optionally, `game` (a server group) or `shop` (a shop category id; empty for the default one). Placeholder: `{players}`. |
+| `menus.game-selector.buttons.<id>` | 14 games and `custom-room` | `slot`, `item` and, optionally, `game` (a server group, with an optional `menu`) or `shop` (a shop category id; empty for the default one). Placeholder: `{players}`. |
 | `menus.profile.title`, `rows` | `Meu perfil`, `6` | Profile title and height. |
 | `menus.profile.head` | Slot `13`, the player's head named `{name}` | `slot` and `item` of the head. Placeholders: `{player}` (plain name), `{name}` (name with the tag prefix and color), `{first-login}`, `{credits}`. |
 | `menus.profile.ranks.line`, `ranks.permanent`, `ranks.expires` | `&7Rank: {rank} &7({time})`, `Vitalício`, ` &7Acaba em: {remaining}` | Lore line added for each rank (`{rank}` is the rank tag, such as `&aVIP`; `{time}` is the time the rank was given for, in its largest unit, or `ranks.permanent`) and, for a timed rank, the line with the time left (`{remaining}`). |

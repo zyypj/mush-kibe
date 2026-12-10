@@ -6,6 +6,7 @@ import br.com.muxe.core.bukkit.command.framework.annotation.Greedy;
 import br.com.muxe.core.bukkit.command.framework.annotation.Permission;
 import br.com.muxe.core.bukkit.command.framework.annotation.Subcommand;
 import br.com.muxe.core.bukkit.command.framework.annotation.Suggest;
+import br.com.muxe.core.bukkit.npc.NpcDirectory;
 import br.com.muxe.core.bukkit.npc.placed.PlacedNpcs;
 import br.com.muxe.core.bukkit.npc.skin.MojangSkins;
 import br.com.muxe.core.bukkit.placement.PlacementImport;
@@ -32,6 +33,7 @@ public final class NpcCommand {
     public static final String PERMISSION = "muxe.npc";
 
     private final PlacementSync placements;
+    private final NpcDirectory directory;
     private final MojangSkins skins;
     private final Supplier<CompletableFuture<PlacementImport.Outcome>> importer;
     private final Executor mainThread;
@@ -40,6 +42,7 @@ public final class NpcCommand {
 
     public NpcCommand(
         PlacementSync placements,
+        NpcDirectory directory,
         MojangSkins skins,
         Supplier<CompletableFuture<PlacementImport.Outcome>> importer,
         Executor mainThread,
@@ -47,6 +50,7 @@ public final class NpcCommand {
         AsyncReply reply
     ) {
         this.placements = placements;
+        this.directory = directory;
         this.skins = skins;
         this.importer = importer;
         this.mainThread = mainThread;
@@ -112,11 +116,16 @@ public final class NpcCommand {
     @Subcommand("listar")
     public void list(Player player) {
         List<NpcPlacement> all = placements.current().npcs();
-        if (all.isEmpty()) {
+        List<NpcDirectory.Listed> configured = directory.all();
+        if (all.isEmpty() && configured.isEmpty()) {
             player.sendMessage(messages.get(player, "npc-list-empty"));
             return;
         }
-        player.sendMessage(messages.get(player, "npc-list-header", "count", Integer.toString(all.size()), "group", placements.group()));
+        player.sendMessage(messages.get(player, "npc-list-header", "count", Integer.toString(all.size() + configured.size()), "group", placements.group()));
+        for (NpcDirectory.Listed npc : configured) {
+            player.sendMessage(messages.get(player, "npc-list-config-line", "id", npc.id(), "action", npc.action(), "location", npc.location(),
+                "source", npc.source()));
+        }
         for (NpcPlacement npc : all) {
             player.sendMessage(messages.get(player, "npc-list-line",
                 "id", npc.id(),

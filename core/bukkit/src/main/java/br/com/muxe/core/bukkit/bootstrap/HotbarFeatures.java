@@ -56,7 +56,7 @@ final class HotbarFeatures {
             return;
         }
         PlayerLanguages languages = core.languages();
-        ButtonActions buttons = new ButtonActions(placed.games(), placed.shopAccess());
+        ButtonActions buttons = new ButtonActions(placed.games(), placed.shopAccess(), core.gameMenus());
         GameSelectorMenu games = new GameSelectorMenu(texts.map(root -> GameSelectorSettings.from(section(root, "menus.game-selector"))), buttons, languages);
         CustomRoomFeatures.lobby(plugin, core, commands, games::open, player -> placed.shopAccess().open(player, CustomRoomFeatures.SHOP_CATEGORY));
         ProfileMenu profile = new ProfileMenu(texts.map(root -> ProfileSettings.from(section(root, "menus.profile"))), languages, buttons, core.queries(), core.permissions(),

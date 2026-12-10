@@ -366,7 +366,8 @@ menus:
             - "&aClique para entrar!"
       thebridge:
         slot: 15
-        game: thebridge
+        game: duels
+        menu: the_bridge
         item:
           material: STAINED_CLAY
           name: "&b&lTHE BRIDGE"
@@ -3953,6 +3954,7 @@ messages:
   npc-list-empty: "&7Nenhum NPC criado. Use &f/npc criar&7."
   npc-list-header: "&eNPCs do grupo &f{group} &e({count}):"
   npc-list-line: "&8- &f{id} &7→ &b{action} &7({name}, skin {skin}) &8{location}"
+  npc-list-config-line: "&8- &f{id} &7→ &b{action} &8{location} &7(config do {source})"
   npc-importing: "&7Importando &f{file}&7..."
   npc-import-missing: "&cO arquivo &fplugins/Muxe-Core/{file} &cnão existe."
   npc-imported: "&a{count} itens de &f{file} &aimportados no grupo &f{group}&a."

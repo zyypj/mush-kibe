@@ -122,6 +122,13 @@ public final class DuelsLobby {
             (player, action) -> act(player, action, menus, viewer -> missions.open(viewer, Optional.empty()),
                 viewer -> core.statistics().openDuels(viewer, new Target(viewer.getUniqueId(), viewer.getName(), true), Optional.empty())));
         npcs.start();
+        core.gameMenus().provide(DuelsBootstrap.GAME, (player, family) -> {
+            if (!menus.hasFamily(family)) {
+                return false;
+            }
+            menus.openFamily(player, family, false);
+            return true;
+        });
         Localized<TopTexts> topTexts = texts.map(root -> TopTexts.from(section(root, "lobby.tops")));
         List<String> topOrder = section(texts.standard(), "lobby.tops").getStringList("mode-order");
         TopBoards boards = new TopBoards(plugin, texts.map(root -> TopBoardSettings.from(section(root, "lobby.tops.boards"))), topTexts, tops, colors,
@@ -141,6 +148,7 @@ public final class DuelsLobby {
     }
 
     public void stop() {
+        core.gameMenus().clear(DuelsBootstrap.GAME);
         core.sidebars().clear();
         npcs.stop();
         boards.stop();

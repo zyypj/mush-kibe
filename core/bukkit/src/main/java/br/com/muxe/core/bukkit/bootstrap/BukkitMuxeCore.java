@@ -15,6 +15,8 @@ import br.com.muxe.core.bukkit.party.Parties;
 import br.com.muxe.core.bukkit.permission.PermissionService;
 import br.com.muxe.core.bukkit.permission.display.NameTags;
 import br.com.muxe.core.bukkit.preference.PreferenceService;
+import br.com.muxe.core.bukkit.menu.button.GameMenus;
+import br.com.muxe.core.bukkit.npc.NpcDirectory;
 import br.com.muxe.core.bukkit.scoreboard.SidebarOverrides;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.common.cqrs.command.CommandBus;
@@ -53,6 +55,8 @@ final class BukkitMuxeCore implements MuxeCore {
     private ScheduledPlay scheduledPlay;
     private final NameTags nameTags = new NameTags();
     private final SidebarOverrides sidebars = new SidebarOverrides();
+    private final NpcDirectory npcDirectory = new NpcDirectory();
+    private final GameMenus gameMenus = new GameMenus();
 
     BukkitMuxeCore(CoreRuntime runtime, Executor mainThread, NetworkGateway network, MessageCatalog messages, PlayerLanguages languages, LocalizedConfig texts,
                   BuildMode buildMode, PermissionService permissions, Parties parties, KnockbackService knockback) {
@@ -152,6 +156,16 @@ final class BukkitMuxeCore implements MuxeCore {
     @Override
     public SidebarOverrides sidebars() {
         return sidebars;
+    }
+
+    @Override
+    public NpcDirectory npcDirectory() {
+        return npcDirectory;
+    }
+
+    @Override
+    public GameMenus gameMenus() {
+        return gameMenus;
     }
 
     @Override

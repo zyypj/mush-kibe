@@ -5,7 +5,9 @@ import br.com.muxe.core.bukkit.combat.knockback.KnockbackService;
 import br.com.muxe.core.bukkit.customroom.CustomRoomKit;
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
 import br.com.muxe.core.bukkit.language.PlayerLanguages;
+import br.com.muxe.core.bukkit.menu.button.GameMenus;
 import br.com.muxe.core.bukkit.network.NetworkGateway;
+import br.com.muxe.core.bukkit.npc.NpcDirectory;
 import br.com.muxe.core.bukkit.party.Parties;
 import br.com.muxe.core.bukkit.permission.PermissionService;
 import br.com.muxe.core.bukkit.permission.display.NameTags;
@@ -86,6 +88,10 @@ public interface MuxeCore {
     NameTags nameTags();
 
     SidebarOverrides sidebars();
+
+    NpcDirectory npcDirectory();
+
+    GameMenus gameMenus();
 
     MissionGames missions();
 

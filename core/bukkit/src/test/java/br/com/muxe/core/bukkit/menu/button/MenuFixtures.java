@@ -34,6 +34,6 @@ public final class MenuFixtures {
 
     public static ButtonActions actions(TestNetwork network, ServerDirectory servers) {
         NetworkGateway gateway = new NetworkGateway(network.node("lobby-1", "lobby", ServerKind.LOBBY).start().bus());
-        return new ButtonActions(new GameConnector(servers, gateway, Runnable::run, MESSAGES), new ShopAccess(Optional.empty(), MESSAGES));
+        return new ButtonActions(new GameConnector(servers, gateway, Runnable::run, MESSAGES), new ShopAccess(Optional.empty(), MESSAGES), new GameMenus());
     }
 }

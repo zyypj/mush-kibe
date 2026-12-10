@@ -40,7 +40,7 @@ class CoreCommandsTest {
         commands.commands().suggestions(SuggestionRegistry.PLAYERS, sender -> List.of("Ana"));
         PlacementArgument.registerAll(commands.commands(), () -> PLACEMENTS);
         commands.register(
-            new NpcCommand(null, null, null, null, MESSAGES, null),
+            new NpcCommand(null, null, null, null, null, MESSAGES, null),
             new HologramCommand(null, MESSAGES, null),
             new SocialHeadCommand(null, MESSAGES, null),
             new ParkourCommand(null, MESSAGES, null),

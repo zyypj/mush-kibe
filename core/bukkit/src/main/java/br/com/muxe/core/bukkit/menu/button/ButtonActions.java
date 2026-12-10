@@ -8,10 +8,12 @@ public final class ButtonActions {
 
     private final GameConnector games;
     private final ShopAccess shop;
+    private final GameMenus menus;
 
-    public ButtonActions(GameConnector games, ShopAccess shop) {
+    public ButtonActions(GameConnector games, ShopAccess shop, GameMenus menus) {
         this.games = games;
         this.shop = shop;
+        this.menus = menus;
     }
 
     public int players(ButtonAction action) {
@@ -24,6 +26,9 @@ public final class ButtonActions {
             case NONE -> {
             }
             case GAME -> {
+                if (menus.open(context.player(), action.target(), action.menu())) {
+                    return;
+                }
                 context.close();
                 games.connect(context.player(), action.target(), button.displayName());
             }

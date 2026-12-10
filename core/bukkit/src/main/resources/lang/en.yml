@@ -2186,6 +2186,7 @@ messages:
   npc-list-empty: "&7No NPCs created. Use &f/npc criar&7."
   npc-list-header: "&eNPCs of group &f{group} &e({count}):"
   npc-list-line: "&8- &f{id} &7→ &b{action} &7({name}, skin {skin}) &8{location}"
+  npc-list-config-line: "&8- &f{id} &7→ &b{action} &8{location} &7({source} config)"
   npc-importing: "&7Importing &f{file}&7..."
   npc-import-missing: "&cThe file &fplugins/Muxe-Core/{file} &cdoes not exist."
   npc-imported: "&a{count} items from &f{file} &aimported into group &f{group}&a."

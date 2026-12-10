@@ -39,6 +39,7 @@ Num servidor cujo tipo está em `hotbar.server-kinds` (só `LOBBY` por padrão; 
 - Título `Selecionar jogo`, 4 linhas. Aberto pela bússola.
 - Cada botão pode mandar o jogador para um jogo ou abrir a loja:
   - `game: <grupo>`: o clique fecha o menu e manda o jogador para o lobby do jogo (`<grupo>-lobby`, como `bedwars-lobby`) ou, quando o jogo não tem lobby vivo, para o servidor vivo com menos jogadores do grupo, sem mensagem no chat. `{players}` conta o jogo e o seu lobby. Quando nenhum dos dois tem servidor vivo, o jogador vê `&cNenhuma sala de &f<nome> &cdisponível no momento.` no lugar. `<nome>` é o nome do botão sem cores.
+  - `game: <grupo>` com `menu: <id>`: num servidor onde esse jogo oferece um menu próprio com esse id, o clique abre esse menu (o lobby do Duels abre o menu de uma família, como o NPC: `THE BRIDGE` é `game: duels` e `menu: the_bridge`); em qualquer outro lugar manda o jogador para o jogo como acima.
   - `shop: <categoria>`: abre a [loja](../shop/README.pt-BR.md) nessa categoria. Uma categoria vazia ou desconhecida abre a loja em `shop.default-category` (Ranks).
 - `{players}` no nome ou na lore de um botão é a soma dos jogadores online nos servidores vivos do seu grupo, lida quando o menu abre.
 - Por padrão, ele lista 14 jogos (Bed Wars, HG, Duels, PvP, Sky Wars, The Bridge, CTF, Party, Murder, Quick Builders, Build Battle, Hide and Seek, Treino: Ponte e Nascó Mandou) e um botão `Sala customizada`, no canto inferior direito, que abre a loja na categoria Ultra+.
@@ -134,7 +135,7 @@ Os slots em `menus` são slots do inventário, de 0 (canto superior esquerdo) a 
 | Chave | Padrão | Descrição |
 |---|---|---|
 | `menus.game-selector.title`, `rows` | `Selecionar jogo`, `4` | Título e altura do seletor de jogo. |
-| `menus.game-selector.buttons.<id>` | 14 jogos e `custom-room` | `slot`, `item` e, opcionalmente, `game` (um grupo de servidores) ou `shop` (o id de uma categoria da loja; vazio para a padrão). Placeholder: `{players}`. |
+| `menus.game-selector.buttons.<id>` | 14 jogos e `custom-room` | `slot`, `item` e, opcionalmente, `game` (um grupo de servidores, com um `menu` opcional) ou `shop` (o id de uma categoria da loja; vazio para a padrão). Placeholder: `{players}`. |
 | `menus.profile.title`, `rows` | `Meu perfil`, `6` | Título e altura do perfil. |
 | `menus.profile.head` | Slot `13`, a cabeça do jogador com o nome `{name}` | `slot` e `item` da cabeça. Placeholders: `{player}` (nome puro), `{name}` (nome com o prefixo e a cor da tag), `{first-login}`, `{credits}`. |
 | `menus.profile.ranks.line`, `ranks.permanent`, `ranks.expires` | `&7Rank: {rank} &7({time})`, `Vitalício`, ` &7Acaba em: {remaining}` | Linha da lore adicionada para cada cargo (`{rank}` é a tag do cargo, como `&aVIP`; `{time}` é o tempo pelo qual o cargo foi dado, na maior unidade, ou `ranks.permanent`) e, para um cargo com tempo, a linha com o tempo que falta (`{remaining}`). |

@@ -106,7 +106,7 @@ registers:
 | `/npc skin <id> <skin>` | Troca a skin pela de um nome original. | `muxe.npc` |
 | `/npc nome <id> <nome>` | Troca o nome mostrado acima do NPC. | `muxe.npc` |
 | `/npc remover <id>` | Remove um NPC. | `muxe.npc` |
-| `/npc listar` | Lista os NPCs deste grupo de servidores. | `muxe.npc` |
+| `/npc listar` | Lista os NPCs deste grupo de servidores e depois os NPCs que um minigame põe no lobby pela própria config (`npc-list-config-line`, com o plugin dono; eles mudam na config desse plugin). | `muxe.npc` |
 | `/npc importar` | Importa o `plugins/Muxe-Core/import.yml` para este grupo de servidores agora, sem reiniciar. | `muxe.npc` |
 | `/holograma criar <id> <texto>` (`/hologram`, `/holo`) | Cria um holograma onde você está. | `muxe.hologram` |
 | `/holograma adicionar <id> <texto>` | Adiciona uma linha no fim. | `muxe.hologram` |

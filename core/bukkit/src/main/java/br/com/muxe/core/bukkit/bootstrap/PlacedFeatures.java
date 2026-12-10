@@ -128,7 +128,7 @@ final class PlacedFeatures {
         AsyncReply reply = new AsyncReply(core.mainThread(), messages, plugin.getLogger());
         PlacementArgument.registerAll(commands, placements::current);
         commands.register(
-            new NpcCommand(placements, mojang, importer, core.mainThread(), messages, reply),
+            new NpcCommand(placements, core.npcDirectory(), mojang, importer, core.mainThread(), messages, reply),
             new HologramCommand(placements, messages, reply),
             new ShopCommand(shop, placements, messages, reply),
             new SocialHeadCommand(placements, messages, reply),
