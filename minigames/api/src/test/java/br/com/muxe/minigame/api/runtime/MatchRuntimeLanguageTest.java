@@ -103,6 +103,17 @@ class MatchRuntimeLanguageTest {
     }
 
     @Test
+    void aCenteredAnnouncementReachesEveryReaderInTheirLanguage() {
+        stage.languages.put(blue, Language.ENGLISH);
+        MatchRuntime<RecordingState> runtime = started(RESPAWNING);
+
+        runtime.announceCentered("countdown", "seconds", "3");
+
+        assertThat(stage.centered.get(red)).containsExactly("inicia em 3 segundos");
+        assertThat(stage.centered.get(blue)).containsExactly("starts in 3 seconds");
+    }
+
+    @Test
     void theResultIsCenteredInEveryReadersLanguage() {
         stage.languages.put(blue, Language.ENGLISH);
         MatchRuntime<RecordingState> runtime = started(RESPAWNING);

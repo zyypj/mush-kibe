@@ -14,6 +14,12 @@ public final class RecordingState implements MatchState {
     public final List<Death> deaths = new ArrayList<>();
     public Optional<TeamColor> winner = Optional.empty();
     public int respawnSeconds = -1;
+    public Optional<String> countdownVariant = Optional.empty();
+
+    @Override
+    public Optional<String> countdownVariant() {
+        return countdownVariant;
+    }
 
     @Override
     public void arrived(UUID player) {

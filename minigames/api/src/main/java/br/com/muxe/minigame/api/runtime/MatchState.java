@@ -102,6 +102,10 @@ public interface MatchState {
         return Optional.empty();
     }
 
+    default Optional<String> countdownVariant() {
+        return Optional.empty();
+    }
+
     default String chatBadge(UUID player) {
         return "";
     }

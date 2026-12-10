@@ -12,6 +12,7 @@ import br.com.muxe.minigame.api.match.Participant;
 import br.com.muxe.minigame.api.match.TestArena;
 import br.com.muxe.minigame.api.runtime.Death.Cause;
 import br.com.muxe.minigame.api.runtime.Stage.Look;
+import br.com.muxe.minigame.api.settings.MatchSettings;
 import br.com.muxe.minigame.engine.mode.GameMode;
 import br.com.muxe.minigame.engine.setup.Point;
 import br.com.muxe.minigame.engine.team.TeamColor;
@@ -19,6 +20,7 @@ import br.com.muxe.minigame.engine.world.cell.Cell;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import org.bukkit.Sound;
 import org.junit.jupiter.api.Test;
@@ -220,6 +222,57 @@ class MatchRuntimeTest {
         assertThat(stage.sounds.get(red)).extracting(SoundCue::pitch).containsExactly(1.0f, 1.6f, 1.8f, 1.0f);
         assertThat(stage.sounds.get(red).getLast().sound()).isEqualTo(Sound.LEVEL_UP);
         assertThat(match.phase()).isEqualTo(MatchPhase.PLAYING);
+    }
+
+    @Test
+    void aStateCanPickACountdownOfItsOwnWithItsMessagesAndSounds() {
+        Match match = new Match("abc123", ONE_V_ONE, TestArena.of("1v1", TestArena.RED_BLUE), new Cell(0, 0, 0, 64), false);
+        match.countdownLength(5, 5);
+        RecordingState state = new RecordingState();
+        state.countdownVariant = Optional.of("ponte");
+        MatchRuntime<RecordingState> runtime = new MatchRuntime<>(match, stage, RuntimeFixtures.environment(clock, MatchRules.defaults("mxt"), """
+            countdown:
+              seconds: 5
+              subtitles:
+                '5': "&a5..."
+                '0': "&a&lVAI!"
+              variants:
+                ponte:
+                  titles:
+                    '5': "&c5"
+                    '1': "&c1"
+                  start-sound:
+                    sound: NOTE_PLING
+                    volume: 1
+                    pitch: 1
+            sounds:
+              countdown:
+                sound: CLICK
+                volume: 1
+                pitch: 1
+              match-start:
+                sound: LEVEL_UP
+                volume: 1
+                pitch: 1
+            """), closed::add, opened -> state);
+        join(runtime, red, "red");
+        join(runtime, blue, "blue");
+
+        seconds(runtime, 5);
+
+        assertThat(stage.titles.get(red)).extracting(Title::title).containsExactly("§c5", "§c1");
+        assertThat(stage.titles.get(red)).extracting(Title::subtitle).containsOnly("");
+        assertThat(stage.messagesOf(red)).contains("§eO jogo inicia em §c5 §esegundos§e!", "§eO jogo inicia em §c1 §esegundo§e!")
+            .doesNotContain("Começou!");
+        assertThat(stage.sounds.get(red)).extracting(SoundCue::sound).containsExactly(Sound.CLICK, Sound.CLICK, Sound.NOTE_PLING);
+    }
+
+    @Test
+    void anUnknownCountdownVariantKeepsTheStandardOne() {
+        MatchSettings settings = RuntimeFixtures.settings();
+
+        assertThat(settings.countdown(Optional.of("nenhuma")).titles().at(10)).isEqualTo(settings.countdownTitles().at(10));
+        assertThat(settings.countdown(Optional.empty()).sound()).isEqualTo(settings.sounds().countdown());
     }
 
     @Test

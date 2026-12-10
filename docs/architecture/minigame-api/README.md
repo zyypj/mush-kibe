@@ -224,6 +224,7 @@ Read by `MatchSettings.from(config)` from the game's `config.yml`:
 | `countdown.titles` | | Title of each second of the countdown. |
 | `countdown.subtitles` | | Subtitle of each second of the countdown; `0` is shown when the match starts. |
 | `countdown.pitches` | | Pitch of the `countdown` sound on each second. |
+| `countdown.variants.<id>.titles`, `.subtitles`, `.pitches`, `.sound`, `.start-sound` | the standard `countdown` and `match-start` sounds | A countdown of its own, used while `MatchState.countdownVariant()` names it: its titles, subtitles and pitches replace the standard ones, and the chat uses `countdown-<id>`, `countdown-one-<id>` and `match-started-<id>` when those messages exist. An unknown id keeps the standard countdown. |
 | `countdown.seconds`, `countdown.full-seconds` | `30`, `10` (no more than `seconds`) | Length of the countdown at the minimum and when the room is full. |
 | `scoreboard.*` | | Title and lines of each phase (`waiting`, `starting`, `playing`, `playing-eight-teams`) and the team line. Placeholders: `{code}`, `{map}`, `{players}`, `{max}`, `{seconds}`, `{mode}`, `{winstreak}`, `{kills}`, `{final-kills}`, `{teams}`, `{event}` and the game's own (`MatchState.placeholders`, which win over the standard ones; a value with line breaks fills one line each). |
 | `scoreboard.variants.<id>.title`, `scoreboard.variants.<id>.playing` | | A board of its own for the playing phase, used while `MatchState.boardVariant()` names it; an unknown id keeps the standard board. |
@@ -249,7 +250,7 @@ Everything the runtime shows goes out in the language of the player who reads it
   - `settings(Language)` and `runtime.settings(UUID)` give the reader's settings.
   - `modeName(GameMode)` and `runtime.modeName()` give the mode name as a `Text`.
 - **Broadcasts:**
-  - `runtime.broadcast(Text)`, `announce(key, placeholders...)` and `announceLines(key, ...)` render once per reader.
+  - `runtime.broadcast(Text)`, `announce(key, placeholders...)`, `announceLines(key, ...)` and `announceCentered(key, ...)` (lines with `<center>` are centred in the chat) render once per reader.
   - `runtime.message(UUID, key, ...)` sends one message in the reader's language.
   - `broadcast(String)` is only for text that is already plain.
   - Team names come from `match.teamText(color)`, a custom room name or `TeamColor.label()`. Event names are the `Text` label of `Timeline.Entry`.
@@ -257,6 +258,7 @@ Everything the runtime shows goes out in the language of the player who reads it
   - `deathText(death, victim, killer)` and `skipEventText()` return a `Text`.
   - `placeholders(viewer, language)` gives the board values in the reader's language.
   - `boardVariant()` names the `scoreboard.variants` entry to show while playing (Duels: the family id).
+  - `countdownVariant()` names the `countdown.variants` entry for the start countdown (Duels: the family id).
 - **Cosmetics:**
   - `cosmetics.yml` has its English in `lang/cosmetics-en.yml`. This is not `lang/en.yml` because the api is shaded into each game's jar, where that path belongs to the game.
   - `KillAnnouncer` takes `Localized<MessageSets>` and returns `killText`, `deathText` and `bedText` as a `Text`. Each line is rendered in the killer's chosen set and the reader's language.

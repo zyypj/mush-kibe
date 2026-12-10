@@ -15,6 +15,7 @@ import br.com.muxe.minigame.api.match.Participant;
 import br.com.muxe.minigame.api.match.Ranking;
 import br.com.muxe.minigame.api.runtime.Death.Cause;
 import br.com.muxe.minigame.api.runtime.Stage.Look;
+import br.com.muxe.minigame.api.settings.CountdownStyle;
 import br.com.muxe.minigame.api.settings.MatchSettings;
 import br.com.muxe.minigame.api.timeline.Timeline.Upcoming;
 import br.com.muxe.minigame.api.view.MatchBoard;
@@ -203,6 +204,12 @@ public final class MatchRuntime<S extends MatchState> {
 
     public void announce(String key, Object... placeholders) {
         broadcast(messages.text(key, placeholders));
+    }
+
+    public void announceCentered(String key, Object... placeholders) {
+        for (UUID id : online()) {
+            stage.centered(id, messages.lines(stage.language(id), key, placeholders));
+        }
     }
 
     public void announceLines(String key, Object... placeholders) {
@@ -612,12 +619,12 @@ public final class MatchRuntime<S extends MatchState> {
         watching.forEach(this::watch);
         state.started();
         refreshBoards();
-        announceLines("match-started");
+        announceLines(countdownKey("match-started"));
         online().forEach(id -> countdownScreen(id, stage.language(id), 0));
         if (!split.isEmpty()) {
             announceLines("party-split");
         }
-        online().forEach(id -> stage.sound(id, settings.sounds().matchStart()));
+        online().forEach(id -> stage.sound(id, settings.countdown(state.countdownVariant()).startSound()));
     }
 
     private void playingSecond() {
@@ -755,15 +762,20 @@ public final class MatchRuntime<S extends MatchState> {
             if (!countdownScreen(id, language, remaining)) {
                 continue;
             }
-            stage.message(id, remaining == 1 ? messages.get(language, "countdown-one") : messages.get(language, "countdown", "seconds", String.valueOf(remaining)));
-            stage.sound(id, settings.countdownPitches().at(remaining, settings.sounds().countdown()));
+            stage.message(id, remaining == 1 ? messages.get(language, countdownKey("countdown-one"))
+                : messages.get(language, countdownKey("countdown"), "seconds", String.valueOf(remaining)));
+            stage.sound(id, settings.countdown(state.countdownVariant()).soundAt(remaining));
         }
     }
 
+    private String countdownKey(String key) {
+        return state.countdownVariant().map(variant -> key + "-" + variant).filter(messages::has).orElse(key);
+    }
+
     private boolean countdownScreen(UUID id, Language language, int remaining) {
-        MatchSettings shown = environment.settings(language);
-        Optional<String> title = shown.countdownTitles().at(remaining).filter(text -> !text.isBlank());
-        Optional<String> subtitle = shown.countdownSubtitles().at(remaining);
+        CountdownStyle style = environment.settings(language).countdown(state.countdownVariant());
+        Optional<String> title = style.titles().at(remaining).filter(text -> !text.isBlank());
+        Optional<String> subtitle = style.subtitles().at(remaining);
         if (title.isEmpty() && subtitle.isEmpty()) {
             return false;
         }

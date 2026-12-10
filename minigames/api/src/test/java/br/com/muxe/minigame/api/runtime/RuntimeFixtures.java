@@ -93,6 +93,9 @@ public final class RuntimeFixtures {
         Map.entry("respawned", "renasceu"),
         Map.entry("countdown", "inicia em {seconds} segundos"),
         Map.entry("countdown-one", "inicia em 1 segundo"),
+        Map.entry("countdown-ponte", "&eO jogo inicia em &c{seconds} &esegundos&e!"),
+        Map.entry("countdown-one-ponte", "&eO jogo inicia em &c1 &esegundo&e!"),
+        Map.entry("match-started-ponte", List.of()),
         Map.entry("cannot-break", "não pode quebrar"),
         Map.entry("spectator-subtitle", "espectador"),
         Map.entry("reconnected", "{player} voltou"),
@@ -179,7 +182,7 @@ public final class RuntimeFixtures {
         return new MatchEnvironment(localizedSettings(), rules, localizedMessages(), clock, new Random(3), MatchEvents.NONE, TeamPreferences.NONE);
     }
 
-    private static YamlConfiguration yaml(String text) {
+    public static YamlConfiguration yaml(String text) {
         YamlConfiguration yaml = new YamlConfiguration();
         try {
             yaml.loadFromString(text);
