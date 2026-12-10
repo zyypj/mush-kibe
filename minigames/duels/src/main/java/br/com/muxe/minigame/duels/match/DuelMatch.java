@@ -134,6 +134,10 @@ public final class DuelMatch implements MatchState {
 
     @Override
     public void arrived(UUID player) {
+        if (rules.style() == DuelStyle.BRIDGE && match.phase().beforeStart()) {
+            rememberCages();
+            cages.open();
+        }
         services.core().queries().ask(new FindDuelStatsQuery(player)).whenComplete((stats, error) -> {
             if (error != null) {
                 services.plugin().getLogger().log(Level.WARNING, "Could not load the Duels stats of " + player, error);
@@ -503,12 +507,7 @@ public final class DuelMatch implements MatchState {
         if (cageLeft <= 0) {
             return;
         }
-        if (!cagesRemembered) {
-            cagesRemembered = true;
-            for (TeamColor team : match.teams().keySet()) {
-                arena.cage(team).ifPresent(cage -> cages.remember(cage.blocks().stream().map(point -> runtime.location(point).getBlock()).toList()));
-            }
-        }
+        rememberCages();
         cages.restore();
         for (TeamColor team : match.teams().keySet()) {
             if (arena.cage(team).isEmpty()) {
@@ -542,6 +541,16 @@ public final class DuelMatch implements MatchState {
             entry.getValue().forEach(SpawnedHologram::remove);
             return true;
         });
+    }
+
+    private void rememberCages() {
+        if (cagesRemembered) {
+            return;
+        }
+        cagesRemembered = true;
+        for (TeamColor team : arena.teamColors()) {
+            arena.cage(team).ifPresent(cage -> cages.remember(cage.blocks().stream().map(point -> runtime.location(point).getBlock()).toList()));
+        }
     }
 
     private void cageSecond() {
