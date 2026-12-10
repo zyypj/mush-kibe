@@ -41,7 +41,7 @@ Não se aplica.
 
 ## Configuração
 
-Mensagens no `config.yml` do proxy:
+Mensagens no `config.yml` do proxy, com o texto em inglês no mesmo caminho em `lang/en.yml`:
 
 | Chave | Descrição |
 |---|---|
@@ -59,7 +59,8 @@ Schema `core`, que pertence ao `core:common`:
 
 | Tabela | Colunas |
 |---|---|
-| `accounts` | `id` UUID chave primária, `username` (vazio enquanto o nome está liberado), `premium`, `first_seen_at`, `last_seen_at`. Índice único em `LOWER(username)`. |
+| `accounts` | `id` UUID chave primária, `username` (nulo enquanto o nome está liberado), `premium`, `first_seen_at`, `last_seen_at`, `number` (número sequencial da conta, único, adicionado pela `V9`). Índice único em `LOWER(username)`. |
+| `account_locations` | `player_id` chave primária que referencia `accounts`, `country`, `region`, `city`, `asn`, `updated_at` (`V9`). Gravada pelo [GeoIP](../geoip/README.pt-BR.md). |
 
 ## Aplicação
 
@@ -68,6 +69,8 @@ Schema `core`, que pertence ao `core:common`:
 | `RecordLoginCommand` | Comando | `Result<RecordedLogin>`: a conta e, quando um login premium tomou o nome, o id da conta que o perdeu. Falhas `account.invalid_username`, `account.name_case_conflict`. |
 | `FindAccountQuery` | Query | `Optional<AccountProfileView>` pelo id: id, nome atual e primeiro login. |
 | `FindAccountByUsernameQuery` | Query | `Optional<AccountIdentityView>` pelo nome, ignorando maiúsculas e minúsculas: id, nome atual e se a conta é premium. |
+| `SaveAccountLocationCommand` | Comando | `Result<Void>`: substitui a localização gravada (país, região, cidade, rede) da conta. |
+| `FindAccountDetailsQuery` | Query | `Optional<AccountDetails>` pelo id ou pelo nome (ignorando maiúsculas e minúsculas): a conta, o seu número e a sua localização, se houver. |
 
 ## Métricas
 

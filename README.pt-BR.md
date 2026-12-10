@@ -39,7 +39,7 @@ No Windows, use `gradlew.bat build`. O build compila todos os módulos, roda tod
 
 ## Estado atual
 
-Início do desenvolvimento. A plataforma (core, mensageria, persistência, métricas, roteamento no proxy, autenticação e o básico do lobby) funciona e está testada. Os minigames têm o motor e o esqueleto dos plugins; a jogabilidade ainda não foi implementada.
+Início do desenvolvimento. A plataforma (core, mensageria, persistência, métricas, roteamento no proxy, autenticação, lobby, parties, cargos e tags, créditos, loja, missões e estatísticas) funciona e está testada. Todos os minigames são jogáveis, exceto o SkyWars, que ainda é só o esqueleto do plugin. A página de cada jogo em [Features](docs/README.pt-BR.md#features) descreve o que ele faz hoje.
 
 ## Documentação
 

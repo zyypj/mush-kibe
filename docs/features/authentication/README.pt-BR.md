@@ -2,7 +2,7 @@
 
 # Autenticação
 
-Como os jogadores provam quem são. Contas premium (originais) são verificadas pela Mojang e não usam senha. Contas piratas resolvem um desafio anti-bot e depois se registram ou fazem login no servidor de autenticação. Um login com senha é lembrado por duas horas para o mesmo IP.
+Como os jogadores provam quem são. Contas premium (originais) são verificadas pela Mojang e não usam senha. Contas piratas resolvem um desafio anti-bot e depois se registram ou fazem login no servidor de autenticação. Um login com senha é lembrado por 24 horas (`authentication.session-duration`) para o mesmo IP.
 
 Fica no `core:proxy` (detecção de premium, sessões, a passagem) e no `servers:auth` (`Muxe-Auth`: desafio, `/registrar`, `/logar`).
 
@@ -10,7 +10,7 @@ Fica no `core:proxy` (detecção de premium, sessões, a passagem) e no `servers
 
 - Como jogador premium, quero entrar sem digitar senha, porque a Mojang já me verificou.
 - Como jogador pirata, quero criar uma senha, para que ninguém mais jogue com o meu nome.
-- Como jogador pirata, quero reconectar em até duas horas do mesmo lugar sem fazer login de novo.
+- Como jogador pirata, quero reconectar em até 24 horas do mesmo lugar sem fazer login de novo.
 - Como operador, quero que bots sejam barrados antes da etapa de senha, e que senhas erradas repetidas também sejam barradas.
 - Como membro da equipe, quero escolher onde os jogadores aparecem no servidor de autenticação e onde o código do desafio é desenhado, sem editar arquivos.
 
@@ -195,7 +195,7 @@ Além de `muxe_cqrs_handle_seconds` para os comandos e consultas acima, `muxe_db
 - [ ] Um jogador premium entra direto em um lobby, sem senha (conferido no jogo).
 - [ ] Um cliente pirata usando um nome premium é recusado pelo Velocity (conferido no jogo).
 - [ ] O código fica legível na frente do jogador, e o título e a action bar aparecem (conferido no jogo).
-- [ ] Reentrar em até duas horas do mesmo IP pula o servidor de autenticação (conferido no jogo).
+- [ ] Reentrar em até 24 horas do mesmo IP pula o servidor de autenticação (conferido no jogo).
 - [x] O servidor de autenticação só pula o fluxo quando o proxy diz que o jogador está autenticado; nenhuma resposta, ou uma resposta sobre outro jogador, significa não autenticado.
 - [x] Uma posição de código configurada fica virada para quem olha; sem ela, o código aparece na frente do jogador.
 - [ ] A equipe consegue definir o spawn e a posição do código com `/authsetup` e pré-visualizar (conferido no jogo).

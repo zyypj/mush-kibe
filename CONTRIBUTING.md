@@ -122,7 +122,7 @@ Every documentation file exists in **English and Portuguese**. The two versions 
 Each feature lives in its own folder under [`docs/features/`](docs/features/), named after the commit scope.
 
 - **New feature:** the pull request that adds it also creates its documentation, starting from [`docs/features/_template/`](docs/features/_template/).
-- **Changed feature:** the pull request that changes behavior, commands, permissions, configuration, packets, metrics or integrations also updates the feature's documentation, in both languages.
+- **Changed feature:** the pull request that changes behavior, commands, permissions, configuration, packets, metrics or integrations also updates the feature's documentation, in both languages, and every summary that describes it: its line in the [feature list](docs/README.md#features) and the current state in the [README](README.md#current-state).
 - **Removed feature:** the pull request that removes it also removes its documentation.
 
 Documentation describes how the feature works **today**. History lives in git and in pull requests. Decisions that shape the architecture are recorded as [ADRs](docs/decisions/README.md).

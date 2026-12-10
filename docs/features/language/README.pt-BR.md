@@ -13,7 +13,7 @@ Cada jogador lê a rede no seu próprio idioma: português (o padrão) ou inglê
 ## Como funciona
 
 - Todo jogador novo começa em português. O `/idioma <português|inglês>` troca o idioma; o comando também responde como `/language`, `/lang` e `/linguagem`.
-  - Ele aceita nomes e siglas com ou sem acento: `português`, `portugues`, `portuguese`, `pt`, `pt-BR`, `inglês`, `ingles`, `english`, `en`.
+  - Ele aceita nomes e siglas com ou sem acento: `português`, `portugues`, `portuguese`, `pt`, `br`, `pt-BR`, `inglês`, `ingles`, `english`, `en`, `en-us`.
   - Sem argumento, abre o menu de idiomas:
     - O menu tem 3 linhas e um livro por idioma: `Português` no slot 10 e `English` no slot 11.
     - Cada livro é escrito no próprio idioma, para que quem escolheu o idioma errado ainda encontre o seu. Só o título segue quem lê: `Selecionar idioma` ou `Select language`.
