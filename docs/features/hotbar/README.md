@@ -138,7 +138,7 @@ Slots in `menus` are inventory slots, from 0 (top left) to 53, like in the shop.
 | Key | Default | Description |
 |---|---|---|
 | `menus.game-selector.title`, `rows` | `Selecionar jogo`, `4` | Game selector title and height. |
-| `menus.game-selector.buttons.<id>` | 14 games and `custom-room` | `slot`, `item` and, optionally, `game` (a server group, with an optional `menu`, the id of a menu that game opens on its own servers), `shop` (a shop category id; empty for the default one) or `command` (a command the player runs after the menu closes). Placeholder: `{players}`. |
+| `menus.game-selector.buttons.<id>` | 14 games and `custom-room` | `slot`, `item` and, optionally, `game` (a server group, with an optional `menu`, a [play menu](../play-menus/README.md) of that game opened on every server, `<menu>` or `<menu>:<mode>`), `shop` (a shop category id; empty for the default one) or `command` (a command the player runs after the menu closes). Placeholder: `{players}`. |
 | `menus.profile.title`, `rows` | `Meu perfil`, `6` | Profile title and height. |
 | `menus.profile.head` | Slot `13`, the player's head named `{name}` | `slot` and `item` of the head. Placeholders: `{player}` (plain name), `{name}` (name with the tag prefix and color), `{first-login}`, `{credits}`. |
 | `menus.profile.ranks.line`, `ranks.permanent`, `ranks.expires` | `&7Rank: {rank} &7({time})`, `Vitalício`, ` &7Acaba em: {remaining}` | Lore line added for each rank (`{rank}` is the rank tag, such as `&aVIP`; `{time}` is the time the rank was given for, in its largest unit, or `ranks.permanent`) and, for a timed rank, the line with the time left (`{remaining}`). |
@@ -227,7 +227,7 @@ The profile reads the account with `FindAccountQuery`.
 - [x] The hotbar is given only on the server kinds in `hotbar.server-kinds`, in slots 1, 2, 5, 8 and 9, with the reference names.
 - [x] The visibility dye cycles through the three options, and the choice is saved in PostgreSQL and read back.
 - [x] The game selector shows the configured buttons, with `{players}` as the sum of the group's players, sends the player to the group and opens the shop on `shop` buttons.
-- [x] A `game` button with `menu` opens that game's menu where the game offers it, and sends the player to the game elsewhere (`GameMenusTest`).
+- [x] A `game` button with `menu` opens that play menu on any server, and a button without one, or with a menu the game does not have, sends the player to the game (`ButtonActionsTest`).
 - [x] The profile shows the player's head, displayed tag, first login, credits and ranks.
 - [x] The lobby selector lists the lobbies of the current group in number order, centered, lime for the current one and gray for the others.
 - [x] Three quick uses start a 3-second cooldown with the remaining time as `2,9`.

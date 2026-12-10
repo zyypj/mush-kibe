@@ -6,6 +6,8 @@ import br.com.muxe.core.bukkit.config.PluginConfig;
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
 import br.com.muxe.core.bukkit.mission.config.MissionConfig;
 import br.com.muxe.core.bukkit.nms.PlayerPing;
+import br.com.muxe.core.bukkit.play.matchmaking.MatchConnector;
+import br.com.muxe.core.bukkit.play.matchmaking.PingWindow;
 import br.com.muxe.core.bukkit.stats.LevelBadges;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.common.combat.knockback.KnockbackProfile;
@@ -14,8 +16,6 @@ import br.com.muxe.minigame.api.arena.ArenaSchema;
 import br.com.muxe.minigame.api.bootstrap.MatchServer;
 import br.com.muxe.minigame.api.bootstrap.MinigameBootstrap;
 import br.com.muxe.minigame.api.cosmetic.trail.TrailTask;
-import br.com.muxe.core.bukkit.play.matchmaking.MatchConnector;
-import br.com.muxe.core.bukkit.play.matchmaking.PingWindow;
 import br.com.muxe.minigame.api.matchmaking.ScheduledJoins;
 import br.com.muxe.minigame.api.runtime.MatchService;
 import br.com.muxe.minigame.api.settings.KnockbackChoice;
@@ -26,13 +26,10 @@ import br.com.muxe.minigame.duels.cosmetic.DuelsCosmetics;
 import br.com.muxe.minigame.duels.kit.Kits;
 import br.com.muxe.minigame.duels.listener.DuelsHandlers;
 import br.com.muxe.minigame.duels.listener.DuelsListener;
-import br.com.muxe.minigame.duels.lobby.menu.DuelsLobbyMenus;
-import br.com.muxe.minigame.duels.lobby.menu.LobbyMenuSettings;
 import br.com.muxe.minigame.duels.match.DuelGame;
 import br.com.muxe.minigame.duels.match.DuelMatch;
 import br.com.muxe.minigame.duels.match.DuelServices;
 import br.com.muxe.minigame.duels.match.DuelsRoomSchema;
-import br.com.muxe.minigame.duels.match.PlayAgainMaps;
 import br.com.muxe.minigame.duels.mission.DuelsGoal;
 import br.com.muxe.minigame.duels.mission.DuelsMissionRewards;
 import br.com.muxe.minigame.duels.mission.MissionModesFilter;
@@ -50,7 +47,6 @@ import br.com.muxe.minigame.duels.stats.infrastructure.postgres.PostgresDuelsSta
 import br.com.muxe.minigame.engine.MinigameEngine;
 import br.com.muxe.minigame.engine.mode.GameMode;
 import br.com.muxe.minigame.engine.mode.GameModeLoader;
-import br.com.muxe.minigame.engine.mode.ModeNames;
 import br.com.muxe.minigame.engine.setup.session.SetupMessages;
 import java.time.ZoneId;
 import java.util.LinkedHashMap;
@@ -133,12 +129,11 @@ public final class DuelsBootstrap {
         server.spectators().allowWhen(player -> profiles.loaded(player).map(DuelPreferences::spectators).orElse(true));
         MatchConnector again = server.playAgainConnector();
         again.matchPingsWith(windows);
-        PlayAgainMaps maps = new PlayAgainMaps(texts.map(root -> LobbyMenuSettings.from(section(root, "lobby.menus"))), again, ModeNames.from(texts), messages);
         ScheduledJoins.register(plugin, core, GAME, again, false);
         server.listen(new DuelsHandlers(plugin, rooms, messages, (player, mode) -> {
-            if (MatchPreferences.choosesMapAgain(preferencesOf(profiles, player), player.hasPermission(DuelsLobbyMenus.MAP_PERMISSION),
+            if (MatchPreferences.choosesMapAgain(preferencesOf(profiles, player), core.play().menus().canChooseMap(player, GAME),
                 again.directory().arenas(mode).size())) {
-                maps.open(player, mode, 0);
+                core.play().menus().openMaps(player, GAME, mode);
             } else {
                 again.join(player, mode, Optional.empty());
             }

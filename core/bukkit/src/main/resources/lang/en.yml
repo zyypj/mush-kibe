@@ -2029,6 +2029,415 @@ custom-room:
     anvil-result-plain: "&f{value}"
     editing-title: "Editing {name}..."
 
+play:
+  games:
+    bedwars:
+      top:
+        lines:
+          - "&a 1st &7{name}: &e{value}"
+          - "&e 2nd &7{name}: &e{value}"
+          - "&c 3rd &7{name}: &e{value}"
+        empty: "&7 Nobody yet."
+      modes:
+        solo:
+          name: "Solo"
+        duplas:
+          name: "Doubles"
+        trios:
+          name: "Trios"
+        quartetos:
+          name: "Squads"
+        "1v1":
+          name: "1v1"
+        "2v2":
+          name: "2v2"
+        "3v3":
+          name: "3v3"
+        "4v4":
+          name: "4v4"
+        "4s":
+          name: "4s"
+        mega:
+          name: "Mega"
+        pilares:
+          name: "Pillars"
+      back:
+        name: "&aGo Back"
+        lore:
+          - "&7To {back}"
+      menus:
+        mode:
+          title: "Bed Wars {mode}"
+          buttons:
+            play:
+              item:
+                name: "&aBed Wars ({mode})"
+                lore:
+                  - "&7{players} playing now!"
+                  - " "
+                  - "&6&lTOP DAILY WINSTREAK:"
+                  - "{top}"
+                  - " "
+                  - "&eClick to play."
+            map:
+              item:
+                name: "&aSelect map"
+                lore:
+                  - "&7Choose the map you"
+                  - "&7want to play."
+                  - " "
+                  - "&cExclusive to &aVIPs"
+            training:
+              item:
+                name: "&aPractice: Bridging"
+                lore:
+                  - " "
+                  - "&eClick to see more."
+        duels:
+          title: "Bed Wars 1v1/2v2/3v3/4v4/4S"
+          buttons:
+            "1v1":
+              item:
+                name: "&a{mode}"
+                lore:
+                  - "&7{players} playing now!"
+            "2v2":
+              item:
+                name: "&a{mode}"
+                lore:
+                  - "&7{players} playing now!"
+            "3v3":
+              item:
+                name: "&a{mode}"
+                lore:
+                  - "&7{players} playing now!"
+            "4v4":
+              item:
+                name: "&a{mode}"
+                lore:
+                  - "&7{players} playing now!"
+            "4s":
+              item:
+                name: "&a{mode}"
+                lore:
+                  - "&7{players} playing now!"
+      maps:
+        title: "Bed Wars {mode} ({page}/{pages})"
+        map:
+          name: "&a{map}"
+          lore:
+            - " "
+            - "&7Rooms:"
+            - " &7Available: &e{available}"
+            - " &7Total: &e{total}"
+            - " "
+            - "&bRight click"
+            - "&bto add to favourites."
+            - " "
+            - "&eClick to request a room!"
+        favourite:
+          name: "&6✰ &b{map}"
+          lore:
+            - " "
+            - "&7Rooms:"
+            - " &7Available: &e{available}"
+            - " &7Total: &e{total}"
+            - " "
+            - "&bRight click"
+            - "&bto remove from favourites."
+            - " "
+            - "&eClick to request a room!"
+        random:
+          item:
+            name: "&aRandom favourite map"
+            lore:
+              - "&7Join a random map"
+              - "&7from your favourites."
+              - " "
+              - "&eClick to join!"
+        search:
+          item:
+            name: "&aSearch"
+            lore:
+              - "&7Filter the maps by"
+              - "&7name."
+              - " "
+              - "&eClick to see more."
+        previous:
+          item:
+            name: "&aPrevious page"
+        next:
+          item:
+            name: "&aNext page"
+    duels:
+      top:
+        lines:
+          - "&a 1st &7{name}: &e{value}"
+          - "&e 2nd &7{name}: &e{value}"
+          - "&c 3rd &7{name}: &e{value}"
+        nobody: "..."
+      modes:
+        the_bridge:
+          name: "The Bridge 1v1"
+          variant: "1v1"
+        the_bridge_2v2:
+          name: "The Bridge 2v2"
+          variant: "2v2"
+        the_bridge_3v3:
+          name: "The Bridge 3v3"
+          variant: "3v3"
+        the_bridge_4v4:
+          name: "The Bridge 4v4"
+          variant: "4v4"
+        the_bridge_1v1v1v1:
+          name: "The Bridge 1v1v1v1"
+          variant: "1v1v1v1"
+        sumo:
+          name: "Sumo 1v1"
+          variant: "1v1"
+        boxing:
+          name: "Boxing 1v1"
+          variant: "1v1"
+        sky_wars:
+          name: "Sky Wars 1v1"
+          variant: "1v1"
+        sky_wars_2v2:
+          name: "Sky Wars 2v2"
+          variant: "2v2"
+        uhc:
+          name: "UHC 1v1"
+          variant: "1v1"
+        uhc_2v2:
+          name: "UHC 2v2"
+          variant: "2v2"
+        uhc_4v4:
+          name: "UHC 4v4"
+          variant: "4v4"
+        uhc_build:
+          name: "UHC Build 1v1"
+          variant: "Build 1v1"
+        classic:
+          name: "Classic 1v1"
+          variant: "1v1"
+        classic_2v2:
+          name: "Classic 2v2"
+          variant: "2v2"
+        bed_fight:
+          name: "Bed Fight 1v1"
+          variant: "1v1"
+        bed_fight_2v2:
+          name: "Bed Fight 2v2"
+          variant: "2v2"
+        fireball_fight:
+          name: "Fireball Fight 1v1"
+          variant: "1v1"
+        fireball_fight_2v2:
+          name: "Fireball Fight 2v2"
+          variant: "2v2"
+        bed_rush:
+          name: "Bed Rush 1v1"
+          variant: "1v1"
+        block_sumo:
+          name: "Block Sumo Solo"
+          variant: "Solo"
+        pearl_fight:
+          name: "Pearl Fight 1v1"
+          variant: "1v1"
+        block_fight:
+          name: "Block Fight 1v1"
+          variant: "1v1"
+        block_fight_2v2:
+          name: "Block Fight 2v2"
+          variant: "2v2"
+        no_debuff:
+          name: "No Debuff 1v1"
+          variant: "1v1"
+        no_debuff_2v2:
+          name: "No Debuff 2v2"
+          variant: "2v2"
+        gladiator:
+          name: "Gladiator 1v1"
+          variant: "1v1"
+        gladiator_2v2:
+          name: "Gladiator 2v2"
+          variant: "2v2"
+        gladiator_hg:
+          name: "Gladiator HG 1v1"
+          variant: "HG 1v1"
+        gladiator_hg_2v2:
+          name: "Gladiator HG 2v2"
+          variant: "HG 2v2"
+        combo:
+          name: "Combo 1v1"
+          variant: "1v1"
+        gapple:
+          name: "Gapple 1v1"
+          variant: "1v1"
+        lava:
+          name: "Lava 1v1"
+          variant: "1v1"
+      back:
+        name: "&aBack"
+        lore:
+          - "&7To {back}"
+      templates:
+        mode:
+          name: "&a{mode}"
+          lore:
+            - "&7{players} playing now!"
+            - " "
+            - "&6&lTOP DAILY WINSTREAK:"
+            - "{top}"
+            - " "
+            - "&eClick to join."
+        map:
+          name: "&aSelect map ({variant})"
+          lore:
+            - "&7Choose the map you"
+            - "&7want to play."
+            - " "
+            - "&7Exclusive to &aVIPs"
+            - " "
+            - "&eClick to browse."
+        edit:
+          name: "&aEdit inventory"
+          lore:
+            - "&7Edit the way your"
+            - "&7inventory is organised."
+        family:
+          lore:
+            - "&7{players} playing now!"
+            - " "
+            - "&6&lTOP DAILY WINSTREAK:"
+            - "{top}"
+            - " "
+            - "&eClick to see more."
+        separate:
+          lore:
+            - "&8Separate mode."
+            - " "
+            - "&7{players} playing now!"
+            - " "
+            - "&eClick to see more."
+        sky_wars-mode:
+          name: "&a{variant}"
+          lore:
+            - "&7{players} playing now!"
+      menus:
+        all:
+          title: "Duels: All modes"
+          buttons:
+            sopa:
+              item:
+                name: "&aSoup"
+            gladiator:
+              item:
+                name: "&aGladiator"
+            no_debuff:
+              item:
+                name: "&aNo Debuff"
+            uhc:
+              item:
+                name: "&aUHC"
+            combo:
+              item:
+                name: "&aCombo"
+            gapple:
+              item:
+                name: "&aGapple"
+            lava:
+              item:
+                name: "&aLava"
+            the_bridge:
+              item:
+                name: "&aThe Bridge"
+            sumo:
+              item:
+                name: "&aSumo"
+            boxing:
+              item:
+                name: "&aBoxing"
+            bed_fight:
+              item:
+                name: "&aBed Fight"
+            fireball_fight:
+              item:
+                name: "&aFireball Fight"
+            hg_simulator:
+              item:
+                name: "&aHG Simulator"
+            bed_wars:
+              item:
+                name: "&aBed Wars"
+            sky_wars:
+              item:
+                name: "&aSky Wars"
+            pearl_fight:
+              item:
+                name: "&aPearl Fight"
+            bed_rush:
+              item:
+                name: "&aBed Rush"
+            classic:
+              item:
+                name: "&aClassic"
+            block_fight:
+              item:
+                name: "&aBlock Fight"
+            block_sumo:
+              item:
+                name: "&aBlock Sumo"
+        the_bridge:
+          title: "Play The Bridge"
+        sumo:
+          title: "Play Sumo"
+        boxing:
+          title: "Play Boxing"
+        uhc:
+          title: "Play UHC"
+        classic:
+          title: "Play Classic"
+        bed_fight:
+          title: "Play Bed Fight"
+        fireball_fight:
+          title: "Play Fireball Fight"
+        bed_rush:
+          title: "Play Bed Rush"
+        block_sumo:
+          title: "Play Block Sumo"
+        pearl_fight:
+          title: "Play Pearl Fight"
+        block_fight:
+          title: "Play Block Fight"
+        no_debuff:
+          title: "Play No Debuff"
+        gladiator:
+          title: "Play Gladiator"
+        combo:
+          title: "Play Combo"
+        gapple:
+          title: "Play Gapple"
+        lava:
+          title: "Play Lava"
+        sky_wars:
+          title: "Sky Wars 1v1/2v2"
+      maps:
+        title: "{mode} ({page}/{pages})"
+        map:
+          name: "&a{map}"
+          lore:
+            - " "
+            - "&7Rooms:"
+            - " &7Available: &e{available}"
+            - " &7Total: &e{total}"
+            - " "
+            - "&eClick to request a room!"
+        previous:
+          item:
+            name: "&aPrevious page"
+        next:
+          item:
+            name: "&aNext page"
 messages:
   ultra-plus-only: "&cExclusive to &d&lULTRA&6+&c."
   ultra-plus-locked: "&cYou do not have enough months of Ultra+ for this yet."
@@ -2064,6 +2473,13 @@ messages:
   build-not-allowed: "&cYou can't enter build mode right now."
   build-action-bar: "&aBuild mode enabled"
   connect-failed: "&cWe couldn't send you right now. Try again in a moment."
+  map-vip-only: "&cExclusive to &aVIPs&c."
+  map-none: "&cNo map available for this mode right now."
+  map-search: "&eType the map name in the chat. To cancel, type &ccancel&e."
+  map-search-none: "&cNo map matches &f{search}&c."
+  map-no-favourites: "&cYou don't have any favourite maps yet."
+  coming-soon: "&cThis item is coming soon."
+  challenge-mode-unavailable: "&cThis mode cannot be used in challenges."
   nothing-to-return: "&cYou don't have any match to return to."
   rescued-to-lobby: "&cSomething went wrong and you were sent back to the lobby. Your statistics were not affected."
   mega-announce: "&b&lMEGA BED WARS &eis open! Use &b/megabw &eto play."

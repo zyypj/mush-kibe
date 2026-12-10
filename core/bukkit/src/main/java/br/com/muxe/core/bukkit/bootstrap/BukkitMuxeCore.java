@@ -6,7 +6,6 @@ import br.com.muxe.core.bukkit.combat.knockback.KnockbackService;
 import br.com.muxe.core.bukkit.customroom.CustomRoomKit;
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
 import br.com.muxe.core.bukkit.language.PlayerLanguages;
-import br.com.muxe.core.bukkit.menu.button.GameMenus;
 import br.com.muxe.core.bukkit.network.NetworkGateway;
 import br.com.muxe.core.bukkit.npc.NpcDirectory;
 import br.com.muxe.core.bukkit.party.Parties;
@@ -57,7 +56,6 @@ final class BukkitMuxeCore implements MuxeCore {
     private final NameTags nameTags = new NameTags();
     private final SidebarOverrides sidebars = new SidebarOverrides();
     private final NpcDirectory npcDirectory = new NpcDirectory();
-    private final GameMenus gameMenus = new GameMenus();
     private final PlayNetwork play;
 
     BukkitMuxeCore(CoreRuntime runtime, Executor mainThread, NetworkGateway network, MessageCatalog messages, PlayerLanguages languages, LocalizedConfig texts,
@@ -170,11 +168,6 @@ final class BukkitMuxeCore implements MuxeCore {
     @Override
     public PlayNetwork play() {
         return play;
-    }
-
-    @Override
-    public GameMenus gameMenus() {
-        return gameMenus;
     }
 
     @Override

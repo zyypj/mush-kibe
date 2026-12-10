@@ -587,10 +587,6 @@ missions:
       minutes: "{n} minutes"
 
 messages:
-  map-vip-only: "&cExclusive to &aVIPs&c."
-  map-no-favourites: "&cYou don't have any favourite maps yet."
-  map-search: "&eType the map name in the chat. To cancel, type &ccancel&e."
-  map-search-none: "&cNo map matches &f{search}&c."
   no-arena: "&cNo Bed Wars {mode} arena is ready on this server."
   sending-to-room: "&aSending you to {code}..."
   bought: "&eYou purchased &a{item}&e."
@@ -1859,101 +1855,6 @@ lobby:
     item:
       name: "&aBed Wars Menu"
   menus:
-    mode:
-      title: "Bed Wars {mode}"
-      play:
-        item:
-          name: "&aBed Wars ({mode})"
-          lore:
-            - "&7{players} playing now!"
-            - " "
-            - "&6&lTOP DAILY WINSTREAK:"
-            - "{top}"
-            - " "
-            - "&eClick to play."
-      top-lines:
-        - "&a 1st &7{name}: &e{value}"
-        - "&e 2nd &7{name}: &e{value}"
-        - "&c 3rd &7{name}: &e{value}"
-      top-empty: "&7 Nobody yet."
-      map:
-        item:
-          name: "&aSelect map"
-          lore:
-            - "&7Choose the map you"
-            - "&7want to play."
-            - " "
-            - "&cExclusive to &aVIPs"
-      training:
-        item:
-          name: "&aPractice: Bridging"
-          lore:
-            - " "
-            - "&eClick to see more."
-      back:
-        item:
-          name: "&aGo Back"
-          lore:
-            - "&7To Bed Wars 1v1/2v2/3v3/4v4/4S"
-    duels:
-      title: "Bed Wars 1v1/2v2/3v3/4v4/4S"
-      item:
-        name: "&a{mode}"
-        lore:
-          - "&7{players} playing now!"
-    maps:
-      title: "Bed Wars {mode} ({page}/{pages})"
-      favourite:
-        name: "&6✰ &b{map}"
-        lore:
-          - " "
-          - "&7Rooms:"
-          - " &7Available: &e{available}"
-          - " &7Total: &e{total}"
-          - " "
-          - "&bRight click"
-          - "&bto remove from favourites."
-          - " "
-          - "&eClick to request a room!"
-      other:
-        name: "&a{map}"
-        lore:
-          - " "
-          - "&7Rooms:"
-          - " &7Available: &e{available}"
-          - " &7Total: &e{total}"
-          - " "
-          - "&bRight click"
-          - "&bto add to favourites."
-          - " "
-          - "&eClick to request a room!"
-      back:
-        item:
-          name: "&aGo Back"
-          lore:
-            - "&7To Bed Wars {mode}"
-      random:
-        item:
-          name: "&aRandom favourite map"
-          lore:
-            - "&7Join a random map"
-            - "&7from your favourites."
-            - " "
-            - "&eClick to join!"
-      search:
-        item:
-          name: "&aSearch"
-          lore:
-            - "&7Filter the maps by"
-            - "&7name."
-            - " "
-            - "&eClick to see more."
-      previous:
-        item:
-          name: "&aPrevious page"
-      next:
-        item:
-          name: "&aNext page"
     top-modes:
       title: "Select mode"
       selected-lore:

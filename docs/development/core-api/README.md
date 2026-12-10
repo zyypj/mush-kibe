@@ -32,7 +32,7 @@ Muxe-Core loads every `br.com.muxe.core` class when the server loads it (`ClassP
 | `permissions()` | Ranks, tags and permissions of online players (see [Ranks and permissions](#ranks-and-permissions)). |
 | `nameTags()` | `NameTags`: replace a player's name tag (see [Ranks and permissions](#ranks-and-permissions)). |
 | `sidebars()` | `SidebarOverrides`: replace the sidebar another plugin draws (see [Scoreboard](#scoreboard)). |
-| `npcDirectory()`, `gameMenus()` | `NpcDirectory`, the NPCs a plugin draws from its own config, for `/npc listar`, and `GameMenus`, a game's own menus opened from a game selector button (see [Scoreboard](#scoreboard)). |
+| `npcDirectory()`, `play()` | `NpcDirectory`, the NPCs a plugin draws from its own config, for `/npc listar` (see [Scoreboard](#scoreboard)), and `PlayNetwork`, the matchmaking and [play menus](#play-menus) of every game. |
 | `missions()` | `MissionGames`, where a game registers its missions and rewards (see [Missions](#missions)). |
 | `parties()` | The network parties as this server sees them (see [Parties](#parties)). |
 | `knockback()` | `KnockbackService`: the knockback profile of each player (see [Knockback](#knockback)). |
@@ -430,7 +430,7 @@ Package `br.com.muxe.core.bukkit.menu.button`. Buttons whose slot, item and acti
 ```java
 List<ConfiguredButton> buttons = ConfiguredButton.list(config.getConfigurationSection("menus.game-selector.buttons"));
 ConfiguredButton.requireFit(buttons, 4);
-ButtonActions actions = new ButtonActions(games, shopAccess, core.gameMenus());
+ButtonActions actions = new ButtonActions(games, shopAccess, core.play().menus()::open);
 Menu.Builder menu = Menu.builder("Selecionar jogo").rows(4);
 for (ConfiguredButton button : buttons) {
     menu.button(button.slot(), button.item(), context -> actions.run(context, button));
@@ -455,9 +455,26 @@ buttons:
 
 - Each button has a `slot` (an inventory slot, 0 to 53), an `item` in the [`ItemBuilder` format](#items) and, optionally, an action.
 - `ButtonAction` is `NONE`, `GAME` (`game: <server group>`, optionally with `menu: <id>`), `SHOP` (`shop: <category id>`, empty for the default category) or `COMMAND` (`command: <command>`, with or without `/`: closes the menu and the player runs the command).
-- `ButtonActions.run` closes the menu and connects the player through the [`GameConnector`](#game-connector) for `GAME`, unless the button has a `menu` that the game opened through `GameMenus`, and opens the shop through [`ShopAccess`](#shop-access) for `SHOP`. `players(action)` gives the players of a `GAME` button's group, for `{players}`.
+- `ButtonActions.run` closes the menu and connects the player through the [`GameConnector`](#game-connector) for `GAME`, unless the button has a `menu` that the [play menus](#play-menus) open (a `MenuOpener`, `menu: the_bridge` or `menu: mode:solo`), and opens the shop through [`ShopAccess`](#shop-access) for `SHOP`. `players(action)` gives the players of a `GAME` button's group, for `{players}`.
 - `requireFit(buttons, rows)` refuses a button outside the menu's rows and two buttons in the same slot, so a wrong configuration fails on startup.
 - The game selector and the profile of the [Hotbar](../../features/hotbar/README.md) are built this way.
+
+## Play menus
+
+Package `br.com.muxe.core.bukkit.play`. `core.play()` (`PlayNetwork`) holds the matchmaking of every game and the [play menus](../../features/play-menus/README.md), read from `play.games` of the core config.
+
+```java
+PlayMenus menus = core.play().menus();
+menus.open(player, "bedwars", "mode", Optional.of("solo"));
+menus.action("duels", "edit-kit", (player, family, back) -> editor.edit(player, family, back.title(), back.open()));
+```
+
+- `connector(game)` gives the `MatchConnector` of a game: `join(player, mode, arena)` and `directory()` (rooms, arenas and players published with `play.rooms`).
+- `menus().open(player, game, menu, mode)` opens a menu, loading its daily tops first; `open(player, game, "menu:mode")` does the same from a game selector value and answers whether the game has that menu. `has(game, menu)` checks it.
+- `openChallenge(player, game, menu, override)` opens a menu where `play` and maps call the `PlayOverride` instead of joining (`/duel`).
+- `openMaps(player, game, mode)` opens the map menu without `Voltar`; `canChooseMap(player, game)` checks the game's `map-permission`.
+- `action(game, id, action)` registers a `custom` button action (`CustomAction`, with a `Back` to the menu that called it); `clear(game)` removes them when the plugin stops. A player who clicks the action on a server without it is sent to the game, and it runs there on arrival.
+- `PlayTops` keeps the daily winstreak tops (`FindPlayTopQuery`), and `TagColors` (`play.top`) gives the colour of a player's highest tag, also used by the game top holograms.
 
 ## Scoreboard
 
@@ -473,7 +490,6 @@ sidebar.lines(List.of("", "&fJogadores: &b2211", "", "&amuxe.com.br"));
 - Lines up to about 30 visible characters are split between the team prefix and suffix (16 characters each in 1.8), carrying the color over (`SidebarText.split`). Longer lines also use the line's entry name in the middle (up to 40 characters, starting with a hidden color code that keeps lines unique), so a line can reach about 70 characters (`SidebarText.layout`); only those lines change their entry when they change. Blank lines are fine.
 - `core.sidebars()` (`SidebarOverrides`) lets a plugin replace the sidebar another plugin draws: `provide(player -> Optional.of(new SidebarContent(title, lines)))`. The lobby scoreboard asks it on every refresh; the BedWars lobby uses it for annex 1. `clear()` gives the sidebar back.
 - `core.npcDirectory()` (`NpcDirectory`) lists the NPCs a plugin draws from its own config, so `/npc listar` shows them: `provide(source, () -> listed)`, `clear(source)`. The minigame lobby NPCs register there.
-- `core.gameMenus()` (`GameMenus`) lets a game open its own menu from a game selector button with `menu: <id>`: `provide(game, (player, id) -> opened)`, `clear(game)`. The Duels lobby opens its family menus there.
 - `PlayerAbsorption.resolve()` (package `br.com.muxe.core.bukkit.nms`) gives, when the server internals are available, a reader whose `of(player)` returns the player's absorption hearts, which the 1.8.8 API does not expose.
 - `scoreboard()` exposes the Bukkit scoreboard for other teams, such as the one that hides NPC names.
 - Muxe-Core puts the rank teams (tab list prefix and name tag, see [Ranks and tags](../../features/ranks-and-tags/README.md#prefixes)) on every scoreboard a player uses, sidebars included, within 5 ticks. Their names start with digits, so they never clash with the `muxe-line-*` teams or the NPC team.

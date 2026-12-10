@@ -1,25 +1,21 @@
 package br.com.muxe.core.bukkit.bootstrap;
 
 import br.com.muxe.core.bukkit.api.MuxeCore;
-import br.com.muxe.core.bukkit.command.framework.Commands;
-import br.com.muxe.core.bukkit.hotbar.Hotbar;
 import br.com.muxe.core.bukkit.collectible.CollectiblesMenu;
 import br.com.muxe.core.bukkit.collectible.CollectiblesSettings;
+import br.com.muxe.core.bukkit.command.framework.Commands;
+import br.com.muxe.core.bukkit.hotbar.Hotbar;
 import br.com.muxe.core.bukkit.hotbar.HotbarActions;
-import br.com.muxe.core.bukkit.nms.PacketTitleLines;
-import br.com.muxe.core.bukkit.nms.PlayerPing;
-import br.com.muxe.core.bukkit.playtime.PlaytimeTracker;
-import br.com.muxe.core.bukkit.title.TitleMenus;
-import br.com.muxe.core.bukkit.title.TitleService;
-import br.com.muxe.core.bukkit.title.TitleSettings;
 import br.com.muxe.core.bukkit.hotbar.HotbarBuildHook;
 import br.com.muxe.core.bukkit.hotbar.HotbarListener;
 import br.com.muxe.core.bukkit.hotbar.HotbarSettings;
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
 import br.com.muxe.core.bukkit.language.PlayerLanguages;
 import br.com.muxe.core.bukkit.menu.button.ButtonActions;
+import br.com.muxe.core.bukkit.nms.PacketTitleLines;
+import br.com.muxe.core.bukkit.nms.PlayerPing;
+import br.com.muxe.core.bukkit.playtime.PlaytimeTracker;
 import br.com.muxe.core.bukkit.preference.PreferencesMenu;
-import br.com.muxe.core.bukkit.ultraplus.UltraPlusMenus;
 import br.com.muxe.core.bukkit.profile.ProfileMenu;
 import br.com.muxe.core.bukkit.profile.ProfileSettings;
 import br.com.muxe.core.bukkit.selector.game.GameSelectorMenu;
@@ -27,6 +23,10 @@ import br.com.muxe.core.bukkit.selector.game.GameSelectorSettings;
 import br.com.muxe.core.bukkit.selector.lobby.LobbySelectorMenu;
 import br.com.muxe.core.bukkit.selector.lobby.LobbySelectorSettings;
 import br.com.muxe.core.bukkit.stats.Target;
+import br.com.muxe.core.bukkit.title.TitleMenus;
+import br.com.muxe.core.bukkit.title.TitleService;
+import br.com.muxe.core.bukkit.title.TitleSettings;
+import br.com.muxe.core.bukkit.ultraplus.UltraPlusMenus;
 import br.com.muxe.core.bukkit.visibility.VisibilityService;
 import br.com.muxe.core.common.language.domain.Localized;
 import br.com.muxe.core.common.visibility.domain.FriendDirectory;
@@ -56,7 +56,7 @@ final class HotbarFeatures {
             return;
         }
         PlayerLanguages languages = core.languages();
-        ButtonActions buttons = new ButtonActions(placed.games(), placed.shopAccess(), core.gameMenus());
+        ButtonActions buttons = new ButtonActions(placed.games(), placed.shopAccess(), core.play().menus()::open);
         GameSelectorMenu games = new GameSelectorMenu(texts.map(root -> GameSelectorSettings.from(section(root, "menus.game-selector"))), buttons, languages);
         CustomRoomFeatures.lobby(plugin, core, commands, games::open, player -> placed.shopAccess().open(player, CustomRoomFeatures.SHOP_CATEGORY));
         ProfileMenu profile = new ProfileMenu(texts.map(root -> ProfileSettings.from(section(root, "menus.profile"))), languages, buttons, core.queries(), core.permissions(),

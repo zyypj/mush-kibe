@@ -6,6 +6,7 @@ import br.com.muxe.core.bukkit.hologram.SpawnedHologram;
 import br.com.muxe.core.bukkit.hologram.TextHolograms;
 import br.com.muxe.core.bukkit.nms.EntityUse;
 import br.com.muxe.core.bukkit.nms.PacketInterceptor;
+import br.com.muxe.core.bukkit.play.top.TagColors;
 import br.com.muxe.core.common.language.domain.Language;
 import br.com.muxe.core.common.language.domain.LanguageLookup;
 import br.com.muxe.core.common.language.domain.Localized;

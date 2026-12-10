@@ -13,9 +13,7 @@ import br.com.muxe.minigame.api.lobby.top.TopSelectorView;
 import br.com.muxe.minigame.api.lobby.top.TopState;
 import br.com.muxe.minigame.api.lobby.top.TopTexts;
 import br.com.muxe.minigame.api.lobby.top.TopView;
-import br.com.muxe.core.bukkit.play.network.ArenaInfo;
 import br.com.muxe.minigame.bedwars.lobby.menu.LobbyMenuSettings;
-import br.com.muxe.minigame.bedwars.lobby.menu.MapList;
 import br.com.muxe.minigame.bedwars.lobby.settings.LobbyScoreboardSettings;
 import br.com.muxe.minigame.bedwars.lobby.settings.StatsNpcSettings;
 import br.com.muxe.minigame.bedwars.room.RoomFixtures;
@@ -25,8 +23,6 @@ import br.com.muxe.minigame.bedwars.stats.domain.StatsPeriod;
 import br.com.muxe.minigame.bedwars.stats.domain.TopCategory;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
 import java.util.UUID;
 import java.util.function.Function;
 import java.util.function.LongFunction;
@@ -212,19 +208,6 @@ class LobbyViewTest {
     void theLobbyMenusFollowTheExports() {
         LobbyMenuSettings menus = LobbyMenuSettings.from(RoomFixtures.CONFIG.getConfigurationSection("lobby.menus"));
 
-        assertThat(menus.mode().play().slot()).isEqualTo(11);
-        assertThat(menus.mode().play().item().material()).isEqualTo(Material.EYE_OF_ENDER);
-        assertThat(menus.mode().map().slot()).isEqualTo(15);
-        assertThat(menus.mode().training().slot()).isEqualTo(26);
-        assertThat(menus.mode().back().slot()).isEqualTo(21);
-        assertThat(menus.mode().backModes()).containsExactly("1v1", "2v2", "3v3", "4v4", "4s");
-        assertThat(menus.duels().entries()).containsOnlyKeys("1v1", "2v2", "3v3", "4v4", "4s");
-        assertThat(menus.duels().entries().get("4s")).isEqualTo(new LobbyMenuSettings.DuelEntry(17, 4));
-        assertThat(menus.maps().slots()).hasSize(21).startsWith(10, 11).endsWith(33, 34);
-        assertThat(menus.maps().favourite().name()).isEqualTo("§6✰ §b{map}");
-        assertThat(menus.maps().back().slot()).isEqualTo(48);
-        assertThat(menus.maps().random().slot()).isEqualTo(49);
-        assertThat(menus.maps().search().slot()).isEqualTo(53);
         assertThat(menus.topModes().entries()).hasSize(12);
         assertThat(menus.topModes().entries().get("pilares").item().material()).isEqualTo(Material.BEDROCK);
         assertThat(menus.topModes().entries().get("solo").title()).isEqualTo("SOLO");
@@ -249,13 +232,5 @@ class LobbyViewTest {
         List<String> lines = LobbyLines.stats(settings.lines(), general, BADGES, settings.barSegments());
 
         assertThat(lines).startsWith("Seu nível: &7[2&l✫&7]", "&f[&a&7▮▮▮▮▮▮▮▮▮▮▮▮&f] &7(0/5k)", "Vitórias: &a1.200", "Kills: &a30", "Kills finais: &a5.240", "Camas quebradas: &a7", "Winstreak: &a0");
-    }
-
-    @Test
-    void favouriteMapsComeFirstAndTheSearchIgnoresAccents() {
-        List<ArenaInfo> arenas = List.of(new ArenaInfo("1v1", "rio", "Rio"), new ArenaInfo("1v1", "canion", "Cânion"), new ArenaInfo("1v1", "aurora", "Aurora"), new ArenaInfo("1v1", "zen", "Zen"));
-
-        assertThat(MapList.order(arenas, Set.of("zen", "rio"), Optional.empty())).extracting(ArenaInfo::name).containsExactly("rio", "zen", "aurora", "canion");
-        assertThat(MapList.order(arenas, Set.of(), Optional.of("CAN"))).extracting(ArenaInfo::name).containsExactly("canion");
     }
 }

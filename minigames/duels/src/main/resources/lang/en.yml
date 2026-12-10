@@ -255,8 +255,6 @@ scoreboard:
     beds-broken: "&fYour bed: &c✘"
 
 messages:
-  map-vip-only: "&cExclusive to &aVIPs&c."
-  map-none: "&cNo map available for this mode right now."
   no-arena: "&cNo Duels {mode} arena is ready on this server."
   sending-to-room: "&aSending you to {code}..."
   room-joined: "{player} &ejoined the room (&b{players}&e/&b{max}&e)."
@@ -334,11 +332,9 @@ messages:
   result-rank-2: "<center>&e2nd {player} &7- {score}"
   result-rank-3: "<center>&c3rd {player} &7- {score}"
   result-nobody: "<center>&7Nobody"
-  coming-soon: "&cThis item is coming soon."
   duel-self: "&cYou cannot challenge yourself."
   duel-offline: "&cThe player &f{player} &cis not online."
   duel-not-in-lobby: "&cThe player &f{player} &cmust be in the Duels lobby."
-  duel-mode-unavailable: "&cThis mode cannot be used in challenges."
   duel-sent: "&aYou challenged &f{player} &ato a duel of &f{mode}&a. The challenge expires in 60 seconds."
   duel-received:
     - ""
@@ -936,175 +932,6 @@ lobby:
       selected: "&a{mode}"
       other: "&7{mode}"
       general-name: "Overall"
-  menus:
-    top:
-      lines:
-        - "&a 1st &7{name}: &e{value}"
-        - "&e 2nd &7{name}: &e{value}"
-        - "&c 3rd &7{name}: &e{value}"
-    mode-button:
-      name: "&a{mode}"
-      lore:
-        - "&7{players} playing now!"
-        - " "
-        - "&6&lTOP DAILY WINSTREAK:"
-        - "{top}"
-        - " "
-        - "&eClick to join."
-    map-button:
-      name: "&aSelect map ({variant})"
-      lore:
-        - "&7Choose the map you"
-        - "&7want to play."
-        - " "
-        - "&7Exclusive to &aVIPs"
-        - " "
-        - "&eClick to browse."
-    edit-button:
-      name: "&aEdit inventory"
-      lore:
-        - "&7Edit the way your"
-        - "&7inventory is organised."
-    back-button:
-      name: "&aBack"
-      lore:
-        - "&7To Duels: All modes"
-    families:
-      the_bridge:
-        title: "Play The Bridge"
-      sumo:
-        title: "Play Sumo"
-      boxing:
-        title: "Play Boxing"
-      uhc:
-        title: "Play UHC"
-      classic:
-        title: "Play Classic"
-      bed_fight:
-        title: "Play Bed Fight"
-      fireball_fight:
-        title: "Play Fireball Fight"
-      bed_rush:
-        title: "Play Bed Rush"
-      block_sumo:
-        title: "Play Block Sumo"
-      pearl_fight:
-        title: "Play Pearl Fight"
-      block_fight:
-        title: "Play Block Fight"
-      no_debuff:
-        title: "Play No Debuff"
-      gladiator:
-        title: "Play Gladiator"
-      combo:
-        title: "Play Combo"
-      gapple:
-        title: "Play Gapple"
-      lava:
-        title: "Play Lava"
-      sky_wars:
-        title: "Sky Wars 1v1/2v2"
-        name: "&a{variant}"
-        lore:
-          - "&7{players} playing now!"
-    maps:
-      title: "{mode} ({page}/{pages})"
-      map:
-        name: "&a{map}"
-        lore:
-          - " "
-          - "&7Rooms:"
-          - " &7Available: &e{available}"
-          - " &7Total: &e{total}"
-          - " "
-          - "&eClick to request a room!"
-      back:
-        item:
-          name: "&aBack"
-          lore:
-            - "&7To {family}"
-      previous:
-        item:
-          name: "&aPrevious page"
-      next:
-        item:
-          name: "&aNext page"
-    all:
-      title: "Duels: All modes"
-      lore:
-        - "&7{players} playing now!"
-        - " "
-        - "&6&lTOP DAILY WINSTREAK:"
-        - "{top}"
-        - " "
-        - "&eClick to see more."
-      separate-lore:
-        - "&8Separate mode."
-        - " "
-        - "&7{players} playing now!"
-        - " "
-        - "&eClick to see more."
-      entries:
-        sopa:
-          item:
-            name: "&aSoup"
-        gladiator:
-          item:
-            name: "&aGladiator"
-        no_debuff:
-          item:
-            name: "&aNo Debuff"
-        uhc:
-          item:
-            name: "&aUHC"
-        combo:
-          item:
-            name: "&aCombo"
-        gapple:
-          item:
-            name: "&aGapple"
-        lava:
-          item:
-            name: "&aLava"
-        the_bridge:
-          item:
-            name: "&aThe Bridge"
-        sumo:
-          item:
-            name: "&aSumo"
-        boxing:
-          item:
-            name: "&aBoxing"
-        bed_fight:
-          item:
-            name: "&aBed Fight"
-        fireball_fight:
-          item:
-            name: "&aFireball Fight"
-        hg_simulator:
-          item:
-            name: "&aHG Simulator"
-        bed_wars:
-          item:
-            name: "&aBed Wars"
-        sky_wars:
-          item:
-            name: "&aSky Wars"
-        pearl_fight:
-          item:
-            name: "&aPearl Fight"
-        bed_rush:
-          item:
-            name: "&aBed Rush"
-        classic:
-          item:
-            name: "&aClassic"
-        block_fight:
-          item:
-            name: "&aBlock Fight"
-        block_sumo:
-          item:
-            name: "&aBlock Sumo"
   stats-npc:
     lines:
       - "&b&lYOUR STATISTICS"

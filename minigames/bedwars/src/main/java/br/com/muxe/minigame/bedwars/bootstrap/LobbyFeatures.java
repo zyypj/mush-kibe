@@ -4,6 +4,8 @@ import br.com.muxe.core.bukkit.api.MuxeCore;
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
 import br.com.muxe.core.bukkit.mission.menu.MissionMenus;
 import br.com.muxe.core.bukkit.npc.NpcLabelLayout;
+import br.com.muxe.core.bukkit.play.matchmaking.MatchConnector;
+import br.com.muxe.core.bukkit.play.top.TagColors;
 import br.com.muxe.core.bukkit.scheduledgame.ScheduledGame;
 import br.com.muxe.core.bukkit.stats.LevelBadges;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
@@ -13,13 +15,11 @@ import br.com.muxe.minigame.api.arena.ArenaSchema;
 import br.com.muxe.minigame.api.lobby.npc.LobbyNpc;
 import br.com.muxe.minigame.api.lobby.npc.LobbyNpcs;
 import br.com.muxe.minigame.api.lobby.npc.PersonalNpc;
-import br.com.muxe.minigame.api.lobby.top.TagColors;
 import br.com.muxe.minigame.api.lobby.top.TopBoardSettings;
 import br.com.muxe.minigame.api.lobby.top.TopBoards;
 import br.com.muxe.minigame.api.lobby.top.TopData;
 import br.com.muxe.minigame.api.lobby.top.TopSelectorSettings;
 import br.com.muxe.minigame.api.lobby.top.TopTexts;
-import br.com.muxe.core.bukkit.play.matchmaking.MatchConnector;
 import br.com.muxe.minigame.bedwars.lobby.BedWarsTops;
 import br.com.muxe.minigame.bedwars.lobby.LevelChat;
 import br.com.muxe.minigame.bedwars.lobby.LobbyLines;
@@ -45,6 +45,8 @@ public final class LobbyFeatures {
     public static final String DUELS_ACTION = "duelos";
     public static final String NO_ACTION = "nenhuma";
     public static final String MISSIONS_ACTION = "missoes";
+    public static final String MODE_MENU = "mode";
+    public static final String DUELS_MENU = "duels";
 
     private final MuxeCore core;
     private final LobbyNpcs npcs;
@@ -66,8 +68,7 @@ public final class LobbyFeatures {
         plugin.getServer().getPluginManager().registerEvents(new LevelChat(stats, badges, preferences), plugin);
         TagColors colors = new TagColors(core);
         TopData tops = new TopData(plugin, core, BedWarsTops.source(core), Duration.ofSeconds(topTexts.standard().refreshSeconds()));
-        LobbyMenus menus = new LobbyMenus(plugin, core, texts.map(root -> LobbyMenuSettings.from(section(root, "lobby.menus"))), schema, modeNames, connector, tops,
-            colors, badges, messages);
+        LobbyMenus menus = new LobbyMenus(core, texts.map(root -> LobbyMenuSettings.from(section(root, "lobby.menus"))), schema, modeNames, badges, messages);
         Localized<StatsNpcSettings> statsNpc = texts.map(root -> StatsNpcSettings.from(section(root, "lobby.stats-npc")));
         StatsNpcSettings statsLayout = statsNpc.standard();
         PersonalNpc personal = new PersonalNpc(statsLayout.spot(), statsLayout.labels(), (owner, language) ->
@@ -103,11 +104,11 @@ public final class LobbyFeatures {
         } else if (MISSIONS_ACTION.equals(action)) {
             missions.open(player, Optional.empty());
         } else if (DUELS_ACTION.equals(action)) {
-            menus.openDuels(player);
+            core.play().menus().open(player, BedWarsBootstrap.GAME, DUELS_MENU, Optional.empty());
         } else if (LobbyNpcs.PERSONAL_ACTION.equals(action)) {
             menus.openStats(player);
         } else if (!NO_ACTION.equals(action) && schema.modes().contains(action)) {
-            menus.openMode(player, action);
+            core.play().menus().open(player, BedWarsBootstrap.GAME, MODE_MENU, Optional.of(action));
         }
     }
 

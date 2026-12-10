@@ -19,8 +19,8 @@ import br.com.muxe.core.bukkit.command.framework.registry.CommandMapRegistrar;
 import br.com.muxe.core.bukkit.command.framework.registry.PermissionMessages;
 import br.com.muxe.core.bukkit.command.framework.registry.UnknownCommands;
 import br.com.muxe.core.bukkit.config.BukkitConfigSource;
-import br.com.muxe.core.bukkit.config.DefaultedSections;
 import br.com.muxe.core.bukkit.config.CoreConfigMigrations;
+import br.com.muxe.core.bukkit.config.DefaultedSections;
 import br.com.muxe.core.bukkit.config.PluginConfig;
 import br.com.muxe.core.bukkit.config.edit.ConfigEditor;
 import br.com.muxe.core.bukkit.config.edit.ConfigReloads;
@@ -131,7 +131,7 @@ public final class CoreBukkitBootstrap {
         KnockbackService knockback = new KnockbackService(KnockbackProfiles.from(DefaultedSections.of(config, "knockback")));
         BukkitMuxeCore core = new BukkitMuxeCore(runtime, mainThread, network, messages, languages, texts, buildMode, permissions, parties, knockback);
         plugin.getServer().getServicesManager().register(MuxeCore.class, core, plugin, ServicePriority.Normal);
-        core.play().start();
+        core.play().start(plugin);
 
         plugin.getServer().getScheduler().runTaskTimer(plugin, new TickMonitor(load, runtime.metrics()), 1L, 1L);
         plugin.getServer().getPluginManager().registerEvents(new MenuListener(), plugin);

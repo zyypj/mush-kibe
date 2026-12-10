@@ -40,6 +40,7 @@ Everything about Muxe is documented here, in English and Portuguese. The rules f
 - [NPCs and holograms](features/npcs-and-holograms/README.md): NPCs and text holograms placed by command and shared by the server group.
 - [Social media heads](features/social-heads/README.md): a player head that cycles through the network's social media and sends the link on click, shared by the server group.
 - [Credits and cosmetics](features/credits/README.md): the credit balance, `/creditos`, and owned and selected cosmetics that games build their catalogs on.
+- [Play menus](features/play-menus/README.md): the mode, map and all-modes menus of every game, in the core, opened the same way on every server.
 - [Missions](features/missions/README.md): daily and weekly missions shared by every game, completed live, with a credit path.
 - [Preferences](features/preferences/README.md): the `Preferências` menu of `Meu perfil`: chat, `/lobby` confirmation, invites and privacy.
 - [Statistics](features/statistics/README.md): a player's statistics in every game, from `Meu perfil` or `/stats`, on any server.

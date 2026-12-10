@@ -1,4 +1,4 @@
-package br.com.muxe.minigame.api.lobby.top;
+package br.com.muxe.core.bukkit.play.top;
 
 import br.com.muxe.core.bukkit.api.MuxeCore;
 import br.com.muxe.core.common.permission.domain.Contexts;

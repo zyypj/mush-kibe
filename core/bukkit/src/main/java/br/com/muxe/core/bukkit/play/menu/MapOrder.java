@@ -1,20 +1,20 @@
-package br.com.muxe.minigame.bedwars.lobby.menu;
+package br.com.muxe.core.bukkit.play.menu;
 
-import br.com.muxe.core.common.cosmetic.domain.CosmeticOrder;
 import br.com.muxe.core.bukkit.play.network.ArenaInfo;
+import br.com.muxe.core.common.cosmetic.domain.CosmeticOrder;
 import java.text.Normalizer;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.Set;
 
-public final class MapList {
+public final class MapOrder {
 
-    private MapList() {
+    private MapOrder() {
     }
 
     public static List<ArenaInfo> order(List<ArenaInfo> arenas, Set<String> favourites, Optional<String> search) {
-        Optional<String> wanted = search.map(MapList::plain).filter(text -> !text.isBlank());
+        Optional<String> wanted = search.map(MapOrder::plain).filter(text -> !text.isBlank());
         return arenas.stream()
             .filter(arena -> wanted.map(text -> plain(arena.displayName()).contains(text) || plain(arena.name()).contains(text)).orElse(true))
             .sorted(CosmeticOrder.ownedFirst(arena -> favourites.contains(arena.name()), ArenaInfo::displayName))

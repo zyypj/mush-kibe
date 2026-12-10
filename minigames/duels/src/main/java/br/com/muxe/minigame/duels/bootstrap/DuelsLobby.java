@@ -5,8 +5,10 @@ import br.com.muxe.core.bukkit.command.framework.Commands;
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
 import br.com.muxe.core.bukkit.mission.config.MissionConfig;
 import br.com.muxe.core.bukkit.mission.menu.MissionMenus;
-import br.com.muxe.core.bukkit.network.GameConnector;
 import br.com.muxe.core.bukkit.npc.NpcLabelLayout;
+import br.com.muxe.core.bukkit.play.matchmaking.MatchConnector;
+import br.com.muxe.core.bukkit.play.menu.PlayMenus;
+import br.com.muxe.core.bukkit.play.top.TagColors;
 import br.com.muxe.core.bukkit.stats.LevelBadges;
 import br.com.muxe.core.bukkit.stats.Target;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
@@ -17,13 +19,11 @@ import br.com.muxe.minigame.api.lobby.LobbyMenuItem;
 import br.com.muxe.minigame.api.lobby.npc.LobbyNpc;
 import br.com.muxe.minigame.api.lobby.npc.LobbyNpcs;
 import br.com.muxe.minigame.api.lobby.npc.PersonalNpc;
-import br.com.muxe.minigame.api.lobby.top.TagColors;
 import br.com.muxe.minigame.api.lobby.top.TopBoardSettings;
 import br.com.muxe.minigame.api.lobby.top.TopBoards;
 import br.com.muxe.minigame.api.lobby.top.TopData;
 import br.com.muxe.minigame.api.lobby.top.TopSelectorSettings;
 import br.com.muxe.minigame.api.lobby.top.TopTexts;
-import br.com.muxe.core.bukkit.play.matchmaking.MatchConnector;
 import br.com.muxe.minigame.duels.command.DuelCommand;
 import br.com.muxe.minigame.duels.cosmetic.DuelsCosmetics;
 import br.com.muxe.minigame.duels.kit.Kit;
@@ -37,10 +37,8 @@ import br.com.muxe.minigame.duels.lobby.TopModes;
 import br.com.muxe.minigame.duels.lobby.challenge.DuelChallenger;
 import br.com.muxe.minigame.duels.lobby.kit.KitEditor;
 import br.com.muxe.minigame.duels.lobby.kit.KitEditorSettings;
-import br.com.muxe.minigame.duels.lobby.menu.DuelsLobbyMenus;
 import br.com.muxe.minigame.duels.lobby.menu.DuelsMenuSettings;
 import br.com.muxe.minigame.duels.lobby.menu.DuelsMenus;
-import br.com.muxe.minigame.duels.lobby.menu.LobbyMenuSettings;
 import br.com.muxe.minigame.duels.lobby.mission.DuelsMissionMenus;
 import br.com.muxe.minigame.duels.lobby.mission.MissionFilterSettings;
 import br.com.muxe.minigame.duels.lobby.npc.DuelsNpcAction;
@@ -64,6 +62,8 @@ import org.bukkit.plugin.java.JavaPlugin;
 public final class DuelsLobby {
 
     public static final Duration TOP_MAX_AGE = Duration.ofSeconds(60);
+    public static final String ALL_MENU = "all";
+    public static final String EDIT_KIT_ACTION = "edit-kit";
 
     private final MuxeCore core;
     private final LobbyNpcs npcs;
@@ -88,9 +88,9 @@ public final class DuelsLobby {
         Kits kits = Kits.from(texts.standard().getConfigurationSection("kits"));
         KitEditor kitEditor = new KitEditor(texts.map(root -> KitEditorSettings.from(section(root, "lobby.kit-editor"))), kits, profiles, messages);
         plugin.getServer().getPluginManager().registerEvents(kitEditor, plugin);
-        DuelsLobbyMenus menus = new DuelsLobbyMenus(texts.map(root -> LobbyMenuSettings.from(section(root, "lobby.menus"))), modes, ModeNames.from(texts), connector,
-            tops, colors, messages, new GameConnector(core.servers(), core.network(), core.mainThread(), messages),
-            (player, family, backTitle, back) -> kitEditor.edit(player, kitOf(modes.standard(), kits, family), backTitle, back));
+        PlayMenus menus = core.play().menus();
+        menus.action(DuelsBootstrap.GAME, EDIT_KIT_ACTION, (player, family, back) -> kitEditor.edit(player, kitOf(modes.standard(), kits, family), back.title(),
+            back.open()));
         DuelChallenger challenger = new DuelChallenger(core, messages, connector, menus, ModeNames.from(texts), plugin.getLogger());
         challenger.start();
         plugin.getServer().getPluginManager().registerEvents(challenger, plugin);
@@ -122,13 +122,6 @@ public final class DuelsLobby {
             (player, action) -> act(player, action, menus, viewer -> missions.open(viewer, Optional.empty()),
                 viewer -> core.statistics().openDuels(viewer, new Target(viewer.getUniqueId(), viewer.getName(), true), Optional.empty())));
         npcs.start();
-        core.gameMenus().provide(DuelsBootstrap.GAME, (player, family) -> {
-            if (!menus.hasFamily(family)) {
-                return false;
-            }
-            menus.openFamily(player, family, false);
-            return true;
-        });
         Localized<TopTexts> topTexts = texts.map(root -> TopTexts.from(section(root, "lobby.tops")));
         List<String> topOrder = section(texts.standard(), "lobby.tops").getStringList("mode-order");
         TopBoards boards = new TopBoards(plugin, texts.map(root -> TopBoardSettings.from(section(root, "lobby.tops.boards"))), topTexts, tops, colors,
@@ -148,7 +141,7 @@ public final class DuelsLobby {
     }
 
     public void stop() {
-        core.gameMenus().clear(DuelsBootstrap.GAME);
+        core.play().menus().clear(DuelsBootstrap.GAME);
         core.sidebars().clear();
         npcs.stop();
         boards.stop();
@@ -166,12 +159,12 @@ public final class DuelsLobby {
         return modes.in(language).family(family).map(FamilyRules::name).orElse(family);
     }
 
-    static void act(Player player, String action, DuelsLobbyMenus menus, Consumer<Player> missions, Consumer<Player> statistics) {
-        switch (DuelsNpcAction.of(action, menus::hasFamily)) {
-            case ALL_MODES -> menus.openAll(player);
+    static void act(Player player, String action, PlayMenus menus, Consumer<Player> missions, Consumer<Player> statistics) {
+        switch (DuelsNpcAction.of(action, family -> menus.has(DuelsBootstrap.GAME, family))) {
+            case ALL_MODES -> menus.open(player, DuelsBootstrap.GAME, ALL_MENU, Optional.empty());
             case MISSIONS -> missions.accept(player);
             case STATISTICS -> statistics.accept(player);
-            case FAMILY -> menus.openFamily(player, action, false);
+            case FAMILY -> menus.open(player, DuelsBootstrap.GAME, action, Optional.empty());
             case NONE -> {
             }
         }

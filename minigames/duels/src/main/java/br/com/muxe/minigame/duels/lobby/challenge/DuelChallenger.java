@@ -1,6 +1,8 @@
 package br.com.muxe.minigame.duels.lobby.challenge;
 
 import br.com.muxe.core.bukkit.api.MuxeCore;
+import br.com.muxe.core.bukkit.play.matchmaking.MatchConnector;
+import br.com.muxe.core.bukkit.play.menu.PlayMenus;
 import br.com.muxe.core.bukkit.text.ChatButton;
 import br.com.muxe.core.bukkit.text.ClickableText;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
@@ -11,14 +13,12 @@ import br.com.muxe.core.common.network.customroom.CreateCustomRoomRequest;
 import br.com.muxe.core.common.network.player.PlayerLocateRequest;
 import br.com.muxe.core.common.network.player.PlayerLocateResponse;
 import br.com.muxe.core.common.server.directory.ServerStatus;
-import br.com.muxe.core.bukkit.play.matchmaking.MatchConnector;
 import br.com.muxe.minigame.duels.challenge.Challenge;
 import br.com.muxe.minigame.duels.challenge.ChallengeRooms;
 import br.com.muxe.minigame.duels.challenge.ChallengeStatus;
 import br.com.muxe.minigame.duels.challenge.Challenges;
 import br.com.muxe.minigame.duels.challenge.DuelChallengePacket;
 import br.com.muxe.minigame.duels.challenge.DuelChallengeReply;
-import br.com.muxe.minigame.duels.lobby.menu.DuelsLobbyMenus;
 import br.com.muxe.minigame.engine.mode.ModeNames;
 import java.util.List;
 import java.util.Optional;
@@ -36,16 +36,17 @@ public final class DuelChallenger implements Listener {
 
     public static final String GAME = "duels";
     public static final String ACCEPT_COMMAND = "/duel aceitar ";
+    public static final String CHALLENGE_MENU = "all";
 
     private final MuxeCore core;
     private final MessageCatalog messages;
     private final MatchConnector connector;
-    private final DuelsLobbyMenus menus;
+    private final PlayMenus menus;
     private final ModeNames modeNames;
     private final Challenges challenges;
     private final Logger logger;
 
-    public DuelChallenger(MuxeCore core, MessageCatalog messages, MatchConnector connector, DuelsLobbyMenus menus, ModeNames modeNames, Logger logger) {
+    public DuelChallenger(MuxeCore core, MessageCatalog messages, MatchConnector connector, PlayMenus menus, ModeNames modeNames, Logger logger) {
         this.core = core;
         this.messages = messages;
         this.connector = connector;
@@ -84,7 +85,7 @@ public final class DuelChallenger implements Listener {
                     challenger.sendMessage(messages.get(challenger, "duel-not-in-lobby", "player", located.username()));
                     return;
                 }
-                menus.openChallenge(challenger, (player, mode, arena) -> {
+                menus.openChallenge(challenger, GAME, CHALLENGE_MENU, (player, mode, arena) -> {
                     player.closeInventory();
                     send(player, located.username(), located.serverId(), mode, arena.orElse(""));
                 });

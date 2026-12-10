@@ -138,7 +138,7 @@ Os slots em `menus` são slots do inventário, de 0 (canto superior esquerdo) a 
 | Chave | Padrão | Descrição |
 |---|---|---|
 | `menus.game-selector.title`, `rows` | `Selecionar jogo`, `4` | Título e altura do seletor de jogo. |
-| `menus.game-selector.buttons.<id>` | 14 jogos e `custom-room` | `slot`, `item` e, opcionalmente, `game` (um grupo de servidores, com um `menu` opcional, o id de um menu que esse jogo abre nos próprios servidores), `shop` (o id de uma categoria da loja; vazio para a padrão) ou `command` (um comando que o jogador roda depois que o menu fecha). Placeholder: `{players}`. |
+| `menus.game-selector.buttons.<id>` | 14 jogos e `custom-room` | `slot`, `item` e, opcionalmente, `game` (um grupo de servidores, com um `menu` opcional, um [menu de jogar](../play-menus/README.pt-BR.md) desse jogo aberto em qualquer servidor, `<menu>` ou `<menu>:<modo>`), `shop` (o id de uma categoria da loja; vazio para a padrão) ou `command` (um comando que o jogador roda depois que o menu fecha). Placeholder: `{players}`. |
 | `menus.profile.title`, `rows` | `Meu perfil`, `6` | Título e altura do perfil. |
 | `menus.profile.head` | Slot `13`, a cabeça do jogador com o nome `{name}` | `slot` e `item` da cabeça. Placeholders: `{player}` (nome puro), `{name}` (nome com o prefixo e a cor da tag), `{first-login}`, `{credits}`. |
 | `menus.profile.ranks.line`, `ranks.permanent`, `ranks.expires` | `&7Rank: {rank} &7({time})`, `Vitalício`, ` &7Acaba em: {remaining}` | Linha da lore adicionada para cada cargo (`{rank}` é a tag do cargo, como `&aVIP`; `{time}` é o tempo pelo qual o cargo foi dado, na maior unidade, ou `ranks.permanent`) e, para um cargo com tempo, a linha com o tempo que falta (`{remaining}`). |
@@ -227,7 +227,7 @@ O perfil lê a conta com `FindAccountQuery`.
 - [x] A hotbar só é dada nos tipos de servidor de `hotbar.server-kinds`, nos slots 1, 2, 5, 8 e 9, com os nomes de referência.
 - [x] O corante de visibilidade alterna entre as três opções, e a escolha é salva no PostgreSQL e lida de volta.
 - [x] O seletor de jogo mostra os botões configurados, com `{players}` como a soma dos jogadores do grupo, manda o jogador para o grupo e abre a loja nos botões `shop`.
-- [x] Um botão `game` com `menu` abre o menu desse jogo onde o jogo o oferece, e manda o jogador para o jogo nos outros lugares (`GameMenusTest`).
+- [x] Um botão `game` com `menu` abre esse menu de jogar em qualquer servidor, e um botão sem ele, ou com um menu que o jogo não tem, manda o jogador para o jogo (`ButtonActionsTest`).
 - [x] O perfil mostra a cabeça, a tag exibida, o primeiro login, os créditos e os cargos do jogador.
 - [x] O seletor de lobby lista os lobbys do grupo atual em ordem de número, centralizados, verde-limão para o atual e cinza para os outros.
 - [x] Três usos rápidos iniciam um cooldown de 3 segundos com o tempo restante como `2,9`.

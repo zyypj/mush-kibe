@@ -8,9 +8,9 @@ public final class ButtonActions {
 
     private final GameConnector games;
     private final ShopAccess shop;
-    private final GameMenus menus;
+    private final MenuOpener menus;
 
-    public ButtonActions(GameConnector games, ShopAccess shop, GameMenus menus) {
+    public ButtonActions(GameConnector games, ShopAccess shop, MenuOpener menus) {
         this.games = games;
         this.shop = shop;
         this.menus = menus;
@@ -26,7 +26,7 @@ public final class ButtonActions {
             case NONE -> {
             }
             case GAME -> {
-                if (menus.open(context.player(), action.target(), action.menu())) {
+                if (!action.menu().isBlank() && menus.open(context.player(), action.target(), action.menu())) {
                     return;
                 }
                 context.close();

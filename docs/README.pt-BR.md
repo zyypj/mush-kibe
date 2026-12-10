@@ -40,6 +40,7 @@ Tudo sobre a Muxe está documentado aqui, em inglês e português. As regras de 
 - [NPCs e hologramas](features/npcs-and-holograms/README.pt-BR.md): NPCs e hologramas de texto colocados por comando e compartilhados pelo grupo de servidores.
 - [Cabeças de redes sociais](features/social-heads/README.pt-BR.md): uma cabeça de jogador que passa pelas redes sociais da rede e envia o link no clique, compartilhada pelo grupo de servidores.
 - [Créditos e cosméticos](features/credits/README.pt-BR.md): o saldo de créditos, o `/creditos` e os cosméticos possuídos e selecionados que os jogos usam nos seus catálogos.
+- [Menus de jogar](features/play-menus/README.pt-BR.md): os menus de modos, de mapas e de todos os modos de todo jogo, no core, abertos do mesmo jeito em qualquer servidor.
 - [Missões](features/missions/README.pt-BR.md): missões diárias e semanais compartilhadas por todos os jogos, completadas na hora, com caminho dos créditos.
 - [Preferências](features/preferences/README.pt-BR.md): o menu `Preferências` do `Meu perfil`: chat, confirmação do `/lobby`, convites e privacidade.
 - [Estatísticas](features/statistics/README.pt-BR.md): as estatísticas de um jogador em todos os jogos, pelo `Meu perfil` ou pelo `/stats`, em qualquer servidor.
