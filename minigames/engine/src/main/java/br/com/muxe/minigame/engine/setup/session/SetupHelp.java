@@ -15,6 +15,7 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 public final class SetupHelp {
@@ -36,6 +37,19 @@ public final class SetupHelp {
 
     public static String command(String action, SetupStep step, TeamColor team) {
         return COMMAND + " " + action + " " + step.id() + (team == null ? "" : " " + team.id());
+    }
+
+    public List<List<ChatButton>> modeChoice(String arena, List<String> modes, Function<String, String> names) {
+        List<List<ChatButton>> lines = new ArrayList<>();
+        for (String header : messages.lines("setup-choose-mode", "arena", arena)) {
+            lines.add(List.of(ChatButton.text(header)));
+        }
+        for (String mode : modes) {
+            String name = names.apply(mode);
+            lines.add(List.of(ChatButton.run(messages.get("setup-choose-mode-entry", "mode", mode, "name", name), COMMAND + " criar " + arena + " " + mode,
+                messages.get("setup-choose-mode-hover", "arena", arena, "name", name))));
+        }
+        return lines;
     }
 
     public List<List<ChatButton>> lines(ArenaDraft draft, SetupChecklist checklist) {

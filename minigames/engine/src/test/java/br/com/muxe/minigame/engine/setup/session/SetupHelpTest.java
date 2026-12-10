@@ -184,4 +184,20 @@ class SetupHelpTest {
     private static List<String> commands(List<List<ChatButton>> lines) {
         return lines.stream().flatMap(List::stream).map(ChatButton::command).filter(command -> command != null).toList();
     }
+
+    @Test
+    void withoutAModeEveryModeIsAButtonThatOpensTheArenaInIt() {
+        List<List<ChatButton>> lines = help.modeChoice("arconia", List.of("sumo", "classic"), mode -> mode.equals("sumo") ? "Sumô 1v1" : "Classic 1v1");
+
+        List<ChatButton> buttons = lines.stream().flatMap(List::stream).filter(button -> button.action() == Action.RUN).toList();
+        assertThat(buttons).extracting(ChatButton::command).containsExactly("/arena criar arconia sumo", "/arena criar arconia classic");
+        assertThat(ChatColor.stripColor(buttons.getFirst().label())).isEqualTo(" ▸ Sumô 1v1 (sumo)");
+        assertThat(ChatColor.stripColor(buttons.getFirst().hover().getFirst())).contains("arconia", "Sumô 1v1");
+        assertThat(lines.stream().flatMap(List::stream).map(button -> ChatColor.stripColor(button.label()))).contains("Escolha o modo da arena arconia:");
+    }
+
+    @Test
+    void aSchemaNamesItsModesByIdUnlessItKnowsBetter() {
+        assertThat(schema.modeName("solo")).isEqualTo("solo");
+    }
 }

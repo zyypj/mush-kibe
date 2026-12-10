@@ -16,7 +16,12 @@ messages:
     - "&e/arena apagar <nome> &7- Apaga uma arena e o mapa dela."
     - ""
   setup-invalid-name: "&cNome inválido. Use letras minúsculas, números e _ (ex.: 1v1_slip)."
-  setup-unknown-mode: "&cNão consegui descobrir o modo pelo nome. Use &f/arena criar {arena} <modo>&c. Modos: &f{modes}&c."
+  setup-unknown-mode: "&cO modo informado não existe. Use &f/arena criar {arena} <modo>&c. Modos: &f{modes}&c."
+  setup-choose-mode:
+    - ""
+    - "&eEscolha o modo da arena &f{arena}&e:"
+  setup-choose-mode-entry: " &a▸ &f{name} &7({mode})"
+  setup-choose-mode-hover: "&7Clique para configurar &f{arena} &7no modo &f{name}&7."
   setup-loading: "&7Preparando a arena &f{arena}&7..."
   setup-converted: "&aO mundo &f{arena} &afoi convertido para o formato Muxe &7({chunks} chunks, {size})&a."
   setup-loaded: "&aMapa &f{arena} &acarregado &7({chunks} chunks, {size})&a."

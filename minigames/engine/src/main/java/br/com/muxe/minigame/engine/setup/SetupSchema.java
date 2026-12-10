@@ -12,6 +12,10 @@ public interface SetupSchema {
 
     List<SetupStep> steps(String mode);
 
+    default String modeName(String mode) {
+        return mode;
+    }
+
     default Optional<String> modeFromName(String arenaName) {
         int separator = arenaName.indexOf('_');
         if (separator <= 0) {

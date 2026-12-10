@@ -179,7 +179,13 @@ public final class SetupService implements Listener {
                 if (mode.isEmpty()) {
                     main(() -> {
                         loading.remove(name);
-                        player.sendMessage(messages.get("setup-unknown-mode", "arena", name, "modes", String.join(", ", schema.modes())));
+                        if (rawMode.isPresent()) {
+                            player.sendMessage(messages.get("setup-unknown-mode", "arena", name, "modes", String.join(", ", schema.modes())));
+                            return;
+                        }
+                        for (List<ChatButton> line : help.modeChoice(name, schema.modes(), schema::modeName)) {
+                            ClickableText.send(player, line);
+                        }
                     });
                     return;
                 }

@@ -67,7 +67,7 @@ Each game describes what an arena needs in a `SetupSchema`, and the engine gives
 | `SetupService` | Opens setup worlds, applies the commands, shows the holograms and the action bar, and saves. Holograms of points in the same block are stacked, one above the other, instead of overlapping. |
 | `TeamColor` | The nine team colours: Azul `&9`, Amarelo `&e`, Ciano `&b`, Cinza `&8`, Vermelho `&c`, Rosa `&d`, Verde `&a`, Branco `&f`, Laranja `&6`, each with its wool and leather colour. |
 
-`/arena criar <name> [mode]` opens an arena:
+`/arena criar <name> [mode]` opens an arena. A new arena takes the mode given, else the prefix of its name; with neither, the command lists every mode of the game as a clickable line (`setup-choose-mode`, `setup-choose-mode-entry` with the mode's display name from `SetupSchema.modeName`) that runs `/arena criar <name> <mode>`, and the checklist then shows only that mode's steps. A mode that does not exist answers `setup-unknown-mode`.
 
 1. If the store has a map with blocks for `<name>`, it is loaded from it.
 2. Otherwise (no map, or one saved empty), if the server folder has a world folder named `<name>`, it is converted to the Muxe map format right away, stored and loaded, and the world folder is deleted once the map is stored. When the setup server starts it also deletes every world folder named like an arena whose map is already stored, unless a world of that name is loaded (`ImportedFolders`), so imported folders never pile up.

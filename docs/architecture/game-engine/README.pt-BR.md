@@ -67,7 +67,7 @@ Cada jogo descreve o que uma arena precisa num `SetupSchema`, e a engine dá a t
 | `SetupService` | Abre os mundos de setup, aplica os comandos, mostra os hologramas e a action bar, e salva. Hologramas de pontos no mesmo bloco ficam empilhados, um em cima do outro, em vez de sobrepostos. |
 | `TeamColor` | As nove cores de time: Azul `&9`, Amarelo `&e`, Ciano `&b`, Cinza `&8`, Vermelho `&c`, Rosa `&d`, Verde `&a`, Branco `&f`, Laranja `&6`, cada uma com a cor da lã e do couro. |
 
-`/arena criar <nome> [modo]` abre uma arena:
+`/arena criar <nome> [modo]` abre uma arena. Uma arena nova usa o modo informado, senão o prefixo do nome; sem nenhum dos dois, o comando lista todos os modos do jogo em linhas clicáveis (`setup-choose-mode`, `setup-choose-mode-entry` com o nome de exibição do modo, de `SetupSchema.modeName`) que rodam `/arena criar <nome> <modo>`, e o checklist então mostra só os passos daquele modo. Um modo que não existe responde `setup-unknown-mode`.
 
 1. Se o armazenamento tem um mapa com blocos para `<nome>`, ele é carregado dele.
 2. Senão (sem mapa, ou com um mapa salvo vazio), se a pasta do servidor tem uma pasta de mundo chamada `<nome>`, ela é convertida para o formato de mapa da Muxe na hora, guardada e carregada, e a pasta de mundo é apagada assim que o mapa fica guardado. Quando o servidor de setup sobe, ele também apaga toda pasta de mundo com o nome de uma arena cujo mapa já está guardado, a não ser que um mundo com esse nome esteja carregado (`ImportedFolders`), então as pastas importadas nunca se acumulam.

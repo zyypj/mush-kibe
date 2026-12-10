@@ -65,6 +65,7 @@ public final class ArenaSchema implements SetupSchema {
         return mode;
     }
 
+    @Override
     public String modeName(String id) {
         GameMode mode = modes.get(id);
         return mode == null ? id : mode.displayName();
