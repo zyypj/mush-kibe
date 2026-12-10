@@ -113,7 +113,7 @@ class MatchRuntimeLanguageTest {
 
         runtime.die(red, false);
 
-        assertThat(stage.centered.get(red)).containsExactly("Vencedor: Azul", "1. blue 1");
+        assertThat(stage.centered.get(red)).containsExactly("Vencedor: Azul", "§9blue venceu.", "1. blue 1");
         assertThat(stage.centered.get(blue)).containsExactly("Winner: Blue", "1st blue 1");
         assertThat(stage.messagesOf(blue)).contains("§cred was killed by §9blue", "Red eliminated");
     }

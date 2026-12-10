@@ -60,11 +60,19 @@ public final class EndTitles {
     }
 
     public void victory(Player player) {
-        show(player, victory.in(languages.of(player.getUniqueId())), victorySound);
+        victory(player, SUBTITLE);
+    }
+
+    public void victory(Player player, String subtitle) {
+        show(player, victory.in(languages.of(player.getUniqueId())), victorySound, subtitle);
     }
 
     public void defeat(Player player) {
-        show(player, defeat.in(languages.of(player.getUniqueId())), defeatSound);
+        defeat(player, SUBTITLE);
+    }
+
+    public void defeat(Player player, String subtitle) {
+        show(player, defeat.in(languages.of(player.getUniqueId())), defeatSound, subtitle);
     }
 
     private static TitleSweep sweep(Optional<ConfigurationSection> section, String kind, Language language, String accent) {
@@ -80,10 +88,10 @@ public final class EndTitles {
         runs.stop(player.getUniqueId());
     }
 
-    private void show(Player player, TitleSweep sweep, Optional<SoundCue> sound) {
+    private void show(Player player, TitleSweep sweep, Optional<SoundCue> sound, String subtitle) {
         Title.clear(player);
         sound.ifPresent(cue -> cue.play(player));
-        Sweep run = new Sweep(player, sweep);
+        Sweep run = new Sweep(player, sweep, subtitle.isEmpty() ? SUBTITLE : Colors.translate(subtitle));
         run.runTaskTimer(plugin, 0L, 1L);
         runs.start(player.getUniqueId(), run.stop);
     }
@@ -92,12 +100,14 @@ public final class EndTitles {
 
         private final Player player;
         private final TitleSweep sweep;
+        private final String subtitle;
         private final Runnable stop = this::cancel;
         private int tick;
 
-        Sweep(Player player, TitleSweep sweep) {
+        Sweep(Player player, TitleSweep sweep, String subtitle) {
             this.player = player;
             this.sweep = sweep;
+            this.subtitle = subtitle;
         }
 
         @Override
@@ -108,7 +118,7 @@ public final class EndTitles {
                 runs.done(player.getUniqueId(), stop);
                 return;
             }
-            Title.builder().title(Colors.translate(frame.get())).subtitle(SUBTITLE).timings(0, STAY_TICKS, 0).build().send(player);
+            Title.builder().title(Colors.translate(frame.get())).subtitle(subtitle).timings(0, STAY_TICKS, 0).build().send(player);
         }
     }
 }

@@ -36,6 +36,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import java.util.stream.Collectors;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -528,9 +529,10 @@ public final class MatchRuntime<S extends MatchState> {
             Language language = stage.language(id);
             MatchBoard shown = board.in(language);
             String mode = environment.settings(language).modeName(match.mode());
-            List<String> lines = shown.lines(match, id, language, mode, upcoming, state.placeholders(match.player(id), language)).stream()
+            Optional<String> variant = state.boardVariant();
+            List<String> lines = shown.lines(match, id, language, mode, upcoming, state.placeholders(match.player(id), language), variant).stream()
                 .map(Colors::translate).toList();
-            stage.board(id, Colors.translate(shown.title()), lines);
+            stage.board(id, Colors.translate(shown.title(variant)), lines);
         }
     }
 
@@ -675,6 +677,18 @@ public final class MatchRuntime<S extends MatchState> {
         broadcast(text);
     }
 
+    private String endSubtitle(UUID viewer, TeamColor team) {
+        if (!messages.has("end-subtitle")) {
+            return "";
+        }
+        return messages.get(stage.language(viewer), "end-subtitle", "winners", winners(team), "team-color", Colors.translate(team.color()),
+            "team", match.teamText(team).in(stage.language(viewer)));
+    }
+
+    private String winners(TeamColor team) {
+        return match.players().stream().filter(player -> team.equals(player.team())).map(this::coloredName).collect(Collectors.joining(Colors.translate("&7, ")));
+    }
+
     private void celebrate(TeamColor team, List<UUID> audience) {
         for (UUID id : audience) {
             if (watchers.contains(id)) {
@@ -685,7 +699,7 @@ public final class MatchRuntime<S extends MatchState> {
                 winners.add(id);
                 stage.spectatorItems(id, settings(id).spectatorHotbar().winnerItems());
             }
-            stage.endTitle(id, won);
+            stage.endTitle(id, won, endSubtitle(id, team));
         }
         List<Player> viewers = new ArrayList<>();
         audience.forEach(id -> stage.player(id).ifPresent(viewers::add));
@@ -700,7 +714,8 @@ public final class MatchRuntime<S extends MatchState> {
             return messages.lines(language, "result-draw", "time", time);
         }
         List<String> lines = new ArrayList<>();
-        for (String line : messages.lines(language, "result", "team-color", Colors.translate(winner.get().color()), "team", match.teamText(winner.get()), "time", time)) {
+        for (String line : messages.lines(language, "result", "team-color", Colors.translate(winner.get().color()), "team", match.teamText(winner.get()), "time", time,
+            "winners", winners(winner.get()))) {
             int start = line.indexOf("{top-");
             int finish = start < 0 ? -1 : line.indexOf('}', start);
             if (finish > start) {
@@ -747,7 +762,7 @@ public final class MatchRuntime<S extends MatchState> {
 
     private boolean countdownScreen(UUID id, Language language, int remaining) {
         MatchSettings shown = environment.settings(language);
-        Optional<String> title = shown.countdownTitles().at(remaining);
+        Optional<String> title = shown.countdownTitles().at(remaining).filter(text -> !text.isBlank());
         Optional<String> subtitle = shown.countdownSubtitles().at(remaining);
         if (title.isEmpty() && subtitle.isEmpty()) {
             return false;

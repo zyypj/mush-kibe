@@ -225,7 +225,8 @@ Read by `MatchSettings.from(config)` from the game's `config.yml`:
 | `countdown.subtitles` | | Subtitle of each second of the countdown; `0` is shown when the match starts. |
 | `countdown.pitches` | | Pitch of the `countdown` sound on each second. |
 | `countdown.seconds`, `countdown.full-seconds` | `30`, `10` (no more than `seconds`) | Length of the countdown at the minimum and when the room is full. |
-| `scoreboard.*` | | Title and lines of each phase (`waiting`, `starting`, `playing`, `playing-eight-teams`) and the team line. Placeholders: `{code}`, `{map}`, `{players}`, `{max}`, `{seconds}`, `{mode}`, `{winstreak}`, `{kills}`, `{final-kills}`, `{teams}`, `{event}` and the game's own (`MatchState.placeholders`). |
+| `scoreboard.*` | | Title and lines of each phase (`waiting`, `starting`, `playing`, `playing-eight-teams`) and the team line. Placeholders: `{code}`, `{map}`, `{players}`, `{max}`, `{seconds}`, `{mode}`, `{winstreak}`, `{kills}`, `{final-kills}`, `{teams}`, `{event}` and the game's own (`MatchState.placeholders`, which win over the standard ones; a value with line breaks fills one line each). |
+| `scoreboard.variants.<id>.title`, `scoreboard.variants.<id>.playing` | | A board of its own for the playing phase, used while `MatchState.boardVariant()` names it; an unknown id keeps the standard board. |
 | `hotbar.waiting.menu`, `hotbar.waiting.leave` | | Waiting hotbar items. `menu` is optional (Duels has none). |
 | `hotbar.spectator.*` | | Spectator items: `teleporter`, `random-player`, `player-in-combat`, `play-again`, `leave`. Each one is optional: spectators get only the items the game configures. |
 | `hotbar.teleporter.title`, `hotbar.teleporter.entry-lore` | | Teleporter menu. |
@@ -234,7 +235,7 @@ Read by `MatchSettings.from(config)` from the game's `config.yml`:
 | `knockback.default` | none | Name of the [knockback profile](../../development/core-api/README.md#knockback) of every mode. Without it the server's own knockback is kept. |
 | `knockback.modes.<mode>` | | Profile of one mode, over `knockback.default`. BedWars and SkyWars use `bedwars` and `skywars`. |
 
-Messages, under `messages`: `room-joined`, `room-left`, `countdown`, `countdown-one`, `died-title`, `respawn-subtitle`, `respawn-subtitle-one`, `respawned`, `spectator-subtitle`, `cannot-break`, `reconnected`, `team-eliminated`, `match-started`, `result` (with `{top-<ranking>}` lines), `result-draw`, `result-nobody`, `result-rank-1` to `result-rank-3`, `kill` and `death` (when the game has no death messages of its own), `no-arena`, `left-match`, `spectator-no-target`, `spectator-no-combat`, `global-prefix`, `health-below-name`, `room-requesting`, `room-sending`, `room-created`, `room-unavailable`. Muxe-Core gives `party-leader-only`, `party-too-big` and `party-split` to every game.
+Messages, under `messages`: `room-joined`, `room-left`, `countdown`, `countdown-one`, `died-title`, `respawn-subtitle`, `respawn-subtitle-one`, `respawned`, `spectator-subtitle`, `cannot-break`, `reconnected`, `team-eliminated`, `match-started`, `result` (with `{top-<ranking>}` lines and `{winners}`, the winning players in their team colour), `end-subtitle` (optional: the subtitle under `VITÓRIA`/`DERROTA`, with `{winners}`, `{team-color}` and `{team}`), `result-draw`, `result-nobody`, `result-rank-1` to `result-rank-3`, `kill` and `death` (when the game has no death messages of its own), `no-arena`, `left-match`, `spectator-no-target`, `spectator-no-combat`, `global-prefix`, `health-below-name`, `room-requesting`, `room-sending`, `room-created`, `room-unavailable`. Muxe-Core gives `party-leader-only`, `party-too-big` and `party-split` to every game.
 
 ## Languages
 
@@ -255,6 +256,7 @@ Everything the runtime shows goes out in the language of the player who reads it
 - **Hooks a game overrides:**
   - `deathText(death, victim, killer)` and `skipEventText()` return a `Text`.
   - `placeholders(viewer, language)` gives the board values in the reader's language.
+  - `boardVariant()` names the `scoreboard.variants` entry to show while playing (Duels: the family id).
 - **Cosmetics:**
   - `cosmetics.yml` has its English in `lang/cosmetics-en.yml`. This is not `lang/en.yml` because the api is shaded into each game's jar, where that path belongs to the game.
   - `KillAnnouncer` takes `Localized<MessageSets>` and returns `killText`, `deathText` and `bedText` as a `Text`. Each line is rendered in the killer's chosen set and the reader's language.

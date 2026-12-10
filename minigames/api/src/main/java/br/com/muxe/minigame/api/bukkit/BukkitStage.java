@@ -239,12 +239,12 @@ public final class BukkitStage implements Stage {
     }
 
     @Override
-    public void endTitle(UUID id, boolean won) {
+    public void endTitle(UUID id, boolean won, String subtitle) {
         online(id).ifPresent(player -> {
             if (won) {
-                endTitles.victory(player);
+                endTitles.victory(player, subtitle);
             } else {
-                endTitles.defeat(player);
+                endTitles.defeat(player, subtitle);
             }
         });
     }

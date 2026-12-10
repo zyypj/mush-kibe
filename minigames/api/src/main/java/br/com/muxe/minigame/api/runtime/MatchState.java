@@ -98,6 +98,10 @@ public interface MatchState {
         return Optional.empty();
     }
 
+    default Optional<String> boardVariant() {
+        return Optional.empty();
+    }
+
     default String chatBadge(UUID player) {
         return "";
     }

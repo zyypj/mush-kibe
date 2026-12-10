@@ -34,6 +34,7 @@ public final class FakeStage implements Stage {
     public final Map<UUID, List<String>> boards = new HashMap<>();
     public final Map<UUID, String> sentTo = new HashMap<>();
     public final Map<UUID, Boolean> endTitles = new HashMap<>();
+    public final Map<UUID, String> endSubtitles = new HashMap<>();
     public final Set<UUID> returns = new HashSet<>();
     public final Set<UUID> spectators = new HashSet<>();
     public final List<UUID> teleportedOut = new ArrayList<>();
@@ -178,8 +179,9 @@ public final class FakeStage implements Stage {
     }
 
     @Override
-    public void endTitle(UUID id, boolean won) {
+    public void endTitle(UUID id, boolean won, String subtitle) {
         endTitles.put(id, won);
+        endSubtitles.put(id, subtitle);
     }
 
     @Override

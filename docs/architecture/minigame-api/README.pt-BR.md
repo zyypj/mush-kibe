@@ -225,7 +225,8 @@ Lida por `MatchSettings.from(config)` do `config.yml` do jogo:
 | `countdown.subtitles` | | Subtítulo de cada segundo da contagem; o `0` aparece quando a partida começa. |
 | `countdown.pitches` | | Tom do som `countdown` em cada segundo. |
 | `countdown.seconds`, `countdown.full-seconds` | `30`, `10` (no máximo `seconds`) | Duração da contagem no mínimo e com a sala lotada. |
-| `scoreboard.*` | | Título e linhas de cada fase (`waiting`, `starting`, `playing`, `playing-eight-teams`) e a linha de time. Placeholders: `{code}`, `{map}`, `{players}`, `{max}`, `{seconds}`, `{mode}`, `{winstreak}`, `{kills}`, `{final-kills}`, `{teams}`, `{event}` e os do próprio jogo (`MatchState.placeholders`). |
+| `scoreboard.*` | | Título e linhas de cada fase (`waiting`, `starting`, `playing`, `playing-eight-teams`) e a linha de time. Placeholders: `{code}`, `{map}`, `{players}`, `{max}`, `{seconds}`, `{mode}`, `{winstreak}`, `{kills}`, `{final-kills}`, `{teams}`, `{event}` e os do próprio jogo (`MatchState.placeholders`, que valem acima dos padrão; um valor com quebras de linha ocupa uma linha para cada parte). |
+| `scoreboard.variants.<id>.title`, `scoreboard.variants.<id>.playing` | | Um placar próprio para a fase em jogo, usado enquanto `MatchState.boardVariant()` o nomeia; uma id desconhecida mantém o placar padrão. |
 | `hotbar.waiting.menu`, `hotbar.waiting.leave` | | Itens da hotbar da espera. O `menu` é opcional (o Duels não tem). |
 | `hotbar.spectator.*` | | Itens de espectador: `teleporter`, `random-player`, `player-in-combat`, `play-again`, `leave`. Cada um é opcional: o espectador recebe só os itens que o jogo configura. |
 | `hotbar.teleporter.title`, `hotbar.teleporter.entry-lore` | | Menu do teleportador. |
@@ -234,7 +235,7 @@ Lida por `MatchSettings.from(config)` do `config.yml` do jogo:
 | `knockback.default` | nenhum | Nome do [perfil de knockback](../../development/core-api/README.pt-BR.md#knockback) de todos os modos. Sem ele, fica o knockback do próprio servidor. |
 | `knockback.modes.<modo>` | | Perfil de um modo, sobre o `knockback.default`. BedWars e SkyWars usam `bedwars` e `skywars`. |
 
-Mensagens, em `messages`: `room-joined`, `room-left`, `countdown`, `countdown-one`, `died-title`, `respawn-subtitle`, `respawn-subtitle-one`, `respawned`, `spectator-subtitle`, `cannot-break`, `reconnected`, `team-eliminated`, `match-started`, `result` (com linhas `{top-<ranking>}`), `result-draw`, `result-nobody`, `result-rank-1` a `result-rank-3`, `kill` e `death` (quando o jogo não tem mensagens de morte próprias), `no-arena`, `left-match`, `spectator-no-target`, `spectator-no-combat`, `global-prefix`, `health-below-name`, `room-requesting`, `room-sending`, `room-created`, `room-unavailable`. O Muxe-Core dá `party-leader-only`, `party-too-big` e `party-split` a todos os jogos.
+Mensagens, em `messages`: `room-joined`, `room-left`, `countdown`, `countdown-one`, `died-title`, `respawn-subtitle`, `respawn-subtitle-one`, `respawned`, `spectator-subtitle`, `cannot-break`, `reconnected`, `team-eliminated`, `match-started`, `result` (com linhas `{top-<ranking>}` e `{winners}`, os jogadores vencedores na cor do time), `end-subtitle` (opcional: o subtítulo sob `VITÓRIA`/`DERROTA`, com `{winners}`, `{team-color}` e `{team}`), `result-draw`, `result-nobody`, `result-rank-1` a `result-rank-3`, `kill` e `death` (quando o jogo não tem mensagens de morte próprias), `no-arena`, `left-match`, `spectator-no-target`, `spectator-no-combat`, `global-prefix`, `health-below-name`, `room-requesting`, `room-sending`, `room-created`, `room-unavailable`. O Muxe-Core dá `party-leader-only`, `party-too-big` e `party-split` a todos os jogos.
 
 ## Idiomas
 
@@ -255,6 +256,7 @@ Tudo o que o runtime mostra sai no idioma do jogador que vai ler. Veja [Idioma](
 - **Ganchos que o jogo sobrescreve:**
   - O `deathText(death, victim, killer)` e o `skipEventText()` devolvem um `Text`.
   - O `placeholders(viewer, language)` dá os valores do placar no idioma de quem lê.
+  - O `boardVariant()` nomeia a entrada de `scoreboard.variants` mostrada durante o jogo (Duels: a id da família).
 - **Cosméticos:**
   - O inglês do `cosmetics.yml` fica em `lang/cosmetics-en.yml`. Não fica em `lang/en.yml` porque a api é embutida no jar de cada jogo, e nesse jar esse caminho é do jogo.
   - O `KillAnnouncer` recebe um `Localized<MessageSets>` e devolve `killText`, `deathText` e `bedText` como `Text`. Cada linha é montada no conjunto escolhido por quem matou e no idioma de quem lê.

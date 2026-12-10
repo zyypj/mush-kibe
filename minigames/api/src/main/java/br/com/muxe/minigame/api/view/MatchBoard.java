@@ -5,6 +5,7 @@ import br.com.muxe.minigame.api.match.Match;
 import br.com.muxe.minigame.api.match.Participant;
 import br.com.muxe.minigame.api.match.TeamStatus;
 import br.com.muxe.minigame.api.settings.BoardSettings;
+import br.com.muxe.minigame.api.settings.BoardVariant;
 import br.com.muxe.minigame.api.timeline.Timeline.Upcoming;
 import br.com.muxe.minigame.engine.team.TeamColor;
 import java.util.ArrayList;
@@ -27,15 +28,26 @@ public final class MatchBoard {
         return settings.title();
     }
 
+    public String title(Optional<String> variant) {
+        return variant.map(settings.variants()::get).map(BoardVariant::title).orElse(settings.title());
+    }
+
     public List<String> lines(Match match, UUID viewer, Optional<Upcoming> upcoming, Map<String, String> extra) {
         return lines(match, viewer, Language.DEFAULT, match.mode().displayName(), upcoming, extra);
     }
 
     public List<String> lines(Match match, UUID viewer, Language language, String modeName, Optional<Upcoming> upcoming, Map<String, String> extra) {
+        return lines(match, viewer, language, modeName, upcoming, extra, Optional.empty());
+    }
+
+    public List<String> lines(Match match, UUID viewer, Language language, String modeName, Optional<Upcoming> upcoming, Map<String, String> extra,
+                              Optional<String> variant) {
+        Optional<BoardVariant> chosen = variant.map(settings.variants()::get);
         List<String> template = switch (match.phase()) {
             case WAITING -> settings.waiting();
             case STARTING -> settings.starting();
-            case PLAYING, ENDING -> match.teams().size() >= EIGHT_TEAMS ? settings.playingEightTeams() : settings.playing();
+            case PLAYING, ENDING -> chosen.map(BoardVariant::playing)
+                .orElseGet(() -> match.teams().size() >= EIGHT_TEAMS ? settings.playingEightTeams() : settings.playing());
         };
         return fill(template, match, viewer, language, modeName, upcoming, extra);
     }
@@ -76,7 +88,11 @@ public final class MatchBoard {
                     .orElse(settings.noEvent()));
                 continue;
             }
-            String filled = line
+            String filled = line;
+            for (Map.Entry<String, String> placeholder : extra.entrySet()) {
+                filled = filled.replace("{" + placeholder.getKey() + "}", placeholder.getValue());
+            }
+            filled = filled
                 .replace("{code}", match.label())
                 .replace("{map}", match.arena().displayName())
                 .replace("{players}", String.valueOf(match.players().size()))
@@ -86,10 +102,11 @@ public final class MatchBoard {
                 .replace("{winstreak}", "0")
                 .replace("{kills}", String.valueOf(player.map(Participant::kills).orElse(0)))
                 .replace("{final-kills}", String.valueOf(player.map(Participant::finalKills).orElse(0)));
-            for (Map.Entry<String, String> placeholder : extra.entrySet()) {
-                filled = filled.replace("{" + placeholder.getKey() + "}", placeholder.getValue());
+            if (line.contains("{") && filled.contains("\n")) {
+                lines.addAll(List.of(filled.split("\n")));
+            } else {
+                lines.add(filled);
             }
-            lines.add(filled);
         }
         return lines;
     }

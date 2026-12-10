@@ -98,7 +98,8 @@ public final class RuntimeFixtures {
         Map.entry("reconnected", "{player} voltou"),
         Map.entry("team-eliminated", "{team} eliminado"),
         Map.entry("match-started", "Começou!"),
-        Map.entry("result", List.of("Vencedor: {team}", "{top-final-kills}")),
+        Map.entry("result", List.of("Vencedor: {team}", "{winners} venceu.", "{top-final-kills}")),
+        Map.entry("end-subtitle", "{winners} &evenceu!"),
         Map.entry("result-draw", "Empate em {time}"),
         Map.entry("result-nobody", "ninguém"),
         Map.entry("result-rank-1", "1. {player} {score}"),
@@ -192,8 +193,15 @@ public final class RuntimeFixtures {
         return new MatchEnvironment(settings(), rules, MESSAGES, clock, new Random(3), MatchEvents.NONE, TeamPreferences.NONE);
     }
 
-    public static MatchEnvironment environment(MutableClock clock, MatchRules rules, String config) {
-        return new MatchEnvironment(MatchSettings.from(yaml(config)), rules, MESSAGES, clock, new Random(3), MatchEvents.NONE, TeamPreferences.NONE);
+    public static MatchEnvironment environment(MutableClock clock, MatchRules rules, String overrides) {
+        YamlConfiguration config = yaml(CONFIG);
+        YamlConfiguration changed = yaml(overrides);
+        for (String key : changed.getKeys(true)) {
+            if (!changed.isConfigurationSection(key)) {
+                config.set(key, changed.get(key));
+            }
+        }
+        return new MatchEnvironment(MatchSettings.from(config), rules, MESSAGES, clock, new Random(3), MatchEvents.NONE, TeamPreferences.NONE);
     }
 
     public static MatchEnvironment environment(MutableClock clock, MatchRules rules, PartyGroups parties) {

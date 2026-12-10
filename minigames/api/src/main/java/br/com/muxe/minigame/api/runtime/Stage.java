@@ -71,7 +71,7 @@ public interface Stage {
 
     void erase(Point first, Point second);
 
-    void endTitle(UUID id, boolean won);
+    void endTitle(UUID id, boolean won, String subtitle);
 
     void rememberReturn(UUID id, Duration timeToLive);
 

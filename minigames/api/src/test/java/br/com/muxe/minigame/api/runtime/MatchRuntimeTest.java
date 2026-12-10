@@ -187,6 +187,10 @@ class MatchRuntimeTest {
         MatchRuntime<RecordingState> runtime = new MatchRuntime<>(match, stage, RuntimeFixtures.environment(clock, MatchRules.defaults("mxt"), """
             countdown:
               seconds: 5
+              titles:
+                '10': ""
+                '5': ""
+                '1': ""
               subtitles:
                 '5': "&a5..."
                 '2': "&a2..."
@@ -247,7 +251,8 @@ class MatchRuntimeTest {
         assertThat(match.phase()).isEqualTo(MatchPhase.ENDING);
         assertThat(stage.messagesOf(blue)).contains("§cred morreu para §9blue", "Vermelho eliminado");
         assertThat(stage.endTitles).containsEntry(blue, true).containsEntry(red, false);
-        assertThat(stage.centered.get(blue)).containsExactly("Vencedor: Azul", "1. blue 1");
+        assertThat(stage.centered.get(blue)).containsExactly("Vencedor: Azul", "§9blue venceu.", "1. blue 1");
+        assertThat(stage.endSubtitles).containsEntry(blue, "§9blue §evenceu!").containsEntry(red, "§9blue §evenceu!");
         assertThat(stage.items.get(blue)).extracting("material").containsExactly("PAPER", "BED");
         assertThat(runtime.state().winner).contains(match.player(blue).orElseThrow().team());
     }
