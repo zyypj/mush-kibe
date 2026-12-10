@@ -77,4 +77,12 @@ class SidebarTextTest {
         assertThat(text.prefix()).hasSizeLessThanOrEqualTo(SidebarText.MAX_PART);
         assertThat(text.suffix()).hasSizeLessThanOrEqualTo(SidebarText.MAX_PART).doesNotEndWith("§");
     }
+
+    @Test
+    void aMapNameWithAnAccentKeepsEveryWordAcrossThePrefixAndSuffix() {
+        SidebarText.SidebarLine line = SidebarText.layout("§fMapa: §aCasa na Árvore", "§2");
+
+        assertThat(line.prefix()).isEqualTo("§fMapa: §aCasa n");
+        assertThat(line.suffix()).isEqualTo("§aa Árvore");
+    }
 }
