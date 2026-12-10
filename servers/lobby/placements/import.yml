@@ -144,6 +144,7 @@ npcs:
       pitch: 0.0
   thebridge:
     group: duels
+    menu: the_bridge
     name: "THE BRIDGE"
     skin-name: ""
     skin:

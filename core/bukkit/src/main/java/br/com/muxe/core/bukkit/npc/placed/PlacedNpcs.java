@@ -1,5 +1,6 @@
 package br.com.muxe.core.bukkit.npc.placed;
 
+import br.com.muxe.core.bukkit.menu.button.MenuOpener;
 import br.com.muxe.core.bukkit.network.GameConnector;
 import br.com.muxe.core.bukkit.npc.Npc;
 import br.com.muxe.core.bukkit.npc.NpcLabelLayout;
@@ -13,6 +14,7 @@ import br.com.muxe.core.common.cooldown.SpamDecision;
 import br.com.muxe.core.common.cooldown.SpamGuard;
 import br.com.muxe.core.common.language.domain.Localized;
 import br.com.muxe.core.common.placement.domain.HeldItem;
+import br.com.muxe.core.common.placement.domain.NpcAction;
 import br.com.muxe.core.common.placement.domain.NpcPlacement;
 import br.com.muxe.core.common.placement.domain.SkinTexture;
 import java.util.List;
@@ -34,22 +36,24 @@ public final class PlacedNpcs {
     private final SpamGuard spam;
     private final MessageCatalog messages;
     private final Consumer<Player> openShop;
+    private final MenuOpener menus;
     private final NpcService service;
     private final Reconciler<NpcPlacement> shown = new Reconciler<>(NpcPlacement::id);
     private final Map<String, NpcPlacement> byId = new ConcurrentHashMap<>();
 
     public PlacedNpcs(Plugin plugin, GameConnector games, NpcLines lines, NpcLabelLayout layout, SpamGuard spam, MessageCatalog messages, Consumer<Player> openShop) {
-        this(plugin, games, Localized.same(lines), layout, spam, messages, openShop);
+        this(plugin, games, Localized.same(lines), layout, spam, messages, openShop, MenuOpener.NONE);
     }
 
     public PlacedNpcs(Plugin plugin, GameConnector games, Localized<NpcLines> lines, NpcLabelLayout layout, SpamGuard spam, MessageCatalog messages,
-                      Consumer<Player> openShop) {
+                      Consumer<Player> openShop, MenuOpener menus) {
         this.plugin = plugin;
         this.games = games;
         this.lines = lines;
         this.spam = spam;
         this.messages = messages;
         this.openShop = openShop;
+        this.menus = menus;
         this.service = NpcService.startForViewers(plugin, layout, this::linesOf);
         this.service.onClick(this::clicked);
     }
@@ -103,7 +107,7 @@ public final class PlacedNpcs {
         if (placement == null) {
             return List.of();
         }
-        return lines.in(messages.language(viewer)).render(placement, games.players(placement.action().target()));
+        return lines.in(messages.language(viewer)).render(placement, games.players(placement.action().group()));
     }
 
     private void clicked(Player player, Npc npc) {
@@ -121,10 +125,20 @@ public final class PlacedNpcs {
             }
             case GAME -> {
                 if (allowed(player)) {
-                    games.connect(player, placement.action().target(), placement.name());
+                    play(player, placement);
                 }
             }
         }
+    }
+
+    private void play(Player player, NpcPlacement placement) {
+        if (!openedMenu(menus, player, placement.action())) {
+            games.connect(player, placement.action().group(), placement.name());
+        }
+    }
+
+    static boolean openedMenu(MenuOpener menus, Player player, NpcAction action) {
+        return !action.menu().isBlank() && menus.open(player, action.group(), action.menu());
     }
 
     private boolean allowed(Player player) {

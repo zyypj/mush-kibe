@@ -29,7 +29,7 @@ NPCs and text holograms that staff place by command, on any server. They live in
 
 | Action | Word | Lines above the NPC | Click |
 |---|---|---|---|
-| Game | The group, such as `skywars` | `npcs.lines.game`: `&b&l{name}`, `&e{players} jogando` | Sends the player to the game's lobby, or to the least loaded server of the group when it has no lobby, like the [game selector](../hotbar/README.md#game-selector), or answers `&cNenhuma sala de &f{name} &cdisponível no momento.` |
+| Game | The group, such as `skywars`, optionally followed by `:` and a [play menu](../play-menus/README.md) of that game (`duels:the_bridge`, `bedwars:mode:solo`) | `npcs.lines.game`: `&b&l{name}`, `&e{players} jogando` | Sends the player to the game's lobby, or to the least loaded server of the group when it has no lobby, like the [game selector](../hotbar/README.md#game-selector), or answers `&cNenhuma sala de &f{name} &cdisponível no momento.` With a menu, it opens that menu on the server where the player is, and sends them to the game when the game has no such menu. |
 | Shop | `loja` | `npcs.lines.shop`: `&b&l{name}`, `&eClique para abrir a loja` | Opens the [shop](../shop/README.md) on the Ranks tab. |
 | None | `nenhuma` | `npcs.lines.none`: `&b&l{name}` | Nothing. |
 
@@ -95,7 +95,7 @@ registers:
       pitch: 0.0
 ```
 
-`lines` and `hand` are optional: without `lines` the NPC shows the lines of its action, and without `hand` it holds nothing. An NPC with a `skin-name` and no `skin` gets the skin of that original player name from Mojang during the import; when the name has no skin or Mojang does not answer, it keeps the default skin with a warning in the log. An empty `skin-name` keeps the default skin. Broken entries are skipped with a warning. Entries with an id that already exists replace it. If saving fails, the file stays and the import runs again on the next start. Put the file on one server of the group only.
+`menu` is optional and adds a play menu to the `group` of a game NPC (`group: duels` and `menu: the_bridge`). `lines` and `hand` are optional: without `lines` the NPC shows the lines of its action, and without `hand` it holds nothing. An NPC with a `skin-name` and no `skin` gets the skin of that original player name from Mojang during the import; when the name has no skin or Mojang does not answer, it keeps the default skin with a warning in the log. An empty `skin-name` keeps the default skin. Broken entries are skipped with a warning. Entries with an id that already exists replace it. If saving fails, the file stays and the import runs again on the next start. Put the file on one server of the group only.
 
 ## Commands
 
@@ -159,7 +159,7 @@ Without arguments, or with missing or extra words, each command shows its usage.
 
 | Table | Content |
 |---|---|
-| `core.npc_placements` | `server_group`, `id`, position (`world`, `x`, `y`, `z`, `yaw`, `pitch`), `name`, `action` (`NONE`, `GAME`, `SHOP`), `action_target` (the game group, empty otherwise), `skin_name`, `skin_value`, `skin_signature`, `lines` (text array, empty for the lines of the action), `hand_material` and `hand_data` (the item in hand, no material for none). |
+| `core.npc_placements` | `server_group`, `id`, position (`world`, `x`, `y`, `z`, `yaw`, `pitch`), `name`, `action` (`NONE`, `GAME`, `SHOP`), `action_target` (the game group, with `:<menu>` when the NPC opens a play menu, empty otherwise), `skin_name`, `skin_value`, `skin_signature`, `lines` (text array, empty for the lines of the action), `hand_material` and `hand_data` (the item in hand, no material for none). |
 | `core.hologram_placements` | `server_group`, `id`, position, `lines` (text array, empty string for a blank line). |
 | `core.register_placements` | Cash registers, see [Shop](../shop/README.md#data). |
 | `core.social_head_placements` | Social media heads, see [Social media heads](../social-heads/README.md#data). |
@@ -183,7 +183,8 @@ Commands and queries: `SavePlacementCommand`, `RemovePlacementCommand` (fails wi
 
 ## Acceptance criteria
 
-- [x] NPC actions are read from one word: `loja`, `nenhuma` or a game group; only game actions keep a target.
+- [x] NPC actions are read from one word: `loja`, `nenhuma` or a game group, optionally with `:<menu>`; only game actions keep a target (`PlacementTest`).
+- [x] A game NPC with a menu opens that play menu, and sends the player to the game without one or when the game has no such menu (`PlacedNpcsTest`).
 - [x] Ids are short lowercase words; hologram lines are numbered from 1 and a hologram keeps at least one line.
 - [x] NPCs, holograms and registers survive a round trip through PostgreSQL; saving again replaces, and other groups stay apart.
 - [x] A change on one server shows up on every server of the group, removals too, and a server loads what was placed before it started.

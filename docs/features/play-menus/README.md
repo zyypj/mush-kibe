@@ -28,7 +28,7 @@ The menus that start a game: a game's mode menus, its map menu and the menu of a
 - **Map menu** (`maps`): the arenas of the mode that the game servers publish, paged in `slots`, each with its available and total rooms. With `favourite` set (BedWars), favourites come first and are saved per game in `core.favourite_maps`: right click adds or removes one, `random` joins a random favourite (`map-no-favourites` without any) and `search` filters by a name typed in the chat (accents ignored; `map-search`, `map-search-none`). Duels has neither. The map menu has `Voltar` when opened from a mode menu.
 - **Challenges**: `/duel` opens the Duels menu of all modes; a mode or map chosen there challenges the player instead of joining, and `game` buttons answer `challenge-mode-unavailable`.
 - **Jogar novamente**: on a game server, `Jogar novamente` opens the BedWars mode menu, and the Duels map menu when the player chooses the map again.
-- **Game selector and NPCs**: a game selector button with `game` and `menu` (`menu: the_bridge`, or `menu: mode:solo` for a mode menu) opens that menu on every server; without `menu`, or with a menu the game does not have, it sends the player to the game. The NPCs of the BedWars and Duels lobbies open the same menus.
+- **Game selector and NPCs**: a game selector button with `game` and `menu` (`menu: the_bridge`, or `menu: mode:solo` for a mode menu) opens that menu on every server; without `menu`, or with a menu the game does not have, it sends the player to the game. The NPCs of the BedWars and Duels lobbies open the same menus, and so does a main lobby NPC whose action names a menu (`duels:the_bridge`, see [NPCs](../npcs-and-holograms/README.md)).
 
 ## Commands
 
@@ -75,6 +75,7 @@ None.
 ## Integrations
 
 - [Hotbar](../hotbar/README.md): game selector buttons with `menu`.
+- [NPCs and holograms](../npcs-and-holograms/README.md): game NPCs whose action names a menu.
 - [Duels](../duels/README.md) and [BedWars](../bedwars/README.md): NPCs, `/duel`, the kit editor and `Jogar novamente` open these menus.
 - [Minigame API](../../architecture/minigame-api/README.md): matchmaking (`MatchConnector`, `RoomDirectory`).
 

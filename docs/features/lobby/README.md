@@ -68,13 +68,13 @@ Twelve game NPCs stand in a row in front of the spawn, from x 12.5 to -9.5 at y 
 | DUELS | `duels` | `duels` | Diamond sword | `&d&lNOVIDADE!`, name, count |
 | BED WARS | `bedwars` | `bedwars` | Bed | name, count |
 | SKY WARS | `skywars` | `skywars` | Eye of ender | name, count |
-| THE BRIDGE | `thebridge` | `duels` | White stained clay | name, count |
+| THE BRIDGE | `thebridge` | `duels`, opening the `the_bridge` [play menu](../play-menus/README.md) | White stained clay | name, count |
 | PARTY | `party` | `party` | Cake | name, count |
 | HIDE AND SEEK | `hideandseek` | `hideandseek` | Melon block | name, count |
 | CTF | `ctf` | `ctf` | Red wool | name, count |
 
 - They are ordinary game NPCs of the `lobby` group, so `lobby-1`, `lobby-2` and every later lobby show them.
-- They live in `servers/lobby/placements/import.yml`, in the [import format](../npcs-and-holograms/README.md#importing-old-placements). The group of each NPC is its `group` key; change it there before importing, or later with `/npc acao <id> <group>`.
+- They live in `servers/lobby/placements/import.yml`, in the [import format](../npcs-and-holograms/README.md#importing-old-placements). The group of each NPC is its `group` key, and `menu` the play menu it opens; change them there before importing, or later with `/npc acao <id> <group>` or `/npc acao <id> <group>:<menu>`.
 - Skins: every NPC wears the skin of its reference NPC, stored in `import.yml` as the signed Mojang texture (`skin.value` and `skin.signature`), which [Legal](../../legal/README.md) allows. To change one, run `/npc skin <id> <name>`, or edit the `skin` of the entry and import again.
 
 #### Placing them

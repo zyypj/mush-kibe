@@ -28,7 +28,7 @@ Os menus que começam um jogo: os menus de modos de um jogo, o menu de mapas e o
 - **Menu de mapas** (`maps`): as arenas do modo que os servidores do jogo publicam, em páginas nos `slots`, cada uma com as salas disponíveis e o total. Com `favourite` definido (BedWars), os favoritos vêm primeiro e ficam salvos por jogo em `core.favourite_maps`: botão direito adiciona ou remove um, `random` entra num favorito aleatório (`map-no-favourites` sem nenhum) e `search` filtra pelo nome digitado no chat (sem diferenciar acentos; `map-search`, `map-search-none`). O Duels não tem nenhum dos dois. O menu de mapas tem `Voltar` quando aberto a partir de um menu de modo.
 - **Desafios**: `/duel` abre o menu de todos os modos do Duels; um modo ou mapa escolhido ali desafia o jogador em vez de entrar, e os botões `game` respondem `challenge-mode-unavailable`.
 - **Jogar novamente**: num servidor de partida, `Jogar novamente` abre o menu do modo do BedWars, e o menu de mapas do Duels quando o jogador escolhe o mapa de novo.
-- **Seletor de jogos e NPCs**: um botão do seletor de jogos com `game` e `menu` (`menu: the_bridge`, ou `menu: mode:solo` para um menu de modo) abre esse menu em qualquer servidor; sem `menu`, ou com um menu que o jogo não tem, manda o jogador para o jogo. Os NPCs dos lobbies de BedWars e Duels abrem os mesmos menus.
+- **Seletor de jogos e NPCs**: um botão do seletor de jogos com `game` e `menu` (`menu: the_bridge`, ou `menu: mode:solo` para um menu de modo) abre esse menu em qualquer servidor; sem `menu`, ou com um menu que o jogo não tem, manda o jogador para o jogo. Os NPCs dos lobbies de BedWars e Duels abrem os mesmos menus, assim como um NPC do lobby principal cuja ação indica um menu (`duels:the_bridge`, veja [NPCs](../npcs-and-holograms/README.pt-BR.md)).
 
 ## Comandos
 
@@ -75,6 +75,7 @@ Nenhuma.
 ## Integrações
 
 - [Hotbar](../hotbar/README.pt-BR.md): botões do seletor de jogos com `menu`.
+- [NPCs e hologramas](../npcs-and-holograms/README.pt-BR.md): NPCs de jogo cuja ação indica um menu.
 - [Duels](../duels/README.pt-BR.md) e [BedWars](../bedwars/README.pt-BR.md): NPCs, `/duel`, o editor de kit e `Jogar novamente` abrem estes menus.
 - [API de minigames](../../architecture/minigame-api/README.pt-BR.md): matchmaking (`MatchConnector`, `RoomDirectory`).
 

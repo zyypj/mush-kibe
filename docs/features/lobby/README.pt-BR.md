@@ -71,13 +71,13 @@ Doze NPCs de jogo ficam em fila na frente do spawn, do x 12.5 ao -9.5 no y 33.37
 | DUELS | `duels` | `duels` | Espada de diamante | `&d&lNOVIDADE!`, nome, contagem |
 | BED WARS | `bedwars` | `bedwars` | Cama | nome, contagem |
 | SKY WARS | `skywars` | `skywars` | Olho do fim | nome, contagem |
-| THE BRIDGE | `thebridge` | `duels` | Argila tingida branca | nome, contagem |
+| THE BRIDGE | `thebridge` | `duels`, abrindo o [menu de jogar](../play-menus/README.pt-BR.md) `the_bridge` | Argila tingida branca | nome, contagem |
 | PARTY | `party` | `party` | Bolo | nome, contagem |
 | HIDE AND SEEK | `hideandseek` | `hideandseek` | Bloco de melancia | nome, contagem |
 | CTF | `ctf` | `ctf` | Lã vermelha | nome, contagem |
 
 - São NPCs de jogo comuns do grupo `lobby`, então o `lobby-1`, o `lobby-2` e todo lobby que vier depois os mostram.
-- Eles ficam no `servers/lobby/placements/import.yml`, no [formato de importação](../npcs-and-holograms/README.pt-BR.md#importando-o-que-já-existia). O grupo de cada NPC é a chave `group`; troque ali antes de importar, ou depois com `/npc acao <id> <grupo>`.
+- Eles ficam no `servers/lobby/placements/import.yml`, no [formato de importação](../npcs-and-holograms/README.pt-BR.md#importando-o-que-já-existia). O grupo de cada NPC é a chave `group`, e `menu` o menu de jogar que ele abre; troque ali antes de importar, ou depois com `/npc acao <id> <grupo>` ou `/npc acao <id> <grupo>:<menu>`.
 - Skins: todo NPC usa a skin do NPC de referência, guardada no `import.yml` como a textura assinada da Mojang (`skin.value` e `skin.signature`), o que o [Jurídico](../../legal/README.pt-BR.md) permite. Para trocar, use `/npc skin <id> <nome>`, ou mude o `skin` da entrada e importe de novo.
 
 #### Colocando os NPCs

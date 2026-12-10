@@ -140,12 +140,18 @@ public final class PlacementImport {
             id,
             position(section, "location").orElseThrow(() -> new IllegalArgumentException("missing location")),
             section.getString("name", id),
-            NpcAction.parse(section.getString("group", NpcAction.NONE_WORD)),
+            action(section),
             section.getString("skin-name", ""),
             skin,
             section.getStringList("lines"),
             hand(section)
         );
+    }
+
+    private static NpcAction action(ConfigurationSection section) {
+        NpcAction action = NpcAction.parse(section.getString("group", NpcAction.NONE_WORD));
+        String menu = section.getString("menu", "");
+        return action.type() == NpcAction.Type.GAME ? NpcAction.game(action.group(), menu) : action;
     }
 
     private static Optional<HeldItem> hand(ConfigurationSection section) {

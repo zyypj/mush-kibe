@@ -51,7 +51,7 @@ class GameNpcImportTest {
     @Test
     void everyNpcSendsPlayersToItsGameGroup() {
         Map<String, String> groups = new LinkedHashMap<>();
-        npcs.forEach(npc -> groups.put(npc.name(), npc.action().target()));
+        npcs.forEach(npc -> groups.put(npc.name(), npc.action().group()));
 
         assertThat(npcs).allSatisfy(npc -> assertThat(npc.action().type()).isEqualTo(NpcAction.Type.GAME));
         assertThat(groups).containsExactly(
@@ -68,6 +68,8 @@ class GameNpcImportTest {
             Map.entry("HIDE AND SEEK", "hideandseek"),
             Map.entry("CTF", "ctf")
         );
+        assertThat(npcs).filteredOn(npc -> !npc.action().menu().isBlank()).extracting(npc -> npc.id() + "=" + npc.action().menu())
+            .containsExactly("thebridge=the_bridge");
     }
 
     @Test

@@ -138,6 +138,7 @@ class PlacementImportTest {
             "  pvp:",
             "    group: pvp",
             "    name: PVP",
+            "    menu: arena",
             "    location:",
             "      world: lobby",
             "      x: 8.5",
@@ -152,7 +153,7 @@ class PlacementImportTest {
         assertThat(placements).containsExactly(
             new NpcPlacement("lobby", "ctf", new Position("lobby", -9.5, 33.375, 1.5, -151.875f, 0), "CTF", NpcAction.game("ctf"), "", Optional.empty(),
                 List.of("&d&lNOVIDADE!", "&b&l{name}"), Optional.of(new HeldItem("WOOL", 14))),
-            new NpcPlacement("lobby", "pvp", new Position("lobby", 8.5, 33.375, 3.5, 163.125f, 0), "PVP", NpcAction.game("pvp"), "", Optional.empty())
+            new NpcPlacement("lobby", "pvp", new Position("lobby", 8.5, 33.375, 3.5, 163.125f, 0), "PVP", NpcAction.game("pvp", "arena"), "", Optional.empty())
         );
     }
 

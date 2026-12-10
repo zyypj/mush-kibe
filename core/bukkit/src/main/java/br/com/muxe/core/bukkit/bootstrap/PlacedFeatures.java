@@ -100,7 +100,7 @@ final class PlacedFeatures {
         GameConnector games = new GameConnector(core.servers(), core.network(), core.mainThread(), messages);
         ShopAccess shopAccess = new ShopAccess(shop.map(Shop::service), messages);
         PlacedNpcs npcs = new PlacedNpcs(plugin, games, core.texts().map(root -> NpcLines.from(root.getConfigurationSection("npcs.lines"))),
-            NpcLabelLayout.from(config.getConfigurationSection("npcs.labels")), spam, messages, shopAccess::open);
+            NpcLabelLayout.from(config.getConfigurationSection("npcs.labels")), spam, messages, shopAccess::open, core.play().menus()::open);
         PlacedHolograms holograms = new PlacedHolograms(plugin,
             config.getDouble("holograms.top", 2.0),
             config.getDouble("holograms.line-spacing", TextHolograms.DEFAULT_LINE_SPACING));

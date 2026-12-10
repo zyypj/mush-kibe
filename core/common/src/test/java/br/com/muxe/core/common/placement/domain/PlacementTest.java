@@ -21,6 +21,22 @@ class PlacementTest {
     }
 
     @Test
+    void aGameActionCanNameAPlayMenuOfItsGroup() {
+        NpcAction bridge = NpcAction.game("duels", "the_bridge");
+        NpcAction solo = NpcAction.parse("BedWars:mode:solo");
+
+        assertThat(bridge).isEqualTo(NpcAction.parse("duels:the_bridge"));
+        assertThat(bridge.group()).isEqualTo("duels");
+        assertThat(bridge.menu()).isEqualTo("the_bridge");
+        assertThat(bridge.describe()).isEqualTo("duels:the_bridge");
+        assertThat(solo.group()).isEqualTo("bedwars");
+        assertThat(solo.menu()).isEqualTo("mode:solo");
+        assertThat(NpcAction.game("skywars", "")).isEqualTo(NpcAction.game("skywars"));
+        assertThat(NpcAction.game("skywars").menu()).isEmpty();
+        assertThatThrownBy(() -> NpcAction.parse(":the_bridge")).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
     void onlyGameActionsKeepATarget() {
         assertThat(new NpcAction(NpcAction.Type.SHOP, "ignored").target()).isEmpty();
         assertThatThrownBy(() -> new NpcAction(NpcAction.Type.GAME, " ")).isInstanceOf(IllegalArgumentException.class);
