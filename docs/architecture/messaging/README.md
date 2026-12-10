@@ -29,8 +29,8 @@ Reliability decides: Plugin Messaging stops working exactly when a server is emp
 | `transport` | `MessageTransport` with the Redis and in-memory implementations. |
 | `idempotency` | `IdempotencyGuard` and its stores (memory and Redis). |
 | `request` | `PendingRequests` and `RequestTimeoutException`. |
-| `metrics` | `PacketMetrics`. |
-| `bus` | `PacketBus`, `DefaultPacketBus`, `PacketHandler`, `PacketContext`, `PacketMetadata`. |
+| `metrics` | `PacketMetrics` and `RequestOutcome`. |
+| `bus` | `PacketBus`, `DefaultPacketBus`, `PacketHandler`, `PacketContext`, `PacketMetadata`, `Subscription`. |
 
 Feature code only uses `PacketBus`, `PacketType`, `PacketTarget` and its own packet records. Redis is never reached directly.
 
@@ -202,9 +202,13 @@ Packets defined in `core:common` (`br.com.muxe.core.common.network`). Feature pa
 | `auth.status_response` | `AuthStatusResponse` | requester | standard, max age 5 s | Answer to the above, sent only by the proxy the player is on. |
 | `placement.changed` | `PlacementsChangedPacket` | group | standard | NPCs, holograms or cash registers of the group changed; reload them from PostgreSQL. See [NPCs and holograms](../../features/npcs-and-holograms/README.md). |
 | `shop.promotion_changed` | `PromotionChangedPacket` | broadcast | standard | The shop promotion changed; reload it from PostgreSQL. See [Shop](../../features/shop/README.md). |
+| `permission.changed` | `PermissionsChangedPacket` | broadcast | standard | A player's permissions changed (with their id) or ranks, tags, tracks or medals changed (no id); reload them from PostgreSQL. See [Ranks and tags](../../features/ranks-and-tags/README.md#packets). |
 | `player.display` | `PlayerDisplayPacket` | proxy | standard, max age 30 s | A player's nick in their tag colour, for messages the proxy sends about them. |
 | `language.changed` | `LanguageChangedPacket` | proxy | standard, max age 30 s | A player switched language with `/idioma`, so the proxy's own texts follow. See [Language](../../features/language/README.md). |
 | `network.players` | `OnlinePlayersPacket` | broadcast | volatile, 10 s | The names of the authenticated players, every 3 seconds, for tab completion. |
+| `custom_room.catalog` | `CustomRoomCatalogPacket` | group | volatile, 30 s | A game server's custom room options, modes and ready arenas, for the lobbies. See [Custom room](../../features/custom-room/README.md#packets). |
+| `custom_room.create_request` | `CreateCustomRoomRequest` | server | standard, max age 5 s | Ask a game server to open a custom room. |
+| `custom_room.create_reply` | `CreateCustomRoomReply` | requester | standard, max age 5 s | Whether the room was created, and its code. |
 | `party.*` | `PartyActionPacket`, `PartyNoticePacket`, `PartyUpdatedPacket`, `PartyRemovedPacket`, `PartySyncRequest`/`Response`, `PartyGatherRequest`/`Response` | proxy, server, broadcast | standard | The party commands, messages and state. See [Party](../../features/party/README.md#packets). |
 
 ## Metrics

@@ -12,7 +12,7 @@ Each player reads the network in their own language: Portuguese (the default) or
 
 ## How it works
 
-- Every new player starts in Portuguese. `/idioma <português|inglês>` (also `/language`, `/lang`, `/linguagem`) switches the language. The command accepts names and tags with or without accents: `português`, `portugues`, `portuguese`, `pt`, `pt-BR`, `inglês`, `ingles`, `english`, `en`. Without an argument it opens the language menu:
+- Every new player starts in Portuguese. `/idioma <português|inglês>` (also `/language`, `/lang`, `/linguagem`) switches the language. The command accepts names and tags with or without accents: `português`, `portugues`, `portuguese`, `pt`, `br`, `pt-BR`, `inglês`, `ingles`, `english`, `en`, `en-us`. Without an argument it opens the language menu:
   - The menu has 3 rows, with one book per language: `Português` in slot 10 and `English` in slot 11.
   - Each book is written in its own language, so a player who picked the wrong one can still find theirs. Only the title follows the reader: `Selecionar idioma` or `Select language`.
   - The current language glows. Clicking a book closes the menu and switches to that language; clicking the current one answers `language-already`.

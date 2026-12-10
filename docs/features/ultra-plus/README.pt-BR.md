@@ -14,17 +14,18 @@ As vantagens do rank Ultra+: emblemas ao lado do nick, o `Menu do Ultra+` com a 
 ## Como funciona
 
 - **Meses de Ultra+:** toda vez que o rank `ultra+` é dado com tempo, os dias dele somam no total do jogador (30 dias = 1 mês); estender um rank ativo soma só os dias novos. Ultra+ vitalício, ou herdado de um rank vitalício como o Partner, libera tudo. As concessões que já existiam antes desta funcionalidade foram contadas uma vez pela migração.
-- **Emblemas** (4 linhas, `Voltar` no slot 30 para `Meu perfil`): `Nenhum` (barreira, slot 10) e dez emblemas em açúcar: `Coração ❤`, `Flor ✿`, `Yin Yang ☯`, `X ✖`, `Estrela ✦`, `Sorriso ツ` (slots 11 a 16), `Estrelado ✩`, `Seta ⬅`, `Correto ✔` e `Mais +` (slots 19 a 22). Cada um mostra um exemplo do nick com ele (`§5§lULTRA§6+ §5tadeu❤`). O emblema vai logo depois do nick, na cor do nick (`Mais` é sempre dourado), no chat e no TAB (o sufixo da name tag), qualquer que seja a tag exibida, enquanto o jogador for Ultra+.
+- **Emblemas** (4 linhas, `Voltar` no slot 30 para `Meu perfil` quando aberto de lá; o `/emblemas` abre sem `Voltar`): `Nenhum` (barreira, slot 10) e dez emblemas em açúcar: `Coração ❤`, `Flor ✿`, `Yin Yang ☯`, `X ✖`, `Estrela ✦`, `Sorriso ツ` (slots 11 a 16), `Estrelado ✩`, `Seta ⬅`, `Correto ✔` e `Mais +` (slots 19 a 22). Cada um mostra um exemplo do nick com ele (`§5§lULTRA§6+ §5tadeu❤`). O emblema vai logo depois do nick, na cor do nick (`Mais` é sempre dourado), no chat e no TAB (o sufixo da name tag), qualquer que seja a tag exibida, enquanto o jogador for Ultra+.
 - **Menu do Ultra+** (5 linhas, `Voltar` no slot 39 para `Meu perfil`):
   - `Recompensa mensal` (carrinho, slot 12) paga 450 créditos uma vez por mês do calendário no horário de Brasília, diz `Reinicia em <tempo>.` até o próximo mês e `Já resgatado.` ou `Clique para resgatar.`.
   - `Cor do + (/cormais)` (slot 14) abre as cores do `+`.
   - Os níveis de tag na linha 4: `Tag Nível I` (slot 28, incluso), `Tag Nível II` (30, 6 meses, ciano), `Tag Nível III` (32, 12 meses, dourado) e `Tag Nível IV` (34, 24 meses, vermelho). Entre eles, vidros amarelos mostram o progresso para o próximo nível com uma barra de dez traços (um verde a cada 10%) e `Meses necessários: <meses>/<necessários> (<porcentagem>%)`.
   - O nível escolhido pinta o `ULTRA` e o nick da tag Ultra+ (`§b§lULTRA§6+ §btadeu`). O nome da tag segue as mesmas cores de nível e de `+` no `/tag`, nas mensagens do `/tag` e no scoreboard do lobby (`§bUltra§6+`).
-- **Cor do +** (4 linhas, `Voltar` no slot 30 para `Menu do Ultra+`): doze cores do `+` da tag Ultra+, de `Dourado` (incluso) a `Preto` (12 meses), uma a mais por mês.
+- **Cor do +** (4 linhas, `Voltar` no slot 30 para `Menu do Ultra+` quando aberto de lá; o `/cormais` abre sem `Voltar`): doze cores do `+` da tag Ultra+: `Dourado` (incluso), depois `Amarelo` com 2 meses e uma a mais por mês até `Preto` com 12 meses.
 - Um nível, cor ou emblema mostra `Selecionada.`/`Selecionado.` (e brilha) quando escolhido, `Clique para selecionar.` quando liberado e `Bloqueado.` quando o jogador não é Ultra+ ou não tem os meses. Uma escolha que deixou de estar liberada volta para a inclusa.
 - **Voo na sala de espera:** jogadores com `muxe.pregame.fly` (Ultra+) podem voar na sala de espera de qualquer partida; o voo acaba quando a partida começa.
 - **Intervalo do chat:** membros esperam 3 s entre mensagens, Ultra+ (`muxe.chat.fast`) 1 s, e a staff (`muxe.chat.no-cooldown`) nada. Uma mensagem enviada antes da hora não é entregue e responde `messages.chat-cooldown`.
 - **Formato da tag:** jogadores Ultra+ escolhem em `Preferências` > `Formato da tag` como veem a tag de todos os jogadores (chat, TAB e name tag). Veja [Preferências](../preferences/README.pt-BR.md).
+- **Outras vantagens**, descritas nas próprias funcionalidades: o rank `ultra+` herda o `ultra` e tem `muxe.cosmetic.ultraplus` (migração V24) para os [títulos](../titles/README.pt-BR.md) e [cosméticos](../credits/README.pt-BR.md#permissões) `Incluso no ULTRA+`, `muxe.customroom.create` (V19) para as [salas customizadas](../custom-room/README.pt-BR.md) e `muxe.party.open` (V18) para abrir a [party](../party/README.pt-BR.md).
 
 ## Comandos
 
@@ -71,7 +72,7 @@ Não se aplica.
 
 ## Métricas
 
-Não se aplica.
+`muxe_db_transaction_seconds{operation="ultraplus.change_style"|"ultraplus.claim_reward"|"ultraplus.find"}` e `muxe_cqrs_handle_seconds` dos comandos e consultas acima.
 
 ## Integrações
 

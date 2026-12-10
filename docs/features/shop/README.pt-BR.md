@@ -16,6 +16,7 @@ A loja onde os jogadores começam a compra de um rank, créditos ou medalhas, e 
 ### Abrindo a loja
 
 - O `/loja` (`/shop`) abre a loja na aba **Ranks** (`shop.default-category`). Um NPC com a ação `loja` faz o mesmo (veja [NPCs e hologramas](../npcs-and-holograms/README.pt-BR.md)).
+- Um botão de menu com `shop: <categoria>` abre a loja nessa aba (veja [Hotbar](../hotbar/README.pt-BR.md)): o `Nick (/nick)` do `Meu perfil` abre a aba **Ultra+**. Um jogador sem `muxe.customroom.create` que tenta criar uma [sala customizada](../custom-room/README.pt-BR.md) também recebe a aba **Ultra+**.
 - Num servidor cujo tipo não está em `shop.server-kinds`, o `/loja` e os NPCs da loja só respondem `&cA loja não está disponível neste servidor.`
 - Todo menu da loja tem 6 linhas, as abas **Ranks**, **Ultra+**, **Créditos**, **Medalhas** e **Meus pedidos** na primeira linha (a aba aberta brilha), painéis cinza na segunda linha com um painel verde-limão embaixo da aba aberta, e os produtos na quarta linha (slots 28, 30, 32 e 34). A prévia das medalhas mostra o nome do próprio jogador.
 
@@ -46,6 +47,7 @@ Nada é cobrado nem entregue ainda: nenhum pedido é criado, então **Meus pedid
 - Até alguém trocá-la, vale o `shop.promotion` da config (**Enderlore**, com `LOJA`, `RANK ENDERLORE`, `13% DE DESCONTO!`, o preço e `Clique para comprar!`).
 - O `/loja promocao` mostra o produto atual e as linhas numeradas. O `/loja promocao produto <id>` troca o produto (só são aceitos produtos com página própria); `adicionar`, `linha` e `removerlinha` editam as linhas. `{vazio}` cria uma linha em branco e os códigos `&` dão cor.
 - O servidor onde a mudança foi feita a aplica na hora; os outros recebem o `shop.promotion_changed` e a recarregam do PostgreSQL.
+- Enquanto as linhas ainda são as da config, cada jogador as vê no seu idioma (`shop.promotion.lines` do `lang/en.yml` em inglês); linhas trocadas com o `/loja promocao` aparecem como foram escritas para todos.
 - As linhas se empilham para cima: a última linha fica `shop.register.labels.bottom` (2.25625) blocos acima da caixa, e cada linha acima dela é posicionada com `shop.register.labels.gaps`, contados de baixo (0.40625, 0.28125, 0.28125, 0.375), e depois com `shop.register.labels.spacing` (0.28125) para as linhas extras. A linha de baixo fica sempre na mesma altura, então adicionar uma linha empurra as outras para cima.
 
 ## Comandos
@@ -75,7 +77,7 @@ Os ids usam letras minúsculas, números, `-` e `_`, com até 32 caracteres. Os 
 
 ## Configuração
 
-`plugins/Muxe-Core/config.yml`:
+`plugins/Muxe-Core/config.yml`, com o inglês no mesmo caminho em `lang/en.yml`:
 
 | Chave | Padrão | Descrição |
 |---|---|---|
@@ -147,6 +149,5 @@ Comandos e consultas: `ChangePromotionCommand`, `FindPromotionQuery`, e os de po
 
 - A loja ainda não vende nada: não há pedidos, pagamentos, validação de código de apoiador nem ranks, e os papéis de **Vantagens** e os produtos **Ultra+** não fazem nada.
 - Existe uma só promoção para a rede inteira; as caixas não podem mostrar produtos diferentes.
-- A caixa guarda as peças nos eixos do mundo, então movê-la não a gira.
 - O vendedor olha sempre para a mesma direção: a que você olhava quando ele foi colocado.
 - O produto da promoção só é validado no servidor onde o comando rodou; um servidor com outro catálogo abre a loja no lugar.

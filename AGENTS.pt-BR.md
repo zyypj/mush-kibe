@@ -67,3 +67,5 @@ Leia antes de alterar código, nesta ordem:
 - Toda mudança de documentação é feita em inglês e em português, na mesma mudança.
 - Antes de terminar uma tarefa, confira se alguma documentação descreve algo que você mudou (features, pacotes, métricas, configuração, comandos, permissões) e atualize-a.
 - Um novo tipo de pacote, métrica, comando, permissão ou chave de configuração é documentado na feature dona dele.
+- A documentação faz parte de toda mudança, nunca é tarefa para depois. Uma tarefa não está pronta enquanto algum documento ainda descreve o comportamento antigo, incluindo os resumos que apontam para ele: a lista de features em [docs/README.pt-BR.md](docs/README.pt-BR.md), o estado atual em [README.pt-BR.md](README.pt-BR.md), os documentos de arquitetura e os guias de desenvolvimento.
+- Um documento desatualizado encontrado durante o trabalho, mesmo fora da tarefa, é corrigido na mesma branch, num commit `docs` próprio.
