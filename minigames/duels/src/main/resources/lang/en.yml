@@ -109,12 +109,13 @@ kits:
         name: "&6Golden Head"
 
 countdown:
-  titles:
-    '5': "&c5"
-    '4': "&c4"
-    '3': "&c3"
-    '2': "&c2"
-    '1': "&c1"
+  subtitles:
+    '5': "&a5..."
+    '4': "&a4..."
+    '3': "&a3..."
+    '2': "&a2..."
+    '1': "&a1..."
+    '0': "&a&lGO!"
 
 levels:
   badges:
@@ -226,10 +227,10 @@ messages:
   sending-to-room: "&aSending you to {code}..."
   room-joined: "{player} &ejoined the room (&b{players}&e/&b{max}&e)."
   room-left: "{player} &eleft the room (&b{players}&e/&b{max}&e)."
-  countdown: "&eThe duel starts in &c{seconds} &eseconds&e!"
-  countdown-one: "&eThe duel starts in &c1 &esecond&e!"
+  countdown: "&a{seconds}..."
+  countdown-one: "&a1..."
   match-started:
-    - "&eThe duel has started!"
+    - "&a&lGO!"
   health-below-name: "&c❤"
   level-up: "&b&lCONGRATULATIONS &7You reached level {level} &7in &a{family}&7!"
   xp: "&b+{xp} XP &7({family})"

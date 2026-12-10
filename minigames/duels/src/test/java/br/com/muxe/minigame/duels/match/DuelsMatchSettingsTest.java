@@ -2,10 +2,13 @@ package br.com.muxe.minigame.duels.match;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import br.com.muxe.core.bukkit.effect.SoundCue;
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
 import br.com.muxe.core.common.language.domain.Language;
 import br.com.muxe.minigame.api.settings.MatchSettings;
+import br.com.muxe.minigame.api.settings.StartLength;
 import br.com.muxe.minigame.duels.DuelsPlugin;
+import org.bukkit.Sound;
 import org.junit.jupiter.api.Test;
 
 class DuelsMatchSettingsTest {
@@ -21,5 +24,21 @@ class DuelsMatchSettingsTest {
             assertThat(settings.waitingHotbar().leave().slot()).isEqualTo(8);
             assertThat(settings.lobbyGroup()).isEqualTo("duels-lobby");
         }
+    }
+
+    @Test
+    void everyDuelStartsFiveSecondsAfterTheRoomFillsWithTheRecordedCountdown() {
+        MatchSettings portuguese = MatchSettings.from(texts.in(Language.PORTUGUESE));
+        MatchSettings english = MatchSettings.from(texts.in(Language.ENGLISH));
+
+        assertThat(portuguese.startLength()).isEqualTo(new StartLength(5, 5));
+        assertThat(portuguese.countdownTitles().at(5)).isEmpty();
+        assertThat(portuguese.countdownSubtitles().at(5)).contains("&a5...");
+        assertThat(portuguese.countdownSubtitles().at(0)).contains("&a&lVAI!");
+        assertThat(english.countdownSubtitles().at(0)).contains("&a&lGO!");
+        assertThat(english.countdownSubtitles().at(1)).contains("&a1...");
+        assertThat(portuguese.sounds().countdown()).contains(new SoundCue(Sound.NOTE_PLING, 1f, 1f));
+        assertThat(portuguese.countdownPitches().at(2, portuguese.sounds().countdown())).contains(new SoundCue(Sound.NOTE_PLING, 1f, 1.6f));
+        assertThat(portuguese.sounds().matchStart()).contains(new SoundCue(Sound.LEVEL_UP, 1f, 1f));
     }
 }

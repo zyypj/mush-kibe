@@ -42,6 +42,7 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 - Every family has its own time limit (`families.<id>.time-limit-seconds`) and knockback (`knockback.modes.<id>`, falling back to `knockback.default`).
 - Kits live under `kits`. Sumô and Sky Wars have none (Sky Wars items come from the chests); Boxing is a diamond sword; Lava is soups only.
 - Sopa and HG Simulator are played on other servers and show as coming soon for now.
+- Every duel starts 5 seconds after the room fills (`countdown.seconds`): `5...` to `1...` in green in the chat and as the subtitle, a pling that rises in pitch each second, then `VAI!` with the level-up sound.
 
 ### Levels
 

@@ -42,6 +42,7 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 - Cada família tem o seu tempo limite (`families.<id>.time-limit-seconds`) e o seu knockback (`knockback.modes.<id>`, com `knockback.default` quando não houver).
 - Os kits ficam em `kits`. Sumô e Sky Wars não têm kit (os itens do Sky Wars vêm dos baús); Boxing é uma espada de diamante; Lava é só sopa.
 - Sopa e HG Simulator são jogados em outros servidores e, por enquanto, aparecem como em breve.
+- Todo duelo começa 5 segundos depois que a sala lota (`countdown.seconds`): `5...` a `1...` em verde no chat e no subtítulo, um pling que sobe de tom a cada segundo e então `VAI!` com o som de level up.
 
 ### Níveis
 
