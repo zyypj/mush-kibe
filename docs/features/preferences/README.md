@@ -18,6 +18,7 @@ The `Preferências` menu of `Meu perfil`, where each player chooses how the netw
 - **Geral:** `Bate-papo` (slot 29, on), `Confirmar voltar para o lobby` (31, off) and `Formato da tag` (33, Ultra+ only), which opens the `Formato da tag` menu.
 - **Social:** `Mensagens privadas` (28, Público), `Convite para party` (30, on), `Convite para clan` (32, on) and `Pedidos de amizade` (34, on).
 - **Privacidade:** `Visibilidade de estatísticas` (29, on), `Site: Mostrar Discord` (31, on) and `Site: Congelar estatísticas` (33, on).
+- **Outside this menu:** `show-own-title` (on) is the `Ver próprio título` toggle of the `Títulos` menu of the [titles](../titles/README.md).
 - **Formato da tag:** 3 rows, `Voltar` at slot 21 (`Para Preferências`). Six dyes on slots 10 to 15: `Padrão` (white dye, for everyone), `Cor` (orange), `Colchetes (Maiúsculo)` (magenta), `Colchetes (Normal)` (light blue), `Padrão (Branco)` (yellow) and `Padrão (Cinza)` (lime), the last five `Exclusivo para ULTRA+`. Each one shows an example with the viewer's own tag (`§5§lULTRA§6+ §5tadeu`, `§5tadeu§6+`, `§5[ULTRA§6+§5] tadeu`, `§5[Ultra§6+§5] tadeu`, `§5§lULTRA§6+ §ftadeu`, `§5§lULTRA§6+ §7tadeu`) and `Selecionado.` (glowing), `Clique para selecionar.` or, for a player without Ultra+, `Bloqueado.`; clicking a locked one answers `messages.ultra-plus-only`.
 - **What the format changes:** only what the player who chose it sees. Every player's tag is shown in that format in the chat, in the TAB and in the name tag above the head:
   - `Cor`: no prefix, the nick in the tag color, followed by the colored end of the tag name (the `+` of Ultra+).
@@ -74,6 +75,7 @@ None.
 
 - [Hotbar](../hotbar/README.md): `Preferências` of `Meu perfil`.
 - [Statistics](../statistics/README.md): `Visibilidade de estatísticas`.
+- [Titles](../titles/README.md): `Ver próprio título`.
 - [Party](../party/README.md): `Convite para party`, checked by the proxy.
 - `MuxeCore.preferences()` gives other plugins the loaded preferences of online players (`of`) and of anyone (`load`).
 

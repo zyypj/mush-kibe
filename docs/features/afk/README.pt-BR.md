@@ -18,11 +18,11 @@ Jogadores que não são VIP e ficam parados por 5 minutos em um lobby são levad
 - Um jogador conta como ativo ao chegar e sempre que anda, pula, fala no chat, usa um comando, clica em um bloco ou no ar, ou clica em um inventário. Só virar a cabeça, ou cair reto para baixo, não conta.
 - Uma vez por segundo (`afk.check-interval`) o lobby procura jogadores sem atividade há 5 minutos (`afk.idle-after`). Jogadores com `muxe.afk.bypass` ficam de fora; o VIP e todo cargo acima dele têm essa permissão (ela é dada ao `vip`, então `mvp`, `pro`, `ultra`, os partners e a staff herdam; o `admin` tem `*`).
 - Um jogador parado é enviado ao servidor menos cheio do grupo `afk` (`afk.server-group`) com espaço, sem mensagem. Antes disso, o lobby guarda em qual servidor ele está (`afk:return:<jogador>` no `MuxeCore.store()`, por `afk.origin-ttl`, 12 horas).
-- Quando nenhum servidor AFK está vivo ou com espaço, o jogador fica onde está. A contagem recomeça a cada tentativa, então um jogador que continua no lobby é tentado de novo 5 minutos depois.
+- Quando nenhum servidor AFK está vivo ou com espaço, ninguém é enviado e os jogadores parados ficam onde estão até um ter espaço. Enviar um jogador recomeça a contagem dele, então um jogador que continua no lobby depois de uma ida que não aconteceu é tentado de novo 5 minutos depois.
 
 ### No servidor AFK
 
-- O jogador chega no spawn do mapa (`spawn`, 8.5, 63, 8.5 de frente para a placa), no modo Aventura, com vida e fome cheias e o inventário vazio. Dano, fome, quebrar, colocar, dropar, pegar itens, clicar em blocos e em inventários ficam bloqueados para todos fora do [modo construção](../lobby/README.pt-BR.md).
+- O jogador chega no spawn do mapa (`spawn`, 8.5, 63, 8.5 de frente para a placa), no modo Aventura, sem voo nem experiência, com vida e fome cheias e o inventário vazio. Dano e fome ficam desligados para todos; quebrar, colocar, dropar, pegar itens, clicar em blocos e em inventários ficam bloqueados para todos fora do [modo construção](../lobby/README.pt-BR.md). Mobs não nascem naturalmente e nunca chove.
 - Os jogadores no servidor AFK não se veem. Isso também impede que se empurrem, o que contaria como movimento.
 - Ao chegar, veem o título `&c&lVOCÊ ESTÁ AFK` com o subtítulo `&7Mova-se para voltar ao lobby.`, e no chat:
 
@@ -113,7 +113,7 @@ Nenhuma além das métricas de pacote do `player.connect`.
 
 ## Falhas e recuperação
 
-- **Nenhum servidor AFK vivo ou todos cheios:** os jogadores parados ficam no lobby e são tentados de novo 5 minutos depois.
+- **Nenhum servidor AFK vivo ou todos cheios:** os jogadores parados ficam no lobby e são enviados assim que um servidor AFK tiver espaço.
 - **O servidor de onde o jogador veio caiu:** ao se mover, ele vai para o lobby principal menos cheio.
 - **Nenhum lobby vivo também:** o proxy responde `no-server`, o jogador fica no servidor AFK, e se mover depois de 5 segundos tenta de novo.
 - **Redis fora do ar:** o lobby não consegue guardar a origem, e o pedido de movimento não chega ao proxy, então o jogador fica no lobby. No servidor AFK, a leitura da origem falha e a volta é tentada de novo no próximo movimento.

@@ -82,6 +82,9 @@ network {
     server("proxy", projects.core.proxy)
     server("auth", projects.core.bukkit, projects.servers.auth)
     server("lobby", projects.core.bukkit, projects.servers.lobby)
+    server("afk", projects.core.bukkit, projects.servers.afk)
+    server("skywars", projects.core.bukkit, projects.minigames.skywars)
+    server("bedwars", projects.core.bukkit, projects.minigames.bedwars)
 }
 ```
 
@@ -181,6 +184,7 @@ export MUXE_MESSAGING_SECRET=...
 | `lobby` | A Spigot 1.8.8 fork on Java 25 | `server.id: lobby-1`, `group: lobby`, `kind: LOBBY` |
 | `afk` | A Spigot 1.8.8 fork on Java 25 | `server.id: afk-1`, `group: afk`, `kind: AFK` |
 | `skywars` | A Spigot 1.8.8 fork on Java 25 | `server.id: skywars-1`, `group: skywars`, `kind: MINIGAME` |
+| `bedwars` | A Spigot 1.8.8 fork on Java 25 | `server.id: bedwars-1`, `group: bedwars`, `kind: MINIGAME` |
 
 - The `server.id` must equal the server name in `velocity.toml`.
 - Give each server a different `metrics.port`, or disable metrics.
