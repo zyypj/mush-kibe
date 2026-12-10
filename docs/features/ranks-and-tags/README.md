@@ -60,8 +60,9 @@ The tag a player shows is, in order: the tag they picked with `/tag` (if they st
 ### Prefixes
 
 - **Chat:** `messages.chat-format`, by default `{medal}{prefix}{color}{player}: &f{message}`: `&a&lVIP &atadeu: &fOlá!`, or `&7tadeu: &fOlá!` for a member. With a medal chosen, its symbol and a space come first: `&e☕ &5&lENDERLORE &5tadeu: &fOlá!`.
-- **Tab list and name above the head:** one scoreboard team per rank and tag. They show only the tag, never the medal, because 1.8 allows 16 characters of prefix. The team prefix is the chat prefix followed by the tag color (`§a§lVIP §a`), cut to the 16 characters 1.8 allows without breaking a color code. Teams are named by rank weight, then tag weight (`849849admin` comes before `989989vip`), so the 1.8 tab list sorts players by hierarchy.
+- **Tab list and name above the head:** one scoreboard team per rank and tag. They show only the tag, never the medal, because 1.8 allows 16 characters of prefix. The team prefix is the chat prefix followed by the tag color (`§a§lVIP §a`), cut to the 16 characters 1.8 allows without breaking a color code. Teams are named by rank weight, then tag weight, then the tag id (`849849admin…` comes before `989989vip…`), so the 1.8 tab list sorts players by hierarchy; the last 4 characters of the name are a key of the prefix and suffix, so players of the same rank and tag with a different look get different teams. The team suffix is the Ultra+ emblem, if any, cut to 16 characters.
 - The teams are put on every scoreboard players use (the main one and each player's sidebar) within 5 ticks, and updated as soon as a tag or rank changes.
+- Ultra+ members can restyle their Ultra+ tag and add an emblem after their name (see [Ultra+](../ultra-plus/README.md)), and choose how the tags of others look in the chat they read (`Formato da tag`, see [Preferences](../preferences/README.md)).
 - The lobby scoreboard line `Tag:` shows the tag display (`&aVIP`), and the profile, `/account` and `/accountmenu` cite ranks the same way (see [Account](../account/README.md)).
 
 ### `/tag`

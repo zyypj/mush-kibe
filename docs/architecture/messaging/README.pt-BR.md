@@ -29,8 +29,8 @@ A confiabilidade decide: o Plugin Messaging para de funcionar justamente quando 
 | `transport` | `MessageTransport` com as implementações Redis e em memória. |
 | `idempotency` | `IdempotencyGuard` e seus stores (memória e Redis). |
 | `request` | `PendingRequests` e `RequestTimeoutException`. |
-| `metrics` | `PacketMetrics`. |
-| `bus` | `PacketBus`, `DefaultPacketBus`, `PacketHandler`, `PacketContext`, `PacketMetadata`. |
+| `metrics` | `PacketMetrics` e `RequestOutcome`. |
+| `bus` | `PacketBus`, `DefaultPacketBus`, `PacketHandler`, `PacketContext`, `PacketMetadata`, `Subscription`. |
 
 O código das features só usa `PacketBus`, `PacketType`, `PacketTarget` e seus próprios records de pacote. O Redis nunca é acessado diretamente.
 
@@ -202,9 +202,13 @@ Pacotes definidos em `core:common` (`br.com.muxe.core.common.network`). Pacotes 
 | `auth.status_response` | `AuthStatusResponse` | quem pediu | padrão, idade máxima 5 s | Resposta à pergunta acima, enviada só pelo proxy em que o jogador está. |
 | `placement.changed` | `PlacementsChangedPacket` | grupo | padrão | NPCs, hologramas ou caixas registradoras do grupo mudaram; recarregue do PostgreSQL. Veja [NPCs e hologramas](../../features/npcs-and-holograms/README.pt-BR.md). |
 | `shop.promotion_changed` | `PromotionChangedPacket` | broadcast | padrão | A promoção da loja mudou; recarregue do PostgreSQL. Veja [Loja](../../features/shop/README.pt-BR.md). |
+| `permission.changed` | `PermissionsChangedPacket` | broadcast | padrão | As permissões de um jogador mudaram (com o id dele) ou cargos, tags, trilhas ou medalhas mudaram (sem id); recarregue do PostgreSQL. Veja [Cargos e tags](../../features/ranks-and-tags/README.pt-BR.md#pacotes). |
 | `player.display` | `PlayerDisplayPacket` | proxy | padrão, idade máxima 30 s | O nick de um jogador na cor da tag, para as mensagens que o proxy manda sobre ele. |
 | `language.changed` | `LanguageChangedPacket` | proxy | padrão, idade máxima 30 s | Um jogador trocou de idioma com o `/idioma`, e os textos do próprio proxy precisam acompanhar. Veja [Idioma](../../features/language/README.pt-BR.md). |
 | `network.players` | `OnlinePlayersPacket` | broadcast | volátil, 10 s | Os nomes dos jogadores autenticados, a cada 3 segundos, para o tab. |
+| `custom_room.catalog` | `CustomRoomCatalogPacket` | grupo | volátil, 30 s | As opções de sala custom, os modos e as arenas prontas de um servidor de jogo, para os lobbies. Veja [Sala custom](../../features/custom-room/README.pt-BR.md#pacotes). |
+| `custom_room.create_request` | `CreateCustomRoomRequest` | servidor | padrão, idade máxima 5 s | Pede a um servidor de jogo que abra uma sala custom. |
+| `custom_room.create_reply` | `CreateCustomRoomReply` | quem pediu | padrão, idade máxima 5 s | Se a sala foi criada, e o código dela. |
 | `party.*` | `PartyActionPacket`, `PartyNoticePacket`, `PartyUpdatedPacket`, `PartyRemovedPacket`, `PartySyncRequest`/`Response`, `PartyGatherRequest`/`Response` | proxy, servidor, broadcast | padrão | Os comandos, mensagens e o estado da party. Veja [Party](../../features/party/README.pt-BR.md#pacotes). |
 
 ## Métricas

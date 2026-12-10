@@ -32,17 +32,19 @@ On a server whose kind is in `hotbar.server-kinds` (only `LOBBY` by default; aut
 - Hotbar items do nothing while the player is in [build mode](../../development/core-api/README.md#build-mode). When a staff member leaves build mode, the hotbar comes back, with the current visibility dye.
 - While a player runs the [parkour](../parkour/README.md), slots 4 to 6 hold the parkour items (`Reiniciar Parkour`, `Voltar ao Checkpoint`, `Parar Parkour`) instead: the cosmetics chest of slot 5 is put away and comes back when the run ends.
 - Keeping the items in place (no moving, dropping or taking them) is the job of the server's protection; on the main lobby, the [Lobby](../lobby/README.md#protection) does it.
+- Item names, menus and messages follow the player's [language](../language/README.md), with the English texts in `lang/en.yml`; the hotbar is given again in the new language as soon as the player uses `/idioma` (unless they are in build mode).
 - If `config.yml` has no `hotbar` section, Muxe-Core logs `The hotbar is off: config.yml has no 'hotbar' section` and gives no hotbar.
 
 ### Game selector
 
 - Title `Selecionar jogo`, 4 rows. Opened by the compass.
-- Each button can send the player to a game or open the shop:
+- Each button can send the player to a game, open the shop or run a command:
   - `game: <group>`: clicking closes the menu and sends the player to the game's lobby (`<group>-lobby`, such as `bedwars-lobby`) or, when the game has no live lobby, to the least loaded live server of the group, with no chat message. `{players}` counts the game and its lobby. When neither has a live server, the player sees `&cNenhuma sala de &f<name> &cdisponível no momento.` instead. `<name>` is the button name without colors.
   - `game: <group>` with `menu: <id>`: on a server where that game offers its own menu with that id, the click opens it instead (the Duels lobby opens the menu of a family, as its NPC does: `THE BRIDGE` is `game: duels` and `menu: the_bridge`); anywhere else it sends the player to the game as above.
   - `shop: <category>`: opens the [shop](../shop/README.md) on that category. An empty or unknown category opens the shop on `shop.default-category` (Ranks).
+  - `command: <command>`: closes the menu and makes the player run the command (a leading `/` is ignored).
 - `{players}` in a button's name or lore is the sum of the players online on the live servers of its group, read when the menu opens.
-- By default it lists 14 games (Bed Wars, HG, Duels, PvP, Sky Wars, The Bridge, CTF, Party, Murder, Quick Builders, Build Battle, Hide and Seek, Treino: Ponte and Nascó Mandou) and a `Sala customizada` button, at the bottom right, that opens the shop on the Ultra+ category.
+- By default it lists 14 games (Bed Wars, HG, Duels, PvP, Sky Wars, The Bridge, CTF, Party, Murder, Quick Builders, Build Battle, Hide and Seek, Treino: Ponte and Nascó Mandou) and a `Sala customizada (/salacustom)` button, at the bottom right (slot 35), that runs `/salacustom`, described in [Custom room](../custom-room/README.md).
 
 ### Profile
 
@@ -62,7 +64,7 @@ Rank: Ultra (30 dias)
 - The name is `&c&lNATAL &ctadeu`: the prefix and color of the displayed tag, as in the chat. The rank lines are `&7Rank: &aVIP &7(Vitalício)`. See [Ranks and tags](../ranks-and-tags/README.md).
 
 - The first login comes from the player's [account](../accounts/README.md) and is formatted with `first-login.format` in `first-login.time-zone`. When the account cannot be read, `first-login.unknown` (`-`) is shown.
-- Credits show `default-credits` until a wallet exists.
+- Credits show `menus.profile.default-credits`: the profile does not read the player's [credit](../credits/README.md) balance yet.
 - Buttons: `Amigos`, `Ver estatísticas`, `Preferências`, `Medalhas`, `Sua skin`, `Nick (/nick)`, `Emblemas` (slot 40) and `Menu do Ultra+`. `Nick` opens the shop on the Ultra+ category; `Medalhas` closes the menu and runs `/medalha`, which sends the [medal list](../ranks-and-tags/README.md#medalha) in the chat; `Ver estatísticas` opens the [statistics](../statistics/README.md), `Preferências` the [preferences](../preferences/README.md), and `Emblemas` and `Menu do Ultra+` the [Ultra+ menus](../ultra-plus/README.md), all with `Voltar` back to the profile; the others do nothing yet, because their menus do not exist.
 
 ### Lobby selector
@@ -135,14 +137,14 @@ Slots in `menus` are inventory slots, from 0 (top left) to 53, like in the shop.
 | Key | Default | Description |
 |---|---|---|
 | `menus.game-selector.title`, `rows` | `Selecionar jogo`, `4` | Game selector title and height. |
-| `menus.game-selector.buttons.<id>` | 14 games and `custom-room` | `slot`, `item` and, optionally, `game` (a server group, with an optional `menu`) or `shop` (a shop category id; empty for the default one). Placeholder: `{players}`. |
+| `menus.game-selector.buttons.<id>` | 14 games and `custom-room` | `slot`, `item` and, optionally, `game` (a server group), `shop` (a shop category id; empty for the default one) or `command` (a command the player runs after the menu closes). Placeholder: `{players}`. |
 | `menus.profile.title`, `rows` | `Meu perfil`, `6` | Profile title and height. |
 | `menus.profile.head` | Slot `13`, the player's head named `{name}` | `slot` and `item` of the head. Placeholders: `{player}` (plain name), `{name}` (name with the tag prefix and color), `{first-login}`, `{credits}`. |
 | `menus.profile.ranks.line`, `ranks.permanent`, `ranks.expires` | `&7Rank: {rank} &7({time})`, `Vitalício`, ` &7Acaba em: {remaining}` | Lore line added for each rank (`{rank}` is the rank tag, such as `&aVIP`; `{time}` is the time the rank was given for, in its largest unit, or `ranks.permanent`) and, for a timed rank, the line with the time left (`{remaining}`). |
 | `time-units` | `dia`/`dias`, `hora`/`horas`, `minuto`/`minutos`, `segundo`/`segundos` | Words used to spell times out (`day`, `days`, `hour`, `hours`, `minute`, `minutes`, `second`, `seconds`). |
-| `menus.profile.buttons.<id>` | The 8 profile buttons | Same keys as the game selector buttons, plus `command` (a command the player runs after the menu closes; `medalha` on `medals`). |
+| `menus.profile.buttons.<id>` | The 8 profile buttons | Same keys as the game selector buttons (`command: medalha` on `medals`, `shop: ultra-plus` on `nick`). `statistics`, `preferences`, `emblems` and `ultra-plus` open their menus, with `Voltar`, whatever their keys say. |
 | `menus.profile.first-login.format`, `time-zone`, `unknown` | `dd/MM/yyyy HH:mm`, `America/Sao_Paulo`, `-` | How the first login is written, and what is shown when it is unknown. |
-| `menus.profile.default-credits` | `0` | Credits shown until a wallet exists. |
+| `menus.profile.default-credits` | `0` | Credits shown in the profile head. |
 | `menus.lobby-selector.group` | not set (the server's group) | Group listed in the lobby selector. |
 | `menus.lobby-selector.title`, `current`, `other`, `previous-page`, `next-page` | See above | Selector title and items. Placeholders: `{page}`, `{pages}`, `{number}`, `{online}`, `{max}`. |
 
@@ -213,6 +215,7 @@ The profile reads the account with `FindAccountQuery`.
 - The [Core API](../../development/core-api/README.md) provides the menus, items, `ConfiguredButton`, `GameConnector` and `ShopAccess`.
 - [Network routing](../network-routing/README.md) moves the player to the chosen game or lobby.
 - The [Shop](../shop/README.md) opens from the `shop` buttons.
+- The [Custom room](../custom-room/README.md) opens from `Sala customizada` in the game selector.
 - [Accounts](../accounts/README.md) give the first login shown in the profile.
 - [Ranks and tags](../ranks-and-tags/README.md) give the name, tag and ranks of the profile head.
 - The [Lobby](../lobby/README.md) keeps the items in place and gives flight back after build mode.
@@ -242,5 +245,5 @@ The profile reads the account with `FindAccountQuery`.
 - In `Cosméticos` only the titles work yet.
 - The profile buttons `Amigos` and `Sua skin` do nothing yet.
 - There is no friend system, so "Only friends" hides everyone.
-- There are no credits yet: the profile shows `default-credits`.
+- The profile shows `menus.profile.default-credits`, not the player's credit balance.
 - `{players}` in the game selector is read when the menu opens and does not refresh while it is open.

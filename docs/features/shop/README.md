@@ -16,6 +16,7 @@ The shop where players start buying a rank, credits or medals, and the cash regi
 ### Opening the shop
 
 - `/loja` (`/shop`) opens the shop on the **Ranks** tab (`shop.default-category`). An NPC with the `loja` action does the same (see [NPCs and holograms](../npcs-and-holograms/README.md)).
+- A menu button with `shop: <category>` opens the shop on that tab (see [Hotbar](../hotbar/README.md)): `Nick (/nick)` in `Meu perfil` opens the **Ultra+** tab. A player without `muxe.customroom.create` who tries to create a [custom room](../custom-room/README.md) also gets the **Ultra+** tab.
 - On a server whose kind is not in `shop.server-kinds`, `/loja` and shop NPCs only answer `&cA loja não está disponível neste servidor.`
 - Every shop menu has 6 rows, the tabs **Ranks**, **Ultra+**, **Créditos**, **Medalhas** and **Meus pedidos** in the first row (the open tab glows), gray panes in the second row with a lime pane under the open tab, and the products in the fourth row (slots 28, 30, 32 and 34). Medal previews show the player's own name.
 
@@ -46,6 +47,7 @@ Nothing is charged or delivered yet: no order is created, so **Meus pedidos** al
 - Until someone changes it, `shop.promotion` from the config is used (**Enderlore**, with `LOJA`, `RANK ENDERLORE`, `13% DE DESCONTO!`, the price and `Clique para comprar!`).
 - `/loja promocao` shows the current product and its numbered lines. `/loja promocao produto <id>` changes the product (only products that have their own page are accepted); `adicionar`, `linha` and `removerlinha` edit the lines. `{vazio}` makes a blank line and `&` codes give colors.
 - The server where the change was made applies it at once; the others receive `shop.promotion_changed` and reload it from PostgreSQL.
+- While the lines are still the ones from the config, each player sees them in their language (`shop.promotion.lines` of `lang/en.yml` in English); lines changed with `/loja promocao` are shown as written to everyone.
 - The lines stack upward: the last line sits `shop.register.labels.bottom` (2.25625) blocks above the register, and each line above it is placed using `shop.register.labels.gaps`, counted from the bottom (0.40625, 0.28125, 0.28125, 0.375), then `shop.register.labels.spacing` (0.28125) for any extra line. The bottom line always sits at the same height, so adding a line pushes the others up.
 
 ## Commands
@@ -75,7 +77,7 @@ Ids use lowercase letters, digits, `-` and `_`, up to 32 characters. Line number
 
 ## Configuration
 
-`plugins/Muxe-Core/config.yml`:
+`plugins/Muxe-Core/config.yml`, with English at the same path in `lang/en.yml`:
 
 | Key | Default | Description |
 |---|---|---|
@@ -147,6 +149,5 @@ Commands and queries: `ChangePromotionCommand`, `FindPromotionQuery`, and the pl
 
 - The shop does not sell anything yet: there are no orders, payments, supporter code checks or ranks, and the **Vantagens** papers and **Ultra+** products do nothing.
 - There is one promotion for the whole network; registers cannot show different products.
-- The register keeps its parts in world axes, so moving it does not turn it.
 - The seller looks in a fixed direction: the one you faced when it was placed.
 - The promotion product is checked only on the server where the command ran; a server with a different catalog opens the shop instead.
