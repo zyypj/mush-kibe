@@ -1359,7 +1359,14 @@ messages:
   goal-title: "{player} marcou"
   winner-title: "{team-color}&l{team} GANHOU!"
   winner-subtitle: "{score}"
-  own-goal: "&cVocê não pode pular no seu próprio gol."
+  goal-hologram-own:
+    - "{team-color}&lSeu Objetivo"
+    - "&7&oDefenda!"
+  goal-hologram-enemy:
+    - "{team-color}&lObjetivo {team}"
+    - "&e&oPule para marcar!"
+  goal-hologram-watch:
+    - "{team-color}&lObjetivo {team}"
   cage-opens: "&7Cabines abrem em &a{seconds}s&7..."
   bed-destroyed: "&f&lCAMA DESTRUÍDA &f» &7A cama do {team-color}Time {team} &7foi destruída por {player}&7!"
   bed-destroyed-title: "&c&lCAMA DESTRUÍDA"

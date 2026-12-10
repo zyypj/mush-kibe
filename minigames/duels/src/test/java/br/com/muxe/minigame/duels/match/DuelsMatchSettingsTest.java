@@ -59,6 +59,9 @@ class DuelsMatchSettingsTest {
             .contains("<center>{player} &7(&a{health}&c❤&7) &emarcou! &7(&6{goal}º Ponto&7)", "<center>{score}");
         assertThat(messages.getStringList("goal-final")).contains("<center>{team-color}&l{team} GANHOU!");
         assertThat(messages.getString("cage-opens")).isEqualTo("&7Cabines abrem em &a{seconds}s&7...");
+        assertThat(messages.getStringList("goal-hologram-own")).containsExactly("{team-color}&lSeu Objetivo", "&7&oDefenda!");
+        assertThat(messages.getStringList("goal-hologram-enemy")).containsExactly("{team-color}&lObjetivo {team}", "&e&oPule para marcar!");
+        assertThat(messages.contains("own-goal")).isFalse();
         assertThat(texts.in(Language.ENGLISH).getString("messages.winner-title")).isEqualTo("{team-color}&l{team} WINS!");
 
         DuelSounds sounds = DuelSettings.from(texts.standard()).sounds();

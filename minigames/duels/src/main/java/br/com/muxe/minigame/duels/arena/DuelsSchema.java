@@ -19,7 +19,6 @@ public final class DuelsSchema {
     public static final SetupStep VOID = ArenaSchema.VOID;
     public static final SetupStep SPAWN = ArenaSchema.SPAWN;
     public static final SetupStep BUILD_LIMIT = SetupStep.optional("limite", "Altura máxima de construção", StepKind.HEIGHT, false);
-    public static final SetupStep GOAL = new SetupStep("gol", "Gol", StepKind.REGION, true, 2, 2, List.of("&e&lGOL", "{team}", "&7Pos {index}"));
     public static final SetupStep CAGE = new SetupStep("jaula", "Jaula", StepKind.REGION, true, 0, 2, List.of("&b&lJAULA", "{team}", "&7Pos {index}"));
     public static final SetupStep BED = SetupStep.single("cama", "Cama", StepKind.BLOCK, true, "&c&lCAMA", "{team}");
 
@@ -38,7 +37,6 @@ public final class DuelsSchema {
             .voidHeight()
             .step(BUILD_LIMIT)
             .teamSpawn()
-            .stepsFor(bridges, GOAL)
             .stepsFor(bridges, CAGE)
             .stepsFor(beds, BED)
             .linked(new LinkedBlock(BED, Set.of(BED_MATERIAL), BED_SEARCH_RADIUS))

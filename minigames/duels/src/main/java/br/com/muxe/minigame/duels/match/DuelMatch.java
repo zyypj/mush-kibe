@@ -1,6 +1,9 @@
 package br.com.muxe.minigame.duels.match;
 
+import br.com.muxe.core.bukkit.hologram.SpawnedHologram;
+import br.com.muxe.core.bukkit.hologram.TextHolograms;
 import br.com.muxe.core.bukkit.mission.tracker.MissionTracker;
+import br.com.muxe.core.bukkit.nms.PacketHologramTransport;
 import br.com.muxe.core.bukkit.text.Colors;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.bukkit.text.Title;
@@ -36,11 +39,13 @@ import br.com.muxe.minigame.engine.team.TeamColor;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalInt;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
@@ -62,6 +67,7 @@ public final class DuelMatch implements MatchState {
     private static final int CAGE_STAY = 25;
     private static final int CAGE_FADE_OUT = 15;
     private static final int WINNER_TITLE_TICKS = 20;
+    private static final double GOAL_LABEL_GAP = 0.3;
     private static final int MISSION_CHECK_SECONDS = 5;
     private static final BlockFace[] SIDES = {BlockFace.NORTH, BlockFace.SOUTH, BlockFace.EAST, BlockFace.WEST};
 
@@ -92,6 +98,7 @@ public final class DuelMatch implements MatchState {
     private int cageLeft;
     private Optional<String> lastScorer = Optional.empty();
     private boolean cagesRemembered;
+    private final Map<UUID, List<SpawnedHologram>> goalLabels = new HashMap<>();
 
     public DuelMatch(MatchRuntime<DuelMatch> runtime, DuelServices services, DuelsArena arena) {
         this.runtime = runtime;
@@ -162,7 +169,10 @@ public final class DuelMatch implements MatchState {
     @Override
     public void started() {
         switch (rules.style()) {
-            case BRIDGE -> closeCages();
+            case BRIDGE -> {
+                closeCages();
+                showGoalLabels();
+            }
             case SKY_WARS -> ChestLoot.fill(runtime.world(), match.cell(), services.settings().loot(), ThreadLocalRandom.current());
             case BOXING -> runtime.announce("hits-target", "target", String.valueOf(rules.hits()));
             default -> {
@@ -172,6 +182,9 @@ public final class DuelMatch implements MatchState {
 
     @Override
     public void playing() {
+        if (rules.style() == DuelStyle.BRIDGE) {
+            showGoalLabels();
+        }
         if (cageLeft > 0) {
             cageLeft--;
             if (cageLeft == 0) {
@@ -250,6 +263,8 @@ public final class DuelMatch implements MatchState {
     @Override
     public void closed() {
         cages.open();
+        goalLabels.values().forEach(labels -> labels.forEach(SpawnedHologram::remove));
+        goalLabels.clear();
     }
 
     @Override
@@ -360,12 +375,9 @@ public final class DuelMatch implements MatchState {
         if (goal.isEmpty()) {
             return;
         }
-        if (goal.get() == participant.get().team()) {
-            player.sendMessage(messages.get(player, "own-goal"));
-            runtime.respawnAt(player.getUniqueId());
-            return;
+        if (goal.get() != participant.get().team()) {
+            score(participant.get());
         }
-        score(participant.get());
     }
 
     public void dealt(Participant attacker, double amount) {
@@ -504,6 +516,32 @@ public final class DuelMatch implements MatchState {
             }
         }
         cageSecond();
+    }
+
+    private void showGoalLabels() {
+        Set<UUID> online = new HashSet<>();
+        for (Player viewer : runtime.onlinePlayers()) {
+            online.add(viewer.getUniqueId());
+            if (goalLabels.containsKey(viewer.getUniqueId())) {
+                continue;
+            }
+            Optional<TeamColor> own = match.player(viewer.getUniqueId()).map(Participant::team);
+            List<SpawnedHologram> shown = new ArrayList<>();
+            arena.goals().forEach((team, goal) -> {
+                String key = own.isEmpty() ? "goal-hologram-watch" : own.get() == team ? "goal-hologram-own" : "goal-hologram-enemy";
+                List<String> lines = messages.lines(viewer, key, "team-color", Colors.translate(team.color()), "team", match.teamText(team));
+                shown.add(PacketHologramTransport.instance().spawn(viewer,
+                    TextHolograms.standard(GOAL_LABEL_GAP).layout(runtime.location(goal.label()), lines)));
+            });
+            goalLabels.put(viewer.getUniqueId(), shown);
+        }
+        goalLabels.entrySet().removeIf(entry -> {
+            if (online.contains(entry.getKey())) {
+                return false;
+            }
+            entry.getValue().forEach(SpawnedHologram::remove);
+            return true;
+        });
     }
 
     private void cageSecond() {

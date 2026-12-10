@@ -304,7 +304,14 @@ messages:
     - "&6-----------------------------------------------------"
   goal-title: "{player} scored"
   winner-title: "{team-color}&l{team} WINS!"
-  own-goal: "&cYou can't jump into your own goal."
+  goal-hologram-own:
+    - "{team-color}&lYour Goal"
+    - "&7&oDefend it!"
+  goal-hologram-enemy:
+    - "{team-color}&l{team} Goal"
+    - "&e&oJump in to score!"
+  goal-hologram-watch:
+    - "{team-color}&l{team} Goal"
   cage-opens: "&7Cages open in &a{seconds}s&7..."
   bed-destroyed: "&f&lBED DESTROYED &f» &7The {team-color}{team} Team &7bed was destroyed by {player}&7!"
   bed-destroyed-title: "&c&lBED DESTROYED"
