@@ -23,7 +23,7 @@ Os jogadores se juntam em uma party que vale para a rede inteira: convidam uns a
 - Um convite dura 60 segundos (`party.invite-duration`). Quando expira, o líder e o convidado são avisados.
 - Não há limite de membros.
 - Todo nick nas mensagens da party tem a cor da tag do jogador, informada pelo servidor onde ele está.
-- O proxy envia a chave da mensagem com seus placeholders, e o servidor de cada destinatário a monta no [idioma](../language/README.pt-BR.md) daquele jogador.
+- O proxy envia a chave da mensagem com seus placeholders, e o servidor de cada destinatário a monta no [idioma](../language/README.pt-BR.md) daquele jogador. O chat da party funciona igual: a linha com medalha, tag, nick e mensagem viaja como está, e o servidor de cada destinatário põe a moldura do `party-chat` no idioma dele.
 - A party acaba quando o líder usa `/party acabar`, quando o último membro sai, e também quando sobra só o líder, com a party fechada e sem convites pendentes.
 
 ### Saindo e ficando offline
@@ -109,7 +109,7 @@ O tab completa os subcomandos, os jogadores da rede (cada nome do `/party <jogad
 | Id | Destino | Política | Propósito |
 |---|---|---|---|
 | `party.action` | proxy | standard, idade máxima 10 s | Um jogador usou um comando da party; leva a ação, os argumentos e, no `abrir`, se o jogador pode abrir. |
-| `party.notice` | servidor | standard, idade máxima 10 s | Mensagens para os jogadores daquele servidor: uma chave com placeholders e um comando de clique opcional, ou uma linha pronta (chat da party). |
+| `party.notice` | servidor | standard, idade máxima 10 s | Mensagens para os jogadores daquele servidor: uma chave com placeholders e um comando de clique opcional, ou uma linha do chat da party (medalha, tag, nick e mensagem) que o servidor de cada destinatário envolve com o `party-chat` no idioma daquele jogador. |
 | `party.updated` | broadcast | standard, idade máxima 30 s | Os membros, o líder e se está aberta, de uma party que mudou. |
 | `party.removed` | broadcast | standard, idade máxima 30 s | Uma party acabou. |
 | `party.sync_request` / `party.sync_response` | proxy / quem pediu | standard, idade máxima 5 s | Um servidor que inicia carrega todas as parties. |
