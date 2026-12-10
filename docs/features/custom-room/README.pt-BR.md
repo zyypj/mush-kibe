@@ -48,7 +48,7 @@ Uma sala privada que um líder de party Ultra+ cria para a sua party, com todas 
 - **Mudanças durante a partida** valem na hora: opções de itens como a `Recarga do Estilingue`, itens e preços da loja, tempos dos eventos e knockback. A velocidade dos geradores fica com os valores do começo da partida.
 - Quando a partida acaba, a sala volta para a espera com o mesmo código e as mesmas opções (`A sala foi reiniciada.`), e a contagem recomeça.
 - **Proteção da Cama** monta uma pirâmide em volta da cama do time (ou do ovo do dragão) quando comprada: o nível I põe madeira encostada na cama, lã do time em volta e vidro da cor do time por fora; o nível II usa pedra do fim no lugar do vidro; o nível III acrescenta uma camada de vidro por fora da pedra do fim. Cada camada fica um bloco mais longe da cama (contando pelos eixos), da altura da cama para cima. Só ar e blocos do nível anterior são trocados, e todo bloco pode ser quebrado como um bloco colocado. Quando ativada, ela fica no slot 19 de `Melhorias do Time`, que passa de 3 para 4 linhas.
-- **Itens só da sala custom**: Ponte de Gelo, Para-quedas, Rebobinar, Spider, Loja Portátil e Baú do Fim são os itens rotativos: funcionam como descrito no [BedWars](../bedwars/README.pt-BR.md), começam desligados e, quando algum é ativado, a loja mostra a categoria `Rotativos`. Troca Congelante e Ressurreição aparecem com o texto, o preço e a moeda da referência, começam desligados e respondem "em breve" na compra; estão anotados no `pendencias.txt`.
+- **Itens só da sala custom**: Ponte de Gelo, Para-quedas, Rebobinar, Spider, Loja Portátil e Baú do Fim são os itens rotativos: funcionam como descrito no [BedWars](../bedwars/README.pt-BR.md), começam desligados e, quando algum é ativado, a loja mostra a categoria `Rotativos`. Troca Congelante e Ressurreição aparecem com o texto, o preço e a moeda da referência, começam desligados e respondem "em breve" na compra.
 
 **Party.** Quem entra na party do líder (convidado ou pelo `/party abrir`) é puxado para a sala; quem sai da party vai para o lobby. A sala fecha (`A sala foi fechada.`, todos para o lobby) quando o líder sai da sala ou do servidor, ou deixa de liderar a party.
 
@@ -130,8 +130,8 @@ Nenhuma.
 ## Falhas e recuperação
 
 - Nenhum servidor publica o jogo: o modo não faz nada, ou `Criar sala` diz `custom-room-unavailable`.
-- O servidor de jogo não responde em 5 s: `custom-room-unavailable`; nada foi criado.
-- O líder nunca chega: a sala vazia fecha depois de `timings.empty-room-seconds`.
+- O servidor de jogo não responde dentro do `messaging.request-timeout` do Muxe-Core (3 s por padrão): `custom-room-unavailable`, e ninguém é mandado. Uma sala que o servidor abriu mesmo assim fecha como uma em que o líder nunca chega (abaixo).
+- O líder nunca chega: quando as reservas de vaga de 30 segundos expiram, a sala vazia fecha depois de `timings.empty-room-seconds`.
 - Um servidor de jogo reinicia: as salas dele somem; os jogadores voltam a um lobby como em qualquer reinício.
 - Salvar uma predefinição falha: `custom-room-preset-failed`.
 

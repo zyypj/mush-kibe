@@ -18,6 +18,7 @@ O menu `Preferências` do `Meu perfil`, onde cada jogador escolhe como a rede o 
 - **Geral:** `Bate-papo` (slot 29, ativado), `Confirmar voltar para o lobby` (31, desativado) e `Formato da tag` (33, só Ultra+), que abre o menu `Formato da tag`.
 - **Social:** `Mensagens privadas` (28, Público), `Convite para party` (30, ativado), `Convite para clan` (32, ativado) e `Pedidos de amizade` (34, ativado).
 - **Privacidade:** `Visibilidade de estatísticas` (29, ativado), `Site: Mostrar Discord` (31, ativado) e `Site: Congelar estatísticas` (33, ativado).
+- **Fora deste menu:** `show-own-title` (ativado) é o seletor `Ver próprio título` do menu `Títulos` dos [títulos](../titles/README.pt-BR.md).
 - **Formato da tag:** 3 linhas, `Voltar` no slot 21 (`Para Preferências`). Seis corantes nos slots 10 a 15: `Padrão` (corante branco, para todos), `Cor` (laranja), `Colchetes (Maiúsculo)` (magenta), `Colchetes (Normal)` (azul-claro), `Padrão (Branco)` (amarelo) e `Padrão (Cinza)` (verde-limão), os cinco últimos `Exclusivo para ULTRA+`. Cada um mostra um exemplo com a própria tag de quem vê (`§5§lULTRA§6+ §5tadeu`, `§5tadeu§6+`, `§5[ULTRA§6+§5] tadeu`, `§5[Ultra§6+§5] tadeu`, `§5§lULTRA§6+ §ftadeu`, `§5§lULTRA§6+ §7tadeu`) e `Selecionado.` (brilhando), `Clique para selecionar.` ou, para quem não é Ultra+, `Bloqueado.`; clicar num bloqueado responde `messages.ultra-plus-only`.
 - **O que o formato muda:** só o que o jogador que escolheu vê. A tag de todos os jogadores aparece nesse formato no chat, no TAB e na name tag acima da cabeça:
   - `Cor`: sem prefixo, o nick na cor da tag, seguido do final colorido do nome da tag (o `+` do Ultra+).
@@ -74,6 +75,7 @@ Não se aplica.
 
 - [Hotbar](../hotbar/README.pt-BR.md): `Preferências` do `Meu perfil`.
 - [Estatísticas](../statistics/README.pt-BR.md): `Visibilidade de estatísticas`.
+- [Títulos](../titles/README.pt-BR.md): `Ver próprio título`.
 - [Party](../party/README.pt-BR.md): `Convite para party`, conferido pelo proxy.
 - `MuxeCore.preferences()` dá a outros plugins as preferências carregadas dos jogadores online (`of`) e de qualquer jogador (`load`).
 

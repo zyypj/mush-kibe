@@ -2,7 +2,7 @@
 
 # Créditos e cosméticos
 
-Créditos são a moeda da rede para comprar cosméticos. O Muxe-Core guarda o saldo de cada jogador, os cosméticos que ele possui e o que ele selecionou em cada categoria. Jogos como o [BedWars](../bedwars/README.pt-BR.md#cosméticos-de-destruição-de-cama) definem os próprios catálogos em cima disso.
+Créditos são a moeda da rede para comprar cosméticos. O Muxe-Core guarda o saldo de cada jogador, os cosméticos que ele possui e o que ele selecionou em cada categoria. Jogos como o [BedWars](../bedwars/README.pt-BR.md#cosméticos-de-destruição-de-cama) e os [títulos](../titles/README.pt-BR.md) do lobby definem os próprios catálogos em cima disso.
 
 ## Histórias de usuário
 
@@ -13,7 +13,8 @@ Créditos são a moeda da rede para comprar cosméticos. O Muxe-Core guarda o sa
 ## Como funciona
 
 - Todo jogador começa com 0 créditos. O saldo nunca fica negativo: uma compra ou remoção que deixaria o saldo negativo falha com `credits.not_enough` e não muda nada.
-- Toda mudança é registrada com a quantia, o motivo (`staff`, `cosmetic:<id>`...) e a hora.
+- Toda mudança é registrada com a quantia, o motivo (`staff`, `cosmetic:<id>`, `missions:<jogo>`, `ultra-plus-monthly-reward`) e a hora.
+- Os créditos vêm da staff (`/creditos dar`), das [missões](../missions/README.pt-BR.md) e da recompensa mensal do [Ultra+](../ultra-plus/README.pt-BR.md).
 - Uma compra gasta o preço e dá o cosmético na mesma transação. Comprar algo que já possui falha com `cosmetic.already_owned` e não gasta nada.
 - A staff pode dar um cosmético sem gastar créditos (`GrantCosmeticCommand`); dar um que o jogador já tem não muda nada.
 - O jogador seleciona no máximo um cosmético por categoria. Cada jogo decide o que significa uma seleção desconhecida ou ausente (o BedWars trata como `aleatorio`).
@@ -36,10 +37,10 @@ Os cosméticos do BedWars têm o próprio `/cosmeticos dar`, descrito no [BedWar
 | Permissão | Concede |
 |---|---|
 | `muxe.credits.admin` | `/creditos ver`, `dar` e `remover`. |
-| `muxe.cosmetic.all` | Possuir todos os cosméticos do BedWars (ops, por padrão). |
+| `muxe.cosmetic.all` | Possuir todos os cosméticos do BedWars (ops, por padrão) e todos os títulos do lobby. |
 | `muxe.cosmetic.ultra` | Possuir os cosméticos marcados `Incluso no ULTRA`. A migração V14 dá essa permissão ao grupo `ultra`. |
 | `muxe.cosmetic.vip` | Possuir os cosméticos marcados `Incluso no VIP` (e, nos níveis ULTRA e ULTRA+, os do VIP também). Nenhuma migração dá essa permissão: dê ao grupo `vip`. |
-| `muxe.cosmetic.ultraplus` | Possuir os cosméticos marcados `Incluso no ULTRA+` e os do ULTRA e do VIP. Nenhuma migração dá essa permissão: o Ultra+ ainda não é um grupo. |
+| `muxe.cosmetic.ultraplus` | Possuir os cosméticos marcados `Incluso no ULTRA+` e os do ULTRA e do VIP. A migração V24 dá essa permissão ao grupo `ultra+`. |
 
 ## Configuração
 
@@ -64,12 +65,14 @@ Comandos e consultas em `br.com.muxe.core.common`: `ChangeCreditsCommand`, `Find
 
 ## Métricas
 
-Nenhuma.
+`muxe_db_transaction_seconds{operation="credits.change"|"credits.find"|"cosmetics.buy"|"cosmetics.grant"|"cosmetics.select"|"cosmetics.find"}` e `muxe_cqrs_handle_seconds` dos comandos e consultas acima.
 
 ## Integrações
 
 - [Lobby](../lobby/README.pt-BR.md): o `{credits}` da scoreboard.
 - [BedWars](../bedwars/README.pt-BR.md#cosméticos-de-destruição-de-cama): os cosméticos de destruição de cama.
+- [Títulos](../titles/README.pt-BR.md): os títulos do lobby são cosméticos da categoria `lobby-title`, e as permissões `muxe.cosmetic.*` também os liberam.
+- [Missões](../missions/README.pt-BR.md) e [Ultra+](../ultra-plus/README.pt-BR.md): somam créditos ao saldo.
 
 ## Critérios de aceitação
 
@@ -85,5 +88,5 @@ Se o banco estiver fora, o comando responde `rank-failed` e nada muda. A scorebo
 
 ## Limitações conhecidas
 
-- Ainda não existe loja de créditos; créditos só vêm da staff.
+- A [loja](../shop/README.pt-BR.md) lista pacotes de créditos, mas ainda não os entrega.
 - Outros servidores só ficam sabendo de uma mudança quando recarregam o saldo (o lobby a cada 30 segundos, o BedWars quando o jogador entra ou abre um menu).

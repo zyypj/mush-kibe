@@ -65,7 +65,7 @@ A change is done when:
 - [ ] `./gradlew build` passes locally and in CI.
 - [ ] New behavior that depends on PostgreSQL or Redis has an integration test.
 - [ ] Metrics exist for new packets, commands and slow operations.
-- [ ] Feature documentation is created or updated, in English and Portuguese.
+- [ ] Feature documentation is created or updated, in English and Portuguese, along with every summary that describes the feature (the feature list in [docs/README.md](../README.md) and the current state in the [README](../../README.md)).
 - [ ] Architecture decisions that changed are recorded as an [ADR](../decisions/README.md).
 - [ ] The pull request was reviewed and merged into `development`.
 - [ ] It was validated on the homologation servers before reaching production.
