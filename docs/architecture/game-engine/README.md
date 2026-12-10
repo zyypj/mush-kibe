@@ -20,7 +20,7 @@ The engine gives the low-level pieces every game needs (modes, the start countdo
 
 ## Start countdown
 
-`StartCountdown` follows the same rules in every game and mode:
+`StartCountdown` follows the same rules in every game and mode. The lengths below are the standard ones; `StartCountdown(mode, atMinimum, whenFull)` takes others, and a game sets them in `countdown.seconds` and `countdown.full-seconds` (Duels: 5 and 5).
 
 | Players | What happens |
 |---|---|
@@ -30,6 +30,7 @@ The engine gives the low-level pieces every game needs (modes, the start countdo
 | A player leaves and the room drops below the minimum | The countdown is cancelled and the room waits again. |
 
 - Modes whose minimum equals the maximum (1v1, 2v2, 3v3, 4v4, 4s) are full when they reach the minimum, so they count 10 seconds.
+- Custom rooms (`manual`) always count 30 seconds from the second player.
 - `players(count)` reports `STARTED`, `SHORTENED`, `CANCELLED` or `NONE`.
 - `tick()`, called once a second, reports the remaining seconds and when the countdown finishes.
 

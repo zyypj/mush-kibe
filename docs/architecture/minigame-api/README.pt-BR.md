@@ -86,8 +86,8 @@ server.listen(new SkyWarsHandlers());
 | Quando | O que a API faz | Ganchos |
 |---|---|---|
 | Um jogador entra | Volta ele ao sobrevivência, avisa `room-joined` na sala, teleporta para o spawn da espera, dá a hotbar da espera, deixa voar quem tem `muxe.pregame.fly` (`Stage.waitingFlight`, desfeito pela limpeza quando a partida começa), o placar e o perfil de knockback do modo (tirado quando sai da sala). | `arrived` |
-| O mínimo é atingido | Roda a [contagem de início](../game-engine/README.pt-BR.md#contagem-para-iniciar), com os títulos de `countdown.titles` (sem fade de entrada, 20 ticks na tela, 20 ticks de fade de saída), o som `countdown` e, nos mesmos segundos, `countdown` no chat (`countdown-one` no último segundo). | |
-| A contagem acaba | Sorteia os times (cores favoritas de `Minigame.teamPreferences`), protege todos, coloca cada jogador no spawn do time, apaga a área de espera, avisa `match-started` e toca `match-start`. Times sem ninguém param de renascer e estão fora. | `starting`, `spawned`, `started` |
+| O mínimo é atingido | Roda a [contagem de início](../game-engine/README.pt-BR.md#contagem-para-iniciar), com os títulos de `countdown.titles` e os subtítulos de `countdown.subtitles` (título em branco quando um segundo só tem subtítulo; sem fade de entrada, 20 ticks na tela, 20 ticks de fade de saída), o som `countdown` (no tom de `countdown.pitches` daquele segundo, quando houver) e, nos mesmos segundos, `countdown` no chat (`countdown-one` no último segundo). | |
+| A contagem acaba | Sorteia os times (cores favoritas de `Minigame.teamPreferences`), protege todos, coloca cada jogador no spawn do time, apaga a área de espera, avisa `match-started`, mostra o título e o subtítulo do segundo `0`, se houver, e toca `match-start`. Times sem ninguém param de renascer e estão fora. | `starting`, `spawned`, `started` |
 | A cada segundo | Conta o tempo, atualiza a contagem para renascer (`died-title` sobre `respawn-subtitle`, `respawn-subtitle-one` no último segundo, sem fade, então só o número muda, e a mesma linha no chat), renasce quem já pode (`respawned` no chat e como subtítulo), elimina quem não voltou a tempo, atualiza o placar. | `everySecond`, `playing` |
 | A cada 5 ticks | Mostra a vida abaixo do nome. | `fastTick` |
 | Um jogador morre | Acha quem matou (último inimigo que bateu em até 15 segundos; numa morte final, quem tirou o renascimento do time), credita kills e assistências, manda a mensagem de morte, deixa o jogador espectador onde morreu e agenda o renascimento (com o som `died`) ou elimina. O jogador não é teleportado: é jogado para cima a 1,5 bloco por tick e fica flutuando ali (`Stage.knockUp`); quem caiu no void volta para a altura do spawn do time, no mesmo x e z (`Stage.raiseTo`). | `died`, `deathMessage` |
@@ -222,6 +222,9 @@ Lida por `MatchSettings.from(config)` do `config.yml` do jogo:
 | `timings.respawn-protection-seconds` | `3` | Proteção de spawn no início e depois de renascer. |
 | `timings.empty-room-seconds` | `60` | Uma partida vazia na espera fecha depois disso. |
 | `countdown.titles` | | Título de cada segundo da contagem. |
+| `countdown.subtitles` | | Subtítulo de cada segundo da contagem; o `0` aparece quando a partida começa. |
+| `countdown.pitches` | | Tom do som `countdown` em cada segundo. |
+| `countdown.seconds`, `countdown.full-seconds` | `30`, `10` (no máximo `seconds`) | Duração da contagem no mínimo e com a sala lotada. |
 | `scoreboard.*` | | Título e linhas de cada fase (`waiting`, `starting`, `playing`, `playing-eight-teams`) e a linha de time. Placeholders: `{code}`, `{map}`, `{players}`, `{max}`, `{seconds}`, `{mode}`, `{winstreak}`, `{kills}`, `{final-kills}`, `{teams}`, `{event}` e os do próprio jogo (`MatchState.placeholders`). |
 | `hotbar.waiting.menu`, `hotbar.waiting.leave` | | Itens da hotbar da espera. O `menu` é opcional (o Duels não tem). |
 | `hotbar.spectator.*` | | Itens de espectador: `teleporter`, `random-player`, `player-in-combat`, `play-again`, `leave`. Cada um é opcional: o espectador recebe só os itens que o jogo configura. |

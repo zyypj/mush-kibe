@@ -20,7 +20,7 @@ O motor dá as peças de baixo nível que todo jogo precisa (modos, a contagem p
 
 ## Contagem para iniciar
 
-A `StartCountdown` segue as mesmas regras em todos os jogos e modos:
+A `StartCountdown` segue as mesmas regras em todos os jogos e modos. As durações abaixo são as padrão; `StartCountdown(modo, noMinimo, lotada)` aceita outras, e um jogo as define em `countdown.seconds` e `countdown.full-seconds` (Duels: 5 e 5).
 
 | Jogadores | O que acontece |
 |---|---|
@@ -30,6 +30,7 @@ A `StartCountdown` segue as mesmas regras em todos os jogos e modos:
 | Um jogador sai e a sala fica abaixo do mínimo | A contagem é cancelada e a sala volta a aguardar. |
 
 - Os modos em que o mínimo é igual ao máximo (1v1, 2v2, 3v3, 4v4, 4s) estão lotados ao atingir o mínimo, então contam 10 segundos.
+- As salas custom (`manual`) sempre contam 30 segundos a partir do segundo jogador.
 - `players(quantidade)` informa `STARTED`, `SHORTENED`, `CANCELLED` ou `NONE`.
 - `tick()`, chamado uma vez por segundo, informa os segundos restantes e quando a contagem termina.
 

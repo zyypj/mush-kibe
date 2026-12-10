@@ -44,6 +44,33 @@ class MatchTest {
     }
 
     @Test
+    void aGameWithAShorterCountdownStartsWhenTheRoomFillsAndKeepsItWhenReshaped() {
+        Match match = match(ONE_V_ONE, RED_BLUE, false);
+        match.countdownLength(5, 5);
+
+        join(match, "tadeu");
+        assertThat(match.join(UUID.randomUUID(), "tadeudobw")).isEqualTo(Change.STARTED);
+        assertThat(match.countdown().remaining()).hasValue(5);
+
+        Match other = match(SOLO, EIGHT, true);
+        other.countdownLength(5, 5);
+        assertThat(other.reshape(DOUBLES, EIGHT)).isTrue();
+        for (int index = 0; index < DOUBLES.minPlayers(); index++) {
+            join(other, "player" + index);
+        }
+        assertThat(other.countdown().remaining()).hasValue(5);
+    }
+
+    @Test
+    void theCountdownLengthCannotChangeWhileItRuns() {
+        Match match = match(ONE_V_ONE, RED_BLUE, false);
+        join(match, "tadeu");
+        join(match, "tadeudobw");
+
+        assertThatThrownBy(() -> match.countdownLength(5, 5)).isInstanceOf(IllegalStateException.class);
+    }
+
+    @Test
     void aManualRoomCountsThirtySecondsFromTheSecondPlayerUntilItIsPaused() {
         Match match = match(SOLO, EIGHT, true);
         match.manual(true);

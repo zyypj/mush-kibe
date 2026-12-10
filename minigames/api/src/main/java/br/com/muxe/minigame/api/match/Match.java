@@ -34,6 +34,8 @@ public final class Match {
     private final MatchArena arena;
     private final Cell cell;
     private StartCountdown countdown;
+    private int atMinimum = StartCountdown.AT_MINIMUM;
+    private int whenFull = StartCountdown.WHEN_FULL;
     private final boolean respawns;
     private final KillCredit credit = new KillCredit();
     private final Map<UUID, Participant> players = new LinkedHashMap<>();
@@ -73,7 +75,7 @@ public final class Match {
             return false;
         }
         mode = changed;
-        countdown = new StartCountdown(changed);
+        countdown = new StartCountdown(changed, atMinimum, whenFull);
         phase = MatchPhase.WAITING;
         forced = false;
         teams.clear();
@@ -146,6 +148,15 @@ public final class Match {
 
     public MatchPhase phase() {
         return phase;
+    }
+
+    public void countdownLength(int seconds, int fullSeconds) {
+        if (countdown.isRunning()) {
+            throw new IllegalStateException("The countdown of " + code + " is already running");
+        }
+        countdown = new StartCountdown(mode, seconds, fullSeconds);
+        atMinimum = seconds;
+        whenFull = fullSeconds;
     }
 
     public StartCountdown countdown() {

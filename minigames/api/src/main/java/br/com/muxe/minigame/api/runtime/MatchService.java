@@ -12,6 +12,7 @@ import br.com.muxe.minigame.api.network.ArenaInfo;
 import br.com.muxe.minigame.api.network.Reserved;
 import br.com.muxe.minigame.api.network.RoomInfo;
 import br.com.muxe.minigame.api.network.RoomSource;
+import br.com.muxe.minigame.api.settings.StartLength;
 import br.com.muxe.minigame.api.view.NameTagStyle;
 import br.com.muxe.minigame.engine.arena.ArenaCatalog;
 import br.com.muxe.minigame.engine.arena.LoadedArena;
@@ -399,6 +400,7 @@ public final class MatchService<A extends MatchArena, S extends MatchState> impl
         String chosen = code.filter(wanted -> !rooms.containsKey(wanted)).orElseGet(() -> codes.next(rooms.keySet()));
         Cell cell = cells.allocate(loaded.map());
         Match match = new Match(chosen, shape.mode(arena.teamColors()), arena, cell, minigame.rules().respawn(), shape.teams(arena.teamColors()));
+        startLength(match);
         hidden.add(chosen);
         MatchRuntime<S> runtime = new MatchRuntime<>(match, stages.apply(match), environment, this::closed, opened -> minigame.open(opened, arena));
         prepare.accept(runtime);
@@ -483,9 +485,15 @@ public final class MatchService<A extends MatchArena, S extends MatchState> impl
         Cell cell = cells.allocate(loaded.map());
         String code = codes.next(rooms.keySet());
         Match match = new Match(code, gameMode, arena, cell, minigame.rules().respawn());
+        startLength(match);
         MatchRuntime<S> runtime = new MatchRuntime<>(match, stages.apply(match), environment, this::closed, opened -> minigame.open(opened, arena));
         rooms.put(code, runtime);
         return Optional.of(runtime);
+    }
+
+    private void startLength(Match match) {
+        StartLength length = environment.settings().startLength();
+        match.countdownLength(length.atMinimum(), length.whenFull());
     }
 
     private record Watch(String code, Instant expiresAt) {

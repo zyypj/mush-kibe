@@ -192,6 +192,10 @@ public final class RuntimeFixtures {
         return new MatchEnvironment(settings(), rules, MESSAGES, clock, new Random(3), MatchEvents.NONE, TeamPreferences.NONE);
     }
 
+    public static MatchEnvironment environment(MutableClock clock, MatchRules rules, String config) {
+        return new MatchEnvironment(MatchSettings.from(yaml(config)), rules, MESSAGES, clock, new Random(3), MatchEvents.NONE, TeamPreferences.NONE);
+    }
+
     public static MatchEnvironment environment(MutableClock clock, MatchRules rules, PartyGroups parties) {
         return new MatchEnvironment(settings(), rules, MESSAGES, clock, new Random(3), MatchEvents.NONE, TeamPreferences.NONE, parties);
     }

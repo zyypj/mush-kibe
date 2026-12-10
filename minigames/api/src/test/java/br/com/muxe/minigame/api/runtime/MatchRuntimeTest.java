@@ -181,6 +181,44 @@ class MatchRuntimeTest {
     }
 
     @Test
+    void aShortCountdownShowsSubtitlesRaisesThePitchAndShowsTheStartSubtitle() {
+        Match match = new Match("abc123", ONE_V_ONE, TestArena.of("1v1", TestArena.RED_BLUE), new Cell(0, 0, 0, 64), false);
+        match.countdownLength(5, 5);
+        MatchRuntime<RecordingState> runtime = new MatchRuntime<>(match, stage, RuntimeFixtures.environment(clock, MatchRules.defaults("mxt"), """
+            countdown:
+              seconds: 5
+              subtitles:
+                '5': "&a5..."
+                '2': "&a2..."
+                '1': "&a1..."
+                '0': "&a&lVAI!"
+              pitches:
+                '5': 1.0
+                '2': 1.6
+                '1': 1.8
+            sounds:
+              countdown:
+                sound: NOTE_PLING
+                volume: 1
+                pitch: 1
+              match-start:
+                sound: LEVEL_UP
+                volume: 1
+                pitch: 1
+            """), closed::add, opened -> new RecordingState());
+        join(runtime, red, "red");
+        join(runtime, blue, "blue");
+
+        seconds(runtime, 5);
+
+        assertThat(stage.titles.get(red)).extracting(Title::subtitle).containsExactly("§a5...", "§a2...", "§a1...", "§a§lVAI!");
+        assertThat(stage.titles.get(red)).extracting(Title::title).containsOnly(" ");
+        assertThat(stage.sounds.get(red)).extracting(SoundCue::pitch).containsExactly(1.0f, 1.6f, 1.8f, 1.0f);
+        assertThat(stage.sounds.get(red).getLast().sound()).isEqualTo(Sound.LEVEL_UP);
+        assertThat(match.phase()).isEqualTo(MatchPhase.PLAYING);
+    }
+
+    @Test
     void onlyBlocksPlacedByPlayersCanBeBrokenAndTheOthersSayWhy() {
         MatchRuntime<RecordingState> runtime = started(RESPAWNING);
         runtime.match().placed(3, 64, 3);

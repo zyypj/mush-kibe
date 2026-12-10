@@ -611,6 +611,7 @@ public final class MatchRuntime<S extends MatchState> {
         state.started();
         refreshBoards();
         announceLines("match-started");
+        online().forEach(id -> countdownScreen(id, stage.language(id), 0));
         if (!split.isEmpty()) {
             announceLines("party-split");
         }
@@ -736,14 +737,23 @@ public final class MatchRuntime<S extends MatchState> {
     private void countdownTitle(int remaining) {
         for (UUID id : online()) {
             Language language = stage.language(id);
-            Optional<String> text = environment.settings(language).countdownTitles().at(remaining);
-            if (text.isEmpty()) {
+            if (!countdownScreen(id, language, remaining)) {
                 continue;
             }
             stage.message(id, remaining == 1 ? messages.get(language, "countdown-one") : messages.get(language, "countdown", "seconds", String.valueOf(remaining)));
-            stage.title(id, Title.builder().title(Colors.translate(text.get())).subtitle("").timings(0, 20, 20).build());
-            stage.sound(id, settings.sounds().countdown());
+            stage.sound(id, settings.countdownPitches().at(remaining, settings.sounds().countdown()));
         }
+    }
+
+    private boolean countdownScreen(UUID id, Language language, int remaining) {
+        MatchSettings shown = environment.settings(language);
+        Optional<String> title = shown.countdownTitles().at(remaining);
+        Optional<String> subtitle = shown.countdownSubtitles().at(remaining);
+        if (title.isEmpty() && subtitle.isEmpty()) {
+            return false;
+        }
+        stage.title(id, Title.builder().title(Colors.translate(title.orElse(" "))).subtitle(Colors.translate(subtitle.orElse(""))).timings(0, 20, 20).build());
+        return true;
     }
 
     private void respawnCountdown(Participant player, int left) {
