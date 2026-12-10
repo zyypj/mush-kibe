@@ -5,9 +5,7 @@ import br.com.muxe.minigame.api.runtime.MatchRuntime;
 import br.com.muxe.minigame.api.runtime.MatchService;
 import br.com.muxe.minigame.duels.arena.DuelsArena;
 import br.com.muxe.minigame.duels.match.DuelMatch;
-import br.com.muxe.minigame.duels.mode.FamilyRules;
 import java.util.Optional;
-import org.bukkit.Material;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -20,18 +18,12 @@ import org.bukkit.event.entity.EntityRegainHealthEvent;
 import org.bukkit.event.entity.EntityRegainHealthEvent.RegainReason;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 
 public final class DuelsListener implements Listener {
 
-    private static final long TICKS_PER_SECOND = 20L;
-
-    private final Plugin plugin;
     private final MatchService<DuelsArena, DuelMatch> rooms;
 
-    public DuelsListener(Plugin plugin, MatchService<DuelsArena, DuelMatch> rooms) {
-        this.plugin = plugin;
+    public DuelsListener(MatchService<DuelsArena, DuelMatch> rooms) {
         this.rooms = rooms;
     }
 
@@ -70,16 +62,7 @@ public final class DuelsListener implements Listener {
         }
         playing(player).ifPresent(runtime -> {
             runtime.state().shot(player.getUniqueId());
-            FamilyRules rules = runtime.state().rules();
-            if (rules.arrowRegenSeconds() <= 0) {
-                return;
-            }
-            plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
-                if (runtime.match().phase() == MatchPhase.PLAYING && runtime.match().isAlive(player.getUniqueId()) && player.isOnline()
-                    && !player.getInventory().contains(Material.ARROW)) {
-                    player.getInventory().addItem(new ItemStack(Material.ARROW));
-                }
-            }, rules.arrowRegenSeconds() * TICKS_PER_SECOND);
+            runtime.state().regainArrow(player);
         });
     }
 

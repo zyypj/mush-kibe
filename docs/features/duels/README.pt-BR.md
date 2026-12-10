@@ -45,6 +45,11 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 - Todo duelo começa 5 segundos depois que a sala lota (`countdown.seconds`): `5...` a `1...` em verde no chat e no subtítulo, um pling que sobe de tom a cada segundo e então `VAI!` com o som de level up.
 - As mortes dizem `<vítima> morreu para <assassino>.` (ou `<vítima> morreu.`), o fim diz `<vencedor> venceu.` no chat e toca o som de level up, e `VITÓRIA`/`DERROTA` passam com `<vencedor> venceu!` embaixo. Os jogadores voltam ao lobby 5 segundos depois do fim.
 - O Sumô tem um placar próprio (`scoreboard.variants.sumo`): o código da sala (com `(C)` nas salas custom), `Tempo` (tempo de jogo), cada jogador ainda de pé na cor do time com o seu ping (`scoreboard.objectives.fighter`), `Winstreak` (o de quem lê, no Sumô) e o site. As outras famílias mantêm o placar padrão do Duels.
+- **The Bridge** (`families.the_bridge`, gravado na referência): começa com uma contagem própria (`countdown.variants.the_bridge`): `O jogo inicia em <n> segundo(s)!` no chat com o número em vermelho como título e um clique a cada segundo, depois um pling, sem `VAI!`.
+  - Toda rodada começa com as cabines fechadas: `<jogador> marcou` como título (em branco na primeira rodada) sobre `Cabines abrem em <n>s...` por 5 segundos, com um clique (e fogos depois de um gol); as cabines abrem com o som de orb.
+  - Um gol manda a todos uma caixa centralizada: `<jogador> (<vida>❤) marcou! (<n>º Ponto)` e o placar (`families.the_bridge.score-order`: vermelho, azul, verde, amarelo, em negrito). Todos voltam às cabines com o kit novo. O quinto gol acrescenta `<TIME> GANHOU!` à caixa e como título, e a partida acaba.
+  - O placar (`scoreboard.variants.the_bridge`, `THE BRIDGE`): o código da sala, `Tempo restante` (de 15 minutos), uma linha de bolinhas por time (`scoreboard.objectives.goal-dots`: `[V] ⬤⬤⬤⬤⬤`, preenchidas na cor do time a cada gol), `Kills`, `Pontos` (os gols de quem lê), `Modo` (`1v1` a `4v4`, `1v1v1v1`) e o site.
+  - O kit tem capacete de vidro na cor do time (`armor-slot: helmet`), ferramentas inquebráveis e armadura de couro. Uma flecha atirada volta depois de 70 ticks (`arrow-regen-ticks`): a barra de XP esvazia e o nível conta os segundos que faltam, depois toca o som da galinha.
 
 ### Níveis
 

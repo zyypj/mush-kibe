@@ -143,7 +143,7 @@ public final class DuelsBootstrap {
                 again.join(player, mode, Optional.empty());
             }
         }));
-        plugin.getServer().getPluginManager().registerEvents(new DuelsListener(plugin, rooms), plugin);
+        plugin.getServer().getPluginManager().registerEvents(new DuelsListener(rooms), plugin);
         commands.register(new DuelsCommand(rooms, messages));
         plugin.getLogger().info("Duels ready with modes " + minigame.engine().modes().keySet());
         return minigame.engine();

@@ -116,6 +116,14 @@ countdown:
     '2': "&a2..."
     '1': "&a1..."
     '0': "&a&lGO!"
+  variants:
+    the_bridge:
+      titles:
+        '5': "&c5"
+        '4': "&c4"
+        '3': "&c3"
+        '2': "&c2"
+        '1': "&c1"
 
 levels:
   badges:
@@ -222,8 +230,24 @@ scoreboard:
         - "Winstreak: &7{winstreak}"
         - ""
         - "&amuxe.com.br"
+    the_bridge:
+      title: "&e&lTHE BRIDGE"
+      playing:
+        - "&8{code}"
+        - ""
+        - "Time left: &a{time-left}"
+        - ""
+        - "{goal-dots}"
+        - ""
+        - "Kills: &a{kills}"
+        - "Goals: &a{goals}"
+        - ""
+        - "Mode: &a{teams-format}"
+        - ""
+        - "&amuxe.com.br"
   objectives:
     fighter: "{player}: &7{ping}ms"
+    goal-dots: "{color}[{letter}] &r{color}{filled}&7{empty}"
     bridge: "&fGoals: &a{goals}&7/&a{target}"
     boxing: "&fHits: &a{hits}&7/&a{target}"
     lives: "&fLives: &a{lives}"
@@ -245,6 +269,8 @@ messages:
   countdown-one: "&a1..."
   match-started:
     - "&a&lGO!"
+  countdown-the_bridge: "&eThe game starts in &c{seconds} &eseconds&e!"
+  countdown-one-the_bridge: "&eThe game starts in &c1 &esecond&e!"
   health-below-name: "&c❤"
   level-up: "&b&lCONGRATULATIONS &7You reached level {level} &7in &a{family}&7!"
   xp: "&b+{xp} XP &7({family})"
@@ -261,12 +287,25 @@ messages:
   spectator-no-target: "&cNo player to teleport to."
   spectator-no-combat: "&cNo player is fighting right now."
   game-draw: "&eThe duel ended in a draw."
-  goal-scored: "{player} &escored a goal! {score}"
-  goal-title: "{player} &escored!"
-  goal-subtitle: "{score}"
+  goal-scored:
+    - "&6-----------------------------------------------------"
+    - "&e "
+    - "<center>{player} &7(&a{health}&c❤&7) &escored! &7(&6Point {goal}&7)"
+    - "<center>{score}"
+    - "&e "
+    - "&6-----------------------------------------------------"
+  goal-final:
+    - "&6-----------------------------------------------------"
+    - "&e "
+    - "<center>{team-color}&l{team} WINS!"
+    - "<center>{player} &7(&a{health}&c❤&7) &escored! &7(&6Point {goal}&7)"
+    - "<center>{score}"
+    - "&e "
+    - "&6-----------------------------------------------------"
+  goal-title: "{player} scored"
+  winner-title: "{team-color}&l{team} WINS!"
   own-goal: "&cYou can't jump into your own goal."
-  cage-opens: "&eThe cages open in &c{seconds}&e..."
-  cage-opened: "&aFight!"
+  cage-opens: "&7Cages open in &a{seconds}s&7..."
   bed-destroyed: "&f&lBED DESTROYED &f» &7The {team-color}{team} Team &7bed was destroyed by {player}&7!"
   bed-destroyed-title: "&c&lBED DESTROYED"
   bed-destroyed-subtitle: "&7You will no longer respawn."

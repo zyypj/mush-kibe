@@ -6,18 +6,21 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
 
 public record DuelSounds(Optional<SoundCue> kill, Optional<SoundCue> goal, Optional<SoundCue> bedDestroyed, Optional<SoundCue> bedLost,
-                         Optional<SoundCue> cageOpen) {
+                         Optional<SoundCue> cageOpen, Optional<SoundCue> cageCountdown, Optional<SoundCue> arrowBack) {
 
     public static DuelSounds from(ConfigurationSection section) {
         if (section == null) {
-            return new DuelSounds(Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
+            return new DuelSounds(Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(),
+                Optional.empty());
         }
         return new DuelSounds(
             SoundCue.from(section.getConfigurationSection("kill")),
             SoundCue.from(section.getConfigurationSection("goal")),
             SoundCue.from(section.getConfigurationSection("bed-destroyed")),
             SoundCue.from(section.getConfigurationSection("bed-lost")),
-            SoundCue.from(section.getConfigurationSection("cage-open"))
+            SoundCue.from(section.getConfigurationSection("cage-open")),
+            SoundCue.from(section.getConfigurationSection("cage-countdown")),
+            SoundCue.from(section.getConfigurationSection("arrow-back"))
         );
     }
 

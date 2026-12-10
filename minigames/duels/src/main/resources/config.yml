@@ -326,6 +326,22 @@ countdown:
     '3': 1.4
     '2': 1.6
     '1': 1.8
+  variants:
+    the_bridge:
+      titles:
+        '5': "&c5"
+        '4': "&c4"
+        '3': "&c3"
+        '2': "&c2"
+        '1': "&c1"
+      sound:
+        sound: CLICK
+        volume: 1
+        pitch: 1
+      start-sound:
+        sound: NOTE_PLING
+        volume: 1
+        pitch: 1
 
 sounds:
   countdown:
@@ -365,7 +381,7 @@ sounds:
     volume: 1
     pitch: 1
   goal:
-    sound: FIREWORK_BLAST
+    sound: FIREWORK_LAUNCH
     volume: 1
     pitch: 1
   bed-destroyed:
@@ -377,9 +393,17 @@ sounds:
     volume: 1
     pitch: 1
   cage-open:
-    sound: NOTE_PLING
+    sound: ORB_PICKUP
     volume: 1
-    pitch: 2
+    pitch: 1
+  cage-countdown:
+    sound: CLICK
+    volume: 1
+    pitch: 1
+  arrow-back:
+    sound: CHICKEN_EGG_POP
+    volume: 1
+    pitch: 1
 
 levels:
   badges:
@@ -507,8 +531,24 @@ scoreboard:
         - "Winstreak: &7{winstreak}"
         - ""
         - "&amuxe.com.br"
+    the_bridge:
+      title: "&e&lTHE BRIDGE"
+      playing:
+        - "&8{code}"
+        - ""
+        - "Tempo restante: &a{time-left}"
+        - ""
+        - "{goal-dots}"
+        - ""
+        - "Kills: &a{kills}"
+        - "Pontos: &a{goals}"
+        - ""
+        - "Modo: &a{teams-format}"
+        - ""
+        - "&amuxe.com.br"
   objectives:
     fighter: "{player}: &7{ping}ms"
+    goal-dots: "{color}[{letter}] &r{color}{filled}&7{empty}"
     bridge: "&fGols: &a{goals}&7/&a{target}"
     boxing: "&fHits: &a{hits}&7/&a{target}"
     lives: "&fVidas: &a{lives}"
@@ -560,10 +600,15 @@ families:
     build: true
     goals: 5
     respawn-seconds: 0
-    arrow-regen-seconds: 4
+    arrow-regen-ticks: 70
     time-limit-seconds: 900
     cage-seconds: 5
     build-height: 8
+    score-order:
+      - vermelho
+      - azul
+      - verde
+      - amarelo
   sumo:
     name: "Sumô"
     style: sumo
@@ -981,21 +1026,27 @@ kits:
         data: 105
   the_bridge:
     armor:
-      - material: LEATHER_HELMET
+      - material: STAINED_GLASS
+        armor-slot: helmet
         team-color: true
       - material: LEATHER_CHESTPLATE
         team-color: true
+        unbreakable: true
       - material: LEATHER_LEGGINGS
         team-color: true
+        unbreakable: true
       - material: LEATHER_BOOTS
         team-color: true
+        unbreakable: true
     items:
       "0":
         material: ARROW
       "36":
         material: IRON_SWORD
+        unbreakable: true
       "37":
         material: BOW
+        unbreakable: true
       "38":
         material: STAINED_CLAY
         amount: 64
@@ -1009,6 +1060,7 @@ kits:
         amount: 8
       "44":
         material: DIAMOND_PICKAXE
+        unbreakable: true
         enchantments:
           DIG_SPEED: 2
   bed_fight:
@@ -1270,6 +1322,9 @@ messages:
   countdown-one: "&a1..."
   match-started:
     - "&a&lVAI!"
+  countdown-the_bridge: "&eO jogo inicia em &c{seconds} &esegundos&e!"
+  countdown-one-the_bridge: "&eO jogo inicia em &c1 &esegundo&e!"
+  match-started-the_bridge: ""
   health-below-name: "&c❤"
   level-up: "&b&lPARABÉNS &7Você subiu para o nível {level} &7em &a{family}&7!"
   xp: "&b+{xp} XP &7({family})"
@@ -1286,12 +1341,26 @@ messages:
   spectator-no-target: "&cNenhum jogador para teleportar."
   spectator-no-combat: "&cNenhum jogador em combate agora."
   game-draw: "&eO duelo terminou empatado."
-  goal-scored: "{player} &emarcou um gol! {score}"
-  goal-title: "{player} &emarcou!"
-  goal-subtitle: "{score}"
+  goal-scored:
+    - "&6-----------------------------------------------------"
+    - "&e "
+    - "<center>{player} &7(&a{health}&c❤&7) &emarcou! &7(&6{goal}º Ponto&7)"
+    - "<center>{score}"
+    - "&e "
+    - "&6-----------------------------------------------------"
+  goal-final:
+    - "&6-----------------------------------------------------"
+    - "&e "
+    - "<center>{team-color}&l{team} GANHOU!"
+    - "<center>{player} &7(&a{health}&c❤&7) &emarcou! &7(&6{goal}º Ponto&7)"
+    - "<center>{score}"
+    - "&e "
+    - "&6-----------------------------------------------------"
+  goal-title: "{player} marcou"
+  winner-title: "{team-color}&l{team} GANHOU!"
+  winner-subtitle: "{score}"
   own-goal: "&cVocê não pode pular no seu próprio gol."
-  cage-opens: "&eAs jaulas abrem em &c{seconds}&e..."
-  cage-opened: "&aLutem!"
+  cage-opens: "&7Cabines abrem em &a{seconds}s&7..."
   bed-destroyed: "&f&lCAMA DESTRUÍDA &f» &7A cama do {team-color}Time {team} &7foi destruída por {player}&7!"
   bed-destroyed-title: "&c&lCAMA DESTRUÍDA"
   bed-destroyed-subtitle: "&7Você não vai mais renascer."

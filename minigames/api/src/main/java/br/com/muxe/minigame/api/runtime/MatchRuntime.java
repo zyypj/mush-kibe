@@ -214,7 +214,10 @@ public final class MatchRuntime<S extends MatchState> {
 
     public void announceLines(String key, Object... placeholders) {
         for (UUID id : online()) {
-            messages.lines(stage.language(id), key, placeholders).forEach(line -> stage.message(id, line));
+            List<String> lines = messages.lines(stage.language(id), key, placeholders);
+            if (lines.stream().anyMatch(line -> !line.isBlank())) {
+                lines.forEach(line -> stage.message(id, line));
+            }
         }
     }
 

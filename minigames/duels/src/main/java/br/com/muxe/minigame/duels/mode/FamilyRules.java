@@ -6,12 +6,14 @@ import java.util.Locale;
 import org.bukkit.configuration.ConfigurationSection;
 
 public record FamilyRules(String id, String name, DuelStyle style, boolean damage, boolean build, boolean breakMap, boolean naturalRegen, boolean soups,
-                          boolean goldenHeads, boolean fireballs, int hitDelayTicks, int arrowRegenSeconds, int goals, int hits, int lives,
-                          int respawnSeconds, int timeLimitSeconds, int cageSeconds, int buildHeight, List<Effect> effects) {
+                          boolean goldenHeads, boolean fireballs, int hitDelayTicks, int arrowRegenTicks, int goals, int hits, int lives,
+                          int respawnSeconds, int timeLimitSeconds, int cageSeconds, int buildHeight, List<String> scoreOrder,
+                          List<Effect> effects) {
 
     public static final int STANDARD_HIT_DELAY = 20;
 
     public FamilyRules {
+        scoreOrder = List.copyOf(scoreOrder);
         effects = List.copyOf(effects);
     }
 
@@ -33,7 +35,7 @@ public record FamilyRules(String id, String name, DuelStyle style, boolean damag
             section.getBoolean("golden-heads", false),
             section.getBoolean("fireballs", false),
             section.getInt("hit-delay-ticks", STANDARD_HIT_DELAY),
-            section.getInt("arrow-regen-seconds", 0),
+            section.getInt("arrow-regen-ticks", 0),
             section.getInt("goals", 0),
             section.getInt("hits", 0),
             section.getInt("lives", 1),
@@ -41,6 +43,7 @@ public record FamilyRules(String id, String name, DuelStyle style, boolean damag
             section.getInt("time-limit-seconds", 0),
             section.getInt("cage-seconds", 0),
             section.getInt("build-height", 0),
+            section.getStringList("score-order"),
             effects
         );
     }

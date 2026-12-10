@@ -95,7 +95,7 @@ public final class RuntimeFixtures {
         Map.entry("countdown-one", "inicia em 1 segundo"),
         Map.entry("countdown-ponte", "&eO jogo inicia em &c{seconds} &esegundos&e!"),
         Map.entry("countdown-one-ponte", "&eO jogo inicia em &c1 &esegundo&e!"),
-        Map.entry("match-started-ponte", List.of()),
+        Map.entry("match-started-ponte", ""),
         Map.entry("cannot-break", "não pode quebrar"),
         Map.entry("spectator-subtitle", "espectador"),
         Map.entry("reconnected", "{player} voltou"),

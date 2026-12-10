@@ -5,11 +5,16 @@ import static org.assertj.core.api.Assertions.assertThat;
 import br.com.muxe.core.bukkit.effect.SoundCue;
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
 import br.com.muxe.core.common.language.domain.Language;
+import br.com.muxe.minigame.api.settings.CountdownStyle;
 import br.com.muxe.minigame.api.settings.MatchSettings;
 import br.com.muxe.minigame.api.settings.StartLength;
 import br.com.muxe.minigame.duels.DuelsPlugin;
+import br.com.muxe.minigame.duels.settings.DuelSettings;
+import br.com.muxe.minigame.duels.settings.DuelSounds;
 import br.com.muxe.minigame.duels.settings.Objectives;
+import java.util.Optional;
 import org.bukkit.Sound;
+import org.bukkit.configuration.ConfigurationSection;
 import org.junit.jupiter.api.Test;
 
 class DuelsMatchSettingsTest {
@@ -25,6 +30,42 @@ class DuelsMatchSettingsTest {
             assertThat(settings.waitingHotbar().leave().slot()).isEqualTo(8);
             assertThat(settings.lobbyGroup()).isEqualTo("duels-lobby");
         }
+    }
+
+    @Test
+    void theBridgeHasItsOwnRecordedCountdownBoardAndGoalMessages() {
+        MatchSettings portuguese = MatchSettings.from(texts.in(Language.PORTUGUESE));
+        MatchSettings english = MatchSettings.from(texts.in(Language.ENGLISH));
+        CountdownStyle bridge = portuguese.countdown(Optional.of("the_bridge"));
+
+        assertThat(bridge.titles().at(1)).contains("&c1");
+        assertThat(bridge.titles().at(5)).contains("&c5");
+        assertThat(bridge.subtitles().at(0)).isEmpty();
+        assertThat(bridge.sound()).contains(new SoundCue(Sound.CLICK, 1f, 1f));
+        assertThat(bridge.startSound()).contains(new SoundCue(Sound.NOTE_PLING, 1f, 1f));
+        assertThat(english.countdown(Optional.of("the_bridge")).titles().at(3)).contains("&c3");
+        assertThat(portuguese.countdown(Optional.of("sumo")).subtitles().at(0)).contains("&a&lVAI!");
+        assertThat(portuguese.board().variants().get("the_bridge").title()).isEqualTo("&e&lTHE BRIDGE");
+        assertThat(portuguese.board().variants().get("the_bridge").playing()).containsExactly("&8{code}", "", "Tempo restante: &a{time-left}", "",
+            "{goal-dots}", "", "Kills: &a{kills}", "Pontos: &a{goals}", "", "Modo: &a{teams-format}", "", "&amuxe.com.br");
+        assertThat(english.board().variants().get("the_bridge").playing()).contains("Time left: &a{time-left}", "Mode: &a{teams-format}");
+        assertThat(Objectives.from(texts.in(Language.PORTUGUESE).getConfigurationSection("scoreboard.objectives")).goalDots())
+            .isEqualTo("{color}[{letter}] &r{color}{filled}&7{empty}");
+
+        ConfigurationSection messages = texts.in(Language.PORTUGUESE).getConfigurationSection("messages");
+        assertThat(messages.getString("countdown-one-the_bridge")).isEqualTo("&eO jogo inicia em &c1 &esegundo&e!");
+        assertThat(messages.getString("match-started-the_bridge")).isEmpty();
+        assertThat(messages.getStringList("goal-scored")).hasSize(6)
+            .contains("<center>{player} &7(&a{health}&c❤&7) &emarcou! &7(&6{goal}º Ponto&7)", "<center>{score}");
+        assertThat(messages.getStringList("goal-final")).contains("<center>{team-color}&l{team} GANHOU!");
+        assertThat(messages.getString("cage-opens")).isEqualTo("&7Cabines abrem em &a{seconds}s&7...");
+        assertThat(texts.in(Language.ENGLISH).getString("messages.winner-title")).isEqualTo("{team-color}&l{team} WINS!");
+
+        DuelSounds sounds = DuelSettings.from(texts.standard()).sounds();
+        assertThat(sounds.cageCountdown()).contains(new SoundCue(Sound.CLICK, 1f, 1f));
+        assertThat(sounds.cageOpen()).contains(new SoundCue(Sound.ORB_PICKUP, 1f, 1f));
+        assertThat(sounds.goal()).contains(new SoundCue(Sound.FIREWORK_LAUNCH, 1f, 1f));
+        assertThat(sounds.arrowBack()).contains(new SoundCue(Sound.CHICKEN_EGG_POP, 1f, 1f));
     }
 
     @Test
@@ -44,11 +85,11 @@ class DuelsMatchSettingsTest {
     }
 
     @Test
-    void onlySumoHasTheRecordedBoardAndEveryDuelEndsWithTheWinnerInTheChat() {
+    void sumoAndTheBridgeHaveTheRecordedBoardsAndEveryDuelEndsWithTheWinnerInTheChat() {
         MatchSettings portuguese = MatchSettings.from(texts.in(Language.PORTUGUESE));
         MatchSettings english = MatchSettings.from(texts.in(Language.ENGLISH));
 
-        assertThat(portuguese.board().variants()).containsOnlyKeys("sumo");
+        assertThat(portuguese.board().variants()).containsOnlyKeys("sumo", "the_bridge");
         assertThat(portuguese.board().variants().get("sumo").title()).isEqualTo("&e&lSUMÔ");
         assertThat(portuguese.board().variants().get("sumo").playing())
             .containsExactly("&8{code}", "", "Tempo: &a{elapsed}", "", "{fighters}", "", "Winstreak: &7{winstreak}", "", "&amuxe.com.br");

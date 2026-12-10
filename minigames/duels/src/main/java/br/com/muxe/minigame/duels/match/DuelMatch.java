@@ -5,6 +5,7 @@ import br.com.muxe.core.bukkit.text.Colors;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.bukkit.text.Title;
 import br.com.muxe.core.common.language.domain.Language;
+import br.com.muxe.core.common.language.domain.Text;
 import br.com.muxe.core.common.stats.domain.DuelsLevels;
 import br.com.muxe.minigame.api.match.Match;
 import br.com.muxe.minigame.api.match.MatchPhase;
@@ -13,7 +14,11 @@ import br.com.muxe.minigame.api.runtime.Death;
 import br.com.muxe.minigame.api.runtime.MatchRuntime;
 import br.com.muxe.minigame.api.runtime.MatchState;
 import br.com.muxe.minigame.duels.arena.DuelsArena;
+import br.com.muxe.minigame.duels.game.ArrowCooldown;
+import br.com.muxe.minigame.duels.game.GoalDots;
 import br.com.muxe.minigame.duels.game.Lives;
+import br.com.muxe.minigame.duels.game.ScoreOrder;
+import br.com.muxe.minigame.duels.game.TeamFormat;
 import br.com.muxe.minigame.duels.game.TeamTally;
 import br.com.muxe.minigame.duels.game.TimeLimit;
 import br.com.muxe.minigame.duels.kit.Kit;
@@ -32,6 +37,7 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalInt;
@@ -44,12 +50,18 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.scheduler.BukkitRunnable;
 
 public final class DuelMatch implements MatchState {
 
     public static final String GAME = "duels";
 
     private static final String SCORE_SEPARATOR = "&7 - ";
+    private static final int CAGE_FADE_IN = 0;
+    private static final int CAGE_STAY = 25;
+    private static final int CAGE_FADE_OUT = 15;
+    private static final int WINNER_TITLE_TICKS = 20;
     private static final int MISSION_CHECK_SECONDS = 5;
     private static final BlockFace[] SIDES = {BlockFace.NORTH, BlockFace.SOUTH, BlockFace.EAST, BlockFace.WEST};
 
@@ -78,6 +90,7 @@ public final class DuelMatch implements MatchState {
     private TeamTally teamHits = new TeamTally(List.of());
     private Lives lives = new Lives(1, List.of());
     private int cageLeft;
+    private Optional<String> lastScorer = Optional.empty();
 
     public DuelMatch(MatchRuntime<DuelMatch> runtime, DuelServices services, DuelsArena arena) {
         this.runtime = runtime;
@@ -163,13 +176,10 @@ public final class DuelMatch implements MatchState {
             if (cageLeft == 0) {
                 cages.open();
                 for (Player player : runtime.onlinePlayers()) {
-                    Title.of(messages.get(player, "cage-opened"), "").send(player);
                     DuelSounds.play(services.settings().sounds().cageOpen(), player);
                 }
             } else {
-                for (Player player : runtime.onlinePlayers()) {
-                    Title.of("", messages.get(player, "cage-opens", "seconds", String.valueOf(cageLeft))).send(player);
-                }
+                cageSecond();
             }
         }
         if (missions != null && match.elapsed() % MISSION_CHECK_SECONDS == 0) {
@@ -252,12 +262,54 @@ public final class DuelMatch implements MatchState {
         values.put("objective", objective(viewer, objectives));
         values.put("winstreak", String.valueOf(viewer.map(player -> streaks.getOrDefault(player.id(), 0L)).orElse(0L)));
         values.put("fighters", FighterLines.of(fighters(), objectives.fighter()));
+        values.put("goal-dots", goalDots(objectives.goalDots(), language));
+        values.put("goals", String.valueOf(viewer.map(player -> goalsBy.getOrDefault(player.id(), 0)).orElse(0)));
+        values.put("teams-format", TeamFormat.of(match.teams().size(), match.mode().teamSize()));
         return values;
     }
 
     @Override
     public Optional<String> boardVariant() {
         return Optional.of(rules.id());
+    }
+
+    @Override
+    public Optional<String> countdownVariant() {
+        return Optional.of(rules.id());
+    }
+
+    public void regainArrow(Player player) {
+        ArrowCooldown cooldown = new ArrowCooldown(rules.arrowRegenTicks());
+        if (!cooldown.enabled()) {
+            return;
+        }
+        new BukkitRunnable() {
+            private int left = cooldown.ticks();
+
+            @Override
+            public void run() {
+                boolean active = match.phase() == MatchPhase.PLAYING && match.isAlive(player.getUniqueId()) && player.isOnline();
+                if (!active || player.getInventory().contains(Material.ARROW)) {
+                    showCooldown(player, 0, 0f);
+                    cancel();
+                    return;
+                }
+                left--;
+                if (left > 0) {
+                    showCooldown(player, cooldown.level(left), cooldown.progress(left));
+                    return;
+                }
+                showCooldown(player, 0, 0f);
+                player.getInventory().addItem(new ItemStack(Material.ARROW));
+                DuelSounds.play(services.settings().sounds().arrowBack(), player);
+                cancel();
+            }
+        }.runTaskTimer(services.plugin(), 0L, 1L);
+    }
+
+    private static void showCooldown(Player player, int level, float progress) {
+        player.setLevel(level);
+        player.setExp(progress);
     }
 
     private List<FighterLines.Fighter> fighters() {
@@ -403,15 +455,22 @@ public final class DuelMatch implements MatchState {
         goalsBy.merge(scorer.id(), 1, Integer::sum);
         String score = scoreText();
         String name = runtime.coloredName(scorer);
-        runtime.announce("goal-scored", "player", name, "score", score);
-        for (Player player : runtime.onlinePlayers()) {
-            Title.of(messages.get(player, "goal-title", "player", name), messages.get(player, "goal-subtitle", "score", score)).send(player);
-            DuelSounds.play(services.settings().sounds().goal(), player);
-        }
-        if (rules.goals() > 0 && teamGoals >= rules.goals()) {
+        String health = String.valueOf(runtime.player(scorer.id()).map(player -> (int) Math.ceil(player.getHealth())).orElse(0));
+        String color = Colors.translate(team.color());
+        Text upper = language -> match.teamText(team).in(language).toUpperCase(Locale.ROOT);
+        boolean won = rules.goals() > 0 && teamGoals >= rules.goals();
+        runtime.announceCentered(won ? "goal-final" : "goal-scored", "player", name, "health", health, "goal", String.valueOf(teamGoals),
+            "score", score, "team-color", color, "team", upper);
+        if (won) {
+            for (Player player : runtime.onlinePlayers()) {
+                Title.builder().title(messages.get(player, "winner-title", "team-color", color, "team", upper))
+                    .subtitle(messages.get(player, "winner-subtitle", "score", score))
+                    .timings(WINNER_TITLE_TICKS, WINNER_TITLE_TICKS, WINNER_TITLE_TICKS).build().send(player);
+            }
             later(() -> runtime.end(Optional.of(team)));
             return;
         }
+        lastScorer = Optional.of(name);
         later(this::nextRound);
     }
 
@@ -434,6 +493,31 @@ public final class DuelMatch implements MatchState {
         for (TeamColor team : match.teams().keySet()) {
             cages.build(runtime.location(arena.spawn(team)), team.woolData());
         }
+        cageSecond();
+    }
+
+    private void cageSecond() {
+        for (Player player : runtime.onlinePlayers()) {
+            String title = lastScorer.map(name -> messages.get(player, "goal-title", "player", name)).orElse("");
+            Title.builder().title(title).subtitle(messages.get(player, "cage-opens", "seconds", String.valueOf(cageLeft)))
+                .timings(CAGE_FADE_IN, CAGE_STAY, CAGE_FADE_OUT).build().send(player);
+            DuelSounds.play(services.settings().sounds().cageCountdown(), player);
+            if (lastScorer.isPresent()) {
+                DuelSounds.play(services.settings().sounds().goal(), player);
+            }
+        }
+    }
+
+    private String goalDots(String format, Language language) {
+        if (format.isBlank() || rules.style() != DuelStyle.BRIDGE) {
+            return "";
+        }
+        List<String> lines = new ArrayList<>();
+        for (TeamColor team : ScoreOrder.of(match.teams().keySet(), rules.scoreOrder())) {
+            char letter = match.teamText(team).in(language).charAt(0);
+            lines.add(GoalDots.line(format, team.color(), letter, goals.of(team), rules.goals()));
+        }
+        return String.join("\n", lines);
     }
 
     private Optional<TeamColor> leader() {
@@ -465,8 +549,8 @@ public final class DuelMatch implements MatchState {
 
     private String scoreText() {
         List<String> parts = new ArrayList<>();
-        for (TeamColor team : arena.teamColors()) {
-            parts.add(team.color() + goals.of(team));
+        for (TeamColor team : ScoreOrder.of(arena.teamColors(), rules.scoreOrder())) {
+            parts.add(team.color() + "&l" + goals.of(team));
         }
         return Colors.translate(String.join(SCORE_SEPARATOR, parts));
     }

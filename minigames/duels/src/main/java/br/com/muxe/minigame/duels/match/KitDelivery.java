@@ -24,16 +24,14 @@ public final class KitDelivery {
         inventory.setArmorContents(new ItemStack[4]);
         for (KitItem piece : kit.armor()) {
             ItemStack item = piece.build(team);
-            String material = item.getType().name();
-            if (material.endsWith("_HELMET")) {
-                inventory.setHelmet(item);
-            } else if (material.endsWith("_CHESTPLATE")) {
-                inventory.setChestplate(item);
-            } else if (material.endsWith("_LEGGINGS")) {
-                inventory.setLeggings(item);
-            } else if (material.endsWith("_BOOTS")) {
-                inventory.setBoots(item);
-            }
+            piece.armorPiece().ifPresent(slot -> {
+                switch (slot) {
+                    case HELMET -> inventory.setHelmet(item);
+                    case CHESTPLATE -> inventory.setChestplate(item);
+                    case LEGGINGS -> inventory.setLeggings(item);
+                    case BOOTS -> inventory.setBoots(item);
+                }
+            });
         }
         kit.arranged(layout).forEach((slot, item) -> inventory.setItem(slot, item.build(team)));
         for (PotionEffect active : player.getActivePotionEffects()) {

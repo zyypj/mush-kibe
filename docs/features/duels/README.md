@@ -45,6 +45,11 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 - Every duel starts 5 seconds after the room fills (`countdown.seconds`): `5...` to `1...` in green in the chat and as the subtitle, a pling that rises in pitch each second, then `VAI!` with the level-up sound.
 - Deaths say `<victim> morreu para <killer>.` (or `<victim> morreu.`), the end says `<winner> venceu.` in the chat and plays the level-up sound, and `VITÓRIA`/`DERROTA` sweep with `<winner> venceu!` below. Players go back to the lobby 5 seconds after the end.
 - Sumô has a board of its own (`scoreboard.variants.sumo`): the room code (with `(C)` in custom rooms), `Tempo` (time played), each player still standing in their team colour with their ping (`scoreboard.objectives.fighter`), `Winstreak` (the reader's in Sumô) and the site. The other families keep the standard Duels board.
+- **The Bridge** (`families.the_bridge`, recorded on the reference): it starts with a countdown of its own (`countdown.variants.the_bridge`): `O jogo inicia em <n> segundo(s)!` in the chat with the number in red as the title and a click each second, then a pling, without `VAI!`.
+  - Every round starts in closed cages: `<scorer> marcou` as the title (blank on the first round) over `Cabines abrem em <n>s...` for 5 seconds, with a click (and fireworks after a goal); the cages open with the orb sound.
+  - A goal sends a centred box to everyone: `<player> (<health>❤) marcou! (<n>º Ponto)` and the score (`families.the_bridge.score-order`: red, blue, green, yellow, in bold). Everyone goes back to the cages with a fresh kit. The fifth goal adds `<TEAM> GANHOU!` to the box and as the title, then the match ends.
+  - The board (`scoreboard.variants.the_bridge`, `THE BRIDGE`): the room code, `Tempo restante` (out of 15 minutes), one line of dots per team (`scoreboard.objectives.goal-dots`: `[V] ⬤⬤⬤⬤⬤`, filled in the team colour per goal), `Kills`, `Pontos` (the reader's goals), `Modo` (`1v1` to `4v4`, `1v1v1v1`) and the site.
+  - The kit has a stained glass helmet in the team colour (`armor-slot: helmet`), unbreakable tools and leather armour. A shot arrow comes back after 70 ticks (`arrow-regen-ticks`): the XP bar empties and the level counts the seconds left, then the chicken plop plays.
 
 ### Levels
 
