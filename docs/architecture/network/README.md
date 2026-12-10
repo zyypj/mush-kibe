@@ -64,7 +64,7 @@ connect ─► proxy picks the least loaded auth server
            or to the least loaded skywars server when no game lobby is up
 ```
 
-A premium player, or a cracked player resuming a login session from the same IP, is authenticated when they log in to the proxy and goes straight to the least loaded lobby. On a game lobby, choosing a mode asks a game server to reserve a seat (`<game>.join_request`) and then sends the player, and their party, to that server. See [Minigame API](../minigame-api/README.md).
+A premium player, or a cracked player resuming a login session from the same IP, is authenticated when they log in to the proxy and goes straight to the least loaded lobby. On any server, choosing a mode asks a game server to reserve a seat (`play.join_request`) and then sends the player, and their party, to that server. See [Minigame API](../minigame-api/README.md).
 
 Until a player is authenticated, the proxy refuses every connection to a server outside the auth group. See [Network routing](../../features/network-routing/README.md).
 
