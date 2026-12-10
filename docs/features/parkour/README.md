@@ -212,7 +212,7 @@ parkour:
 
 Without a `parkour` section, the parkour is off on that server: the core logs `The parkour is off: config.yml has no 'parkour' section`, shows no hologram and ignores the plates. `/parkour` still saves points, which the other servers of the group show. A missing item or hologram list, two items in the same slot, a hologram line without `text` or `height`, or a firework without colors is an error on startup.
 
-The item names, the hologram lines and the messages below have their English version at the same path in `plugins/Muxe-Core/lang/en.yml`, and each player sees them in their own [language](../language/README.md): the items are built in the runner's language and every hologram line is sent in the viewer's language. `parkour-point-start` and `parkour-point-end` have no English version, so they show `início` and `fim` to everyone.
+The item names, the hologram lines and the messages below have their English version at the same path in `plugins/Muxe-Core/lang/en.yml`, and each player sees them in their own [language](../language/README.md): the items are built in the runner's language and every hologram line is sent in the viewer's language.
 
 ### Messages
 

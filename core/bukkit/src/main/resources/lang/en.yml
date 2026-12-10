@@ -2672,6 +2672,8 @@ messages:
   parkour-list-empty: "&7This group's parkour has no points. Use &f/parkour inicio&7."
   parkour-list-header: "&eParkour points of group &f{group} &e({count}):"
   parkour-list-line: "&8- &f{point} &8{location}"
+  parkour-point-start: "start"
+  parkour-point-end: "end"
   parkour-point-checkpoint: "checkpoint #{number}"
   hologram-lines-header: "&eHologram &f{id} &8{location}"
   hologram-lines-line: "&8{line}. &r{text}"

@@ -23,7 +23,7 @@ Players group up in a party that lives on the whole network: they invite each ot
 - An invite lasts 60 seconds (`party.invite-duration`). When it expires, the leader and the invited player are told.
 - There is no member limit.
 - Every nick in party messages has the colour of the player's tag, as reported by the server the player is on.
-- The proxy sends a message key with its placeholders, and the server of each recipient renders it in that player's [language](../language/README.md).
+- The proxy sends a message key with its placeholders, and the server of each recipient renders it in that player's [language](../language/README.md). Party chat works the same way: the line of medal, tag, nick and message travels as it is, and each recipient's server adds the `party-chat` frame in their language.
 - A party ends when the leader uses `/party acabar`, when its last member leaves, and also when it is left with only the leader, closed, without pending invites.
 
 ### Leaving and being offline
@@ -109,7 +109,7 @@ Muxe-Core `config.yml`, under `messages`: `party-usage` (the usage list), `party
 | Id | Target | Policy | Purpose |
 |---|---|---|---|
 | `party.action` | proxy | standard, max age 10 s | A player ran a party command; carries the action, its arguments and, for `abrir`, whether the player may open. |
-| `party.notice` | server | standard, max age 10 s | Messages for the players of that server: a message key with placeholders and an optional click command, or a ready line (party chat). |
+| `party.notice` | server | standard, max age 10 s | Messages for the players of that server: a message key with placeholders and an optional click command, or a party chat line (medal, tag, nick and message) that the server of each recipient frames with `party-chat` in that player's language. |
 | `party.updated` | broadcast | standard, max age 30 s | The members, leader and open flag of a party that changed. |
 | `party.removed` | broadcast | standard, max age 30 s | A party ended. |
 | `party.sync_request` / `party.sync_response` | proxy / requester | standard, max age 5 s | A starting server loads every party. |

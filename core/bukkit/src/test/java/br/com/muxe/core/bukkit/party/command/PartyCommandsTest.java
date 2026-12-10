@@ -175,7 +175,7 @@ class PartyCommandsTest {
 
         assertThat(actions).singleElement().satisfies(action -> {
             assertThat(action.action()).isEqualTo(PartyAction.CHAT);
-            assertThat(action.argument()).isEqualTo("§d[PARTY] §7tadeu: §foi &a 100%");
+            assertThat(action.argument()).isEqualTo("§7tadeu: §foi &a 100%");
         });
         assertThat(tadeu.messages()).endsWith("§cUso /pc <mensagem>");
     }
@@ -215,7 +215,7 @@ class PartyCommandsTest {
         listener.onChat(inside);
 
         assertThat(inside.isCancelled()).isTrue();
-        assertThat(actions).extracting(PartyActionPacket::argument).containsExactly("§d[PARTY] §7tadeu: §foi");
+        assertThat(actions).extracting(PartyActionPacket::argument).containsExactly("§7tadeu: §foi");
     }
 
     @Test
@@ -263,8 +263,8 @@ class PartyCommandsTest {
     }
 
     @Test
-    void rawPartyChatIsShownAsItCame() {
-        client.deliver(PartyNotice.raw(List.of(id(dobw)), "§d[PARTY] §7tadeu: §f&aoi"));
+    void partyChatArrivesFramedAndKeepsWhatThePlayerTyped() {
+        client.deliver(PartyNotice.raw(List.of(id(dobw)), "§7tadeu: §f&aoi"));
 
         assertThat(dobw.messages()).containsExactly("§d[PARTY] §7tadeu: §f&aoi");
     }

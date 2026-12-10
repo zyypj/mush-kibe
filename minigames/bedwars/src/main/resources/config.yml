@@ -1257,7 +1257,7 @@ messages:
   bedwars-usage:
     - "&e/bedwars entrar <modo> &7- Entra numa sala do modo."
     - "&e/bedwars iniciar &7- Começa a partida sem esperar o mínimo."
-    - "&e/bedwars finalizar &7- Encerra a partida sem vencedor."
+    - "&e/bedwars finalizar &7- Encerra a partida; vence o time que restar."
   inventory-full: "&cSeu inventário está cheio."
   purchase-limit: "&cVocê atingiu o limite de compras deste item."
   hotbar-slot-full: "&cEste slot da hotbar já tem o máximo de entradas."

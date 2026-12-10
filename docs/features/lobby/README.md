@@ -68,7 +68,7 @@ Twelve game NPCs stand in a row in front of the spawn, from x 12.5 to -9.5 at y 
 | DUELS | `duels` | `duels` | Diamond sword | `&d&lNOVIDADE!`, name, count |
 | BED WARS | `bedwars` | `bedwars` | Bed | name, count |
 | SKY WARS | `skywars` | `skywars` | Eye of ender | name, count |
-| THE BRIDGE | `thebridge` | `thebridge` | White stained clay | name, count |
+| THE BRIDGE | `thebridge` | `duels` | White stained clay | name, count |
 | PARTY | `party` | `party` | Cake | name, count |
 | HIDE AND SEEK | `hideandseek` | `hideandseek` | Melon block | name, count |
 | CTF | `ctf` | `ctf` | Red wool | name, count |

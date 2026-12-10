@@ -15,9 +15,6 @@ permissions:
   muxe.duels.map-select:
     description: Lets the player choose the map of a Duels match.
     default: op
-  muxe.cosmetics.admin:
-    description: Allows /cosmeticos dar to grant Duels cosmetics.
-    default: op
   muxe.cosmetic.all:
     description: Owns every Duels cosmetic.
     default: op

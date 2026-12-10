@@ -29,7 +29,7 @@ public final class PartyTexts {
 
     public List<String> lines(Language language, PartyNotice notice) {
         if (notice.isRaw()) {
-            return List.of(notice.raw());
+            return List.of(messages.get(language, "party-chat", "chat", notice.raw()));
         }
         List<String> raw = notice.placeholders();
         String[] values = new String[raw.size()];
@@ -52,6 +52,6 @@ public final class PartyTexts {
     }
 
     public String chat(RankDisplay display, String player, String message) {
-        return messages.get("party-chat", "chat", String.format(display.chatFormat(chatFormat), player, message));
+        return String.format(display.chatFormat(chatFormat), player, message);
     }
 }

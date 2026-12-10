@@ -432,7 +432,7 @@ public final class MatchRuntime<S extends MatchState> {
         }
         if (dead.state() == State.RESPAWNING) {
             stage.sound(id, settings.sounds().died());
-            respawnCountdown(dead, settings.timings().respawnSeconds());
+            respawnCountdown(dead, respawnSeconds);
         } else {
             Language language = stage.language(id);
             stage.title(id, Title.of(messages.get(language, "died-title"), messages.get(language, "spectator-subtitle")));

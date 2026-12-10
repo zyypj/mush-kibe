@@ -4,8 +4,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import br.com.muxe.core.bukkit.command.framework.FakeSender;
 import br.com.muxe.core.bukkit.language.LocalizedConfig;
+import br.com.muxe.core.bukkit.permission.display.RankDisplay;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.common.language.domain.Language;
+import br.com.muxe.core.common.language.domain.LanguageLookup;
 import br.com.muxe.core.common.party.domain.PartyNotice;
 import br.com.muxe.core.common.server.ServerKind;
 import br.com.muxe.core.common.testing.TestNetwork;
@@ -51,5 +53,17 @@ class PartyNoticeLanguageTest {
 
         assertThat(client.texts().lines(Language.ENGLISH, invite)).containsExactly("§5tadeu §einvited you to a party", "§b§lCLICK HERE §eto accept the invite.");
         assertThat(invite.clickCommand()).contains("/party aceitar tadeu");
+    }
+
+    @Test
+    void partyChatIsFramedInEachRecipientsLanguageAndKeepsWhatThePlayerTyped() {
+        MessageCatalog framed = MessageCatalog.of(Map.of(Language.PORTUGUESE, Map.of("party-chat", "&d[PARTY] {chat}"),
+            Language.ENGLISH, Map.of("party-chat", "&d[PARTY-EN] {chat}")), LanguageLookup.DEFAULT);
+        PartyTexts texts = new PartyTexts(framed, "{player}: {message}");
+
+        PartyNotice chat = PartyNotice.raw(List.copyOf(online.keySet()), texts.chat(RankDisplay.NONE, "tadeu", "&aoi"));
+
+        assertThat(texts.lines(Language.ENGLISH, chat)).containsExactly("§d[PARTY-EN] tadeu: &aoi");
+        assertThat(texts.lines(Language.PORTUGUESE, chat)).containsExactly("§d[PARTY] tadeu: &aoi");
     }
 }

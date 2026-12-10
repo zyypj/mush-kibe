@@ -212,7 +212,7 @@ parkour:
 
 Sem a seção `parkour`, o parkour fica desligado naquele servidor: o core registra `The parkour is off: config.yml has no 'parkour' section`, não mostra nenhum holograma e ignora as placas. O `/parkour` continua salvando os pontos, que os outros servidores do grupo mostram. Um item ou uma lista de holograma faltando, dois itens no mesmo slot, uma linha de holograma sem `text` ou `height`, ou um fogo de artifício sem cores é um erro ao ligar.
 
-Os nomes dos itens, as linhas dos hologramas e as mensagens abaixo têm sua versão em inglês no mesmo caminho do `plugins/Muxe-Core/lang/en.yml`, e cada jogador os vê no próprio [idioma](../language/README.pt-BR.md): os itens são montados no idioma de quem corre e cada linha de holograma é enviada no idioma de quem olha. `parkour-point-start` e `parkour-point-end` não têm versão em inglês, então mostram `início` e `fim` para todos.
+Os nomes dos itens, as linhas dos hologramas e as mensagens abaixo têm sua versão em inglês no mesmo caminho do `plugins/Muxe-Core/lang/en.yml`, e cada jogador os vê no próprio [idioma](../language/README.pt-BR.md): os itens são montados no idioma de quem corre e cada linha de holograma é enviada no idioma de quem olha.
 
 ### Mensagens
 

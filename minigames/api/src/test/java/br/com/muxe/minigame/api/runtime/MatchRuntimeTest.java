@@ -111,6 +111,17 @@ class MatchRuntimeTest {
     }
 
     @Test
+    void theFirstRespawnNoticeShowsTheTimeTheGameAskedFor() {
+        MatchRuntime<RecordingState> runtime = started(RESPAWNING);
+        runtime.state().respawnSeconds = 3;
+
+        runtime.die(red, false);
+
+        assertThat(stage.lastTitle(red).orElseThrow().subtitle()).isEqualTo("renasce em 3 segundos");
+        assertThat(stage.messagesOf(red)).contains("renasce em 3 segundos").doesNotContain("renasce em 5 segundos");
+    }
+
+    @Test
     void respawningAPlayerOnPurposeSendsThemBackToTheirSpawn() {
         MatchRuntime<RecordingState> runtime = started(RESPAWNING);
         Point spawn = stage.positions.get(red);

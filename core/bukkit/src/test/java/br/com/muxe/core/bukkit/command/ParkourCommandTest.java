@@ -4,9 +4,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import br.com.muxe.core.common.placement.domain.ParkourPoint;
 import br.com.muxe.core.common.placement.domain.Position;
+import java.io.InputStreamReader;
 import java.lang.reflect.Proxy;
+import java.nio.charset.StandardCharsets;
 import org.bukkit.Location;
 import org.bukkit.World;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 
 class ParkourCommandTest {
@@ -20,6 +23,16 @@ class ParkourCommandTest {
         assertThat(ParkourCommand.point("2", "")).contains(ParkourPoint.checkpoint(2));
         assertThat(ParkourCommand.point("checkpoint", "0")).isEmpty();
         assertThat(ParkourCommand.point("meio", "")).isEmpty();
+    }
+
+    @Test
+    void everyPointNameHasAnEnglishVersion() {
+        YamlConfiguration english = YamlConfiguration.loadConfiguration(new InputStreamReader(
+            ParkourCommandTest.class.getClassLoader().getResourceAsStream("lang/en.yml"), StandardCharsets.UTF_8));
+
+        assertThat(english.getString("messages.parkour-point-start")).isEqualTo("start");
+        assertThat(english.getString("messages.parkour-point-end")).isEqualTo("end");
+        assertThat(english.getString("messages.parkour-point-checkpoint")).isEqualTo("checkpoint #{number}");
     }
 
     @Test
