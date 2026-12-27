@@ -73,6 +73,37 @@ Cada jogo descreve o que uma arena precisa num `SetupSchema`, e a engine dá a t
 2. Senão (sem mapa, ou com um mapa salvo vazio), se a pasta do servidor tem uma pasta de mundo chamada `<nome>`, ela é convertida para o formato de mapa da Muxe na hora, guardada e carregada, e a pasta de mundo é apagada assim que o mapa fica guardado. Quando o servidor de setup sobe, ele também apaga toda pasta de mundo com o nome de uma arena cujo mapa já está guardado, a não ser que um mundo com esse nome esteja carregado (`ImportedFolders`), então as pastas importadas nunca se acumulam.
 3. Senão, um mundo vazio é criado, e o jogador chega em `0 60 0` para construir ou colar o mapa.
 
+Uma arena também pode ser publicada sem entrar no jogo. Quando o servidor de setup sobe, o `ArenaImports` procura pastas de mundo com um `arena.yml` dentro (ao lado de `region/`), converte o mapa, calcula os dados derivados, salva a arena pronta, avisa os servidores do jogo com `minigame.arena_saved` e apaga a pasta. A arena fica com o nome da pasta. O arquivo tem o formato do `ArenaFiles`: um ponto é uma lista em `points.<passo>`, `points.<passo>.<time>` ou, numa região, `points.<passo>.pos1` e `pos2`, e uma altura fica em `numbers`; `teams` só é preciso nos modos em que os times não são fixos. Parte de um exemplo:
+
+```yaml
+mode: pearl_fight
+display-name: Bloom
+points:
+  espera:
+    - x: 8.5
+      y: 94.0
+      z: 8.5
+      yaw: 180.0
+  area-espera:
+    pos1:
+      - x: 8.0
+        y: 106.0
+        z: 8.0
+    pos2:
+      - x: 8.0
+        y: 106.0
+        z: 8.0
+  spawn:
+    azul:
+      - x: 8.5
+        y: 94.0
+        z: -7.5
+numbers:
+  void: 30.0
+```
+
+Nada é salvo, a pasta fica e o log diz o motivo (`Arena <nome> was not imported: ...`) quando falta um passo ou time obrigatório, o modo não existe, o mapa não tem blocos ou o nome não é válido. Uma arena que já existe nunca é substituída: a pasta de uma arena que já tem o mapa guardado é apagada como acima, com o `arena.yml` junto. Pastas de mundos carregados não são tocadas.
+
 O mundo de setup é um mundo `muxe_setup_<nome>`, editado no criativo e voando. Vários membros da staff podem editá-lo juntos. `SetupService.onEnter` e `onLeave` rodam quando um jogador começa e para de editar; o `MinigameBootstrap.setup` usa os dois para colocar os editores no modo construção do core e tirá-los dele. Os editores podem descer abaixo do Y 0; cair abaixo do Y -60 leva o editor de volta ao início do mundo de setup em vez de tirá-lo dele, e o chat fica dentro de cada setup: os editores só ouvem os editores da mesma arena, e quem está fora de um setup não os ouve.
 
 | Comando | O que faz |
@@ -150,4 +181,4 @@ Um jogo salva o fim de uma partida em **uma única transação do PostgreSQL** q
 
 ## Estado atual
 
-Implementado e testado: modos, a contagem de início, o setup de arenas (schema, rascunho, checklist, escolha de time, arquivos de arena e os dois armazenamentos), o catálogo de arenas, a divisão dos times, os códigos de sala, as subidas de nível, a vida abaixo do nome e as métricas. Também implementado: o formato de mapa `.mxw`, a importação de pastas de mundo, o carregador de chunks em memória e as células das partidas (testes unitários e uma execução no PandaSpigot 226). O ciclo de vida da partida, o roteamento de eventos por partida e as regras de jogo compartilhadas ficam na [API de minigames](../minigame-api/README.pt-BR.md); resultados e recompensas ainda são de cada jogo.
+Implementado e testado: modos, a contagem de início, o setup de arenas (schema, rascunho, checklist, escolha de time, arquivos de arena, a importação de pastas de mundo com um `arena.yml` e os dois armazenamentos), o catálogo de arenas, a divisão dos times, os códigos de sala, as subidas de nível, a vida abaixo do nome e as métricas. Também implementado: o formato de mapa `.mxw`, a importação de pastas de mundo, o carregador de chunks em memória e as células das partidas (testes unitários e uma execução no PandaSpigot 226). O ciclo de vida da partida, o roteamento de eventos por partida e as regras de jogo compartilhadas ficam na [API de minigames](../minigame-api/README.pt-BR.md); resultados e recompensas ainda são de cada jogo.

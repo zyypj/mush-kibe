@@ -109,6 +109,7 @@ public final class SetupService implements Listener {
             } catch (IOException exception) {
                 plugin.getLogger().log(Level.WARNING, "Could not look for world folders already imported into the arena store", exception);
             }
+            importArenas(container, loaded);
         });
     }
 
@@ -760,6 +761,33 @@ public final class SetupService implements Listener {
             ids.add(color.id());
         }
         return String.join(", ", ids);
+    }
+
+    private void importArenas(Path container, Set<String> loaded) {
+        ArenaImports imports = new ArenaImports(schema, arenas);
+        try {
+            for (Path folder : ArenaImports.waiting(container, loaded)) {
+                importArena(imports, folder);
+            }
+        } catch (IOException exception) {
+            plugin.getLogger().log(Level.WARNING, "Could not look for arenas to import", exception);
+        }
+    }
+
+    private void importArena(ArenaImports imports, Path folder) {
+        String name = folder.getFileName().toString();
+        try {
+            Optional<String> problem = imports.run(folder);
+            if (problem.isPresent()) {
+                plugin.getLogger().warning("Arena " + name + " was not imported: " + problem.get());
+                return;
+            }
+            plugin.getLogger().info("Imported arena " + name + " from its world folder");
+            main(() -> onSaved.accept(name));
+            deleteImported(folder);
+        } catch (IOException | RuntimeException exception) {
+            plugin.getLogger().log(Level.WARNING, "Could not import arena " + name, exception);
+        }
     }
 
     private void deleteImported(Path folder) {

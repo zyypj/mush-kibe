@@ -73,6 +73,37 @@ Each game describes what an arena needs in a `SetupSchema`, and the engine gives
 2. Otherwise (no map, or one saved empty), if the server folder has a world folder named `<name>`, it is converted to the Muxe map format right away, stored and loaded, and the world folder is deleted once the map is stored. When the setup server starts it also deletes every world folder named like an arena whose map is already stored, unless a world of that name is loaded (`ImportedFolders`), so imported folders never pile up.
 3. Otherwise an empty world is created, and the player arrives at `0 60 0` to build or paste the map.
 
+An arena can also be published without entering the game. When the setup server starts, `ArenaImports` looks for world folders with an `arena.yml` inside (next to `region/`), converts the map, computes the derived data, saves the arena ready, tells the game servers with `minigame.arena_saved` and deletes the folder. The arena takes the name of the folder. The file has the format of `ArenaFiles`: a point is a list under `points.<step>`, `points.<step>.<team>` or, for a region, `points.<step>.pos1` and `pos2`, and a height goes under `numbers`; `teams` is only needed in modes whose teams are not fixed. Part of an example:
+
+```yaml
+mode: pearl_fight
+display-name: Bloom
+points:
+  espera:
+    - x: 8.5
+      y: 94.0
+      z: 8.5
+      yaw: 180.0
+  area-espera:
+    pos1:
+      - x: 8.0
+        y: 106.0
+        z: 8.0
+    pos2:
+      - x: 8.0
+        y: 106.0
+        z: 8.0
+  spawn:
+    azul:
+      - x: 8.5
+        y: 94.0
+        z: -7.5
+numbers:
+  void: 30.0
+```
+
+Nothing is saved, the folder stays and the log says why (`Arena <name> was not imported: ...`) when a required step or team is missing, the mode does not exist, the map has no blocks or the name is not valid. An arena that already exists is never replaced: a folder whose arena already has its map is deleted as above, `arena.yml` included. Folders of loaded worlds are left alone.
+
 The setup world is a `muxe_setup_<name>` world, edited in creative and flying. Several staff members may edit it together. `SetupService.onEnter` and `onLeave` run when a player starts and stops editing; `MinigameBootstrap.setup` uses them to put the editors in the core's build mode and take them out. Editors may go below Y 0; falling below Y -60 brings the editor back to the start of the setup world instead of leaving it, and chat stays inside each setup: editors only hear the editors of the same arena, and players outside a setup do not hear them.
 
 | Command | What it does |
@@ -150,4 +181,4 @@ A game saves the end of a match in **one PostgreSQL transaction** that first cla
 
 ## Status
 
-Implemented and tested: modes, the start countdown, the arena setup (schema, draft, checklist, team picker, arena files and both stores), the arena catalog, team assignment, room codes, level ups, the health display and metrics. Also implemented: the `.mxw` map format, importing world folders, the in-memory chunk loader and match cells (unit tests, plus a run on PandaSpigot 226). The match lifecycle, event routing per match and the shared gameplay rules live in the [minigame API](../minigame-api/README.md); results and rewards are still each game's.
+Implemented and tested: modes, the start countdown, the arena setup (schema, draft, checklist, team picker, arena files, the import of world folders with an `arena.yml` and both stores), the arena catalog, team assignment, room codes, level ups, the health display and metrics. Also implemented: the `.mxw` map format, importing world folders, the in-memory chunk loader and match cells (unit tests, plus a run on PandaSpigot 226). The match lifecycle, event routing per match and the shared gameplay rules live in the [minigame API](../minigame-api/README.md); results and rewards are still each game's.
