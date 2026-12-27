@@ -4,6 +4,7 @@ import br.com.muxe.core.bukkit.hologram.SpawnedHologram;
 import br.com.muxe.core.bukkit.hologram.TextHolograms;
 import br.com.muxe.core.bukkit.mission.tracker.MissionTracker;
 import br.com.muxe.core.bukkit.nms.PacketHologramTransport;
+import br.com.muxe.core.bukkit.text.ActionBar;
 import br.com.muxe.core.bukkit.text.Colors;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.core.bukkit.text.Title;
@@ -20,6 +21,7 @@ import br.com.muxe.minigame.duels.arena.DuelsArena;
 import br.com.muxe.minigame.duels.game.ArrowCooldown;
 import br.com.muxe.minigame.duels.game.BlockFade;
 import br.com.muxe.minigame.duels.game.GoalDots;
+import br.com.muxe.minigame.duels.game.HealthPoints;
 import br.com.muxe.minigame.duels.game.LevelBar;
 import br.com.muxe.minigame.duels.game.LifeHearts;
 import br.com.muxe.minigame.duels.game.Lives;
@@ -52,6 +54,8 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.Function;
+import java.util.function.ToIntFunction;
 import java.util.logging.Level;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -101,6 +105,7 @@ public final class DuelMatch implements MatchState {
     private TeamTally goals = new TeamTally(List.of());
     private TeamTally teamHits = new TeamTally(List.of());
     private Lives lives = new Lives(1, List.of());
+    private HealthPoints points;
     private int cageLeft;
     private Optional<String> lastScorer = Optional.empty();
     private Optional<Runnable> finalGoal = Optional.empty();
@@ -117,6 +122,7 @@ public final class DuelMatch implements MatchState {
         this.mode = services.modes().require(match.mode().id());
         this.rules = services.modes().rules(mode.id());
         this.kit = services.kits().kit(mode.kit()).orElseGet(() -> Kit.empty(mode.kit()));
+        this.points = new HealthPoints(rules.points());
         this.limit = new TimeLimit(rules.timeLimitSeconds());
         this.returningBlocks = new ReturningBlocks(services.plugin(), runtime, new BlockFade(rules.blockReturnTicks()), services.settings().sounds().blockBack());
     }
@@ -171,6 +177,7 @@ public final class DuelMatch implements MatchState {
         goals = new TeamTally(match.teams().keySet());
         teamHits = new TeamTally(match.teams().keySet());
         lives = new Lives(rules.lives(), match.players().stream().map(Participant::id).toList());
+        points = new HealthPoints(rules.points());
         arena.beds().forEach((team, point) -> beds.put(team, runtime.location(point)));
         missions = new MissionTracker(services.core(), GAME, services.missions(), "duel " + match.code(), services.plugin().getLogger());
         missions.begin(match.players().stream().filter(player -> match.ranked(player.id())).map(Participant::id).toList());
@@ -183,8 +190,10 @@ public final class DuelMatch implements MatchState {
         if (rules.style() == DuelStyle.LIVES && lives.lastLife(participant.id()) && participant.team() != null) {
             match.team(participant.team()).stopRespawning(null);
         }
+        markLastLife(participant);
         returningBlocks.forgetOwner(participant.id());
-        showLivesAsHealth(participant);
+        showOwnHealth(participant);
+        showPointsLeft(participant, 0);
     }
 
     @Override
@@ -221,6 +230,7 @@ public final class DuelMatch implements MatchState {
         if (missions != null && match.elapsed() % MISSION_CHECK_SECONDS == 0) {
             missions.check(id -> missionTotals(id, false, Optional.empty()));
         }
+        match.players().stream().filter(Participant::isAlive).forEach(player -> showPointsLeft(player, 0));
         if (limit.over(match.elapsed())) {
             runtime.announce("time-over");
             runtime.end(leader());
@@ -229,7 +239,7 @@ public final class DuelMatch implements MatchState {
 
     @Override
     public void fastTick() {
-        match.players().forEach(this::showLivesAsHealth);
+        match.players().forEach(this::showOwnHealth);
     }
 
     @Override
@@ -248,6 +258,11 @@ public final class DuelMatch implements MatchState {
     }
 
     @Override
+    public OptionalInt healthPoints(Participant player) {
+        return usesPoints() ? OptionalInt.of(points.of(player.id())) : OptionalInt.empty();
+    }
+
+    @Override
     public int respawnSeconds(Participant player, int standard) {
         return rules.respawnSeconds();
     }
@@ -258,6 +273,15 @@ public final class DuelMatch implements MatchState {
             return;
         }
         Participant victim = death.victim();
+        if (usesPoints()) {
+            boolean struckOut = points.of(victim.id()) == 0;
+            int left = points.fall(victim.id());
+            showPointsLeft(victim, struckOut ? 0 : rules.points().perFall());
+            if (left == 0) {
+                death.killer().ifPresent(killer -> finalKills.merge(killer.id(), 1, Integer::sum));
+                restoreHealth(victim.id());
+            }
+        }
         if (rules.style() == DuelStyle.LIVES) {
             int left = lives.lose(victim.id());
             removePearls(victim.id());
@@ -322,6 +346,10 @@ public final class DuelMatch implements MatchState {
     @Override
     public Optional<Text> deathText(Death death, String victimName, Optional<String> killerName) {
         String key = (death.finalKill() ? "final-" : "") + (killerName.isPresent() ? "kill-" : "death-") + rules.id();
+        String struckOut = "struck-out-" + rules.id();
+        if (usesPoints() && death.cause() == Death.Cause.DAMAGE && death.finalKill() && killerName.isPresent() && messages.has(struckOut)) {
+            key = struckOut;
+        }
         if (!death.whileOnline() || !messages.has(key)) {
             return Optional.empty();
         }
@@ -340,6 +368,7 @@ public final class DuelMatch implements MatchState {
         values.put("winstreak", String.valueOf(viewer.map(player -> streaks.getOrDefault(player.id(), 0L)).orElse(0L)));
         values.put("fighters", FighterLines.of(fighters(), objectives.fighter()));
         values.put("life-hearts", lifeHearts(objectives.lifeHearts()));
+        values.put("points-left", pointsLeft(objectives.pointsLeft()));
         values.put("goal-dots", goalDots(objectives.goalDots(), language));
         values.put("goals", String.valueOf(viewer.map(player -> goalsBy.getOrDefault(player.id(), 0)).orElse(0)));
         values.put("teams-format", TeamFormat.of(match.teams().size(), match.mode().teamSize()));
@@ -659,12 +688,61 @@ public final class DuelMatch implements MatchState {
         if (format.isBlank() || rules.style() != DuelStyle.LIVES) {
             return "";
         }
+        return playerLines(player -> LifeHearts.line(format, runtime.coloredName(player), lives.of(player.id()), rules.lives()));
+    }
+
+    private String pointsLeft(String format) {
+        if (format.isBlank() || !usesPoints()) {
+            return "";
+        }
+        return playerLines(player -> format.replace("{player}", runtime.coloredName(player)).replace("{points}", String.valueOf(points.of(player.id()))));
+    }
+
+    private String playerLines(Function<Participant, String> line) {
         List<String> lines = new ArrayList<>();
         for (TeamColor team : ScoreOrder.of(match.teams().keySet(), rules.scoreOrder())) {
-            match.players().stream().filter(player -> team == player.team())
-                .forEach(player -> lines.add(LifeHearts.line(format, runtime.coloredName(player), lives.of(player.id()), rules.lives())));
+            match.players().stream().filter(player -> team == player.team()).map(line).forEach(lines::add);
         }
         return String.join("\n", lines);
+    }
+
+    public boolean lastPointTaken(Participant victim) {
+        if (!usesPoints() || victim.team() == null) {
+            return false;
+        }
+        int left = points.hit(victim.id());
+        markLastLife(victim);
+        showOwnHealth(victim);
+        showPointsLeft(victim, 0);
+        runtime.refreshBoards();
+        return left == 0;
+    }
+
+    private boolean usesPoints() {
+        return rules.style() == DuelStyle.POINTS;
+    }
+
+    private void markLastLife(Participant participant) {
+        if (usesPoints() && points.nextFallIsTheLast(participant.id())) {
+            match.lastLife(participant);
+        }
+    }
+
+    private void showPointsLeft(Participant participant, int lost) {
+        if (!usesPoints() || participant.team() == null) {
+            return;
+        }
+        String text = runtime.message(participant.id(), lost > 0 ? "points-lost" : "points-left", "points", String.valueOf(points.of(participant.id())),
+            "lost", String.valueOf(lost));
+        runtime.player(participant.id()).ifPresent(player -> ActionBar.send(player, text));
+    }
+
+    private void showOwnHealth(Participant participant) {
+        if (usesPoints() && participant.team() != null && participant.isAlive()) {
+            runtime.player(participant.id()).ifPresent(player -> setHealth(player, LifeHearts.STANDARD_HEALTH, points.health(participant.id())));
+            return;
+        }
+        showLivesAsHealth(participant);
     }
 
     private void showLivesAsHealth(Participant participant) {
@@ -676,7 +754,7 @@ public final class DuelMatch implements MatchState {
     }
 
     private void restoreHealth(UUID id) {
-        if (rules.livesAsHealth()) {
+        if (rules.livesAsHealth() || usesPoints()) {
             Optional.ofNullable(services.plugin().getServer().getPlayer(id))
                 .ifPresent(player -> setHealth(player, LifeHearts.STANDARD_HEALTH, LifeHearts.STANDARD_HEALTH));
         }
@@ -702,16 +780,19 @@ public final class DuelMatch implements MatchState {
         }
     }
 
+    private Optional<TeamColor> leaderBy(ToIntFunction<UUID> amount) {
+        TeamTally left = new TeamTally(match.teams().keySet());
+        match.players().stream().filter(player -> player.team() != null && player.isPlaying())
+            .forEach(player -> left.add(player.team(), amount.applyAsInt(player.id())));
+        return left.leader();
+    }
+
     private Optional<TeamColor> leader() {
         return switch (rules.style()) {
             case BRIDGE -> goals.leader();
             case BOXING -> teamHits.leader();
-            case LIVES -> {
-                TeamTally left = new TeamTally(match.teams().keySet());
-                match.players().stream().filter(player -> player.team() != null && player.isAlive())
-                    .forEach(player -> left.add(player.team(), lives.of(player.id())));
-                yield left.leader();
-            }
+            case LIVES -> leaderBy(lives::of);
+            case POINTS -> leaderBy(points::of);
             default -> Optional.empty();
         };
     }

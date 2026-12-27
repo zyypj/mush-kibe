@@ -9,7 +9,7 @@ public record FamilyRules(String id, String name, DuelStyle style, boolean damag
                           boolean instantGoldenApple, boolean soups,
                           boolean goldenHeads, boolean fireballs, int hitDelayTicks, int arrowRegenTicks, int goals, int hits, int lives, boolean livesAsHealth, int blockReturnTicks,
                           boolean announceEliminations, int respawnProtectionSeconds, int respawnSeconds, int timeLimitSeconds, int cageSeconds, int buildHeight, int goalProtection, int spawnProtection, List<String> scoreOrder,
-                          List<Effect> effects) {
+                          List<Effect> effects, Points points) {
 
     public static final int STANDARD_HIT_DELAY = 20;
     public static final int STANDARD_PROTECTION = -1;
@@ -54,12 +54,20 @@ public record FamilyRules(String id, String name, DuelStyle style, boolean damag
             section.getInt("goal-protection-radius", 0),
             section.getInt("spawn-protection-radius", 0),
             section.getStringList("score-order"),
-            effects
+            effects,
+            Points.from(section)
         );
     }
 
     public boolean respawns() {
         return style.respawns();
+    }
+
+    public record Points(int starting, int perHit, int perFall) {
+
+        public static Points from(ConfigurationSection section) {
+            return new Points(section.getInt("points", 0), section.getInt("points-per-hit", 1), section.getInt("points-per-fall", 0));
+        }
     }
 
     public record Effect(String type, int amplifier) {

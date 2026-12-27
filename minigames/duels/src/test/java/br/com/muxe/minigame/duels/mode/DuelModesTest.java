@@ -93,6 +93,25 @@ class DuelModesTest {
     }
 
     @Test
+    void blockFightCountsFiftyPointsLosingOnePerHitAndTenPerFall() {
+        FamilyRules block = modes.rules("block_fight");
+
+        assertThat(block.style()).isEqualTo(DuelStyle.POINTS);
+        assertThat(block.points()).isEqualTo(new FamilyRules.Points(50, 1, 10));
+        assertThat(modes.rules("block_fight_2v2")).isEqualTo(block);
+        assertThat(block.respawns()).isTrue();
+        assertThat(block.respawnSeconds()).isEqualTo(3);
+        assertThat(block.respawnProtectionSeconds()).isEqualTo(3);
+        assertThat(block.announceEliminations()).isFalse();
+        assertThat(block.build()).isTrue();
+        assertThat(block.damage()).isFalse();
+        assertThat(block.fallDamage()).isFalse();
+        assertThat(block.naturalRegen()).isFalse();
+        assertThat(block.blockReturnTicks()).isZero();
+        assertThat(block.scoreOrder()).containsExactly("vermelho", "azul");
+    }
+
+    @Test
     void lastStandingModesNeverRespawn() {
         assertThat(modes.rules("classic").respawns()).isFalse();
         assertThat(modes.rules("sumo").respawns()).isFalse();
@@ -127,6 +146,6 @@ class DuelModesTest {
     void effectsReadTheirAmplifier() {
         assertThat(FamilyRules.Effect.parse("speed")).isEqualTo(new FamilyRules.Effect("SPEED", 0));
         assertThat(FamilyRules.Effect.parse(" jump : 2 ")).isEqualTo(new FamilyRules.Effect("JUMP", 2));
-        assertThat(List.of(DuelStyle.values())).extracting(DuelStyle::respawns).containsExactly(false, true, false, false, true, true, false);
+        assertThat(List.of(DuelStyle.values())).extracting(DuelStyle::respawns).containsExactly(false, true, false, false, true, true, true, false);
     }
 }

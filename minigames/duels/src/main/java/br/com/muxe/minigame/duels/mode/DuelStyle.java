@@ -10,6 +10,7 @@ public enum DuelStyle {
     BOXING("boxing"),
     BEDS("beds"),
     LIVES("lives"),
+    POINTS("points"),
     SKY_WARS("sky-wars");
 
     private final String id;
@@ -29,6 +30,6 @@ public enum DuelStyle {
     }
 
     public boolean respawns() {
-        return this == BRIDGE || this == BEDS || this == LIVES;
+        return this == BRIDGE || this == BEDS || this == LIVES || this == POINTS;
     }
 }

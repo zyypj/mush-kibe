@@ -99,6 +99,26 @@ class DuelsMatchSettingsTest {
     }
 
     @Test
+    void blockFightHasTheRecordedBoardActionBarAndRespawnTitles() {
+        MatchSettings portuguese = MatchSettings.from(texts.in(Language.PORTUGUESE));
+        ConfigurationSection messages = texts.in(Language.PORTUGUESE).getConfigurationSection("messages");
+        ConfigurationSection english = texts.in(Language.ENGLISH).getConfigurationSection("messages");
+
+        assertThat(portuguese.board().variants().get("block_fight").title()).isEqualTo("&b&lBLOCK FIGHT");
+        assertThat(portuguese.board().variants().get("block_fight").playing())
+            .containsExactly("&8{code}", "", "Modo: &a{teams-format}", "Tempo: &a{elapsed}", "", "Vida:", "{points-left}", "", "Winstreak: &7{winstreak}", "", "&amuxe.com.br");
+        assertThat(Objectives.from(texts.in(Language.PORTUGUESE).getConfigurationSection("scoreboard.objectives")).pointsLeft())
+            .isEqualTo(" {player}: &f{points}&c❤");
+        assertThat(messages.getString("points-left")).isEqualTo("&eSua vida: &c{points}❤");
+        assertThat(messages.getString("points-lost")).isEqualTo("&eSua vida: &c{points}❤ &7(-{lost})");
+        assertThat(messages.getString("died-title-block_fight")).isEqualTo("&c{seconds}");
+        assertThat(messages.getString("respawn-subtitle-block_fight")).isEmpty();
+        assertThat(messages.getString("respawned-block_fight")).isEmpty();
+        assertThat(messages.getString("final-kill-block_fight")).isEqualTo("{victim} &efoi jogado no void por {killer}&e. &b&lKILL FINAL!");
+        assertThat(english.getString("points-lost")).isEqualTo("&eYour health: &c{points}❤ &7(-{lost})");
+    }
+
+    @Test
     void everyDuelStartsFiveSecondsAfterTheRoomFillsWithTheRecordedCountdown() {
         MatchSettings portuguese = MatchSettings.from(texts.in(Language.PORTUGUESE));
         MatchSettings english = MatchSettings.from(texts.in(Language.ENGLISH));
@@ -119,7 +139,7 @@ class DuelsMatchSettingsTest {
         MatchSettings portuguese = MatchSettings.from(texts.in(Language.PORTUGUESE));
         MatchSettings english = MatchSettings.from(texts.in(Language.ENGLISH));
 
-        assertThat(portuguese.board().variants()).containsOnlyKeys("sumo", "the_bridge", "pearl_fight");
+        assertThat(portuguese.board().variants()).containsOnlyKeys("sumo", "the_bridge", "pearl_fight", "block_fight");
         assertThat(portuguese.board().variants().get("sumo").title()).isEqualTo("&e&lSUMÔ");
         assertThat(portuguese.board().variants().get("sumo").playing())
             .containsExactly("&8{code}", "", "Tempo: &a{elapsed}", "", "{fighters}", "", "Winstreak: &7{winstreak}", "", "&amuxe.com.br");

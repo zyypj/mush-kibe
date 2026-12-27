@@ -8,6 +8,7 @@ import br.com.muxe.minigame.api.runtime.MatchService;
 import br.com.muxe.minigame.api.runtime.Playing;
 import br.com.muxe.minigame.duels.arena.DuelsArena;
 import br.com.muxe.minigame.duels.game.Soups;
+import br.com.muxe.minigame.duels.game.HealthPoints;
 import br.com.muxe.minigame.duels.match.DuelMatch;
 import br.com.muxe.minigame.duels.mode.FamilyRules;
 import br.com.muxe.minigame.engine.team.TeamColor;
@@ -36,6 +37,7 @@ import org.bukkit.potion.PotionEffectType;
 
 public final class DuelsHandlers implements GameHandlers<DuelMatch> {
 
+    private static final double LETHAL_DAMAGE = 1000;
     public static final float FIREBALL_YIELD = 2.0f;
     public static final double FIREBALL_ACCELERATION = 0.1;
     public static final int HEAD_REGENERATION_TICKS = 100;
@@ -79,6 +81,10 @@ public final class DuelsHandlers implements GameHandlers<DuelMatch> {
             attacker.ifPresent(participant -> state.dealt(participant, Math.min(event.getFinalDamage(), health)));
         }
         attacker.ifPresent(state::hit);
+        if (attacker.isPresent() && event.getEntity() instanceof Player hurt && HealthPoints.lands(hurt.getNoDamageTicks(), hurt.getMaximumNoDamageTicks())
+            && state.lastPointTaken(victim.participant())) {
+            event.setDamage(LETHAL_DAMAGE);
+        }
     }
 
     @Override

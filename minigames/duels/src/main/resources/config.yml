@@ -560,10 +560,25 @@ scoreboard:
         - "Winstreak: &a{winstreak}"
         - ""
         - "&amuxe.com.br"
+    block_fight:
+      title: "&b&lBLOCK FIGHT"
+      playing:
+        - "&8{code}"
+        - ""
+        - "Modo: &a{teams-format}"
+        - "Tempo: &a{elapsed}"
+        - ""
+        - "Vida:"
+        - "{points-left}"
+        - ""
+        - "Winstreak: &7{winstreak}"
+        - ""
+        - "&amuxe.com.br"
   objectives:
     fighter: "{player}: &7{ping}ms"
     goal-dots: "{color}[{letter}] &r{color}{filled}&7{empty}"
     life-hearts: "{player}: &4{filled}&7{empty}"
+    points-left: " {player}: &f{points}&c❤"
     bridge: "&fGols: &a{goals}&7/&a{target}"
     boxing: "&fHits: &a{hits}&7/&a{target}"
     lives: "&fVidas: &a{lives}"
@@ -703,8 +718,21 @@ families:
       - azul
   block_fight:
     name: "Block Fight"
+    style: points
+    damage: false
     build: true
+    natural-regen: false
+    fall-damage: false
+    points: 50
+    points-per-hit: 1
+    points-per-fall: 10
+    announce-eliminations: false
+    respawn-seconds: 3
+    respawn-protection-seconds: 3
     time-limit-seconds: 600
+    score-order:
+      - vermelho
+      - azul
   no_debuff:
     name: "No Debuff"
     time-limit-seconds: 900
@@ -1248,15 +1276,26 @@ kits:
     armor:
       - material: LEATHER_HELMET
         team-color: true
+        unbreakable: true
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 4
       - material: LEATHER_CHESTPLATE
         team-color: true
-      - material: LEATHER_LEGGINGS
-        team-color: true
-      - material: LEATHER_BOOTS
-        team-color: true
+        unbreakable: true
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 4
+      - material: IRON_LEGGINGS
+        unbreakable: true
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 4
+      - material: IRON_BOOTS
+        unbreakable: true
+        enchantments:
+          PROTECTION_ENVIRONMENTAL: 4
     items:
       "36":
         material: WOOD_SWORD
+        unbreakable: true
         enchantments:
           DAMAGE_ALL: 1
       "37":
@@ -1275,14 +1314,17 @@ kits:
         amount: 12
       "42":
         material: WOOD_PICKAXE
+        unbreakable: true
         enchantments:
           DIG_SPEED: 1
       "43":
         material: WOOD_AXE
+        unbreakable: true
         enchantments:
           DIG_SPEED: 1
       "44":
         material: SHEARS
+        unbreakable: true
   block_sumo:
     items:
       "36":
@@ -1478,6 +1520,17 @@ messages:
   final-kill-pearl_fight: "{victim} &efoi jogado no void por {killer}&e. &b&lKILL FINAL!"
   death-pearl_fight: "{victim} &ecaiu no void."
   final-death-pearl_fight: "{victim} &ecaiu no void. &b&lKILL FINAL!"
+  kill-block_fight: "{victim} &efoi jogado no void por {killer}&e."
+  final-kill-block_fight: "{victim} &efoi jogado no void por {killer}&e. &b&lKILL FINAL!"
+  death-block_fight: "{victim} &ecaiu no void."
+  final-death-block_fight: "{victim} &ecaiu no void. &b&lKILL FINAL!"
+  struck-out-block_fight: "{victim} &emorreu para {killer}&e. &b&lKILL FINAL!"
+  points-left: "&eSua vida: &c{points}❤"
+  points-lost: "&eSua vida: &c{points}❤ &7(-{lost})"
+  died-title-block_fight: "&c{seconds}"
+  respawn-subtitle-block_fight: ""
+  respawn-subtitle-one-block_fight: ""
+  respawned-block_fight: ""
   cosmetic-selected: "&aVocê selecionou &f{name}&a."
   cosmetic-bought: "&aVocê comprou &f{name} &apor &d{price} créditos&a."
   cosmetic-not-enough: "&cVocê não tem créditos suficientes."
