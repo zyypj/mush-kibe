@@ -18,8 +18,10 @@ import br.com.muxe.minigame.api.runtime.MatchRuntime;
 import br.com.muxe.minigame.api.runtime.MatchState;
 import br.com.muxe.minigame.duels.arena.DuelsArena;
 import br.com.muxe.minigame.duels.game.ArrowCooldown;
+import br.com.muxe.minigame.duels.game.BlockFade;
 import br.com.muxe.minigame.duels.game.GoalDots;
 import br.com.muxe.minigame.duels.game.LevelBar;
+import br.com.muxe.minigame.duels.game.LifeHearts;
 import br.com.muxe.minigame.duels.game.Lives;
 import br.com.muxe.minigame.duels.game.ScoreOrder;
 import br.com.muxe.minigame.duels.game.TeamFormat;
@@ -55,6 +57,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.entity.EnderPearl;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffectType;
@@ -83,6 +86,7 @@ public final class DuelMatch implements MatchState {
     private final Kit kit;
     private final TimeLimit limit;
     private final BridgeCages cages = new BridgeCages();
+    private final ReturningBlocks returningBlocks;
     private final Map<UUID, Integer> goalsBy = new HashMap<>();
     private final Map<UUID, Integer> hits = new HashMap<>();
     private final Map<UUID, Integer> bedsBroken = new HashMap<>();
@@ -114,6 +118,7 @@ public final class DuelMatch implements MatchState {
         this.rules = services.modes().rules(mode.id());
         this.kit = services.kits().kit(mode.kit()).orElseGet(() -> Kit.empty(mode.kit()));
         this.limit = new TimeLimit(rules.timeLimitSeconds());
+        this.returningBlocks = new ReturningBlocks(services.plugin(), runtime, new BlockFade(rules.blockReturnTicks()), services.settings().sounds().blockBack());
     }
 
     public MatchRuntime<DuelMatch> runtime() {
@@ -138,6 +143,7 @@ public final class DuelMatch implements MatchState {
 
     @Override
     public void arrived(UUID player) {
+        restoreHealth(player);
         if (rules.style() == DuelStyle.BRIDGE && match.phase().beforeStart()) {
             rememberCages();
             cages.open();
@@ -150,6 +156,11 @@ public final class DuelMatch implements MatchState {
             storedXp.put(player, stats.family(rules.id()).xp());
             streaks.put(player, stats.family(rules.id()).winstreak());
         });
+    }
+
+    @Override
+    public void left(UUID player) {
+        restoreHealth(player);
     }
 
     @Override
@@ -172,10 +183,13 @@ public final class DuelMatch implements MatchState {
         if (rules.style() == DuelStyle.LIVES && lives.lastLife(participant.id()) && participant.team() != null) {
             match.team(participant.team()).stopRespawning(null);
         }
+        returningBlocks.forgetOwner(participant.id());
+        showLivesAsHealth(participant);
     }
 
     @Override
     public void started() {
+        returningBlocks.start();
         switch (rules.style()) {
             case BRIDGE -> {
                 closeCages();
@@ -214,6 +228,26 @@ public final class DuelMatch implements MatchState {
     }
 
     @Override
+    public void fastTick() {
+        match.players().forEach(this::showLivesAsHealth);
+    }
+
+    @Override
+    public int respawnProtectionSeconds(int standard) {
+        return rules.respawnProtectionSeconds() < 0 ? standard : rules.respawnProtectionSeconds();
+    }
+
+    @Override
+    public boolean announcesEliminations() {
+        return rules.announceEliminations();
+    }
+
+    @Override
+    public boolean showsHealthBelowName() {
+        return !rules.livesAsHealth();
+    }
+
+    @Override
     public int respawnSeconds(Participant player, int standard) {
         return rules.respawnSeconds();
     }
@@ -226,12 +260,13 @@ public final class DuelMatch implements MatchState {
         Participant victim = death.victim();
         if (rules.style() == DuelStyle.LIVES) {
             int left = lives.lose(victim.id());
+            removePearls(victim.id());
             if (left == 0) {
                 death.killer().ifPresent(killer -> finalKills.merge(killer.id(), 1, Integer::sum));
-            }
-            if (left == 1) {
+                restoreHealth(victim.id());
+            } else if (left == 1 && !rules.livesAsHealth()) {
                 runtime.announce("last-life", "player", runtime.coloredName(victim));
-            } else if (left > 1) {
+            } else if (!rules.livesAsHealth()) {
                 runtime.announce("lives-left", "player", runtime.coloredName(victim), "lives", String.valueOf(left));
             }
         }
@@ -240,6 +275,8 @@ public final class DuelMatch implements MatchState {
 
     @Override
     public void ending(Optional<TeamColor> winner) {
+        returningBlocks.stop();
+        match.players().forEach(player -> restoreHealth(player.id()));
         outcomes.clear();
         for (Participant participant : match.players()) {
             if (participant.team() == null || !match.ranked(participant.id())) {
@@ -276,9 +313,19 @@ public final class DuelMatch implements MatchState {
 
     @Override
     public void closed() {
+        returningBlocks.stop();
         cages.open();
         goalLabels.values().forEach(labels -> labels.forEach(SpawnedHologram::remove));
         goalLabels.clear();
+    }
+
+    @Override
+    public Optional<Text> deathText(Death death, String victimName, Optional<String> killerName) {
+        String key = (death.finalKill() ? "final-" : "") + (killerName.isPresent() ? "kill-" : "death-") + rules.id();
+        if (!death.whileOnline() || !messages.has(key)) {
+            return Optional.empty();
+        }
+        return Optional.of(messages.text(key, "victim", victimName, "killer", killerName.orElse("")));
     }
 
     @Override
@@ -292,6 +339,7 @@ public final class DuelMatch implements MatchState {
         values.put("objective", objective(viewer, objectives));
         values.put("winstreak", String.valueOf(viewer.map(player -> streaks.getOrDefault(player.id(), 0L)).orElse(0L)));
         values.put("fighters", FighterLines.of(fighters(), objectives.fighter()));
+        values.put("life-hearts", lifeHearts(objectives.lifeHearts()));
         values.put("goal-dots", goalDots(objectives.goalDots(), language));
         values.put("goals", String.valueOf(viewer.map(player -> goalsBy.getOrDefault(player.id(), 0)).orElse(0)));
         values.put("teams-format", TeamFormat.of(match.teams().size(), match.mode().teamSize()));
@@ -410,8 +458,13 @@ public final class DuelMatch implements MatchState {
         }
     }
 
-    public void placed(UUID player) {
+    public void placed(UUID player, Block block, ItemStack item) {
         blocks.merge(player, 1, Integer::sum);
+        returningBlocks.placed(player, block, item);
+    }
+
+    public boolean crush(Player breaker, Block block) {
+        return returningBlocks.crush(breaker, block);
     }
 
     public void shot(UUID player) {
@@ -600,6 +653,53 @@ public final class DuelMatch implements MatchState {
             lines.add(GoalDots.line(format, team.color(), letter, goals.of(team), rules.goals()));
         }
         return String.join("\n", lines);
+    }
+
+    private String lifeHearts(String format) {
+        if (format.isBlank() || rules.style() != DuelStyle.LIVES) {
+            return "";
+        }
+        List<String> lines = new ArrayList<>();
+        for (TeamColor team : ScoreOrder.of(match.teams().keySet(), rules.scoreOrder())) {
+            match.players().stream().filter(player -> team == player.team())
+                .forEach(player -> lines.add(LifeHearts.line(format, runtime.coloredName(player), lives.of(player.id()), rules.lives())));
+        }
+        return String.join("\n", lines);
+    }
+
+    private void showLivesAsHealth(Participant participant) {
+        int left = lives.of(participant.id());
+        if (!rules.livesAsHealth() || participant.team() == null || left == 0) {
+            return;
+        }
+        runtime.player(participant.id()).ifPresent(player -> setHealth(player, LifeHearts.health(rules.lives()), LifeHearts.health(left)));
+    }
+
+    private void restoreHealth(UUID id) {
+        if (rules.livesAsHealth()) {
+            Optional.ofNullable(services.plugin().getServer().getPlayer(id))
+                .ifPresent(player -> setHealth(player, LifeHearts.STANDARD_HEALTH, LifeHearts.STANDARD_HEALTH));
+        }
+    }
+
+    private static void setHealth(Player player, double maximum, double health) {
+        if (player.isDead()) {
+            return;
+        }
+        if (player.getMaxHealth() != maximum) {
+            player.setMaxHealth(maximum);
+        }
+        if (player.getHealth() != health) {
+            player.setHealth(health);
+        }
+    }
+
+    private void removePearls(UUID thrower) {
+        for (EnderPearl pearl : runtime.world().getEntitiesByClass(EnderPearl.class)) {
+            if (pearl.getShooter() instanceof Player player && player.getUniqueId().equals(thrower)) {
+                pearl.remove();
+            }
+        }
     }
 
     private Optional<TeamColor> leader() {

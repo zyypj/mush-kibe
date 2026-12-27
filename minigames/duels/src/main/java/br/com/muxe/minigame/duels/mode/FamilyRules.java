@@ -7,11 +7,12 @@ import org.bukkit.configuration.ConfigurationSection;
 
 public record FamilyRules(String id, String name, DuelStyle style, boolean damage, boolean build, boolean breakMap, boolean naturalRegen, boolean fallDamage,
                           boolean instantGoldenApple, boolean soups,
-                          boolean goldenHeads, boolean fireballs, int hitDelayTicks, int arrowRegenTicks, int goals, int hits, int lives,
-                          int respawnSeconds, int timeLimitSeconds, int cageSeconds, int buildHeight, int goalProtection, int spawnProtection, List<String> scoreOrder,
+                          boolean goldenHeads, boolean fireballs, int hitDelayTicks, int arrowRegenTicks, int goals, int hits, int lives, boolean livesAsHealth, int blockReturnTicks,
+                          boolean announceEliminations, int respawnProtectionSeconds, int respawnSeconds, int timeLimitSeconds, int cageSeconds, int buildHeight, int goalProtection, int spawnProtection, List<String> scoreOrder,
                           List<Effect> effects) {
 
     public static final int STANDARD_HIT_DELAY = 20;
+    public static final int STANDARD_PROTECTION = -1;
 
     public FamilyRules {
         scoreOrder = List.copyOf(scoreOrder);
@@ -42,6 +43,10 @@ public record FamilyRules(String id, String name, DuelStyle style, boolean damag
             section.getInt("goals", 0),
             section.getInt("hits", 0),
             section.getInt("lives", 1),
+            section.getBoolean("lives-as-health", false),
+            section.getInt("block-return-ticks", 0),
+            section.getBoolean("announce-eliminations", true),
+            section.getInt("respawn-protection-seconds", STANDARD_PROTECTION),
             section.getInt("respawn-seconds", 5),
             section.getInt("time-limit-seconds", 0),
             section.getInt("cage-seconds", 0),

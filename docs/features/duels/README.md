@@ -31,7 +31,7 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 | Fireball Fight | `beds` with fireballs | 1v1, 2v2 |
 | Bed Rush | `beds` | 1v1 |
 | Block Sumô | `lives`: 3 lives, no damage, build | 1v1 |
-| Pearl Fight | `lives`: 3 lives, no damage, build | 1v1 |
+| Pearl Fight | `lives`: 3 lives shown as hearts, no damage, pearls, wool that comes back | 1v1 |
 | Block Fight | build | 1v1, 2v2 |
 | No Debuff | standard | 1v1, 2v2 |
 | Gladiator | build, soups | 1v1, 2v2, HG, HG 2v2 |
@@ -42,12 +42,19 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 - Every family has its own time limit (`families.<id>.time-limit-seconds`). When it runs out (`time-over`), the team ahead wins in The Bridge (goals), Boxing (hits) and the `lives` families (lives left); a tie, or any other family, ends in a draw.
 - Every mode names a knockback profile of the core in `knockback.modes.<mode>` (all the modes of a family share one), falling back to `knockback.default`.
 - Kits live under `kits`. A mode uses the kit of its family unless it names one (`modes.<id>.kit`: the Gladiator HG modes use `gladiator_hg`). Sumô and Sky Wars have none (Sky Wars items come from the chests); Boxing is a diamond sword; Lava is soups only.
-- Rules of the other families: in Sumô touching water kills; Boxing announces `hits-target` at the start; in the `lives` families each death says `lives-left` (or `last-life`) and the last one eliminates; in the `beds` families breaking the enemy bed announces `bed-destroyed` and that team stops respawning, while one's own bed says `own-bed`. A soup (Gladiator, Lava) heals 3.5 hearts and leaves a bowl; a golden head (UHC, a player head) gives Regeneration II for 5 s and Absorption for 2 minutes; a fire charge (Fireball Fight) launches a fireball. Where building is on, only blocks placed in the match can be broken (`cannot-break`), except in Sky Wars (`break-map`); explosions spare beds and cages.
+- Rules of the other families: in Sumô touching water kills; Boxing announces `hits-target` at the start; in the `lives` families the last death eliminates, and each one before it says `lives-left` (or `last-life`), except in Pearl Fight, which shows the lives as hearts; in the `beds` families breaking the enemy bed announces `bed-destroyed` and that team stops respawning, while one's own bed says `own-bed`. A soup (Gladiator, Lava) heals 3.5 hearts and leaves a bowl; a golden head (UHC, a player head) gives Regeneration II for 5 s and Absorption for 2 minutes; a fire charge (Fireball Fight) launches a fireball. Where building is on, only blocks placed in the match can be broken (`cannot-break`), except in Sky Wars (`break-map`); explosions spare beds and cages.
 - Arenas are set up with `/arena` on a Duels lobby: waiting spawn and area, spectator spot, void height, an optional maximum build height (`limite`: a block above it says `build-limit`) and a spawn per team, plus a `jaula` per team in The Bridge modes and a `cama` per team in the bed modes.
 - Sopa and HG Simulator are played on other servers and show as coming soon for now.
 - Every duel starts 5 seconds after the room fills (`countdown.seconds`): `5...` to `1...` in green in the chat and as the subtitle, a pling that rises in pitch each second, then `VAI!` with the level-up sound.
 - Deaths say `<victim> morreu para <killer>.` (or `<victim> morreu.`), the end says `<winner> venceu.` in the chat and plays the level-up sound, and `VITÓRIA`/`DERROTA` sweep with `<winner> venceu!` below. Players go back to the lobby 5 seconds after the end.
-- Sumô has a board of its own (`scoreboard.variants.sumo`): the room code (with `(C)` in custom rooms), `Tempo` (time played), each player still standing in their team colour with their ping (`scoreboard.objectives.fighter`), `Winstreak` (the reader's in Sumô) and the site. The other families keep the standard Duels board.
+- Sumô has a board of its own (`scoreboard.variants.sumo`): the room code (with `(C)` in custom rooms), `Tempo` (time played), each player still standing in their team colour with their ping (`scoreboard.objectives.fighter`), `Winstreak` (the reader's in Sumô) and the site. The Bridge and Pearl Fight have their own too (below); the other families keep the standard Duels board.
+- **Pearl Fight** (`families.pearl_fight`, recorded on the reference): push the other player into the void three times.
+  - The hearts are the lives (`lives-as-health: true`): three lives are three hearts, and each fall leaves one empty. Nothing else changes them: hits, falls (`fall-damage: false`) and the pearl's own landing hurt nobody, and there is no regeneration. The normal 10 hearts come back when the player is out, leaves or the match ends. The health below the name is hidden.
+  - The kit is leather armour in the team colour, a Knockback I stick, 8 ender pearls, 16 wool in the team colour and shears; the armour and the shears are unbreakable.
+  - A placed block cracks little by little and disappears after 10 seconds (`block-return-ticks: 200`), going back to the inventory of who placed it with the pickup sound (`sounds.block-back`). A block broken before that drops nothing and still comes back when its 10 seconds end. After a respawn the kit is new, so the blocks placed before it disappear without coming back.
+  - A fall brings the player back after 3 seconds (`respawn-seconds`) with a new kit and 3 seconds of protection (`respawn-protection-seconds`). Their pearls still in the air are removed.
+  - The chat says `<victim> foi jogado no void por <killer>.`, or `<victim> caiu no void.` with no killer, and the last life adds `KILL FINAL!` (`kill-pearl_fight`, `death-pearl_fight`, `final-kill-pearl_fight`, `final-death-pearl_fight`). `TIME ELIMINADO` is not said (`announce-eliminations: false`).
+  - The board (`scoreboard.variants.pearl_fight`, `PEARL FIGHT`): the room code, each player in their team colour with a heart per life, red while they have it and grey once lost (`scoreboard.objectives.life-hearts`, red team first), `Winstreak` and the site.
 - **The Bridge** (`families.the_bridge`, recorded on the reference): it starts with a countdown of its own (`countdown.variants.the_bridge`): `O jogo inicia em <n> segundo(s)!` in the chat with the number in red as the title and a click each second, then a pling, without `VAI!`.
   - Every round starts in closed cages: `<scorer> marcou` as the title (blank on the first round) over `Cabines abrem em <n>s...` for 5 seconds, with a click (and fireworks after a goal); the cages open with the orb sound.
   - A goal sends a centred box to everyone: `<player> (<health>❤) marcou! (<n>º Ponto)` and the score (`families.the_bridge.score-order`: red, blue, green, yellow, in bold). Everyone goes back to the cages with a fresh kit. The fifth goal adds `<TEAM> GANHOU!` to the box and as the title, then the match ends.
@@ -119,7 +126,7 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 | `lobby-group` | `duels-lobby` | Group whose servers run the lobby instead of matches. |
 | `default-mode` | `the_bridge` | Mode of the room a player gets on reaching a match server with no room chosen. |
 | `modes.<id>` | the modes above | `display-name`, `family`, `min-players`, `max-players`, `team-size`, `fixed-teams`, `kit` (default: the family). |
-| `families.<id>` | the families above | `name`, `style` and the rules: `damage`, `build`, `break-map`, `natural-regen`, `fall-damage`, `instant-golden-apple`, `soups`, `golden-heads`, `fireballs`, `hit-delay-ticks`, `arrow-regen-ticks`, `goals`, `hits`, `lives`, `respawn-seconds`, `time-limit-seconds`, `cage-seconds`, `goal-protection-radius`, `spawn-protection-radius`, `score-order`, `effects` (`TYPE:amplifier`). |
+| `families.<id>` | the families above | `name`, `style` and the rules: `damage`, `build`, `break-map`, `natural-regen`, `fall-damage`, `instant-golden-apple`, `soups`, `golden-heads`, `fireballs`, `hit-delay-ticks`, `arrow-regen-ticks`, `goals`, `hits`, `lives`, `lives-as-health`, `block-return-ticks` (0: placed blocks stay), `announce-eliminations`, `respawn-protection-seconds` (default: `timings`), `respawn-seconds`, `time-limit-seconds`, `cage-seconds`, `goal-protection-radius`, `spawn-protection-radius`, `score-order`, `effects` (`TYPE:amplifier`). |
 | `knockback.default`, `knockback.modes.<mode>` | `duels-classic`, one profile per mode | Knockback profile of each mode. |
 | `kits.<id>` | | `armor` and `items` (by slot) of each kit, or `fill` (Lava). |
 | `timings.*`, `countdown.*`, `sounds.*`, `hotbar.*`, `scoreboard.*`, `end-titles.*` | the reference | Match settings of the Minigame API; `countdown.variants.<family>` and `scoreboard.variants.<family>` override them for one family, and `scoreboard.objectives.*` holds the lines of each style. |
@@ -130,6 +137,7 @@ A family groups the variants of one game. Stats, levels and tops are kept per fa
 | `lobby.npcs.<id>` | the capture | `location`, `skin`, `players` (groups counted), `lines`, `action`. |
 | `lobby.stats-npc` | 46.5 62 30.5, yaw -146.25 | `location` and `lines` of the statistics NPC; the lines use `lobby.npc-labels`. |
 | `lobby.npc-labels` | 2.35, then 0.28125 and 0.46875 | Height of the NPC lines. |
+| `messages.kill-<family>`, `messages.death-<family>`, `messages.final-kill-<family>`, `messages.final-death-<family>` | only `pearl_fight` | Death messages of one family (`{victim}`, `{killer}`); without them the family uses `messages.kill` and `messages.death`. |
 | `messages.duel-*` | Portuguese texts | Answers of `/duel`; `duel-received` is a list. |
 | `custom-room` | the `options` page | Custom room schema of Duels (`pages.options`) and the texts of its knockback page (`knockback`). |
 | `lobby.menu-item` | slot 3, emerald | The Duels menu item of the lobby hotbar. |
@@ -191,6 +199,7 @@ None of its own; the Minigame API metrics cover the matches.
 - [x] The lobby tops show wins, level and winstreak per family, with the mode selector.
 - [x] The lobby chat shows the chosen or strongest level badge.
 - [x] A challenge is accepted once, by name, within 60 seconds (`ChallengesTest`), in a room on the least busy server with the mode (`ChallengeRoomsTest`).
+- [x] Pearl Fight shows three lives as three hearts and gives placed wool back after 10 seconds (`PearlFightLogicTest`).
 
 ## Failures and recovery
 

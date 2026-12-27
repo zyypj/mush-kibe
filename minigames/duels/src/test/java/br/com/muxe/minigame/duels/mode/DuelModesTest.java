@@ -71,6 +71,28 @@ class DuelModesTest {
     }
 
     @Test
+    void pearlFightShowsItsThreeLivesAsHealthAndTakesPlacedBlocksBackAfterTenSeconds() {
+        FamilyRules pearl = modes.rules("pearl_fight");
+        FamilyRules blockSumo = modes.rules("block_sumo");
+
+        assertThat(pearl.style()).isEqualTo(DuelStyle.LIVES);
+        assertThat(pearl.lives()).isEqualTo(3);
+        assertThat(pearl.livesAsHealth()).isTrue();
+        assertThat(pearl.blockReturnTicks()).isEqualTo(200);
+        assertThat(pearl.respawnSeconds()).isEqualTo(3);
+        assertThat(pearl.respawnProtectionSeconds()).isEqualTo(3);
+        assertThat(pearl.announceEliminations()).isFalse();
+        assertThat(pearl.damage()).isFalse();
+        assertThat(pearl.fallDamage()).isFalse();
+        assertThat(pearl.naturalRegen()).isFalse();
+        assertThat(pearl.scoreOrder()).containsExactly("vermelho", "azul");
+        assertThat(blockSumo.livesAsHealth()).isFalse();
+        assertThat(blockSumo.blockReturnTicks()).isZero();
+        assertThat(blockSumo.announceEliminations()).isTrue();
+        assertThat(blockSumo.respawnProtectionSeconds()).isEqualTo(FamilyRules.STANDARD_PROTECTION);
+    }
+
+    @Test
     void lastStandingModesNeverRespawn() {
         assertThat(modes.rules("classic").respawns()).isFalse();
         assertThat(modes.rules("sumo").respawns()).isFalse();

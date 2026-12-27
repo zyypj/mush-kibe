@@ -31,7 +31,7 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 | Fireball Fight | `beds` com bolas de fogo | 1v1, 2v2 |
 | Bed Rush | `beds` | 1v1 |
 | Block Sumô | `lives`: 3 vidas, sem dano, construção | 1v1 |
-| Pearl Fight | `lives`: 3 vidas, sem dano, construção | 1v1 |
+| Pearl Fight | `lives`: 3 vidas mostradas como corações, sem dano, pérolas, lã que volta | 1v1 |
 | Block Fight | construção | 1v1, 2v2 |
 | No Debuff | padrão | 1v1, 2v2 |
 | Gladiator | construção, sopas | 1v1, 2v2, HG, HG 2v2 |
@@ -42,12 +42,19 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 - Cada família tem o seu tempo limite (`families.<id>.time-limit-seconds`). Quando ele acaba (`time-over`), vence o time na frente no The Bridge (gols), no Boxing (hits) e nas famílias `lives` (vidas restantes); um empate, ou qualquer outra família, termina empatado.
 - Cada modo indica um perfil de knockback do core em `knockback.modes.<modo>` (todos os modos de uma família usam o mesmo), com `knockback.default` quando não houver.
 - Os kits ficam em `kits`. Um modo usa o kit da sua família, a não ser que indique outro (`modes.<id>.kit`: os modos Gladiator HG usam `gladiator_hg`). Sumô e Sky Wars não têm kit (os itens do Sky Wars vêm dos baús); Boxing é uma espada de diamante; Lava é só sopa.
-- Regras das outras famílias: no Sumô, tocar na água mata; o Boxing anuncia `hits-target` no início; nas famílias `lives`, cada morte diz `lives-left` (ou `last-life`) e a última elimina; nas famílias `beds`, quebrar a cama inimiga anuncia `bed-destroyed` e aquele time para de renascer, enquanto a própria cama diz `own-bed`. Uma sopa (Gladiator, Lava) cura 3,5 corações e deixa uma tigela; uma cabeça dourada (UHC, uma cabeça de jogador) dá Regeneração II por 5 s e Absorção por 2 minutos; uma carga de fogo (Fireball Fight) lança uma bola de fogo. Onde se constrói, só os blocos colocados na partida podem ser quebrados (`cannot-break`), menos no Sky Wars (`break-map`); explosões poupam camas e jaulas.
+- Regras das outras famílias: no Sumô, tocar na água mata; o Boxing anuncia `hits-target` no início; nas famílias `lives`, a última morte elimina, e cada uma antes dela diz `lives-left` (ou `last-life`), menos no Pearl Fight, que mostra as vidas como corações; nas famílias `beds`, quebrar a cama inimiga anuncia `bed-destroyed` e aquele time para de renascer, enquanto a própria cama diz `own-bed`. Uma sopa (Gladiator, Lava) cura 3,5 corações e deixa uma tigela; uma cabeça dourada (UHC, uma cabeça de jogador) dá Regeneração II por 5 s e Absorção por 2 minutos; uma carga de fogo (Fireball Fight) lança uma bola de fogo. Onde se constrói, só os blocos colocados na partida podem ser quebrados (`cannot-break`), menos no Sky Wars (`break-map`); explosões poupam camas e jaulas.
 - As arenas são configuradas com `/arena` num lobby do Duels: spawn e área da espera, ponto do espectador, altura do void, uma altura máxima de construção opcional (`limite`: um bloco acima dela diz `build-limit`) e um spawn por time, mais uma `jaula` por time nos modos do The Bridge e uma `cama` por time nos modos de cama.
 - Sopa e HG Simulator são jogados em outros servidores e, por enquanto, aparecem como em breve.
 - Todo duelo começa 5 segundos depois que a sala lota (`countdown.seconds`): `5...` a `1...` em verde no chat e no subtítulo, um pling que sobe de tom a cada segundo e então `VAI!` com o som de level up.
 - As mortes dizem `<vítima> morreu para <assassino>.` (ou `<vítima> morreu.`), o fim diz `<vencedor> venceu.` no chat e toca o som de level up, e `VITÓRIA`/`DERROTA` passam com `<vencedor> venceu!` embaixo. Os jogadores voltam ao lobby 5 segundos depois do fim.
-- O Sumô tem um placar próprio (`scoreboard.variants.sumo`): o código da sala (com `(C)` nas salas custom), `Tempo` (tempo de jogo), cada jogador ainda de pé na cor do time com o seu ping (`scoreboard.objectives.fighter`), `Winstreak` (o de quem lê, no Sumô) e o site. As outras famílias mantêm o placar padrão do Duels.
+- O Sumô tem um placar próprio (`scoreboard.variants.sumo`): o código da sala (com `(C)` nas salas custom), `Tempo` (tempo de jogo), cada jogador ainda de pé na cor do time com o seu ping (`scoreboard.objectives.fighter`), `Winstreak` (o de quem lê, no Sumô) e o site. O The Bridge e o Pearl Fight também têm o seu (abaixo); as outras famílias mantêm o placar padrão do Duels.
+- **Pearl Fight** (`families.pearl_fight`, gravado na referência): jogue o outro jogador no void três vezes.
+  - Os corações são as vidas (`lives-as-health: true`): três vidas são três corações, e cada queda deixa um vazio. Nada mais mexe neles: golpes, quedas (`fall-damage: false`) e a chegada da própria pérola não machucam ninguém, e não há regeneração. Os 10 corações normais voltam quando o jogador é eliminado, sai ou a partida acaba. A vida abaixo do nome fica escondida.
+  - O kit é armadura de couro na cor do time, um graveto com Repulsão I, 8 pérolas do fim, 16 lãs na cor do time e tesoura; a armadura e a tesoura são inquebráveis.
+  - Um bloco colocado racha aos poucos e some depois de 10 segundos (`block-return-ticks: 200`), voltando para o inventário de quem o colocou com o som de coletar item (`sounds.block-back`). Um bloco quebrado antes disso não dropa nada e ainda volta quando os 10 segundos dele acabam. Depois de renascer o kit é novo, então os blocos colocados antes somem sem voltar.
+  - Uma queda traz o jogador de volta depois de 3 segundos (`respawn-seconds`) com um kit novo e 3 segundos de proteção (`respawn-protection-seconds`). As pérolas dele que ainda estão no ar são removidas.
+  - O chat diz `<vítima> foi jogado no void por <quem matou>.`, ou `<vítima> caiu no void.` sem ninguém para creditar, e a última vida acrescenta `KILL FINAL!` (`kill-pearl_fight`, `death-pearl_fight`, `final-kill-pearl_fight`, `final-death-pearl_fight`). O `TIME ELIMINADO` não é dito (`announce-eliminations: false`).
+  - O placar (`scoreboard.variants.pearl_fight`, `PEARL FIGHT`): o código da sala, cada jogador na cor do time com um coração por vida, vermelho enquanto ele a tem e cinza depois de perdida (`scoreboard.objectives.life-hearts`, time vermelho primeiro), `Winstreak` e o site.
 - **The Bridge** (`families.the_bridge`, gravado na referência): começa com uma contagem própria (`countdown.variants.the_bridge`): `O jogo inicia em <n> segundo(s)!` no chat com o número em vermelho como título e um clique a cada segundo, depois um pling, sem `VAI!`.
   - Toda rodada começa com as cabines fechadas: `<jogador> marcou` como título (em branco na primeira rodada) sobre `Cabines abrem em <n>s...` por 5 segundos, com um clique (e fogos depois de um gol); as cabines abrem com o som de orb.
   - Um gol manda a todos uma caixa centralizada: `<jogador> (<vida>❤) marcou! (<n>º Ponto)` e o placar (`families.the_bridge.score-order`: vermelho, azul, verde, amarelo, em negrito). Todos voltam às cabines com o kit novo. O quinto gol acrescenta `<TIME> GANHOU!` à caixa e como título, e a partida acaba.
@@ -119,7 +126,7 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 | `lobby-group` | `duels-lobby` | Grupo cujos servidores rodam o lobby em vez de partidas. |
 | `default-mode` | `the_bridge` | Modo da sala que um jogador recebe ao chegar num servidor de partidas sem sala escolhida. |
 | `modes.<id>` | os modos acima | `display-name`, `family`, `min-players`, `max-players`, `team-size`, `fixed-teams`, `kit` (padrão: a família). |
-| `families.<id>` | as famílias acima | `name`, `style` e as regras: `damage`, `build`, `break-map`, `natural-regen`, `fall-damage`, `instant-golden-apple`, `soups`, `golden-heads`, `fireballs`, `hit-delay-ticks`, `arrow-regen-ticks`, `goals`, `hits`, `lives`, `respawn-seconds`, `time-limit-seconds`, `cage-seconds`, `goal-protection-radius`, `spawn-protection-radius`, `score-order`, `effects` (`TIPO:amplificador`). |
+| `families.<id>` | as famílias acima | `name`, `style` e as regras: `damage`, `build`, `break-map`, `natural-regen`, `fall-damage`, `instant-golden-apple`, `soups`, `golden-heads`, `fireballs`, `hit-delay-ticks`, `arrow-regen-ticks`, `goals`, `hits`, `lives`, `lives-as-health`, `block-return-ticks` (0: os blocos colocados ficam), `announce-eliminations`, `respawn-protection-seconds` (padrão: `timings`), `respawn-seconds`, `time-limit-seconds`, `cage-seconds`, `goal-protection-radius`, `spawn-protection-radius`, `score-order`, `effects` (`TIPO:amplificador`). |
 | `knockback.default`, `knockback.modes.<modo>` | `duels-classic`, um perfil por modo | Perfil de knockback de cada modo. |
 | `kits.<id>` | | `armor` e `items` (por slot) de cada kit, ou `fill` (Lava). |
 | `timings.*`, `countdown.*`, `sounds.*`, `hotbar.*`, `scoreboard.*`, `end-titles.*` | a referência | Configurações de partida da Minigame API; `countdown.variants.<família>` e `scoreboard.variants.<família>` as trocam para uma família, e `scoreboard.objectives.*` tem as linhas de cada estilo. |
@@ -130,6 +137,7 @@ Uma família agrupa as variantes de um jogo. Estatísticas, níveis e tops são 
 | `lobby.npcs.<id>` | a captura | `location`, `skin`, `players` (grupos contados), `lines`, `action`. |
 | `lobby.stats-npc` | 46.5 62 30.5, yaw -146.25 | `location` e `lines` do NPC de estatísticas; as linhas usam `lobby.npc-labels`. |
 | `lobby.npc-labels` | 2.35, depois 0.28125 e 0.46875 | Altura das linhas dos NPCs. |
+| `messages.kill-<família>`, `messages.death-<família>`, `messages.final-kill-<família>`, `messages.final-death-<família>` | só `pearl_fight` | Mensagens de morte de uma família (`{victim}`, `{killer}`); sem elas a família usa `messages.kill` e `messages.death`. |
 | `messages.duel-*` | textos em português | Respostas do `/duel`; `duel-received` é uma lista. |
 | `custom-room` | a página `options` | Schema de sala custom do Duels (`pages.options`) e os textos da sua página de knockback (`knockback`). |
 | `lobby.menu-item` | slot 3, esmeralda | O item do menu do Duels na hotbar do lobby. |
@@ -191,6 +199,7 @@ Nenhuma própria; as métricas da Minigame API cobrem as partidas.
 - [x] Os tops do lobby mostram vitórias, nível e winstreak por família, com o seletor de modo.
 - [x] O chat do lobby mostra a insígnia de nível escolhida ou a mais forte.
 - [x] Um desafio é aceito uma vez, pelo nome, em até 60 segundos (`ChallengesTest`), em uma sala do servidor menos cheio que tem o modo (`ChallengeRoomsTest`).
+- [x] O Pearl Fight mostra três vidas como três corações e devolve a lã colocada depois de 10 segundos (`PearlFightLogicTest`).
 
 ## Falhas e recuperação
 

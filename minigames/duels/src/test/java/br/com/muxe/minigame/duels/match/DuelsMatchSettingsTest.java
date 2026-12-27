@@ -83,6 +83,22 @@ class DuelsMatchSettingsTest {
     }
 
     @Test
+    void pearlFightHasTheRecordedBoardVoidMessagesAndReturnSound() {
+        MatchSettings portuguese = MatchSettings.from(texts.in(Language.PORTUGUESE));
+        ConfigurationSection messages = texts.in(Language.PORTUGUESE).getConfigurationSection("messages");
+
+        assertThat(portuguese.board().variants().get("pearl_fight").title()).isEqualTo("&b&lPEARL FIGHT");
+        assertThat(portuguese.board().variants().get("pearl_fight").playing())
+            .containsExactly("&8{code}", "", "{life-hearts}", "", "Winstreak: &a{winstreak}", "", "&amuxe.com.br");
+        assertThat(Objectives.from(texts.in(Language.PORTUGUESE).getConfigurationSection("scoreboard.objectives")).lifeHearts())
+            .isEqualTo("{player}: &4{filled}&7{empty}");
+        assertThat(messages.getString("kill-pearl_fight")).isEqualTo("{victim} &efoi jogado no void por {killer}&e.");
+        assertThat(messages.getString("final-kill-pearl_fight")).isEqualTo("{victim} &efoi jogado no void por {killer}&e. &b&lKILL FINAL!");
+        assertThat(texts.in(Language.ENGLISH).getString("messages.kill-pearl_fight")).isEqualTo("{victim} &ewas knocked into the void by {killer}&e.");
+        assertThat(DuelSettings.from(texts.standard()).sounds().blockBack()).contains(new SoundCue(Sound.ITEM_PICKUP, 1f, 1.5f));
+    }
+
+    @Test
     void everyDuelStartsFiveSecondsAfterTheRoomFillsWithTheRecordedCountdown() {
         MatchSettings portuguese = MatchSettings.from(texts.in(Language.PORTUGUESE));
         MatchSettings english = MatchSettings.from(texts.in(Language.ENGLISH));
@@ -103,7 +119,7 @@ class DuelsMatchSettingsTest {
         MatchSettings portuguese = MatchSettings.from(texts.in(Language.PORTUGUESE));
         MatchSettings english = MatchSettings.from(texts.in(Language.ENGLISH));
 
-        assertThat(portuguese.board().variants()).containsOnlyKeys("sumo", "the_bridge");
+        assertThat(portuguese.board().variants()).containsOnlyKeys("sumo", "the_bridge", "pearl_fight");
         assertThat(portuguese.board().variants().get("sumo").title()).isEqualTo("&e&lSUMÔ");
         assertThat(portuguese.board().variants().get("sumo").playing())
             .containsExactly("&8{code}", "", "Tempo: &a{elapsed}", "", "{fighters}", "", "Winstreak: &7{winstreak}", "", "&amuxe.com.br");

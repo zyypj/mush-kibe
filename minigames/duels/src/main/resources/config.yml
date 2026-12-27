@@ -404,6 +404,10 @@ sounds:
     sound: CHICKEN_EGG_POP
     volume: 1
     pitch: 1
+  block-back:
+    sound: ITEM_PICKUP
+    volume: 1
+    pitch: 1.5
 
 levels:
   badges:
@@ -546,9 +550,20 @@ scoreboard:
         - "Modo: &a{teams-format}"
         - ""
         - "&amuxe.com.br"
+    pearl_fight:
+      title: "&b&lPEARL FIGHT"
+      playing:
+        - "&8{code}"
+        - ""
+        - "{life-hearts}"
+        - ""
+        - "Winstreak: &a{winstreak}"
+        - ""
+        - "&amuxe.com.br"
   objectives:
     fighter: "{player}: &7{ping}ms"
     goal-dots: "{color}[{letter}] &r{color}{filled}&7{empty}"
+    life-hearts: "{player}: &4{filled}&7{empty}"
     bridge: "&fGols: &a{goals}&7/&a{target}"
     boxing: "&fHits: &a{hits}&7/&a{target}"
     lives: "&fVidas: &a{lives}"
@@ -674,9 +689,18 @@ families:
     style: lives
     damage: false
     build: true
+    natural-regen: false
+    fall-damage: false
     lives: 3
-    respawn-seconds: 0
+    lives-as-health: true
+    block-return-ticks: 200
+    announce-eliminations: false
+    respawn-seconds: 3
+    respawn-protection-seconds: 3
     time-limit-seconds: 600
+    score-order:
+      - vermelho
+      - azul
   block_fight:
     name: "Block Fight"
     build: true
@@ -1141,9 +1165,27 @@ kits:
         material: FIREBALL
         amount: 6
   pearl_fight:
+    armor:
+      - material: LEATHER_HELMET
+        team-color: true
+        unbreakable: true
+        hide-flags: false
+      - material: LEATHER_CHESTPLATE
+        team-color: true
+        unbreakable: true
+        hide-flags: false
+      - material: LEATHER_LEGGINGS
+        team-color: true
+        unbreakable: true
+        hide-flags: false
+      - material: LEATHER_BOOTS
+        team-color: true
+        unbreakable: true
+        hide-flags: false
     items:
       "36":
         material: STICK
+        hide-flags: false
         enchantments:
           KNOCKBACK: 1
       "37":
@@ -1155,6 +1197,8 @@ kits:
         team-color: true
       "39":
         material: SHEARS
+        unbreakable: true
+        hide-flags: false
   bed_rush:
     armor:
       - material: LEATHER_HELMET
@@ -1430,6 +1474,10 @@ messages:
   decimal-separator: ","
   kill: "{victim} &emorreu para {killer}&e."
   death: "{victim} &emorreu."
+  kill-pearl_fight: "{victim} &efoi jogado no void por {killer}&e."
+  final-kill-pearl_fight: "{victim} &efoi jogado no void por {killer}&e. &b&lKILL FINAL!"
+  death-pearl_fight: "{victim} &ecaiu no void."
+  final-death-pearl_fight: "{victim} &ecaiu no void. &b&lKILL FINAL!"
   cosmetic-selected: "&aVocê selecionou &f{name}&a."
   cosmetic-bought: "&aVocê comprou &f{name} &apor &d{price} créditos&a."
   cosmetic-not-enough: "&cVocê não tem créditos suficientes."

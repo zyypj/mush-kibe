@@ -18,6 +18,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiConsumer;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.entity.EnderPearl;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Fireball;
 import org.bukkit.entity.Player;
@@ -25,6 +26,7 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemStack;
@@ -60,6 +62,11 @@ public final class DuelsHandlers implements GameHandlers<DuelMatch> {
             return owner == null ? Optional.empty() : Optional.ofNullable(plugin.getServer().getPlayer(owner)).map(Player::getUniqueId);
         }
         return Optional.empty();
+    }
+
+    @Override
+    public boolean selfDamage(Playing<DuelMatch> victim, Entity damager, EntityDamageEvent event) {
+        return damager instanceof EnderPearl && !victim.state().rules().damage();
     }
 
     @Override
@@ -112,7 +119,7 @@ public final class DuelsHandlers implements GameHandlers<DuelMatch> {
             event.getPlayer().sendMessage(messages.get(event.getPlayer(), state.isProtected(event.getBlockPlaced()) ? "cannot-place" : "build-limit"));
             return;
         }
-        state.placed(event.getPlayer().getUniqueId());
+        state.placed(event.getPlayer().getUniqueId(), event.getBlockPlaced(), event.getItemInHand());
     }
 
     @Override
@@ -132,6 +139,10 @@ public final class DuelsHandlers implements GameHandlers<DuelMatch> {
         if (!state.rules().breakMap() && !state.runtime().match().wasPlaced(block.getX(), block.getY(), block.getZ())) {
             event.setCancelled(true);
             event.getPlayer().sendMessage(messages.get(event.getPlayer(), "cannot-break"));
+            return;
+        }
+        if (state.crush(event.getPlayer(), block)) {
+            event.setCancelled(true);
         }
     }
 
