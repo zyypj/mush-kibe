@@ -319,7 +319,11 @@ public final class Match {
     }
 
     public boolean respawns(Participant player) {
-        return player.team() != null && teams.get(player.team()).respawns();
+        return player.team() != null && !player.isOnLastLife() && teams.get(player.team()).respawns();
+    }
+
+    public void lastLife(Participant player) {
+        player.lastLife();
     }
 
     public void die(Participant player, int respawnSeconds) {

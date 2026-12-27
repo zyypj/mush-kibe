@@ -8,6 +8,7 @@ import br.com.muxe.minigame.api.timeline.Timeline.Upcoming;
 import br.com.muxe.minigame.engine.team.TeamColor;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.UUID;
 
 public interface MatchState {
@@ -56,6 +57,10 @@ public interface MatchState {
 
     default boolean showsHealthBelowName() {
         return true;
+    }
+
+    default OptionalInt healthPoints(Participant player) {
+        return OptionalInt.empty();
     }
 
     default void ending(Optional<TeamColor> winner) {

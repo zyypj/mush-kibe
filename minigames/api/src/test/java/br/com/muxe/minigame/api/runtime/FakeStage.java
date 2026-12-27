@@ -14,6 +14,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
@@ -24,6 +25,7 @@ import org.bukkit.entity.Player;
 public final class FakeStage implements Stage {
 
     public int healthUpdates;
+    public final Map<UUID, OptionalInt> shownHealth = new HashMap<>();
     public final Set<UUID> present = new HashSet<>();
     public final Map<UUID, List<String>> messages = new HashMap<>();
     public final Map<UUID, List<String>> centered = new HashMap<>();
@@ -155,8 +157,10 @@ public final class FakeStage implements Stage {
     }
 
     @Override
-    public void health(Collection<UUID> viewers, Collection<UUID> alive) {
+    public void health(Collection<UUID> viewers, Map<UUID, OptionalInt> alive) {
         healthUpdates++;
+        shownHealth.clear();
+        shownHealth.putAll(alive);
     }
 
     @Override

@@ -27,6 +27,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Predicate;
@@ -201,12 +202,10 @@ public final class BukkitStage implements Stage {
     }
 
     @Override
-    public void health(Collection<UUID> viewers, Collection<UUID> alive) {
+    public void health(Collection<UUID> viewers, Map<UUID, OptionalInt> alive) {
         Map<String, Integer> points = new HashMap<>();
-        for (UUID id : alive) {
-            player(id).ifPresent(player -> points.put(player.getName(),
-                HealthDisplay.points(player.getHealth(), absorption.map(hearts -> hearts.of(player)).orElse(0.0))));
-        }
+        alive.forEach((id, chosen) -> player(id).ifPresent(player -> points.put(player.getName(),
+            chosen.orElseGet(() -> HealthDisplay.points(player.getHealth(), absorption.map(hearts -> hearts.of(player)).orElse(0.0))))));
         for (UUID viewer : viewers) {
             Sidebar sidebar = sidebars.get(viewer);
             if (sidebar != null) {

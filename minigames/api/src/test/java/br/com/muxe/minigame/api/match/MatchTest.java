@@ -100,6 +100,30 @@ class MatchTest {
     }
 
     @Test
+    void aPlayerOnTheLastLifeIsOutWhileTheTeammateStillRespawns() {
+        Match match = match(DOUBLES, List.of(TeamColor.VERMELHO, TeamColor.AZUL), true);
+        for (String name : List.of("one", "two", "three", "four")) {
+            join(match, name);
+        }
+        match.start(List.of(), NOW);
+        List<Participant> reds = match.players().stream().filter(player -> player.team() == TeamColor.VERMELHO).toList();
+
+        match.lastLife(reds.getFirst());
+        match.die(reds.getFirst(), 3);
+        match.die(reds.getLast(), 3);
+
+        assertThat(reds.getFirst().state()).isEqualTo(State.ELIMINATED);
+        assertThat(reds.getLast().state()).isEqualTo(State.RESPAWNING);
+        assertThat(match.isOver()).isFalse();
+
+        match.lastLife(reds.getLast());
+        match.respawned(reds.getLast(), NOW);
+        match.die(reds.getLast(), 3);
+
+        assertThat(match.winner()).contains(TeamColor.AZUL);
+    }
+
+    @Test
     void dyingWhileTheTeamRespawnsIsADeathAndAfterwardsAFinalDeath() {
         Match match = match(ONE_V_ONE, RED_BLUE, true);
         Participant red = match.player(join(match, "red")).orElseThrow();

@@ -28,6 +28,7 @@ public final class Participant {
     private int bestKillStreak;
     private long xp;
     private int respawnAt;
+    private boolean lastLife;
     private Instant protectedUntil = Instant.MIN;
     private Instant disconnectedUntil = Instant.MIN;
 
@@ -129,6 +130,14 @@ public final class Participant {
         } else {
             assists++;
         }
+    }
+
+    public boolean isOnLastLife() {
+        return lastLife;
+    }
+
+    void lastLife() {
+        this.lastLife = true;
     }
 
     public int respawnAt() {

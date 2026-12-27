@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.UUID;
 
 public final class RecordingState implements MatchState {
@@ -17,6 +18,7 @@ public final class RecordingState implements MatchState {
     public int protectionSeconds = -1;
     public boolean announcesEliminations = true;
     public boolean showsHealthBelowName = true;
+    public OptionalInt healthPoints = OptionalInt.empty();
     public Optional<String> countdownVariant = Optional.empty();
 
     @Override
@@ -67,6 +69,11 @@ public final class RecordingState implements MatchState {
     @Override
     public boolean showsHealthBelowName() {
         return showsHealthBelowName;
+    }
+
+    @Override
+    public OptionalInt healthPoints(Participant player) {
+        return healthPoints;
     }
 
     @Override

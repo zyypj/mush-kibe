@@ -29,10 +29,12 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -391,7 +393,8 @@ public final class MatchRuntime<S extends MatchState> {
             return;
         }
         List<UUID> online = online();
-        List<UUID> alive = online.stream().filter(match::isAlive).toList();
+        Map<UUID, OptionalInt> alive = new LinkedHashMap<>();
+        online.stream().filter(match::isAlive).flatMap(id -> match.player(id).stream()).forEach(player -> alive.put(player.id(), state.healthPoints(player)));
         List<UUID> viewers = online.stream().filter(boards::contains).toList();
         stage.health(viewers, alive);
     }
@@ -647,9 +650,11 @@ public final class MatchRuntime<S extends MatchState> {
                 if (left <= 0) {
                     match.respawned(player, protectedUntil(now));
                     spawn(player);
-                    String respawned = message(player.id(), "respawned");
-                    stage.message(player.id(), respawned);
-                    stage.title(player.id(), Title.builder().subtitle(respawned).timings(0, 20, 10).build());
+                    String respawned = message(player.id(), countdownKey("respawned"));
+                    if (!respawned.isBlank()) {
+                        stage.message(player.id(), respawned);
+                        stage.title(player.id(), Title.builder().subtitle(respawned).timings(0, 20, 10).build());
+                    }
                 } else {
                     respawnCountdown(player, left);
                 }
@@ -795,9 +800,12 @@ public final class MatchRuntime<S extends MatchState> {
 
     private void respawnCountdown(Participant player, int left) {
         Language language = stage.language(player.id());
-        String text = left == 1 ? messages.get(language, "respawn-subtitle-one") : messages.get(language, "respawn-subtitle", "seconds", String.valueOf(left));
-        stage.message(player.id(), text);
-        stage.title(player.id(), Title.builder().title(messages.get(language, "died-title")).subtitle(text).timings(0, 25, 0).build());
+        String seconds = String.valueOf(left);
+        String text = messages.get(language, countdownKey(left == 1 ? "respawn-subtitle-one" : "respawn-subtitle"), "seconds", seconds);
+        if (!text.isBlank()) {
+            stage.message(player.id(), text);
+        }
+        stage.title(player.id(), Title.builder().title(messages.get(language, countdownKey("died-title"), "seconds", seconds)).subtitle(text).timings(0, 25, 0).build());
     }
 
     private Point floor(Participant player) {

@@ -9,7 +9,9 @@ import br.com.muxe.minigame.engine.setup.Point;
 import java.time.Duration;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.UUID;
 import java.util.function.Predicate;
 import org.bukkit.Location;
@@ -61,7 +63,7 @@ public interface Stage {
 
     void dropBoard(UUID id);
 
-    void health(Collection<UUID> viewers, Collection<UUID> alive);
+    void health(Collection<UUID> viewers, Map<UUID, OptionalInt> alive);
 
     void refreshNameTag(UUID id);
 

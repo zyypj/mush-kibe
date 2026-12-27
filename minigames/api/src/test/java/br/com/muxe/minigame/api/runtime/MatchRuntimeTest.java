@@ -21,6 +21,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.UUID;
 import org.bukkit.Sound;
 import org.junit.jupiter.api.Test;
@@ -356,6 +357,35 @@ class MatchRuntimeTest {
         runtime.state().showsHealthBelowName = false;
         runtime.fastTick();
         assertThat(stage.healthUpdates).isEqualTo(1);
+    }
+
+    @Test
+    void aGameCanShowItsOwnPointsAsTheHealthBelowTheNames() {
+        MatchRuntime<RecordingState> runtime = started(RESPAWNING);
+
+        runtime.fastTick();
+        assertThat(stage.shownHealth).containsEntry(red, OptionalInt.empty()).containsEntry(blue, OptionalInt.empty());
+
+        runtime.state().healthPoints = OptionalInt.of(43);
+        runtime.fastTick();
+        assertThat(stage.shownHealth).containsEntry(red, OptionalInt.of(43));
+    }
+
+    @Test
+    void aVariantCanCountTheRespawnOnlyInTheTitle() {
+        MatchRuntime<RecordingState> runtime = started(RESPAWNING);
+        runtime.state().countdownVariant = Optional.of("ponte");
+        runtime.state().respawnSeconds = 2;
+        stage.messages.clear();
+        stage.titles.clear();
+
+        runtime.die(red, true);
+        int spoken = stage.messagesOf(red).size();
+        seconds(runtime, 2);
+
+        assertThat(runtime.match().player(red).orElseThrow().isAlive()).isTrue();
+        assertThat(stage.titles.get(red)).extracting(Title::title).containsExactly("§c2", "§c1");
+        assertThat(stage.messagesOf(red)).hasSize(spoken);
     }
 
     @Test
