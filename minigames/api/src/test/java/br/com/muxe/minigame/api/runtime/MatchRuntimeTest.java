@@ -322,6 +322,43 @@ class MatchRuntimeTest {
     }
 
     @Test
+    void aGameCanEndWithoutAnnouncingTheEliminatedTeam() {
+        MatchRuntime<RecordingState> runtime = started(RESPAWNING);
+        runtime.state().announcesEliminations = false;
+        runtime.match().team(runtime.match().player(red).orElseThrow().team()).stopRespawning(blue);
+
+        runtime.die(red, true);
+
+        assertThat(runtime.match().phase()).isEqualTo(MatchPhase.ENDING);
+        assertThat(stage.messagesOf(blue)).doesNotContain("Vermelho eliminado");
+    }
+
+    @Test
+    void aGameCanChooseItsOwnProtectionAfterARespawn() {
+        MatchRuntime<RecordingState> runtime = started(RESPAWNING);
+        runtime.state().respawnSeconds = 0;
+        runtime.state().protectionSeconds = 8;
+
+        runtime.die(red, true);
+
+        Participant player = runtime.match().player(red).orElseThrow();
+        assertThat(player.isProtected(clock.instant().plusSeconds(7))).isTrue();
+        assertThat(player.isProtected(clock.instant().plusSeconds(8))).isFalse();
+    }
+
+    @Test
+    void aGameCanHideTheHealthBelowTheNames() {
+        MatchRuntime<RecordingState> runtime = started(RESPAWNING);
+
+        runtime.fastTick();
+        assertThat(stage.healthUpdates).isEqualTo(1);
+
+        runtime.state().showsHealthBelowName = false;
+        runtime.fastTick();
+        assertThat(stage.healthUpdates).isEqualTo(1);
+    }
+
+    @Test
     void inAGameWithoutRespawnTheFirstDeathEndsADuel() {
         MatchRuntime<RecordingState> runtime = started(MatchRules.defaults("mxt"));
 

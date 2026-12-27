@@ -14,6 +14,9 @@ public final class RecordingState implements MatchState {
     public final List<Death> deaths = new ArrayList<>();
     public Optional<TeamColor> winner = Optional.empty();
     public int respawnSeconds = -1;
+    public int protectionSeconds = -1;
+    public boolean announcesEliminations = true;
+    public boolean showsHealthBelowName = true;
     public Optional<String> countdownVariant = Optional.empty();
 
     @Override
@@ -49,6 +52,21 @@ public final class RecordingState implements MatchState {
     @Override
     public int respawnSeconds(Participant player, int standard) {
         return respawnSeconds < 0 ? standard : respawnSeconds;
+    }
+
+    @Override
+    public int respawnProtectionSeconds(int standard) {
+        return protectionSeconds < 0 ? standard : protectionSeconds;
+    }
+
+    @Override
+    public boolean announcesEliminations() {
+        return announcesEliminations;
+    }
+
+    @Override
+    public boolean showsHealthBelowName() {
+        return showsHealthBelowName;
     }
 
     @Override

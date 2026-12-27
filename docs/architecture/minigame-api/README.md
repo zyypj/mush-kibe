@@ -91,9 +91,9 @@ server.listen(new SkyWarsHandlers());
 | The minimum is reached | Runs the [start countdown](../game-engine/README.md#start-countdown), with the titles of `countdown.titles` and the subtitles of `countdown.subtitles` (a blank title when a second has only a subtitle; no fade in, 20 ticks on screen, 20 ticks fade out), the `countdown` sound (at the pitch of `countdown.pitches` for that second, when set) and, on the same seconds, `countdown` in the chat (`countdown-one` on the last second). | |
 | The countdown ends | Draws the teams (favourite colours from `Minigame.teamPreferences`), protects everyone, spawns each player on their team spawn, removes the waiting area, says `match-started`, shows the title and subtitle of second `0`, if any, and plays `match-start`. Teams nobody joined stop respawning and are out. | `starting`, `spawned`, `started` |
 | Every second | Counts the time, updates the respawn countdown (`died-title` over `respawn-subtitle`, `respawn-subtitle-one` on the last second, without fading so only the number changes, and the same line in the chat), respawns players whose time is up (`respawned` in the chat and as the subtitle), eliminates players who did not return in time, refreshes the scoreboard. | `everySecond`, `playing` |
-| Every 5 ticks | Shows the health below the name. | `fastTick` |
+| Every 5 ticks | Shows the health below the name, unless `showsHealthBelowName` says no. | `fastTick` |
 | A player dies | Finds the killer (last enemy hit within 15 seconds; for a final death, whoever took the team's respawn away), credits kills and assists, says the death message, turns the player into a spectator where they died and either schedules the respawn (with the `died` sound) or eliminates them. The player is not teleported: they are thrown up at 1.5 blocks per tick and float there (`Stage.knockUp`); a player who fell into the void is put back at the height of their team spawn, keeping x and z (`Stage.raiseTo`). `respawnSeconds` gives the respawn time of each death (`timings.respawn-seconds` by default); with 0 the player is never a spectator: they are put back on their team spawn at once, with spawn protection. | `died`, `deathMessage`, `respawnSeconds` |
-| A team is out | Says `team-eliminated`. When one team is left (or none, in a match forced with one team) the match ends. | `standingsChanged` |
+| A team is out | Says `team-eliminated`, unless `announcesEliminations` says no. When one team is left (or none, in a match forced with one team) the match ends. | `standingsChanged` |
 | The match ends | Plays the end sounds, gives the winners and spectators their hotbar, shows the victory or defeat title, draws a celebrant for the victory cosmetic, sends the centred result with the rankings. | `ending`, `ended`, `score`, `area` |
 | `timings.restart-seconds` later | Sends everyone to `lobby-group`, and closes the match 3 seconds after. A [custom room](#custom-rooms) restarts instead (`RoomControl.restartsAtEnd`). | `closed` |
 
@@ -223,7 +223,7 @@ Read by `MatchSettings.from(config)` from the game's `config.yml` (`end-titles` 
 | `timings.respawn-seconds` | `5` | Time to respawn. |
 | `timings.rejoin-seconds` | `180` | How long a player who left can return. |
 | `timings.restart-seconds` | `30` | Seconds between the end and sending everyone to the lobby. |
-| `timings.respawn-protection-seconds` | `3` | Spawn protection at the start and after a respawn. |
+| `timings.respawn-protection-seconds` | `3` | Spawn protection at the start and after a respawn. `MatchState.respawnProtectionSeconds(standard)` can change the one after a respawn. |
 | `timings.empty-room-seconds` | `60` | An empty waiting match closes after this. |
 | `countdown.titles` | | Title of each second of the countdown. |
 | `countdown.subtitles` | | Subtitle of each second of the countdown; `0` is shown when the match starts. |
@@ -263,6 +263,7 @@ Everything the runtime shows goes out in the language of the player who reads it
   - `placeholders(viewer, language)` gives the board values in the reader's language.
   - `boardVariant()` names the `scoreboard.variants` entry to show while playing (Duels: the family id).
   - `countdownVariant()` names the `countdown.variants` entry for the start countdown (Duels: the family id).
+  - `respawnProtectionSeconds(standard)` changes the protection after a respawn, `announcesEliminations()` silences `team-eliminated` and `showsHealthBelowName()` hides the health below the names (Duels uses the three in Pearl Fight).
 - **Cosmetics:**
   - `cosmetics.yml` has its English in `lang/cosmetics-en.yml`. This is not `lang/en.yml` because the api is shaded into each game's jar, where that path belongs to the game.
   - `KillAnnouncer` takes `Localized<MessageSets>` and returns `killText`, `deathText` and `bedText` as a `Text`. Each line is rendered in the killer's chosen set and the reader's language.

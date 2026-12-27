@@ -387,6 +387,9 @@ public final class MatchRuntime<S extends MatchState> {
             return;
         }
         state.fastTick();
+        if (!state.showsHealthBelowName()) {
+            return;
+        }
         List<UUID> online = online();
         List<UUID> alive = online.stream().filter(match::isAlive).toList();
         List<UUID> viewers = online.stream().filter(boards::contains).toList();
@@ -419,7 +422,7 @@ public final class MatchRuntime<S extends MatchState> {
         int respawnSeconds = state.respawnSeconds(dead, settings.timings().respawnSeconds());
         match.die(dead, respawnSeconds);
         if (dead.state() == State.RESPAWNING && respawnSeconds <= 0) {
-            match.respawned(dead, now.plusSeconds(settings.timings().respawnProtectionSeconds()));
+            match.respawned(dead, protectedUntil(now));
             spawn(dead);
             refreshBoards();
             return;
@@ -463,7 +466,7 @@ public final class MatchRuntime<S extends MatchState> {
     public void checkEliminations() {
         state.standingsChanged();
         for (TeamColor color : match.teams().keySet()) {
-            if (match.status(color).isEliminated() && announcedEliminations.add(color)) {
+            if (match.status(color).isEliminated() && announcedEliminations.add(color) && state.announcesEliminations()) {
                 announce("team-eliminated", "team-color", Colors.translate(color.color()), "team", match.teamText(color));
                 online().forEach(id -> stage.sound(id, settings.sounds().teamEliminated()));
             }
@@ -642,7 +645,7 @@ public final class MatchRuntime<S extends MatchState> {
             if (player.state() == State.RESPAWNING && present.contains(player.id())) {
                 int left = player.respawnAt() - match.elapsed();
                 if (left <= 0) {
-                    match.respawned(player, now.plusSeconds(settings.timings().respawnProtectionSeconds()));
+                    match.respawned(player, protectedUntil(now));
                     spawn(player);
                     String respawned = message(player.id(), "respawned");
                     stage.message(player.id(), respawned);
@@ -668,6 +671,10 @@ public final class MatchRuntime<S extends MatchState> {
         stage.teleport(player.id(), match.arena().spawn(player.team()));
         state.spawned(player);
         refreshVisibility();
+    }
+
+    private Instant protectedUntil(Instant now) {
+        return now.plusSeconds(state.respawnProtectionSeconds(settings.timings().respawnProtectionSeconds()));
     }
 
     private void ghost(UUID id, boolean items) {

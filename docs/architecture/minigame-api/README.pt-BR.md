@@ -91,9 +91,9 @@ server.listen(new SkyWarsHandlers());
 | O mínimo é atingido | Roda a [contagem de início](../game-engine/README.pt-BR.md#contagem-para-iniciar), com os títulos de `countdown.titles` e os subtítulos de `countdown.subtitles` (título em branco quando um segundo só tem subtítulo; sem fade de entrada, 20 ticks na tela, 20 ticks de fade de saída), o som `countdown` (no tom de `countdown.pitches` daquele segundo, quando houver) e, nos mesmos segundos, `countdown` no chat (`countdown-one` no último segundo). | |
 | A contagem acaba | Sorteia os times (cores favoritas de `Minigame.teamPreferences`), protege todos, coloca cada jogador no spawn do time, apaga a área de espera, avisa `match-started`, mostra o título e o subtítulo do segundo `0`, se houver, e toca `match-start`. Times sem ninguém param de renascer e estão fora. | `starting`, `spawned`, `started` |
 | A cada segundo | Conta o tempo, atualiza a contagem para renascer (`died-title` sobre `respawn-subtitle`, `respawn-subtitle-one` no último segundo, sem fade, então só o número muda, e a mesma linha no chat), renasce quem já pode (`respawned` no chat e como subtítulo), elimina quem não voltou a tempo, atualiza o placar. | `everySecond`, `playing` |
-| A cada 5 ticks | Mostra a vida abaixo do nome. | `fastTick` |
+| A cada 5 ticks | Mostra a vida abaixo do nome, a menos que `showsHealthBelowName` diga que não. | `fastTick` |
 | Um jogador morre | Acha quem matou (último inimigo que bateu em até 15 segundos; numa morte final, quem tirou o renascimento do time), credita kills e assistências, manda a mensagem de morte, deixa o jogador espectador onde morreu e agenda o renascimento (com o som `died`) ou elimina. O jogador não é teleportado: é jogado para cima a 1,5 bloco por tick e fica flutuando ali (`Stage.knockUp`); quem caiu no void volta para a altura do spawn do time, no mesmo x e z (`Stage.raiseTo`). `respawnSeconds` dá o tempo de renascimento de cada morte (`timings.respawn-seconds` por padrão); com 0 o jogador nunca fica espectador: volta na hora para o spawn do time, com proteção de spawn. | `died`, `deathMessage`, `respawnSeconds` |
-| Um time sai | Avisa `team-eliminated`. Quando sobra um time (ou nenhum, numa partida forçada com um time só) a partida acaba. | `standingsChanged` |
+| Um time sai | Avisa `team-eliminated`, a menos que `announcesEliminations` diga que não. Quando sobra um time (ou nenhum, numa partida forçada com um time só) a partida acaba. | `standingsChanged` |
 | A partida acaba | Toca os sons de fim, dá a hotbar dos vencedores e dos espectadores, mostra o título de vitória ou derrota, sorteia quem faz o cosmético de vitória, manda o resultado centralizado com os rankings. | `ending`, `ended`, `score`, `area` |
 | `timings.restart-seconds` depois | Manda todos para o `lobby-group` e fecha a partida 3 segundos depois. Uma [sala customizada](#salas-custom) reinicia em vez disso (`RoomControl.restartsAtEnd`). | `closed` |
 
@@ -223,7 +223,7 @@ Lida por `MatchSettings.from(config)` do `config.yml` do jogo (`end-titles` pelo
 | `timings.respawn-seconds` | `5` | Tempo para renascer. |
 | `timings.rejoin-seconds` | `180` | Quanto tempo quem saiu pode voltar. |
 | `timings.restart-seconds` | `30` | Segundos entre o fim e mandar todos para o lobby. |
-| `timings.respawn-protection-seconds` | `3` | Proteção de spawn no início e depois de renascer. |
+| `timings.respawn-protection-seconds` | `3` | Proteção de spawn no início e depois de renascer. O `MatchState.respawnProtectionSeconds(standard)` pode mudar a de depois de renascer. |
 | `timings.empty-room-seconds` | `60` | Uma partida vazia na espera fecha depois disso. |
 | `countdown.titles` | | Título de cada segundo da contagem. |
 | `countdown.subtitles` | | Subtítulo de cada segundo da contagem; o `0` aparece quando a partida começa. |
@@ -263,6 +263,7 @@ Tudo o que o runtime mostra sai no idioma do jogador que vai ler. Veja [Idioma](
   - O `placeholders(viewer, language)` dá os valores do placar no idioma de quem lê.
   - O `boardVariant()` nomeia a entrada de `scoreboard.variants` mostrada durante o jogo (Duels: a id da família).
   - O `countdownVariant()` nomeia a entrada de `countdown.variants` da contagem de início (Duels: a id da família).
+  - O `respawnProtectionSeconds(standard)` muda a proteção depois de renascer, o `announcesEliminations()` silencia o `team-eliminated` e o `showsHealthBelowName()` esconde a vida abaixo dos nomes (o Duels usa os três no Pearl Fight).
 - **Cosméticos:**
   - O inglês do `cosmetics.yml` fica em `lang/cosmetics-en.yml`. Não fica em `lang/en.yml` porque a api é embutida no jar de cada jogo, e nesse jar esse caminho é do jogo.
   - O `KillAnnouncer` recebe um `Localized<MessageSets>` e devolve `killText`, `deathText` e `bedText` como `Text`. Cada linha é montada no conjunto escolhido por quem matou e no idioma de quem lê.

@@ -46,6 +46,18 @@ public interface MatchState {
         return standard;
     }
 
+    default int respawnProtectionSeconds(int standard) {
+        return standard;
+    }
+
+    default boolean announcesEliminations() {
+        return true;
+    }
+
+    default boolean showsHealthBelowName() {
+        return true;
+    }
+
     default void ending(Optional<TeamColor> winner) {
     }
 

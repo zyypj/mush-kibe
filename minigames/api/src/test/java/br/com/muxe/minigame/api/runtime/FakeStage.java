@@ -23,6 +23,7 @@ import org.bukkit.entity.Player;
 
 public final class FakeStage implements Stage {
 
+    public int healthUpdates;
     public final Set<UUID> present = new HashSet<>();
     public final Map<UUID, List<String>> messages = new HashMap<>();
     public final Map<UUID, List<String>> centered = new HashMap<>();
@@ -155,6 +156,7 @@ public final class FakeStage implements Stage {
 
     @Override
     public void health(Collection<UUID> viewers, Collection<UUID> alive) {
+        healthUpdates++;
     }
 
     @Override
