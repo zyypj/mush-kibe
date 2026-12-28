@@ -15,6 +15,10 @@ public record ParticleColor(int red, int green, int blue) {
         }
     }
 
+    public static ParticleColor ofRgb(int rgb) {
+        return new ParticleColor(rgb >> 16 & 0xFF, rgb >> 8 & 0xFF, rgb & 0xFF);
+    }
+
     float redChannel() {
         return Math.max(MIN_CHANNEL, red / 255f);
     }

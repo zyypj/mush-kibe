@@ -2,7 +2,6 @@ package br.com.muxe.core.bukkit.effect;
 
 import java.util.ArrayList;
 import java.util.List;
-import org.bukkit.Effect;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
@@ -11,7 +10,6 @@ public final class ParticleText {
     public static final double DEFAULT_PIXEL_SIZE = 0.12;
 
     private static final int LETTER_SPACING = 1;
-    private static final int VIEW_RADIUS = 64;
 
     private final PixelFont font;
     private final double pixelSize;
@@ -61,8 +59,7 @@ public final class ParticleText {
         double rightZ = -Math.sin(yaw);
         for (Pixel pixel : layout(text)) {
             Location point = bottomCenter.clone().add(rightX * pixel.x(), pixel.y(), rightZ * pixel.x());
-            viewer.spigot().playEffect(point, Effect.COLOURED_DUST, 0, 0,
-                color.redChannel(), color.greenChannel(), color.blueChannel(), 1f, 0, VIEW_RADIUS);
+            ColoredDust.show(List.of(viewer), point, color);
         }
     }
 
