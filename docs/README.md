@@ -51,7 +51,7 @@ Everything about Muxe is documented here, in English and Portuguese. The rules f
 - [Shop](features/shop/README.md): `/loja`, the checkout menus, cash registers and the network promotion.
 - [SkyWars](features/skywars/README.md): plugin skeleton and modes; gameplay is not implemented yet.
 - [BedWars](features/bedwars/README.md): beds, forges, shop, team upgrades and traps in every mode, Mega and Pilares included, with cosmetics, missions, statistics and the BedWars lobby.
-- [Duels](features/duels/README.md): 1v1 and team duels in 17 families, each with its own rules, kit and knockback, and the Duels lobby.
+- [Duels](features/duels/README.md): 1v1, team and free-for-all duels in 17 families, each with its own rules, kit and knockback, and the Duels lobby.
 - [Permission editor](features/permission-editor/README.md): a website served by the proxy to edit ranks, inheritance, permissions, tags, tracks and players, opened with `/editor`.
 - [Account location (GeoIP)](features/geoip/README.md): country, region, city and network of each login from MaxMind GeoLite2, without storing the address.
 - [Ranks and tags](features/ranks-and-tags/README.md): ranks, permissions and tags applied on every server, chat and tab prefixes, `/tag`, `/cargo`, `/permissao` and `/editor`.

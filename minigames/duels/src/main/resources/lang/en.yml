@@ -269,16 +269,50 @@ scoreboard:
         - "Winstreak: &7{winstreak}"
         - ""
         - "&amuxe.com.br"
+    block_sumo:
+      title: "&b&lBLOCK SUMO"
+      playing:
+        - "&8{code}"
+        - ""
+        - "Time left: &a{time-left}"
+        - "Bonus item: &a{bonus-item}"
+        - ""
+        - "{lives-left}"
+        - ""
+        - "&amuxe.com.br"
   objectives:
     fighter: "{player}: &7{ping}ms"
     goal-dots: "{color}[{letter}] &r{color}{filled}&7{empty}"
     life-hearts: "{player}: &4{filled}&7{empty}"
     points-left: " {player}: &f{points}&c❤"
+    lives-left: "{player}: &f{lives}&c❤"
     bridge: "&fGoals: &a{goals}&7/&a{target}"
     boxing: "&fHits: &a{hits}&7/&a{target}"
     lives: "&fLives: &a{lives}"
     beds-alive: "&fYour bed: &a✔"
     beds-broken: "&fYour bed: &c✘"
+
+arena-items:
+  bonus:
+    fireball:
+      name: "&cFireball"
+    tnt:
+      name: "&cTNT"
+    repulsion-sword:
+      name: "&aRepulsion Sword"
+    egg:
+      name: "&6Egg"
+    snowball:
+      name: "&fSnowball"
+  special:
+    jackhammer:
+      name: "&5Jackhammer"
+      lore:
+        - "&7Break placed blocks in a 5x5 area."
+    zone:
+      name: "&dBlockade"
+      lore:
+        - "&7Creates a barrier that destroys blocks placed in the area."
 
 messages:
   no-arena: "&cNo Duels {mode} arena is ready on this server."
@@ -399,6 +433,29 @@ messages:
   death-block_fight: "{victim} &efell into the void."
   final-death-block_fight: "{victim} &efell into the void. &b&lFINAL KILL!"
   struck-out-block_fight: "{victim} &ewas killed by {killer}&e. &b&lFINAL KILL!"
+  match-started-block_sumo:
+    - ""
+    - "&4&lWARNING:"
+    - " &c- Teaming with other players is forbidden and will result in &c&lpunishment&c."
+    - ""
+  kill-block_sumo: "{victim} &ewas knocked into the void by {killer}&e."
+  final-kill-block_sumo: "{victim} &ewas knocked into the void by {killer}&e. &b&lFINAL KILL!"
+  death-block_sumo: "{victim} &efell into the void."
+  final-death-block_sumo: "{victim} &efell into the void. &b&lFINAL KILL!"
+  died-title-block_sumo: "&c{seconds}"
+  respawn-subtitle-block_sumo: ""
+  respawn-subtitle-one-block_sumo: ""
+  respawned-block_sumo: ""
+  cannot-drop: "&cYou can't drop this item."
+  gold-held: "&6&lGOLD: &f{seconds}s"
+  bonus-item: "&eYou received: {item}&e!"
+  special-item-soon: "&bSpecial item &ein &c{seconds} &eseconds!"
+  special-item-soon-one: "&bSpecial item &ein &c1 &esecond!"
+  special-item-spawned:
+    - ""
+    - "&6&lSPECIAL ITEM"
+    - "{item} &eappeared in the center!"
+    - ""
   points-left: "&eYour health: &c{points}❤"
   points-lost: "&eYour health: &c{points}❤ &7(-{lost})"
   died-title-block_fight: "&c{seconds}"

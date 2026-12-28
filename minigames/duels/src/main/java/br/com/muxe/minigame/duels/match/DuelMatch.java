@@ -30,6 +30,7 @@ import br.com.muxe.minigame.duels.game.TeamFormat;
 import br.com.muxe.minigame.duels.game.TeamTally;
 import br.com.muxe.minigame.duels.game.TimeLimit;
 import br.com.muxe.minigame.duels.kit.Kit;
+import br.com.muxe.minigame.duels.match.blocksumo.BlockArena;
 import br.com.muxe.minigame.duels.mission.MissionTotals;
 import br.com.muxe.minigame.duels.mode.DuelModes.DuelMode;
 import br.com.muxe.minigame.duels.mode.DuelStyle;
@@ -55,6 +56,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
 import java.util.logging.Level;
 import org.bukkit.Location;
@@ -91,6 +93,7 @@ public final class DuelMatch implements MatchState {
     private final TimeLimit limit;
     private final BridgeCages cages = new BridgeCages();
     private final ReturningBlocks returningBlocks;
+    private final Optional<BlockArena> blockArena;
     private final Map<UUID, Integer> goalsBy = new HashMap<>();
     private final Map<UUID, Integer> hits = new HashMap<>();
     private final Map<UUID, Integer> bedsBroken = new HashMap<>();
@@ -125,6 +128,7 @@ public final class DuelMatch implements MatchState {
         this.points = new HealthPoints(rules.points());
         this.limit = new TimeLimit(rules.timeLimitSeconds());
         this.returningBlocks = new ReturningBlocks(services.plugin(), runtime, new BlockFade(rules.blockReturnTicks()), services.settings().sounds().blockBack());
+        this.blockArena = rules.blockArena().enabled() ? Optional.of(new BlockArena(runtime, services, rules.blockArena(), arena.goldBlock())) : Optional.empty();
     }
 
     public MatchRuntime<DuelMatch> runtime() {
@@ -137,6 +141,10 @@ public final class DuelMatch implements MatchState {
 
     public DuelsArena arena() {
         return arena;
+    }
+
+    public Optional<BlockArena> blockArena() {
+        return blockArena;
     }
 
     public boolean caged() {
@@ -199,6 +207,7 @@ public final class DuelMatch implements MatchState {
     @Override
     public void started() {
         returningBlocks.start();
+        blockArena.ifPresent(BlockArena::start);
         switch (rules.style()) {
             case BRIDGE -> {
                 closeCages();
@@ -231,6 +240,7 @@ public final class DuelMatch implements MatchState {
             missions.check(id -> missionTotals(id, false, Optional.empty()));
         }
         match.players().stream().filter(Participant::isAlive).forEach(player -> showPointsLeft(player, 0));
+        blockArena.ifPresent(blocks -> blocks.second(match.elapsed()));
         if (limit.over(match.elapsed())) {
             runtime.announce("time-over");
             runtime.end(leader());
@@ -254,11 +264,14 @@ public final class DuelMatch implements MatchState {
 
     @Override
     public boolean showsHealthBelowName() {
-        return !rules.livesAsHealth();
+        return !rules.livesAsHealth() || rules.livesBelowName();
     }
 
     @Override
     public OptionalInt healthPoints(Participant player) {
+        if (rules.livesBelowName()) {
+            return OptionalInt.of(lives.of(player.id()));
+        }
         return usesPoints() ? OptionalInt.of(points.of(player.id())) : OptionalInt.empty();
     }
 
@@ -300,6 +313,7 @@ public final class DuelMatch implements MatchState {
     @Override
     public void ending(Optional<TeamColor> winner) {
         returningBlocks.stop();
+        blockArena.ifPresent(BlockArena::stop);
         match.players().forEach(player -> restoreHealth(player.id()));
         outcomes.clear();
         for (Participant participant : match.players()) {
@@ -338,6 +352,7 @@ public final class DuelMatch implements MatchState {
     @Override
     public void closed() {
         returningBlocks.stop();
+        blockArena.ifPresent(BlockArena::stop);
         cages.open();
         goalLabels.values().forEach(labels -> labels.forEach(SpawnedHologram::remove));
         goalLabels.clear();
@@ -368,6 +383,8 @@ public final class DuelMatch implements MatchState {
         values.put("winstreak", String.valueOf(viewer.map(player -> streaks.getOrDefault(player.id(), 0L)).orElse(0L)));
         values.put("fighters", FighterLines.of(fighters(), objectives.fighter()));
         values.put("life-hearts", lifeHearts(objectives.lifeHearts()));
+        values.put("lives-left", livesLeft(objectives.livesLeft()));
+        values.put("bonus-item", MatchRuntime.clock(blockArena.map(blocks -> blocks.bonusLeft(elapsed)).orElse(0)));
         values.put("points-left", pointsLeft(objectives.pointsLeft()));
         values.put("goal-dots", goalDots(objectives.goalDots(), language));
         values.put("goals", String.valueOf(viewer.map(player -> goalsBy.getOrDefault(player.id(), 0)).orElse(0)));
@@ -691,6 +708,14 @@ public final class DuelMatch implements MatchState {
         return playerLines(player -> LifeHearts.line(format, runtime.coloredName(player), lives.of(player.id()), rules.lives()));
     }
 
+    private String livesLeft(String format) {
+        if (format.isBlank() || rules.style() != DuelStyle.LIVES) {
+            return "";
+        }
+        return playerLines(player -> lives.of(player.id()) > 0,
+            player -> format.replace("{player}", runtime.coloredName(player)).replace("{lives}", String.valueOf(lives.of(player.id()))));
+    }
+
     private String pointsLeft(String format) {
         if (format.isBlank() || !usesPoints()) {
             return "";
@@ -699,9 +724,13 @@ public final class DuelMatch implements MatchState {
     }
 
     private String playerLines(Function<Participant, String> line) {
+        return playerLines(player -> true, line);
+    }
+
+    private String playerLines(Predicate<Participant> shown, Function<Participant, String> line) {
         List<String> lines = new ArrayList<>();
         for (TeamColor team : ScoreOrder.of(match.teams().keySet(), rules.scoreOrder())) {
-            match.players().stream().filter(player -> team == player.team()).map(line).forEach(lines::add);
+            match.players().stream().filter(player -> team == player.team()).filter(shown).map(line).forEach(lines::add);
         }
         return String.join("\n", lines);
     }
@@ -750,7 +779,7 @@ public final class DuelMatch implements MatchState {
         if (!rules.livesAsHealth() || participant.team() == null || left == 0) {
             return;
         }
-        runtime.player(participant.id()).ifPresent(player -> setHealth(player, LifeHearts.health(rules.lives()), LifeHearts.health(left)));
+        runtime.player(participant.id()).ifPresent(player -> setHealth(player, LifeHearts.health(rules.hideLostLives() ? left : rules.lives()), LifeHearts.health(left)));
     }
 
     private void restoreHealth(UUID id) {

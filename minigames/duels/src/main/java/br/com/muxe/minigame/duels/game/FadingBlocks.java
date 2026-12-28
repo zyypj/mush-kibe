@@ -18,8 +18,16 @@ public final class FadingBlocks<B, I> {
     }
 
     public void place(UUID owner, B block, I item) {
+        place(owner, block, item, 0);
+    }
+
+    public void place(UUID owner, B block, I item, int age) {
         lastCrackId--;
-        placed.add(new Placed<>(owner, block, item, lastCrackId));
+        placed.add(new Placed<>(owner, block, item, lastCrackId, age));
+    }
+
+    public void hasten(B block, int age) {
+        find(block).ifPresent(entry -> entry.age = Math.max(entry.age, age));
     }
 
     public boolean standing(B block) {
@@ -83,11 +91,12 @@ public final class FadingBlocks<B, I> {
         private int stage = BlockFade.NO_CRACK;
         private boolean standing = true;
 
-        private Placed(UUID owner, B block, I item, int crackId) {
+        private Placed(UUID owner, B block, I item, int crackId, int age) {
             this.owner = owner;
             this.block = block;
             this.item = item;
             this.crackId = crackId;
+            this.age = age;
         }
     }
 }

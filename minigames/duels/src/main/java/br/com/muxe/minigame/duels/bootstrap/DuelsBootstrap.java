@@ -23,6 +23,7 @@ import br.com.muxe.minigame.duels.arena.DuelsArena;
 import br.com.muxe.minigame.duels.arena.DuelsSchema;
 import br.com.muxe.minigame.duels.command.DuelsCommand;
 import br.com.muxe.minigame.duels.cosmetic.DuelsCosmetics;
+import br.com.muxe.minigame.duels.kit.ArenaItems;
 import br.com.muxe.minigame.duels.kit.Kits;
 import br.com.muxe.minigame.duels.listener.DuelsHandlers;
 import br.com.muxe.minigame.duels.listener.DuelsListener;
@@ -115,7 +116,8 @@ public final class DuelsBootstrap {
 
         LevelBadges badges = LevelBadges.from(config.getConfigurationSection("levels"));
         DuelServices services = new DuelServices(plugin, core, duels, names, Kits.from(config.getConfigurationSection("kits")), messages,
-            texts.map(root -> Objectives.from(root.getConfigurationSection("scoreboard.objectives"))), DuelSettings.from(config), profiles, badges, missions,
+            texts.map(root -> Objectives.from(root.getConfigurationSection("scoreboard.objectives"))), DuelSettings.from(config),
+            texts.map(root -> ArenaItems.from(root.getConfigurationSection("arena-items"))), profiles, badges, missions,
             player -> pings.map(found -> found.of(player)).orElse(OptionalInt.empty()));
         MatchServer<DuelsArena, DuelMatch> server = minigame.matches(new DuelGame(services), cosmetics.events());
         MatchService<DuelsArena, DuelMatch> rooms = server.service();
@@ -138,7 +140,7 @@ public final class DuelsBootstrap {
                 again.join(player, mode, Optional.empty());
             }
         }));
-        plugin.getServer().getPluginManager().registerEvents(new DuelsListener(rooms), plugin);
+        plugin.getServer().getPluginManager().registerEvents(new DuelsListener(rooms, messages), plugin);
         commands.register(new DuelsCommand(rooms, messages));
         plugin.getLogger().info("Duels ready with modes " + minigame.engine().modes().keySet());
         return minigame.engine();

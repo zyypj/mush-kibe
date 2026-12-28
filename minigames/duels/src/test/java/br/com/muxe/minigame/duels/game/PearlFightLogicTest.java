@@ -95,6 +95,20 @@ class PearlFightLogicTest {
     }
 
     @Test
+    void aBlockMayStartOlderOrBeHurriedAndThenGoesSooner() {
+        blocks.place(null, "new", null, TEN_SECONDS - 2);
+        blocks.hasten("block", TEN_SECONDS - 1);
+        blocks.hasten("block", 5);
+
+        tick(1);
+        assertThat(blocks.standing("block")).isFalse();
+        assertThat(blocks.standing("new")).isTrue();
+
+        tick(1);
+        assertThat(blocks.standing("new")).isFalse();
+    }
+
+    @Test
     void withoutATimeBlocksNeverFade() {
         assertThat(new BlockFade(0).enabled()).isFalse();
         assertThat(new BlockFade(0).stage(50)).isEqualTo(BlockFade.NO_CRACK);

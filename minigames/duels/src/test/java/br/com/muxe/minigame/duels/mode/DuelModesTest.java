@@ -7,7 +7,9 @@ import br.com.muxe.core.bukkit.language.LocalizedConfig;
 import br.com.muxe.minigame.api.settings.KnockbackChoice;
 import br.com.muxe.minigame.duels.DuelsPlugin;
 import br.com.muxe.minigame.duels.mode.DuelModes.DuelMode;
+import br.com.muxe.minigame.engine.team.TeamColor;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.MemoryConfiguration;
@@ -73,7 +75,7 @@ class DuelModesTest {
     @Test
     void pearlFightShowsItsThreeLivesAsHealthAndTakesPlacedBlocksBackAfterTenSeconds() {
         FamilyRules pearl = modes.rules("pearl_fight");
-        FamilyRules blockSumo = modes.rules("block_sumo");
+        FamilyRules classic = modes.rules("classic");
 
         assertThat(pearl.style()).isEqualTo(DuelStyle.LIVES);
         assertThat(pearl.lives()).isEqualTo(3);
@@ -86,10 +88,40 @@ class DuelModesTest {
         assertThat(pearl.fallDamage()).isFalse();
         assertThat(pearl.naturalRegen()).isFalse();
         assertThat(pearl.scoreOrder()).containsExactly("vermelho", "azul");
-        assertThat(blockSumo.livesAsHealth()).isFalse();
-        assertThat(blockSumo.blockReturnTicks()).isZero();
-        assertThat(blockSumo.announceEliminations()).isTrue();
-        assertThat(blockSumo.respawnProtectionSeconds()).isEqualTo(FamilyRules.STANDARD_PROTECTION);
+        assertThat(pearl.livesBelowName()).isFalse();
+        assertThat(pearl.tnt()).isFalse();
+        assertThat(pearl.blockArena()).isEqualTo(BlockArenaRules.NONE);
+        assertThat(classic.livesAsHealth()).isFalse();
+        assertThat(classic.blockReturnTicks()).isZero();
+        assertThat(classic.announceEliminations()).isTrue();
+        assertThat(classic.respawnProtectionSeconds()).isEqualTo(FamilyRules.STANDARD_PROTECTION);
+    }
+
+    @Test
+    void blockSumoIsAFreeForAllOfEightWithFiveLivesAndItemsInTheArena() {
+        FamilyRules sumo = modes.rules("block_sumo");
+        ConfigurationSection mode = config.getConfigurationSection("modes.block_sumo");
+        List<TeamColor> teams = mode.getStringList("fixed-teams").stream().map(TeamColor::find).map(Optional::orElseThrow).toList();
+
+        assertThat(mode.getInt("min-players")).isEqualTo(2);
+        assertThat(mode.getInt("max-players")).isEqualTo(8);
+        assertThat(mode.getInt("team-size")).isEqualTo(1);
+        assertThat(teams).hasSize(8).doesNotHaveDuplicates();
+        assertThat(sumo.style()).isEqualTo(DuelStyle.LIVES);
+        assertThat(sumo.lives()).isEqualTo(5);
+        assertThat(sumo.livesAsHealth()).isTrue();
+        assertThat(sumo.livesBelowName()).isTrue();
+        assertThat(sumo.hideLostLives()).isTrue();
+        assertThat(sumo.damage()).isFalse();
+        assertThat(sumo.fallDamage()).isFalse();
+        assertThat(sumo.naturalRegen()).isFalse();
+        assertThat(sumo.fireballs()).isTrue();
+        assertThat(sumo.tnt()).isTrue();
+        assertThat(sumo.respawnSeconds()).isEqualTo(3);
+        assertThat(sumo.timeLimitSeconds()).isEqualTo(900);
+        assertThat(sumo.announceEliminations()).isFalse();
+        assertThat(sumo.scoreOrder()).containsExactlyInAnyOrderElementsOf(mode.getStringList("fixed-teams"));
+        assertThat(sumo.blockArena()).isEqualTo(new BlockArenaRules(true, 100, 10, 200, 30, 30, 60));
     }
 
     @Test
@@ -116,7 +148,7 @@ class DuelModesTest {
         assertThat(modes.rules("classic").respawns()).isFalse();
         assertThat(modes.rules("sumo").respawns()).isFalse();
         assertThat(modes.rules("bed_fight").respawns()).isTrue();
-        assertThat(modes.rules("block_sumo").lives()).isEqualTo(3);
+        assertThat(modes.rules("block_sumo").lives()).isEqualTo(5);
     }
 
     @Test

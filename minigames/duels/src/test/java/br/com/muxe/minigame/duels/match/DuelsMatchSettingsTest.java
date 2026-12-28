@@ -12,6 +12,7 @@ import br.com.muxe.minigame.duels.DuelsPlugin;
 import br.com.muxe.minigame.duels.settings.DuelSettings;
 import br.com.muxe.minigame.duels.settings.DuelSounds;
 import br.com.muxe.minigame.duels.settings.Objectives;
+import br.com.muxe.minigame.engine.mode.GameMode;
 import java.util.Optional;
 import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
@@ -119,6 +120,35 @@ class DuelsMatchSettingsTest {
     }
 
     @Test
+    void blockSumoHasTheRecordedBoardOfLivesItemsAndMessages() {
+        MatchSettings portuguese = MatchSettings.from(texts.in(Language.PORTUGUESE));
+        ConfigurationSection messages = texts.in(Language.PORTUGUESE).getConfigurationSection("messages");
+        DuelSounds sounds = DuelSettings.from(texts.standard()).sounds();
+
+        assertThat(portuguese.board().variants().get("block_sumo").title()).isEqualTo("&b&lBLOCK SUMÔ");
+        assertThat(portuguese.board().variants().get("block_sumo").playing()).containsExactly("&8{code}", "", "Tempo restante: &a{time-left}",
+            "Item bônus: &a{bonus-item}", "", "{lives-left}", "", "&amuxe.com.br");
+        assertThat(Objectives.from(texts.in(Language.PORTUGUESE).getConfigurationSection("scoreboard.objectives")).livesLeft()).isEqualTo("{player}: &f{lives}&c❤");
+        assertThat(messages.getString("kill-block_sumo")).isEqualTo("{victim} &efoi jogado no void por {killer}&e.");
+        assertThat(messages.getString("gold-held")).isEqualTo("&6&lOURO: &f{seconds}s");
+        assertThat(messages.getString("bonus-item")).isEqualTo("&eVocê recebeu: {item}&e!");
+        assertThat(messages.getString("cannot-drop")).isEqualTo("&cVocê não pode dropar este item.");
+        assertThat(messages.getStringList("special-item-spawned")).containsExactly("", "&6&lITEM ESPECIAL", "{item} &eapareceu no centro!", "");
+        assertThat(sounds.bonusItem()).contains(new SoundCue(Sound.CHICKEN_EGG_POP, 1f, 2f));
+        assertThat(sounds.specialItem()).contains(new SoundCue(Sound.FIREWORK_LAUNCH, 1f, 1f));
+        assertThat(sounds.goldHeld()).contains(new SoundCue(Sound.FIRE, 0.05f, 1f));
+        assertThat(sounds.jackhammer()).contains(new SoundCue(Sound.ZOMBIE_WOODBREAK, 1f, 1f));
+    }
+
+    @Test
+    void blockSumoWaitsLongerWhileItsEightPlayersAreNotAllIn() {
+        MatchSettings settings = MatchSettings.from(texts.in(Language.PORTUGUESE));
+
+        assertThat(settings.startLength(new GameMode("block_sumo", "Block Sumô", 2, 8, 1))).isEqualTo(new StartLength(30, 5));
+        assertThat(settings.startLength(new GameMode("sumo", "Sumô", 2, 2, 1))).isEqualTo(new StartLength(5, 5));
+    }
+
+    @Test
     void everyDuelStartsFiveSecondsAfterTheRoomFillsWithTheRecordedCountdown() {
         MatchSettings portuguese = MatchSettings.from(texts.in(Language.PORTUGUESE));
         MatchSettings english = MatchSettings.from(texts.in(Language.ENGLISH));
@@ -139,7 +169,7 @@ class DuelsMatchSettingsTest {
         MatchSettings portuguese = MatchSettings.from(texts.in(Language.PORTUGUESE));
         MatchSettings english = MatchSettings.from(texts.in(Language.ENGLISH));
 
-        assertThat(portuguese.board().variants()).containsOnlyKeys("sumo", "the_bridge", "pearl_fight", "block_fight");
+        assertThat(portuguese.board().variants()).containsOnlyKeys("sumo", "the_bridge", "pearl_fight", "block_fight", "block_sumo");
         assertThat(portuguese.board().variants().get("sumo").title()).isEqualTo("&e&lSUMÔ");
         assertThat(portuguese.board().variants().get("sumo").playing())
             .containsExactly("&8{code}", "", "Tempo: &a{elapsed}", "", "{fighters}", "", "Winstreak: &7{winstreak}", "", "&amuxe.com.br");

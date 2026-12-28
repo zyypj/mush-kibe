@@ -1,35 +1,36 @@
 package br.com.muxe.minigame.duels.listener;
 
-import br.com.muxe.core.bukkit.nms.Fireballs;
 import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.minigame.api.listener.GameHandlers;
 import br.com.muxe.minigame.api.match.Participant;
+import br.com.muxe.minigame.api.runtime.MatchRuntime;
 import br.com.muxe.minigame.api.runtime.MatchService;
 import br.com.muxe.minigame.api.runtime.Playing;
 import br.com.muxe.minigame.duels.arena.DuelsArena;
 import br.com.muxe.minigame.duels.game.Soups;
 import br.com.muxe.minigame.duels.game.HealthPoints;
 import br.com.muxe.minigame.duels.match.DuelMatch;
+import br.com.muxe.minigame.duels.match.blocksumo.BlockArena;
 import br.com.muxe.minigame.duels.mode.FamilyRules;
 import br.com.muxe.minigame.engine.team.TeamColor;
-import java.util.Map;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.BiConsumer;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.EnderPearl;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.Fireball;
 import org.bukkit.entity.Player;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
@@ -38,8 +39,6 @@ import org.bukkit.potion.PotionEffectType;
 public final class DuelsHandlers implements GameHandlers<DuelMatch> {
 
     private static final double LETHAL_DAMAGE = 1000;
-    public static final float FIREBALL_YIELD = 2.0f;
-    public static final double FIREBALL_ACCELERATION = 0.1;
     public static final int HEAD_REGENERATION_TICKS = 100;
     public static final int HEAD_ABSORPTION_TICKS = 2400;
     public static final int SKULL_PLAYER = 3;
@@ -48,7 +47,7 @@ public final class DuelsHandlers implements GameHandlers<DuelMatch> {
     private final MatchService<DuelsArena, DuelMatch> rooms;
     private final MessageCatalog messages;
     private final BiConsumer<Player, String> playAgain;
-    private final Map<UUID, UUID> explosives = new ConcurrentHashMap<>();
+    private final Explosives explosives = new Explosives();
 
     public DuelsHandlers(Plugin plugin, MatchService<DuelsArena, DuelMatch> rooms, MessageCatalog messages, BiConsumer<Player, String> playAgain) {
         this.plugin = plugin;
@@ -59,11 +58,7 @@ public final class DuelsHandlers implements GameHandlers<DuelMatch> {
 
     @Override
     public Optional<UUID> attacker(Entity damager) {
-        if (damager instanceof Fireball) {
-            UUID owner = explosives.get(damager.getUniqueId());
-            return owner == null ? Optional.empty() : Optional.ofNullable(plugin.getServer().getPlayer(owner)).map(Player::getUniqueId);
-        }
-        return Optional.empty();
+        return explosives.owner(damager).map(plugin.getServer()::getPlayer).map(Player::getUniqueId);
     }
 
     @Override
@@ -105,11 +100,7 @@ public final class DuelsHandlers implements GameHandlers<DuelMatch> {
         } else if (item.getType() == Material.FIREBALL && rules.fireballs()) {
             event.setCancelled(true);
             consumeOne(player);
-            Fireball fireball = player.launchProjectile(Fireball.class);
-            Fireballs.accelerate(fireball, player.getLocation().getDirection(), FIREBALL_ACCELERATION);
-            fireball.setIsIncendiary(false);
-            fireball.setYield(FIREBALL_YIELD);
-            explosives.put(fireball.getUniqueId(), player.getUniqueId());
+            explosives.launch(player);
         }
     }
 
@@ -120,12 +111,23 @@ public final class DuelsHandlers implements GameHandlers<DuelMatch> {
             event.setCancelled(true);
             return;
         }
+        Optional<BlockArena> arena = state.blockArena();
+        if (arena.filter(blocks -> blocks.opensZone(event.getPlayer(), event.getItemInHand()) || blocks.refuses(event.getBlockPlaced())).isPresent()) {
+            event.setCancelled(true);
+            return;
+        }
         if (!state.mayBuild(event.getBlockPlaced())) {
             event.setCancelled(true);
             event.getPlayer().sendMessage(messages.get(event.getPlayer(), state.isProtected(event.getBlockPlaced()) ? "cannot-place" : "build-limit"));
             return;
         }
+        if (event.getBlockPlaced().getType() == Material.TNT && state.rules().tnt()) {
+            event.getBlockPlaced().setType(Material.AIR, false);
+            explosives.prime(event.getPlayer(), event.getBlockPlaced());
+            return;
+        }
         state.placed(event.getPlayer().getUniqueId(), event.getBlockPlaced(), event.getItemInHand());
+        arena.ifPresent(blocks -> blocks.placed(event.getPlayer(), event.getBlockPlaced()));
     }
 
     @Override
@@ -147,7 +149,7 @@ public final class DuelsHandlers implements GameHandlers<DuelMatch> {
             event.getPlayer().sendMessage(messages.get(event.getPlayer(), "cannot-break"));
             return;
         }
-        if (state.crush(event.getPlayer(), block)) {
+        if (state.crush(event.getPlayer(), block) || state.blockArena().filter(blocks -> blocks.crush(event.getPlayer(), block)).isPresent()) {
             event.setCancelled(true);
         }
     }
@@ -169,6 +171,16 @@ public final class DuelsHandlers implements GameHandlers<DuelMatch> {
             }
             return state.rules().breakMap() || runtime.match().wasPlaced(block.getX(), block.getY(), block.getZ());
         }).orElse(false);
+    }
+
+    @Override
+    public void exploded(Optional<MatchRuntime<DuelMatch>> runtime, EntityExplodeEvent event) {
+        runtime.flatMap(found -> found.state().blockArena()).ifPresent(arena -> arena.exploded(List.copyOf(event.blockList())));
+    }
+
+    @Override
+    public void pickup(Playing<DuelMatch> playing, PlayerPickupItemEvent event) {
+        playing.state().blockArena().ifPresent(arena -> arena.pickup(event.getPlayer(), event));
     }
 
     @Override

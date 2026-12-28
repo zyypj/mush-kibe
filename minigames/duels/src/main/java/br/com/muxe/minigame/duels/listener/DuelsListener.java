@@ -1,5 +1,6 @@
 package br.com.muxe.minigame.duels.listener;
 
+import br.com.muxe.core.bukkit.text.MessageCatalog;
 import br.com.muxe.minigame.api.match.MatchPhase;
 import br.com.muxe.minigame.api.runtime.MatchRuntime;
 import br.com.muxe.minigame.api.runtime.MatchService;
@@ -12,21 +13,26 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockDamageEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.event.entity.EntityRegainHealthEvent;
 import org.bukkit.event.entity.EntityRegainHealthEvent.RegainReason;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
+import org.bukkit.event.player.PlayerDropItemEvent;
+import org.bukkit.event.player.PlayerEggThrowEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 
 public final class DuelsListener implements Listener {
 
     private final MatchService<DuelsArena, DuelMatch> rooms;
+    private final MessageCatalog messages;
 
-    public DuelsListener(MatchService<DuelsArena, DuelMatch> rooms) {
+    public DuelsListener(MatchService<DuelsArena, DuelMatch> rooms, MessageCatalog messages) {
         this.rooms = rooms;
+        this.messages = messages;
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -80,6 +86,24 @@ public final class DuelsListener implements Listener {
         playing(player).ifPresent(runtime -> {
             runtime.state().shot(player.getUniqueId());
             runtime.state().regainArrow(player);
+        });
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onPunch(BlockDamageEvent event) {
+        playing(event.getPlayer()).flatMap(runtime -> runtime.state().blockArena()).ifPresent(arena -> arena.punched(event.getPlayer(), event.getBlock()));
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onEggThrow(PlayerEggThrowEvent event) {
+        playing(event.getPlayer()).ifPresent(runtime -> event.setHatching(false));
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onDrop(PlayerDropItemEvent event) {
+        playing(event.getPlayer()).flatMap(runtime -> runtime.state().blockArena()).ifPresent(arena -> {
+            event.setCancelled(true);
+            event.getPlayer().sendMessage(messages.get(event.getPlayer(), "cannot-drop"));
         });
     }
 

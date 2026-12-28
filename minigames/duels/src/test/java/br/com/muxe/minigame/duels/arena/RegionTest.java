@@ -8,6 +8,7 @@ import br.com.muxe.minigame.engine.setup.StepKind;
 import br.com.muxe.minigame.engine.team.TeamColor;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.OptionalInt;
 import org.junit.jupiter.api.Test;
 
@@ -34,7 +35,7 @@ class RegionTest {
     void aBridgeArenaMayDrawACageForEachTeamThatNobodyCanBuildIn() {
         DuelsArena arena = new DuelsArena("casa", "Casa", "the_bridge", null, Point.block(0, 100, 0), List.of(), Point.block(0, 100, 0), 0,
             OptionalInt.empty(), Map.of(TeamColor.AZUL, Point.block(40, 105, 8)), Map.of(), Map.of(TeamColor.AZUL, new Region(38, 104, 6, 42, 109, 10)),
-            Map.of());
+            Map.of(), Optional.empty());
 
         assertThat(arena.cage(TeamColor.AZUL)).contains(new Region(38, 104, 6, 42, 109, 10));
         assertThat(arena.cage(TeamColor.VERMELHO)).isEmpty();
@@ -49,7 +50,7 @@ class RegionTest {
     void blocksNearAGoalOrASpawnAreProtectedWithinTheirRadius() {
         DuelsArena arena = new DuelsArena("casa", "Casa", "the_bridge", null, Point.block(0, 100, 0), List.of(), Point.block(0, 100, 0), 0,
             OptionalInt.empty(), Map.of(TeamColor.AZUL, Point.block(40, 105, 8)),
-            Map.of(TeamColor.AZUL, new BridgeGoal(new Region(36, 90, 7, 38, 93, 9), new Point(37.5, 96.3, 8.5, 0, 0))), Map.of(), Map.of());
+            Map.of(TeamColor.AZUL, new BridgeGoal(new Region(36, 90, 7, 38, 93, 9), new Point(37.5, 96.3, 8.5, 0, 0))), Map.of(), Map.of(), Optional.empty());
 
         assertThat(arena.nearGoal(43, 98, 14, 5)).isTrue();
         assertThat(arena.nearGoal(44, 93, 8, 5)).isFalse();

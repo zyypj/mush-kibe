@@ -26,7 +26,8 @@ public record DuelsArena(
     Map<TeamColor, Point> spawns,
     Map<TeamColor, BridgeGoal> goals,
     Map<TeamColor, Region> cages,
-    Map<TeamColor, Point> beds
+    Map<TeamColor, Point> beds,
+    Optional<Point> goldBlock
 ) implements MatchArena {
 
     public DuelsArena {
@@ -62,7 +63,8 @@ public record DuelsArena(
             spawns,
             GoalFinder.find(loaded.map(), spawns),
             cages,
-            beds
+            beds,
+            GoldFinder.find(loaded.map(), spawns.values())
         );
     }
 
