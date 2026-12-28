@@ -492,7 +492,7 @@ public final class MatchService<A extends MatchArena, S extends MatchState> impl
     }
 
     private void startLength(Match match) {
-        StartLength length = environment.settings().startLength();
+        StartLength length = environment.settings().startLength(match.mode());
         match.countdownLength(length.atMinimum(), length.whenFull());
     }
 

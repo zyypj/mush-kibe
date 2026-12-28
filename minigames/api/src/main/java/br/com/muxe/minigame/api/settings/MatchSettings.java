@@ -23,12 +23,14 @@ public record MatchSettings(
     MatchSounds sounds,
     KnockbackChoice knockback,
     Map<String, String> modeNames,
-    Map<String, CountdownStyle> countdownVariants
+    Map<String, CountdownStyle> countdownVariants,
+    Map<String, StartLength> modeStartLengths
 ) {
 
     public MatchSettings {
         modeNames = Map.copyOf(modeNames);
         countdownVariants = Map.copyOf(countdownVariants);
+        modeStartLengths = Map.copyOf(modeStartLengths);
     }
 
     public static MatchSettings from(ConfigurationSection config) {
@@ -52,13 +54,18 @@ public record MatchSettings(
             sounds,
             KnockbackChoice.from(DefaultedSections.of(config, "knockback")),
             ModeNames.read(config.getConfigurationSection(ModeNames.MODES)),
-            CountdownStyle.variants(config.getConfigurationSection("countdown.variants"), standard)
+            CountdownStyle.variants(config.getConfigurationSection("countdown.variants"), standard),
+            StartLength.modes(config.getConfigurationSection("countdown.modes"))
         );
     }
 
     public CountdownStyle countdown(Optional<String> variant) {
         return variant.map(countdownVariants::get)
             .orElseGet(() -> new CountdownStyle(countdownTitles, countdownSubtitles, countdownPitches, sounds.countdown(), sounds.matchStart()));
+    }
+
+    public StartLength startLength(GameMode mode) {
+        return modeStartLengths.getOrDefault(mode.id(), startLength);
     }
 
     public String modeName(GameMode mode) {

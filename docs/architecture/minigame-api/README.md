@@ -230,6 +230,7 @@ Read by `MatchSettings.from(config)` from the game's `config.yml` (`end-titles` 
 | `countdown.pitches` | | Pitch of the `countdown` sound on each second. |
 | `countdown.variants.<id>.titles`, `.subtitles`, `.pitches`, `.sound`, `.start-sound` | the standard `countdown` and `match-start` sounds | A countdown of its own, used while `MatchState.countdownVariant()` names it: its titles, subtitles and pitches replace the standard ones, and the chat uses `countdown-<id>`, `countdown-one-<id>` and `match-started-<id>` when those messages exist. An unknown id keeps the standard countdown. |
 | `countdown.seconds`, `countdown.full-seconds` | `30`, `10` (no more than `seconds`) | Length of the countdown at the minimum and when the room is full. |
+| `countdown.modes.<mode>.seconds`, `.full-seconds` | the two above | The same lengths for one mode (Duels: Block Sumô). |
 | `scoreboard.*` | | Title and lines of each phase (`waiting`, `starting`, `playing`, `playing-eight-teams`), the team line (`team`, `team-you`, `status-online`, `status-offline`, `status-players`, `status-eliminated`) and the next event (`event`, `no-event`). Placeholders: `{code}`, `{map}`, `{players}`, `{max}`, `{seconds}`, `{mode}`, `{winstreak}`, `{kills}`, `{final-kills}`, `{teams}`, `{event}` and the game's own (`MatchState.placeholders`). The game's own are filled first, so they win over the standard ones of the same name, and a value with line breaks becomes several lines. |
 | `scoreboard.variants.<id>.title`, `scoreboard.variants.<id>.playing` | | A board of its own for the playing phase, used while `MatchState.boardVariant()` names it; an unknown id keeps the standard board. |
 | `hotbar.waiting.menu`, `hotbar.waiting.leave` | | Waiting hotbar items. `menu` is optional (Duels has none). |
@@ -264,7 +265,7 @@ Everything the runtime shows goes out in the language of the player who reads it
   - `boardVariant()` names the `scoreboard.variants` entry to show while playing (Duels: the family id).
   - `countdownVariant()` names the `countdown.variants` entry for the start countdown (Duels: the family id).
   - `respawnProtectionSeconds(standard)` changes the protection after a respawn, `announcesEliminations()` silences `team-eliminated` and `showsHealthBelowName()` hides the health below the names (Duels uses the three in Pearl Fight).
-  - `healthPoints(player)` replaces the number below the name (Duels: the points of Block Fight).
+  - `healthPoints(player)` replaces the number below the name (Duels: the points of Block Fight and the lives of Block Sumô).
   - The countdown variant also picks the texts of the respawn when they exist: `died-title-<variant>` (with `{seconds}`), `respawn-subtitle-<variant>`, `respawn-subtitle-one-<variant>` and `respawned-<variant>`. A blank one is not sent to the chat.
   - `Match.lastLife(player)` stops one player from respawning while the rest of the team still does.
 - **Cosmetics:**

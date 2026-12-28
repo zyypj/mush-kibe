@@ -230,6 +230,7 @@ Lida por `MatchSettings.from(config)` do `config.yml` do jogo (`end-titles` pelo
 | `countdown.pitches` | | Tom do som `countdown` em cada segundo. |
 | `countdown.variants.<id>.titles`, `.subtitles`, `.pitches`, `.sound`, `.start-sound` | os sons padrão `countdown` e `match-start` | Uma contagem própria, usada enquanto `MatchState.countdownVariant()` a nomeia: seus títulos, subtítulos e tons substituem os padrão, e o chat usa `countdown-<id>`, `countdown-one-<id>` e `match-started-<id>` quando essas mensagens existem. Uma id desconhecida mantém a contagem padrão. |
 | `countdown.seconds`, `countdown.full-seconds` | `30`, `10` (no máximo `seconds`) | Duração da contagem no mínimo e com a sala lotada. |
+| `countdown.modes.<modo>.seconds`, `.full-seconds` | as duas acima | As mesmas durações para um modo (Duels: Block Sumô). |
 | `scoreboard.*` | | Título e linhas de cada fase (`waiting`, `starting`, `playing`, `playing-eight-teams`), a linha de time (`team`, `team-you`, `status-online`, `status-offline`, `status-players`, `status-eliminated`) e o próximo evento (`event`, `no-event`). Placeholders: `{code}`, `{map}`, `{players}`, `{max}`, `{seconds}`, `{mode}`, `{winstreak}`, `{kills}`, `{final-kills}`, `{teams}`, `{event}` e os do próprio jogo (`MatchState.placeholders`). Os do jogo são preenchidos antes, então vencem os padrão de mesmo nome, e um valor com quebras de linha vira várias linhas. |
 | `scoreboard.variants.<id>.title`, `scoreboard.variants.<id>.playing` | | Um placar próprio para a fase em jogo, usado enquanto `MatchState.boardVariant()` o nomeia; uma id desconhecida mantém o placar padrão. |
 | `hotbar.waiting.menu`, `hotbar.waiting.leave` | | Itens da hotbar da espera. O `menu` é opcional (o Duels não tem). |
@@ -264,7 +265,7 @@ Tudo o que o runtime mostra sai no idioma do jogador que vai ler. Veja [Idioma](
   - O `boardVariant()` nomeia a entrada de `scoreboard.variants` mostrada durante o jogo (Duels: a id da família).
   - O `countdownVariant()` nomeia a entrada de `countdown.variants` da contagem de início (Duels: a id da família).
   - O `respawnProtectionSeconds(standard)` muda a proteção depois de renascer, o `announcesEliminations()` silencia o `team-eliminated` e o `showsHealthBelowName()` esconde a vida abaixo dos nomes (o Duels usa os três no Pearl Fight).
-  - O `healthPoints(player)` troca o número abaixo do nome (Duels: os pontos do Block Fight).
+  - O `healthPoints(player)` troca o número abaixo do nome (Duels: os pontos do Block Fight e as vidas do Block Sumô).
   - A variante da contagem também escolhe os textos do renascimento quando existem: `died-title-<variante>` (com `{seconds}`), `respawn-subtitle-<variante>`, `respawn-subtitle-one-<variante>` e `respawned-<variante>`. Um texto em branco não vai para o chat.
   - O `Match.lastLife(player)` impede um jogador de renascer enquanto o resto do time ainda renasce.
 - **Cosméticos:**

@@ -20,7 +20,7 @@ O motor dá as peças de baixo nível que todo jogo precisa (modos, a contagem p
 
 ## Contagem para iniciar
 
-A `StartCountdown` segue as mesmas regras em todos os jogos e modos. As durações abaixo são as padrão; `StartCountdown(modo, noMinimo, lotada)` aceita outras, e um jogo as define em `countdown.seconds` e `countdown.full-seconds` (Duels: 5 e 5).
+A `StartCountdown` segue as mesmas regras em todos os jogos e modos. As durações abaixo são as padrão; `StartCountdown(modo, noMinimo, lotada)` aceita outras, e um jogo as define em `countdown.seconds` e `countdown.full-seconds` (Duels: 5 e 5), ou em `countdown.modes.<modo>` para um modo (Block Sumô: 30 e 5).
 
 | Jogadores | O que acontece |
 |---|---|
